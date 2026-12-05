@@ -1,0 +1,95 @@
+{
+ "car": "Devlo",
+ "meshes": {
+  "Accent": {
+   "tris": 1141,
+   "verts": 1391,
+   "sha256": "83848611d91ff3829e2e65579227af4ea5af9d828adac8c8130737f6654b8f98",
+   "today_sha256": "83848611d91ff3829e2e65579227af4ea5af9d828adac8c8130737f6654b8f98",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged (KitRole Accent, Neon)"
+  },
+  "Glass": {
+   "tris": 164,
+   "verts": 136,
+   "sha256": "355556db83940bf415eb1cc63559579e773683619baf19d4a21338f21ddf16c3",
+   "today_sha256": "355556db83940bf415eb1cc63559579e773683619baf19d4a21338f21ddf16c3",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged (Material Glass, hidden in first person by KitCar.setInteriorView)"
+  },
+  "HeadLamp": {
+   "tris": 93,
+   "verts": 157,
+   "sha256": "54f90b2c1be8e040ba8d72a01c4b70f7ca357da7dfa86a4405bb7b18b74d7569",
+   "today_sha256": "54f90b2c1be8e040ba8d72a01c4b70f7ca357da7dfa86a4405bb7b18b74d7569",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "Paint": {
+   "tris": 2695,
+   "verts": 2572,
+   "sha256": "c88557b523b702e18883f72132267b9245eac740a474689ad5171d408242cb9c",
+   "today_sha256": "c88557b523b702e18883f72132267b9245eac740a474689ad5171d408242cb9c",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged (KitRole Paint)"
+  },
+  "Rim": {
+   "tris": 361,
+   "verts": 597,
+   "sha256": "6e5781649ed09b4cf54fa341cee205cbf3ff43917bdbb45b98ed3de976fe82c2",
+   "today_sha256": "6e5781649ed09b4cf54fa341cee205cbf3ff43917bdbb45b98ed3de976fe82c2",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "TailLamp": {
+   "tris": 170,
+   "verts": 234,
+   "sha256": "51dfc841acd71e2237e124a7f08420fe4afa5d2382f88bc85ec2b3e3044cf7cb",
+   "today_sha256": "51dfc841acd71e2237e124a7f08420fe4afa5d2382f88bc85ec2b3e3044cf7cb",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "Trim": {
+   "tris": 5761,
+   "verts": 7225,
+   "sha256": "e4c1ce90cb75a870b93907ccdde2705cb21af79ceca268625f4b5adea435947c",
+   "today_sha256": "2a5ff3168b7c862bfb5a71801754a5382a881db64773215eeef8ba09452add9d",
+   "byte_identical_to_today": false,
+   "today_tris": 5626,
+   "today_tris_kept_exactly": 5501,
+   "new_tris": 260,
+   "box_same_as_today": true,
+   "changed": true,
+   "upload_as": "NC_TRC_Car_Devlo2_Trim",
+   "template_look": "as today: SmoothPlastic, Color WHITE, no KitRole (its vertex colours give the tones; the moved seat shells and the new column are (27, 27, 27), the seats' own tone). Swap the MeshId only."
+  },
+  "Tyre": {
+   "tris": 156,
+   "verts": 135,
+   "sha256": "effb6cd96eacf41e609d3018b4f450fdc3689b306d5385165bd29f97f50a2fd3",
+   "today_sha256": "effb6cd96eacf41e609d3018b4f450fdc3689b306d5385165bd29f97f50a2fd3",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  }
+ },
+ "removed": {
+  "Interior": {
+   "today_tris": 28,
+   "template": "REMOVED: delete the template's Interior part (its mesh is the model's own lumpy wheel; the yoke column is in Trim now). No part of this car has KitRole Interior, as today: the shop's cabin colour does not show on the Devlo. No new role (no CabinTrim) is needed."
+  }
+ },
+ "uploads": [
+  "NC_TRC_Car_Devlo2_Trim"
+ ],
+ "template": {},
+ "total_tris": 10541,
+ "budget": 12000,
+ "within_budget": true
+}

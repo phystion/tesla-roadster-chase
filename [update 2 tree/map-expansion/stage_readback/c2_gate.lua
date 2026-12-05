@@ -1,0 +1,1 @@
+G1: finished true error nil; cars 2498 tours 82 dropped 0 forcedTurns 0 cpu 6.108955500050797 attempt 2 stopsAtLights 321

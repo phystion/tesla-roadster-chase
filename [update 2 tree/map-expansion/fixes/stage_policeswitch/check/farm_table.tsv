@@ -1,0 +1,85 @@
+multi	row	T	switch	caught	long	chases_switch	chases_caught
+x1	Normal	30	6384	4872	30471	115	87
+x1	Normal	60	13933	11975	30471	59	51
+x1	Normal	120	18115	16726	30471	30	28
+x1	Normal	300	21330	20636	30471	12	12
+x1	Normal	600	23490	23148	30471	6	6
+x1	Normal	1200	26594	26428	30471	3	3
+x1	Normal	1800	28532	28451	30471	2	2
+x1	Hard	30	0	-29688	113735	115	91
+x1	Hard	60	21286	18510	113735	59	52
+x1	Hard	120	51980	48959	113735	30	28
+x1	Hard	300	73635	71433	113735	12	12
+x1	Hard	600	84904	83844	113735	6	6
+x1	Hard	1200	98138	97633	113735	3	3
+x1	Hard	1800	105937	105684	113735	2	2
+x1	Extreme	30	0	-75608	284339	115	93
+x1	Extreme	60	53186	46144	284339	59	53
+x1	Extreme	120	129994	123702	284339	30	28
+x1	Extreme	300	184099	179204	284339	12	12
+x1	Extreme	600	212270	209899	284339	6	6
+x1	Extreme	1200	245350	244214	284339	3	3
+x1	Extreme	1800	264845	264296	284339	2	2
+x1	Insane	30	0	-612694	594275	115	95
+x1	Insane	60	0	-149241	594275	59	53
+x1	Insane	120	132704	119315	594275	30	29
+x1	Insane	300	331041	321759	594275	12	12
+x1	Insane	600	418781	414225	594275	6	6
+x1	Insane	1200	502670	500454	594275	3	3
+x1	Insane	1800	548473	547406	594275	2	2
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	30	109735	83607	183452	115	87
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	60	120649	103879	183452	59	51
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	120	127441	117857	183452	30	28
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	300	135525	131362	183452	12	12
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	600	144702	142653	183452	6	6
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	1200	161448	160453	183452	3	3
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Normal	1800	172450	171964	183452	2	2
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	30	350699	276968	687415	115	91
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	60	421133	371061	687415	59	52
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	120	461997	433864	687415	30	28
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	300	501846	488636	687415	12	12
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	600	539450	533094	687415	6	6
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	1200	603840	600811	687415	3	3
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Hard	1800	645627	644109	687415	2	2
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	30	876920	708948	1718539	115	93
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	60	1052834	939521	1718539	59	53
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	120	1155022	1092271	1718539	30	28
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	300	1254621	1225251	1718539	12	12
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	600	1348627	1334402	1718539	6	6
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	1200	1509605	1502789	1718539	3	3
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Extreme	1800	1614071	1610781	1718539	2	2
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	30	1307010	1074121	3615655	115	95
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	60	1938692	1754710	3615655	59	53
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	120	2291266	2166033	3615655	30	29
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	300	2586280	2530588	3615655	12	12
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	600	2812713	2785380	3615655	6	6
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	1200	3166033	3152737	3615655	3	3
+x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)	Insane	1800	3390843	3384444	3615655	2	2
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	30	6196055	4716966	9178750	115	87
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	60	6394465	5506914	9178750	59	51
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	120	6556468	6064948	9178750	30	28
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	300	6849852	6641714	9178750	12	12
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	600	7271945	7169505	9178750	6	6
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	1200	8090853	8041077	9178750	3	3
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Normal	1800	8634800	8610500	9178750	2	2
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	30	23174086	18310640	34419781	115	91
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	60	23947915	21101301	34419781	59	52
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	120	24570861	23066123	34419781	30	28
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	300	25680577	25020065	34419781	12	12
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	600	27266611	26948845	34419781	6	6
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	1200	30339107	30187685	34419781	3	3
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Hard	1800	32379436	32303499	34419781	2	2
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	30	57935330	46841399	86049453	115	93
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	60	59869846	53469145	86049453	59	53
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	120	61427154	58044521	86049453	30	28
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	300	64201448	62732927	86049453	12	12
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	600	68166535	67455264	86049453	6	6
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	1200	75847770	75507001	86049453	3	3
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Extreme	1800	80948593	80784062	86049453	2	2
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	30	121506205	100258527	181272781	115	95
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	60	125846590	113707289	181272781	59	53
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	120	129264585	122512909	181272781	30	29
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	300	135194260	132409654	181272781	12	12
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	600	143575771	142209177	181272781	6	6
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	1200	159771770	159106966	181272781	3	3
+x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)	Insane	1800	170522236	170202286	181272781	2	2

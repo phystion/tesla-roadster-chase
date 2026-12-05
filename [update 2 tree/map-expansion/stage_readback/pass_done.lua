@@ -1,0 +1,3 @@
+ridewalls: finished true err nil ridewalls: 2164 buildings tagged (41 untagged), decoration off 88, 8155 sides with faces, 8309 faces, 489 sides without (no hits 234, short 193, holes 2, hidden 9, ceiling 51), 3282649 rays
+RideWall tags 2318 -> 2280; City 2 buildings tagged 174, with 714 faces in all, 0 with none; Summit Tunnel walls tagged 2; Map.MXBuildings.CityC tagged 0, with 0 faces in all, 0 with none; Map.MXBuildings.Sample tagged 0, with 0 f
+breakables: Breakable: 14991 units (Bench 42, Cone 133, Crate 613, Fence 1288, Lamp 3053, Pole 67, Tree 9711, Umbrella 84); cleared 12808 old model tags

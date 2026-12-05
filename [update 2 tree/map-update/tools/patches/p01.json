@@ -1,0 +1,24 @@
+[
+  {
+    "file": "src/parts/RoadNetwork.expansion.lua",
+    "edits": [
+      { "old": "lay(p, { prefix = \"DV\", first = \"NR_2\", last = \"NG_D1\", step = 170 })", "new": "lay(p, { prefix = \"DV\", first = \"NR_2\", last = \"NG_D1\", step = 170, arcStep = bend })" },
+      { "old": "lay(p, { prefix = \"WT\", first = \"LP_WT\", last = \"SR_W\", step = 170 })", "new": "lay(p, { prefix = \"WT\", first = \"LP_WT\", last = \"SR_W\", step = 170, arcStep = bend })" },
+      { "old": "lay(p, { prefix = \"EA\", first = \"NG_D2\", last = \"LP_ET\", step = 170 })", "new": "lay(p, { prefix = \"EA\", first = \"NG_D2\", last = \"LP_ET\", step = 170, arcStep = bend })" },
+      { "old": "style = { barrier = \"drop\", pass = true } })", "new": "style = { barrier = \"drop\", pass = true, plainCurves = true } })" },
+      { "old": "style = { cut = true, barrier = \"drop\" } })", "new": "style = { cut = true, barrier = \"drop\", plainCurves = true } })" }
+    ]
+  },
+  {
+    "file": "build/20_roads.lua",
+    "edits": [
+      { "old": "\t\t-- paint\n\t\tif highway then", "new": "\t\t-- paint (style.plainCurves: none on a tight curve's wedges, a paint canvas each)\n\t\tif st.plainCurves and not L.isBox(s1, s2) then\n\t\t\t-- nothing\n\t\telseif highway then" }
+    ]
+  },
+  {
+    "file": "build/world.lua",
+    "edits": [
+      { "old": "\telseif math.noise(x / 260, z / 260, 4.2) > 0.12 and s < 0.3 then", "new": "\telseif math.noise(x / 95, z / 95, 4.2) > 0.3 and s < 0.3 then -- drifts of fallen leaves, as on the old land" }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+Copied from src\ on 2026-11-06 ~01:4xZ; identical to the heist Studio's copies at that time (checked by GetEditorSource). Hud.lua is NOT here: the heist Studio's Hud (132,684 bytes) is older than src\ (132,879); hooks into Hud are exact insertions, removable by their marker.

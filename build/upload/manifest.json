@@ -1,0 +1,170 @@
+[
+ {
+  "group": "icons",
+  "name": "cash",
+  "file": "build/upload/icons_cash.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "crate_pro",
+  "file": "build/upload/icons_crate_pro.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "crate_street",
+  "file": "build/upload/icons_crate_street.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "daily",
+  "file": "build/upload/icons_daily.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "engine",
+  "file": "build/upload/icons_engine.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "flame",
+  "file": "build/upload/icons_flame.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "paint",
+  "file": "build/upload/icons_paint.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "quests",
+  "file": "build/upload/icons_quests.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "settings",
+  "file": "build/upload/icons_settings.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "shop",
+  "file": "build/upload/icons_shop.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "tint",
+  "file": "build/upload/icons_tint.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "trail",
+  "file": "build/upload/icons_trail.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "icons",
+  "name": "underglow",
+  "file": "build/upload/icons_underglow.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "afterburner_core",
+  "file": "build/upload/vfx_afterburner_core.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "dust_clod",
+  "file": "build/upload/vfx_dust_clod.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "exhaust_flame",
+  "file": "build/upload/vfx_exhaust_flame.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "grass_bits",
+  "file": "build/upload/vfx_grass_bits.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "heat_shimmer",
+  "file": "build/upload/vfx_heat_shimmer.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "leaf_maple",
+  "file": "build/upload/vfx_leaf_maple.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "leaf_oak",
+  "file": "build/upload/vfx_leaf_oak.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "smoke_puff",
+  "file": "build/upload/vfx_smoke_puff.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "spark",
+  "file": "build/upload/vfx_spark.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "tyre_smoke",
+  "file": "build/upload/vfx_tyre_smoke.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "group": "vfx",
+  "name": "water_spray",
+  "file": "build/upload/vfx_water_spray.b64",
+  "w": 512,
+  "h": 512
+ }
+]

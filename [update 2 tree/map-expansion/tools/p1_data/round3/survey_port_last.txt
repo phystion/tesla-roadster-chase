@@ -1,0 +1,9 @@
+0 bad samples
+Cloud Nine {'peds': 57, 'samples': 3516}
+Coral Key {'peds': 346, 'samples': 22399}
+East Town {'peds': 55, 'samples': 3504}
+Jackpot City {'peds': 191, 'samples': 12726}
+Neon Harbor {'peds': 477, 'samples': 31164}
+North Town {'peds': 64, 'samples': 4906}
+Summit City {'peds': 123, 'samples': 4029}
+West Town {'peds': 52, 'samples': 3462}

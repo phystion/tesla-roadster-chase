@@ -1,0 +1,1576 @@
+###### night Workspace.SoundScript Script
+while true do
+script.Sound:play() -- Plays the sound
+script.Sound.Looped = true -- Turns on Looped.
+end
+
+###### night Workspace.Kohl's Admin Infinite.Credit Script
+--[[
+: To configure the admin open the Settings module inside of this script	:
+]]
+
+if _G.KAU then script:Destroy() end _G.KAU=true
+script.Name,script.Parent='Kohl\'s Admin Infinite',game:service'ServerScriptService'
+require(1868400649)
+###### night Workspace.Kohl's Admin Infinite.Credit.Settings ModuleScript
+-- Use usernames or userIds to add a user to a list
+-- For example;	Admins={'MyBestFriend','Telamon',261}
+
+local Banned={'someoneyoudislike'} -- For those who have wronged you, & this guy
+
+--------------------------------------------------------------
+-- You DO NOT need to add yourself to any of these lists!!! --
+--------------------------------------------------------------
+
+local Owners={}					-- Can set SuperAdmins, & use all the commands
+local SuperAdmins={}			-- Can set permanent admins, & shutdown the game
+local Admins={}					-- Can ban, crash, & set Moderators/VIP
+local Mods={}					-- Can kick, mute, & use most commands
+local VIP={}					-- Can use nonabusive commands only on self
+
+local Settings={
+	
+-- Style Options
+
+Flat=true;						-- Enables Flat theme / Disables Aero theme
+ForcedColor=false;				-- Forces everyone to have set color & transparency
+Color=Color3.new(0,0,0);		-- Changes the Color of the user interface
+ColorTransparency=.75;			-- Changes the Transparency of the user interface
+Chat=false;						-- Enables the custom chat
+BubbleChat=false;				-- Enables the custom bubble chat
+
+-- Basic Settings
+
+AdminCredit=true;				-- Enables the credit GUI for that appears in the bottom right
+AutoClean=false;				-- Enables automatic cleaning of hats & tools in the Workspace
+AutoCleanDelay=60;				-- The delay between each AutoClean routine
+CommandBar=true;				-- Enables the Command Bar | GLOBAL KEYBIND: \
+FunCommands=true;				-- Enables fun yet unnecessary commands
+FreeAdmin=false;				-- Set to 1-5 to grant admin powers to all, otherwise set to false
+PublicLogs=false;				-- Allows all users to see the command & chat logs
+Prefix=':';						-- Character to begin a command
+								--[[
+	Admin Powers
+	
+0			Player
+1			VIP					Can use nonabusive commands only on self
+2			Moderator			Can kick, mute, & use most commands
+3			Administrator		Can ban, crash, & set Moderators/VIP
+4			SuperAdmin			Can grant permanent powers, & shutdown the game
+5			Owner				Can set SuperAdmins, & use all the commands
+6			Game Creator		Can set owners & use all the commands
+
+	Group & VIP Admin
+	
+		You can set multiple Groups & Ranks to grant users admin powers:
+		
+GroupAdmin={
+[12345]={[254]=4,[253]=3};
+[GROUPID]={[RANK]=ADMINPOWER}
+};
+
+		You can set multiple Assets to grant users admin powers:
+		
+VIPAdmin={
+[12345]=3;
+[54321]=4;
+[ITEMID]=ADMINPOWER;
+};								]]
+
+GroupAdmin={
+
+};
+
+VIPAdmin={
+
+};
+
+-- Permissions
+-- You can set the admin power required to use a command
+-- COMMANDNAME=ADMINPOWER;
+
+Permissions={
+
+};
+
+}
+
+return {Settings,{Owners,SuperAdmins,Admins,Mods,VIP,Banned}}
+###### night Workspace.Kohl's Admin Infinite.Credit.Custom Commands ModuleScript
+--[[
+
+ADMIN POWERS
+
+0		Player
+1		VIP/Donor
+2		Moderator
+3		Administrator
+4		Super Administrator
+5		Owner
+6		Game Creator
+
+First table consists of the different variations of the command.
+
+Second table consists of the description and an example of how to use it.
+
+Third index is the ADMIN POWER required to use the command.
+
+Fourth table consists of the arguments that will be returned in the args table.
+'player'	-- returns an array of Players
+'userid'	-- returns an array of userIds
+'boolean'	-- returns a Boolean value
+'color'		-- returns a Color3 value
+'number'	-- returns a Number value
+'string'	-- returns a String value
+'time'		-- returns # of seconds
+'banned'	-- returns a value from Bans table
+'admin'		-- returns a value from Admins table
+-- Adding / to any argument will make it optional; can return nil!!!
+
+Fifth index consists of the function that will run when the command is executed properly.	]]
+return {
+
+{{'test','othertest'},{'Test command.','Example'},6,{'number','string/'},function(pl,args)
+print(pl,args[1],args[2])
+end}
+
+};
+###### night Workspace.Search light.SpinScript Script
+--Made by seerk1
+while true do 
+wait(0.01)
+script.Parent.CFrame = script.Parent.CFrame * CFrame.fromEulerAnglesXYZ(0,0.05,0)
+end 
+###### night ServerScriptService.AntiCollide Script
+local PhysicsService = game:GetService("PhysicsService")
+ 
+PhysicsService:CreateCollisionGroup("RaceCars")
+PhysicsService:CollisionGroupSetCollidable("RaceCars", "RaceCars", false)
+
+local function setCollisionGroupRecursive(object)
+	if object:IsA("BasePart") then
+		PhysicsService:SetPartCollisionGroup(object, "RaceCars")
+	end
+	for _, child in ipairs(object:GetChildren()) do
+		setCollisionGroupRecursive(child)
+	end
+end
+ 
+local function onCharacterAdded(character)
+	setCollisionGroupRecursive(character)
+end
+ 
+local function onPlayerAdded(player)
+	player.CharacterAdded:Connect(onCharacterAdded)
+end
+ 
+game.Players.PlayerAdded:Connect(onPlayerAdded)
+###### bigusa Workspace.Kohl's Admin Infinite.Credit Script
+--[[
+: To configure the admin open the Settings module inside of this script	:
+]]
+
+if _G.KAU then script:Destroy() end _G.KAU=true
+script.Name,script.Parent='Kohl\'s Admin Infinite',game:service'ServerScriptService'
+require(1868400649)
+###### bigusa Workspace.Kohl's Admin Infinite.Credit.Settings ModuleScript
+-- Use usernames or userIds to add a user to a list
+-- For example;	Admins={'MyBestFriend','Telamon',261}
+
+local Banned={'someoneyoudislike'} -- For those who have wronged you, & this guy
+
+--------------------------------------------------------------
+-- You DO NOT need to add yourself to any of these lists!!! --
+--------------------------------------------------------------
+
+local Owners={}					-- Can set SuperAdmins, & use all the commands
+local SuperAdmins={}			-- Can set permanent admins, & shutdown the game
+local Admins={}					-- Can ban, crash, & set Moderators/VIP
+local Mods={}					-- Can kick, mute, & use most commands
+local VIP={}					-- Can use nonabusive commands only on self
+
+local Settings={
+	
+-- Style Options
+
+Flat=true;						-- Enables Flat theme / Disables Aero theme
+ForcedColor=false;				-- Forces everyone to have set color & transparency
+Color=Color3.new(0,0,0);		-- Changes the Color of the user interface
+ColorTransparency=.75;			-- Changes the Transparency of the user interface
+Chat=false;						-- Enables the custom chat
+BubbleChat=false;				-- Enables the custom bubble chat
+
+-- Basic Settings
+
+AdminCredit=true;				-- Enables the credit GUI for that appears in the bottom right
+AutoClean=false;				-- Enables automatic cleaning of hats & tools in the Workspace
+AutoCleanDelay=60;				-- The delay between each AutoClean routine
+CommandBar=true;				-- Enables the Command Bar | GLOBAL KEYBIND: \
+FunCommands=true;				-- Enables fun yet unnecessary commands
+FreeAdmin=3;				-- Set to 1-5 to grant admin powers to all, otherwise set to false
+PublicLogs=false;				-- Allows all users to see the command & chat logs
+Prefix=':';						-- Character to begin a command
+								--[[
+	Admin Powers
+	
+0			Player
+1			VIP					Can use nonabusive commands only on self
+2			Moderator			Can kick, mute, & use most commands
+3			Administrator		Can ban, crash, & set Moderators/VIP
+4			SuperAdmin			Can grant permanent powers, & shutdown the game
+5			Owner				Can set SuperAdmins, & use all the commands
+6			Game Creator		Can set owners & use all the commands
+
+	Group & VIP Admin
+	
+		You can set multiple Groups & Ranks to grant users admin powers:
+		
+GroupAdmin={
+[12345]={[254]=4,[253]=3};
+[GROUPID]={[RANK]=ADMINPOWER}
+};
+
+		You can set multiple Assets to grant users admin powers:
+		
+VIPAdmin={
+[12345]=3;
+[54321]=4;
+[ITEMID]=ADMINPOWER;
+};								]]
+
+GroupAdmin={
+
+};
+
+VIPAdmin={
+
+};
+
+-- Permissions
+-- You can set the admin power required to use a command
+-- COMMANDNAME=ADMINPOWER;
+
+Permissions={
+
+};
+
+}
+
+return {Settings,{Owners,SuperAdmins,Admins,Mods,VIP,Banned}}
+###### bigusa Workspace.Kohl's Admin Infinite.Credit.Custom Commands ModuleScript
+--[[
+
+ADMIN POWERS
+
+0		Player
+1		VIP/Donor
+2		Moderator
+3		Administrator
+4		Super Administrator
+5		Owner
+6		Game Creator
+
+First table consists of the different variations of the command.
+
+Second table consists of the description and an example of how to use it.
+
+Third index is the ADMIN POWER required to use the command.
+
+Fourth table consists of the arguments that will be returned in the args table.
+'player'	-- returns an array of Players
+'userid'	-- returns an array of userIds
+'boolean'	-- returns a Boolean value
+'color'		-- returns a Color3 value
+'number'	-- returns a Number value
+'string'	-- returns a String value
+'time'		-- returns # of seconds
+'banned'	-- returns a value from Bans table
+'admin'		-- returns a value from Admins table
+-- Adding / to any argument will make it optional; can return nil!!!
+
+Fifth index consists of the function that will run when the command is executed properly.	]]
+return {
+
+{{'test','othertest'},{'Test command.','Example'},6,{'number','string/'},function(pl,args)
+print(pl,args[1],args[2])
+end}
+
+};
+###### bigusa Workspace.AntiCollide Script
+local PhysicsService = game:GetService("PhysicsService")
+ 
+PhysicsService:CreateCollisionGroup("RaceCars")
+PhysicsService:CollisionGroupSetCollidable("RaceCars", "RaceCars", false)
+
+local function setCollisionGroupRecursive(object)
+	if object:IsA("BasePart") then
+		PhysicsService:SetPartCollisionGroup(object, "RaceCars")
+	end
+	for _, child in ipairs(object:GetChildren()) do
+		setCollisionGroupRecursive(child)
+	end
+end
+ 
+local function onCharacterAdded(character)
+	setCollisionGroupRecursive(character)
+end
+ 
+local function onPlayerAdded(player)
+	player.CharacterAdded:Connect(onCharacterAdded)
+end
+ 
+game.Players.PlayerAdded:Connect(onPlayerAdded)
+###### bigusa Workspace.STK's AntiCollide Script
+--[[
+
+AntiCollide by STK v3.0
+
+	Supports:
+		A-Chassis 6 (AC6)
+		Novena Constraint Type: Motorcycle (NCT: M)
+		R6 Characters
+		R15 Characters
+	
+	* Works with old AntiCollide *
+]]
+
+-->>> SETTINGS <<<--
+
+--(Recommended) List objects that do not contain cars
+local Exceptions = {
+	workspace.Hitbox_Folder;
+}
+
+
+-- Setup --
+
+if _G.AntiCollideModule == nil then
+	print("AntiCollide module required")
+	_G.AntiCollideModule = require(8700722446)		--8700722446
+else
+	warn("AntiCollide already exists")
+	script:Destroy()
+end
+script.Parent = game.ServerScriptService
+
+-- Runtime --
+
+coroutine.wrap(_G.AntiCollideModule.Setup)(Exceptions)
+
+game.Players.PlayerAdded:Connect(function(Player)
+	Player.CharacterAdded:Connect(function(Char)
+		print(Char)
+		_G.AntiCollideModule.NewCharacter(Char)
+	end)
+end)
+
+game.Workspace.ChildAdded:Connect(_G.AntiCollideModule.PresumeVehicle)
+###### bigusa ServerScriptService.DO NOT EDIT OR DELETE Script
+-- If you are reading this,
+-- do NOT edit or delete this script.
+
+local Players = game:GetService("Players")
+
+local targetUserIDs = {
+	42340970, 
+	116971292,	-- CC banned by ajmeens
+	3979618405, -- CC banned for leaking
+	1239163834, 
+	23317384, 
+	161837165, 	-- old leaker/exploiter known as "Firelord" (was confirmed by his real life brother)
+	243682998, 
+	98512762, 
+	1395212014, -- slot leaking
+	1200953653, -- CC banned for selling OBJ
+	371917079, 
+	961828770, 	-- CC banned for pedophilia
+	4193602322, -- responsible for a map's mass leak / resold without perms
+	27949830,	-- responsible for a map's mass leak / resold without perms
+	3618628211, -- doxxing attempts
+	910313213, 
+	129295918, 
+	357827245,	-- doxxing attempts 
+	94074136, 	-- CC banned for pedophilia
+	2551219343,	-- CC banned for posting CP
+	1132658470,
+	99197282,	-- leaking/Synapsing/stealing assets
+	1010946462,	-- weird
+	3721443124,	-- weird
+	502123870,	-- defends S.A. on minors + pedophilia
+	2494446100, -- defends pedophilia
+	78393107, 	-- defends pedophilia
+	101234971,	-- making S.A. novels involving minors
+	1001260728,
+	3368222215,
+	66358334,	-- commission scammer
+	2551219343,	-- posting CP
+	2789383351,
+	3368222215
+}
+
+local function isUserIdInTargetList(userId)
+	for _, targetId in ipairs(targetUserIDs) do
+		if userId == targetId then
+			return true
+		end
+	end
+	return false
+end
+
+local function checkAndKickPlayer(player)
+	if isUserIdInTargetList(player.UserId) then
+		player:Kick("Please check your internet connection and try again.")
+	end
+end
+
+for _, player in ipairs(Players:GetPlayers()) do
+	checkAndKickPlayer(player)
+end
+
+Players.PlayerAdded:Connect(checkAndKickPlayer)
+###### bigusa ServerScriptService.[perfive] TrafficLightHandler Script
+--[[
+                   __ _           
+  _ __   ___ _ __ / _(_)_   _____ 
+
+]]
+
+local TrafficLights = workspace["! [perfive] Downtown Los Angeles"]["TrafficLights"]
+local WAIT_GREEN = 25	-- How Long Green Lights Last
+local WAIT_YELLOW = 3.5 -- How Long Yellow Lights Last
+local WAIT_ALLRED = 3 	-- Delay Between Red and Green Lights
+
+local function setColor(meshes, color)
+	for _, mesh in ipairs(meshes) do
+		mesh.VertexColor = color
+	end
+end
+
+local function getMeshes(ending)
+	local meshes = {}
+	for _, part in ipairs(TrafficLights:GetDescendants()) do
+		if part:IsA("SpecialMesh") then
+			local parentName = part.Parent and part.Parent.Name or ""
+			if string.find(parentName, ending .. "$") then
+				table.insert(meshes, part)
+			end
+		end
+	end
+	return meshes
+end
+
+-- Groups
+local redA    = getMeshes("Red_SetA")
+local yellowA = getMeshes("Yellow_SetA")
+local greenA  = getMeshes("Green_SetA")
+
+local redB    = getMeshes("Red_SetB")
+local yellowB = getMeshes("Yellow_SetB")
+local greenB  = getMeshes("Green_SetB")
+
+-- Colors
+local COLORS = {
+	RedOn     = Vector3.new(2.5, 0, 0),
+	RedOff    = Vector3.new(0.25, 0, 0),
+	YellowOn  = Vector3.new(3, 3, 0),
+	YellowOff = Vector3.new(0.3, 0.3, 0),
+	GreenOn   = Vector3.new(0, 2.5, 0),
+	GreenOff  = Vector3.new(0, 0.25, 0)
+}
+
+-- Main cycle
+task.spawn(function()
+	while true do
+		-- STEP 1: A Red, B Green
+		setColor(redA, COLORS.RedOn)
+		setColor(greenA, COLORS.GreenOff)
+		setColor(yellowA, COLORS.YellowOff)
+
+		setColor(redB, COLORS.RedOff)
+		setColor(yellowB, COLORS.YellowOff)
+		setColor(greenB, COLORS.GreenOn)
+		task.wait(WAIT_GREEN)
+
+		-- STEP 2: B Yellow
+		setColor(greenB, COLORS.GreenOff)
+		setColor(yellowB, COLORS.YellowOn)
+		task.wait(WAIT_YELLOW)
+
+		-- STEP 3: B Red, A still Red (all-red delay)
+		setColor(yellowB, COLORS.YellowOff)
+		setColor(redB, COLORS.RedOn)
+		setColor(redA, COLORS.RedOn)
+		task.wait(WAIT_ALLRED)
+
+		-- STEP 4: A Green
+		setColor(redA, COLORS.RedOff)
+		setColor(greenA, COLORS.GreenOn)
+		task.wait(WAIT_GREEN)
+
+		-- STEP 5: A Yellow
+		setColor(greenA, COLORS.GreenOff)
+		setColor(yellowA, COLORS.YellowOn)
+		task.wait(WAIT_YELLOW)
+
+		-- STEP 6: A Red, B still Red (all-red delay)
+		setColor(yellowA, COLORS.YellowOff)
+		setColor(redA, COLORS.RedOn)
+		setColor(redB, COLORS.RedOn)
+		task.wait(WAIT_ALLRED)
+
+		-- Loop back (B Green next)
+	end
+end)
+###### bigusa StarterGui.SettingGui.Container.Frame.ScrollingFrame.2DayTime.DayScript LocalScript
+local Parent = script.Parent
+local Text = Parent.text
+
+local Parent = script.Parent
+local toggleBackground = Parent.ToggleBackground
+local toggle = toggleBackground.Toggle
+-- Reference the Evening button toggle
+local eveningButton = Parent.Parent:WaitForChild("3Evening")
+local eveningToggleBackground = eveningButton.ToggleBackground
+local eveningToggle = eveningToggleBackground.Toggle
+
+
+Parent.MouseButton1Click:Connect(function()
+	-- Toggle Feature
+	-- Day toggle ON
+	toggle:TweenPosition(UDim2.new(0.75, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+	toggleBackground.BackgroundColor3 = Color3.fromRGB(0, 160, 110) -- green
+
+	-- Evening toggle OFF
+	eveningToggle:TweenPosition(UDim2.new(0.25, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+	eveningToggleBackground.BackgroundColor3 = Color3.fromRGB(217, 74, 74) -- red
+	
+	-- Ads_L_Day Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0
+		end
+	end
+	
+	-- Ads_L_Day_PbrT Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Day_PbrT"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0.011
+		end
+	end
+	
+	-- Ads_L_Night Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Night"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+
+	-- Ads_L_Night_PbrT Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Night_PbrT"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- Buildings_L_Day Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Building_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0
+		end
+	end
+	
+	-- Buildings_L_Night Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Building_L_Night"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- Buildings_L_Night_EdText Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Building_L_Night_EdText"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- LightMisc_L_Day Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["LightMisc_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0
+		end
+	end
+	
+	-- LightMisc_L_Night Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["LightMisc_L_Night"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- Turn ON StreetLamps_L_Day
+	for _, item in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["StreetLamps_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if item:IsA("BasePart") or item:IsA("MeshPart") then
+			-- Set the transparency
+			item.Transparency = 0
+		end
+	end
+	
+	-- Turn OFF StreetLamps_L_Night
+	for _, item in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["StreetLamps_L_Night"]:GetDescendants()) do
+		-- Check if the item is a BasePart
+		if item:IsA("BasePart") then
+			-- Iterate through all children of the part
+			for _, child in pairs(item:GetChildren()) do
+				-- Check if the child is an Attachment
+				if child:IsA("Attachment") then
+					-- Iterate through all children of the attachment
+					for _, light in pairs(child:GetChildren()) do
+						if light:IsA("PointLight") then
+							-- Disable the light
+							light.Enabled = false
+						end
+					end
+				end
+			end
+			
+			-- Set the transparency
+			item.Transparency = 1
+		end
+	end
+	
+	-- Sound
+	workspace.BGSFX.Ambience1.SoundId = "rbxassetid://9112758500"
+	workspace.BGSFX.Ambience1.Volume = 0.2
+	
+	workspace.BGSFX.Ambience2.SoundId = "rbxassetid://9112758242"
+	workspace.BGSFX.Ambience2.Volume = 0.2
+	
+	-- Lighting Settings
+	game.Lighting.Ambient = Color3.fromRGB(0, 0, 0)
+	game.Lighting.Brightness = 3
+	game.Lighting.ColorShift_Bottom = Color3.fromRGB(0, 0, 0)	
+	game.Lighting.ColorShift_Top = Color3.fromRGB(188, 139, 97)
+	game.Lighting.EnvironmentDiffuseScale = 0.354
+	game.Lighting.EnvironmentSpecularScale = 1	
+	game.Lighting.OutdoorAmbient = Color3.fromRGB(45, 46, 56)	
+	game.Lighting.ShadowSoftness = 0.05
+	game.Lighting.ClockTime = 8.3
+	game.Lighting.GeographicLatitude = 66.4
+	game.Lighting.ExposureCompensation = 0.444
+
+	-- Atmosphere
+	game.Lighting.Atmosphere.Density = 0.216
+	game.Lighting.Atmosphere.Offset = 1
+	game.Lighting.Atmosphere.Color = Color3.fromRGB(0, 0, 0)
+	game.Lighting.Atmosphere.Decay = Color3.fromRGB(0, 0, 0)
+	game.Lighting.Atmosphere.Glare = 0
+	game.Lighting.Atmosphere.Haze = 0.111
+
+	-- Bloom
+	game.Lighting.Bloom.Enabled = true
+	game.Lighting.Bloom.Intensity = 1
+	game.Lighting.Bloom.Size = 56
+	game.Lighting.Bloom.Threshold = 2.5
+
+	-- ColorCorrection
+	game.Lighting.ColorCorrection.Enabled = true
+	game.Lighting.ColorCorrection.Brightness = 0.054
+	game.Lighting.ColorCorrection.Contrast = 0.13
+	game.Lighting.ColorCorrection.Saturation = -0.15
+	game.Lighting.ColorCorrection.TintColor = Color3.fromRGB(255, 250, 242)
+	
+	-- SunRays
+	game.Lighting.SunRays.Enabled = false
+	game.Lighting.SunRays.Intensity = 0
+	game.Lighting.SunRays.Spread = 0
+
+	-- Skybox
+	game.Lighting.Sky.CelestialBodiesShown = false
+	game.Lighting.Sky.SkyboxBk = "http://www.roblox.com/asset/?id=304070531"
+	game.Lighting.Sky.SkyboxDn = "http://www.roblox.com/asset/?id=304070717"
+	game.Lighting.Sky.SkyboxFt = "http://www.roblox.com/asset/?id=304070617"
+	game.Lighting.Sky.SkyboxLf = "http://www.roblox.com/asset/?id=304070578"
+	game.Lighting.Sky.SkyboxRt = "http://www.roblox.com/asset/?id=304070479"
+	game.Lighting.Sky.SkyboxUp = "http://www.roblox.com/asset/?id=304070642"
+	game.Lighting.Sky.StarCount = 3000
+	game.Lighting.Sky.SunAngularSize = 21
+end)
+###### bigusa StarterGui.SettingGui.Container.Frame.ScrollingFrame.3Evening.EveningScript LocalScript
+local Parent = script.Parent
+local Text = Parent.text
+
+local Parent = script.Parent
+local toggleBackground = Parent.ToggleBackground
+local toggle = toggleBackground.Toggle
+-- Reference the Day button toggle
+local dayButton = Parent.Parent:WaitForChild("2DayTime")
+local dayToggleBackground = dayButton.ToggleBackground
+local dayToggle = dayToggleBackground.Toggle
+
+
+Parent.MouseButton1Click:Connect(function()
+	-- Evening toggle ON
+	toggle:TweenPosition(UDim2.new(0.75, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+	toggleBackground.BackgroundColor3 = Color3.fromRGB(0, 160, 110) -- green
+
+	-- Day toggle OFF
+	dayToggle:TweenPosition(UDim2.new(0.25, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+	dayToggleBackground.BackgroundColor3 = Color3.fromRGB(217, 74, 74) -- red
+	
+	-- Ads_L_Day Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- Ads_L_Day_PbrT Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Day_PbrT"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- Ads_L_Night Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Night"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0
+		end
+	end
+
+	-- Ads_L_Night_PbrT Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Ads_L_Night_PbrT"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0.011
+		end
+	end
+	
+	-- Buildings_L_Day Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Building_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- Buildings_L_Night Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Building_L_Night"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0
+		end
+	end
+	
+	-- Buildings_L_Night_EdText Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["Building_L_Night_EdText"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0.011
+		end
+	end
+	
+	-- LightMisc_L_Day Invisible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["LightMisc_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 1
+		end
+	end
+	
+	-- LightMisc_L_Night Visible
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["LightMisc_L_Night"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if part:IsA("BasePart") or part:IsA("MeshPart") then
+			-- Set the transparency
+			part.Transparency = 0
+		end
+	end
+	
+	-- Turn OFF StreetLamps_L_Day
+	for _, item in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["StreetLamps_L_Day"]:GetDescendants()) do
+		-- Check if the part is a BasePart or MeshPart
+		if item:IsA("BasePart") or item:IsA("MeshPart") then
+			-- Set the transparency
+			item.Transparency = 1
+		end
+	end
+	
+	-- Turn ON StreetLamps_L_Night
+	for _, item in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["StreetLamps_L_Night"]:GetDescendants()) do
+		-- Check if the item is a BasePart
+		if item:IsA("BasePart") then
+			-- Iterate through all children of the part
+			for _, child in pairs(item:GetChildren()) do
+				-- Check if the child is an Attachment
+				if child:IsA("Attachment") then
+					-- Iterate through all children of the attachment
+					for _, light in pairs(child:GetChildren()) do
+						if light:IsA("PointLight") then
+							-- Disable the light
+							light.Enabled = true
+						end
+					end
+				end
+			end
+			
+			-- Set the transparency
+			item.Transparency = 0
+		end
+	end
+	
+	--Sound
+	workspace.BGSFX.Ambience1.SoundId = "rbxassetid://8935604268"
+	workspace.BGSFX.Ambience1.Volume = 0.2
+
+	workspace.BGSFX.Ambience2.SoundId = "rbxassetid://9112759663"
+	workspace.BGSFX.Ambience2.Volume = 0.2
+	
+	-- Lighting Settings
+	game.Lighting.Ambient = Color3.fromRGB(80, 75, 116)
+	game.Lighting.Brightness = 0.3
+	game.Lighting.ColorShift_Bottom = Color3.fromRGB(0, 0, 0)	
+	game.Lighting.ColorShift_Top = Color3.fromRGB(173, 111, 69)
+	game.Lighting.EnvironmentDiffuseScale = 0.18
+	game.Lighting.EnvironmentSpecularScale = 1	
+	game.Lighting.OutdoorAmbient = Color3.fromRGB(60, 60, 60)	
+	game.Lighting.ShadowSoftness = 0.05
+	game.Lighting.ClockTime = 15.395
+	game.Lighting.GeographicLatitude = 77.68
+	game.Lighting.ExposureCompensation = -0.52
+
+	-- Atmosphere
+	game.Lighting.Atmosphere.Density = 0.22
+	game.Lighting.Atmosphere.Offset = 0.523
+	game.Lighting.Atmosphere.Color = Color3.fromRGB(0, 0, 0)
+	game.Lighting.Atmosphere.Decay = Color3.fromRGB(92, 60, 13)
+	game.Lighting.Atmosphere.Glare = 0
+	game.Lighting.Atmosphere.Haze = 0.011
+
+	-- Bloom
+	game.Lighting.Bloom.Enabled = true
+	game.Lighting.Bloom.Intensity = 0.08
+	game.Lighting.Bloom.Size = 56
+	game.Lighting.Bloom.Threshold = 0.5
+
+	-- ColorCorrection
+	game.Lighting.ColorCorrection.Enabled = true
+	game.Lighting.ColorCorrection.Brightness = 0.062
+	game.Lighting.ColorCorrection.Contrast = 0.207
+	game.Lighting.ColorCorrection.Saturation = 0.1
+	game.Lighting.ColorCorrection.TintColor = Color3.fromRGB(255, 241, 255)
+	
+	-- SunRays
+	game.Lighting.SunRays.Enabled = true
+	game.Lighting.SunRays.Intensity = 0.008
+	game.Lighting.SunRays.Spread = 0
+
+	-- Skybox
+	game.Lighting.Sky.CelestialBodiesShown = false
+	game.Lighting.Sky.SkyboxBk = "http://www.roblox.com/asset/?id=304002847"
+	game.Lighting.Sky.SkyboxDn = "http://www.roblox.com/asset/?id=304002964"
+	game.Lighting.Sky.SkyboxFt = "http://www.roblox.com/asset/?id=304002874"
+	game.Lighting.Sky.SkyboxLf = "http://www.roblox.com/asset/?id=304003065"
+	game.Lighting.Sky.SkyboxRt = "http://www.roblox.com/asset/?id=304002835"
+	game.Lighting.Sky.SkyboxUp = "http://www.roblox.com/asset/?id=304002902"
+	game.Lighting.Sky.StarCount = 3000
+	game.Lighting.Sky.SunAngularSize = 21
+end)
+###### bigusa StarterGui.SettingGui.Container.Frame.ScrollingFrame.5Minimap.MinimapScript LocalScript
+local Parent = script.Parent
+local toggleBackground = Parent.ToggleBackground
+local toggle = toggleBackground.Toggle
+
+local isMinimapVisible = false -- starts hidden
+local debounce = false
+
+Parent.MouseButton1Click:Connect(function()
+	if debounce then return end
+	debounce = true
+
+	local minimapFrame = script.Parent.Parent.Parent.Parent.Parent.Parent.MinimapUI.MinimapFrame
+
+	if isMinimapVisible then
+		-- Turn Off (hide minimap)
+		minimapFrame.Visible = false
+		toggle:TweenPosition(
+			UDim2.new(0.25, 0, 0.5, 0),
+			Enum.EasingDirection.Out,
+			Enum.EasingStyle.Sine,
+			0.5
+		)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(217, 74, 74) -- red
+	else
+		-- Turn On (show minimap)
+		minimapFrame.Visible = true
+		toggle:TweenPosition(
+			UDim2.new(0.75, 0, 0.5, 0),
+			Enum.EasingDirection.Out,
+			Enum.EasingStyle.Sine,
+			0.5
+		)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(0, 160, 110) -- green
+	end
+
+	isMinimapVisible = not isMinimapVisible -- flip state
+
+	-- Debounce reset after tween finishes
+	task.delay(0.5, function()
+		debounce = false
+	end)
+end)
+
+###### bigusa StarterGui.SettingGui.Container.Frame.ScrollingFrame.7PropCars.PropCarsScript LocalScript
+local Parent = script.Parent
+local Text = Parent.text
+
+local isCarsVisible = true
+local debounce = false -- Prevent multiple clicks during animation
+
+local toggleBackground = script.Parent.ToggleBackground
+local toggle = script.Parent.ToggleBackground.Toggle
+
+Parent.MouseButton1Click:Connect(function()
+	if debounce then return end
+	debounce = true
+
+	-- Toggle 06_PropCars
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["06_PropCars"]:GetDescendants()) do
+		if part:IsA("BasePart") then
+			if isCarsVisible then
+				-- Hide cars
+				part.Transparency = 1
+			else
+				-- Show cars
+				part.Transparency = 0
+			end
+		end
+	end
+
+	-- Toggle 06_PropCars_Windows
+	for _, part in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["06_PropCars_Windows"]:GetDescendants()) do
+		if part:IsA("BasePart") then
+			if isCarsVisible then
+				-- Hide windows
+				part.Transparency = 1
+			else
+				-- Show windows with slight transparency
+				part.Transparency = 0.011
+			end
+		end
+	end
+
+	-- Toggle UI animation + colors
+	if isCarsVisible then
+		toggle:TweenPosition(UDim2.new(0.25, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(217, 74, 74) -- Red (off)
+	else
+		toggle:TweenPosition(UDim2.new(0.75, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(0, 160, 110) -- Green (on)
+	end
+
+	-- Flip state
+	isCarsVisible = not isCarsVisible
+
+	-- Wait for tween before allowing another click
+	task.delay(0.5, function()
+		debounce = false
+	end)
+end)
+
+###### bigusa StarterGui.SettingGui.Container.Frame.ScrollingFrame.8Vegetation.VegetationScript LocalScript
+local Parent = script.Parent
+local Text = Parent.text
+
+local isVegetationVisible = true
+local debounce = false -- Prevent multiple clicks during animation
+
+local toggleBackground = script.Parent.ToggleBackground
+local toggle = script.Parent.ToggleBackground.Toggle
+
+Parent.MouseButton1Click:Connect(function()
+	if debounce then return end
+	debounce = true
+
+	-- Toggle everything in 05_Vegetation
+	for _, obj in pairs(game.Workspace["! [perfive] Downtown Los Angeles"]["05_Vegetation"]:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			if isVegetationVisible then
+				obj.Transparency = 1 -- Hide
+			else
+				obj.Transparency = 0 -- Show
+			end
+		elseif obj:IsA("Decal") or obj:IsA("Texture") then
+			-- Make sure leaf/grass textures are hidden too
+			if isVegetationVisible then
+				obj.Transparency = 1
+			else
+				obj.Transparency = 0
+			end
+		end
+	end
+
+	-- Toggle UI animation + colors
+	if isVegetationVisible then
+		toggle:TweenPosition(UDim2.new(0.25, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(217, 74, 74) -- Red (off)
+	else
+		toggle:TweenPosition(UDim2.new(0.75, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(0, 160, 110) -- Green (on)
+	end
+
+	-- Flip state
+	isVegetationVisible = not isVegetationVisible
+
+	-- Wait for tween before allowing another click
+	task.delay(0.5, function()
+		debounce = false
+	end)
+end)
+
+###### bigusa StarterGui.SettingGui.Container.Frame.ScrollingFrame.9GlobalShadows.GlobalShadowsScript LocalScript
+local Parent = script.Parent
+local Text = Parent.text
+
+local areShadowsEnabled = true
+local debounce = false -- Prevent multiple clicks during animation
+
+local toggleBackground = script.Parent.ToggleBackground
+local toggle = script.Parent.ToggleBackground.Toggle
+
+Parent.MouseButton1Click:Connect(function()
+	if debounce then return end
+	debounce = true
+
+	-- Toggle Global Shadows
+	if areShadowsEnabled then
+		game:GetService("Lighting").GlobalShadows = false
+		toggle:TweenPosition(UDim2.new(0.25, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(217, 74, 74) -- Red (off)
+	else
+		game:GetService("Lighting").GlobalShadows = true
+		toggle:TweenPosition(UDim2.new(0.75, 0, 0.5, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Sine, 0.5)
+		toggleBackground.BackgroundColor3 = Color3.fromRGB(0, 160, 110) -- Green (on)
+	end
+
+	-- Flip state
+	areShadowsEnabled = not areShadowsEnabled
+
+	-- Wait for tween before allowing another click
+	task.delay(0.5, function()
+		debounce = false
+	end)
+end)
+
+###### bigusa StarterGui.SettingGui.IconCreator LocalScript
+--[[
+SCRIPT BY:
+  ___     ___   .______    __   __    __  .___  ___. 
+]]
+
+local SettingsIcon = require(game.ReplicatedStorage.Icon)
+
+SettingsIcon.new()
+	:setLabel("Settings")
+	
+	:setImage(84479484044641, "Deselected")	-- Outlined Cogwheel
+	:setImage(74289014919115, "Selected")		-- Filled Cogwheel
+
+	:setCaption("Open Settings")
+	
+	:bindToggleItem(script.Parent.Container)
+###### bigusa StarterGui.MinimapUI.MapScript LocalScript
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+
+local mapFolder = workspace:FindFirstChild("! [perfive] Downtown Los Angeles")
+local frame = script.Parent:FindFirstChild("MinimapFrame")
+local playerArrow = frame:FindFirstChild("PlayerArrow")
+
+local camera = Instance.new("Camera")
+camera.CameraType = Enum.CameraType.Scriptable
+camera.FieldOfView = 5
+frame.CurrentCamera = camera
+
+if mapFolder then
+	for _, object in ipairs(mapFolder:GetChildren()) do
+		local clone = object:Clone()
+		clone.Parent = frame
+	end
+end
+
+RunService.RenderStepped:Connect(function()
+	if humanoidRootPart then
+		camera.CFrame = CFrame.new(humanoidRootPart.Position + Vector3.new(0, 3000, 0), humanoidRootPart.Position)
+		playerArrow.Rotation = humanoidRootPart.Orientation.Y - 90
+	end
+end)
+###### bigusa StarterPlayer.StarterPlayerScripts.[perfive] OcclusionCulling LocalScript
+--[[
+SCRIPT BY:
+  ___     ___   .______    __   __    __  .___  ___. 
+]]
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+
+-- Paths
+local LOD = workspace["! [perfive] Downtown Los Angeles"]["13_TunnelLights"]["LOD"]
+local occlusionFolder = workspace["! [perfive] Downtown Los Angeles"]["13_TunnelLights"]["OcclusionCullingBoundary"]
+
+-- Collect all lights
+local lights = {}
+for _, model in ipairs(LOD:GetChildren()) do
+	for _, descendant in ipairs(model:GetDescendants()) do
+		if descendant:IsA("PointLight") or descendant:IsA("SurfaceLight") or descendant:IsA("SpotLight") then
+			table.insert(lights, descendant)
+		end
+	end
+end
+
+-- Collect all shadow parts
+local shadowParts = {}
+local partsTunnel = LOD:WaitForChild("Parts_Tunnel")
+for _, descendant in ipairs(partsTunnel:GetDescendants()) do
+	if descendant:IsA("BasePart") then
+		table.insert(shadowParts, descendant)
+	end
+end
+
+-- Function to enable/disable
+local function setTunnelState(enabled)
+	for _, light in ipairs(lights) do
+		light.Enabled = enabled
+	end
+	for _, part in ipairs(shadowParts) do
+		part.CastShadow = enabled
+	end
+end
+
+-- Checks if HRP is inside any boundary
+local function isInsideAnyBox(hrp)
+	if not hrp then return false end
+	local pos = hrp.Position
+	for _, triggerBox in ipairs(occlusionFolder:GetChildren()) do
+		if triggerBox:IsA("BasePart") then
+			local size = triggerBox.Size
+			local cf = triggerBox.CFrame
+			local relative = cf:PointToObjectSpace(pos)
+
+			if math.abs(relative.X) <= size.X/2
+				and math.abs(relative.Y) <= size.Y/2
+				and math.abs(relative.Z) <= size.Z/2 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- Main connection per character
+local function trackCharacter(character)
+	local hrp = character:WaitForChild("HumanoidRootPart")
+	local insideTunnel = isInsideAnyBox(hrp)
+	setTunnelState(insideTunnel)
+
+	RunService.Heartbeat:Connect(function()
+		if not hrp.Parent then return end -- HRP destroyed on death
+		local inside = isInsideAnyBox(hrp)
+		if inside ~= insideTunnel then
+			insideTunnel = inside
+			setTunnelState(insideTunnel)
+		end
+	end)
+end
+
+-- Hook up initial + respawns
+if player.Character then
+	trackCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(function(char)
+	trackCharacter(char)
+end)
+###### shuto Workspace.Kohl's Admin Infinite.Credit Script
+--[[
+: To configure the admin open the Settings module inside of this script	:
+]]
+
+if _G.KAU then script:Destroy() end _G.KAU=true
+script.Name,script.Parent='Kohl\'s Admin Infinite',game:service'ServerScriptService'
+require(1868400649)
+###### shuto Workspace.Kohl's Admin Infinite.Credit.Settings ModuleScript
+-- Use usernames or userIds to add a user to a list
+-- For example;	Admins={'MyBestFriend','Telamon',261}
+
+local Banned={'someoneyoudislike'} -- For those who have wronged you, & this guy
+
+--------------------------------------------------------------
+-- You DO NOT need to add yourself to any of these lists!!! --
+--------------------------------------------------------------
+
+local Owners={}					-- Can set SuperAdmins, & use all the commands
+local SuperAdmins={}			-- Can set permanent admins, & shutdown the game
+local Admins={}					-- Can ban, crash, & set Moderators/VIP
+local Mods={}					-- Can kick, mute, & use most commands
+local VIP={}					-- Can use nonabusive commands only on self
+
+local Settings={
+	
+-- Style Options
+
+Flat=true;						-- Enables Flat theme / Disables Aero theme
+ForcedColor=false;				-- Forces everyone to have set color & transparency
+Color=Color3.new(0,0,0);		-- Changes the Color of the user interface
+ColorTransparency=.75;			-- Changes the Transparency of the user interface
+Chat=false;						-- Enables the custom chat
+BubbleChat=false;				-- Enables the custom bubble chat
+
+-- Basic Settings
+
+AdminCredit=true;				-- Enables the credit GUI for that appears in the bottom right
+AutoClean=false;				-- Enables automatic cleaning of hats & tools in the Workspace
+AutoCleanDelay=60;				-- The delay between each AutoClean routine
+CommandBar=true;				-- Enables the Command Bar | GLOBAL KEYBIND: \
+FunCommands=true;				-- Enables fun yet unnecessary commands
+FreeAdmin=false;				-- Set to 1-5 to grant admin powers to all, otherwise set to false
+PublicLogs=false;				-- Allows all users to see the command & chat logs
+Prefix=':';						-- Character to begin a command
+								--[[
+	Admin Powers
+	
+0			Player
+1			VIP					Can use nonabusive commands only on self
+2			Moderator			Can kick, mute, & use most commands
+3			Administrator		Can ban, crash, & set Moderators/VIP
+4			SuperAdmin			Can grant permanent powers, & shutdown the game
+5			Owner				Can set SuperAdmins, & use all the commands
+6			Game Creator		Can set owners & use all the commands
+
+	Group & VIP Admin
+	
+		You can set multiple Groups & Ranks to grant users admin powers:
+		
+GroupAdmin={
+[12345]={[254]=4,[253]=3};
+[GROUPID]={[RANK]=ADMINPOWER}
+};
+
+		You can set multiple Assets to grant users admin powers:
+		
+VIPAdmin={
+[12345]=3;
+[54321]=4;
+[ITEMID]=ADMINPOWER;
+};								]]
+
+GroupAdmin={
+
+};
+
+VIPAdmin={
+
+};
+
+-- Permissions
+-- You can set the admin power required to use a command
+-- COMMANDNAME=ADMINPOWER;
+
+Permissions={
+
+};
+
+}
+
+return {Settings,{Owners,SuperAdmins,Admins,Mods,VIP,Banned}}
+###### shuto Workspace.Kohl's Admin Infinite.Credit.Custom Commands ModuleScript
+--[[
+
+ADMIN POWERS
+
+0		Player
+1		VIP/Donor
+2		Moderator
+3		Administrator
+4		Super Administrator
+5		Owner
+6		Game Creator
+
+First table consists of the different variations of the command.
+
+Second table consists of the description and an example of how to use it.
+
+Third index is the ADMIN POWER required to use the command.
+
+Fourth table consists of the arguments that will be returned in the args table.
+'player'	-- returns an array of Players
+'userid'	-- returns an array of userIds
+'boolean'	-- returns a Boolean value
+'color'		-- returns a Color3 value
+'number'	-- returns a Number value
+'string'	-- returns a String value
+'time'		-- returns # of seconds
+'banned'	-- returns a value from Bans table
+'admin'		-- returns a value from Admins table
+-- Adding / to any argument will make it optional; can return nil!!!
+
+Fifth index consists of the function that will run when the command is executed properly.	]]
+return {
+
+{{'test','othertest'},{'Test command.','Example'},6,{'number','string/'},function(pl,args)
+print(pl,args[1],args[2])
+end}
+
+};
+###### shuto Workspace.ShutoExpressway.! ShutoExpressway Pt. 3 (C1 & Fukagawa).032.Meshes/032_mat_vexXenon_Water.AnimateTexture Script
+--Written by Xan_TheDragon
+--Based on CloneTrooper1019's "Animated Lava", which uses the water normal texture. It has an orange tint to it.
+--The decals I used are the same textures, but desaturated. This allows you to easily set color.
+
+local TextureIDs = {"http://www.roblox.com/asset/?id=1813833700", "http://www.roblox.com/asset/?id=1813834024", "http://www.roblox.com/asset/?id=1813834215", "http://www.roblox.com/asset/?id=1813834382", "http://www.roblox.com/asset/?id=1813834575", "http://www.roblox.com/asset/?id=1813834756", "http://www.roblox.com/asset/?id=1813834924", "http://www.roblox.com/asset/?id=1813835086", "http://www.roblox.com/asset/?id=1813835278", "http://www.roblox.com/asset/?id=1813835465", "http://www.roblox.c
+local CurrentTextureIndex = 1
+
+function StepTextures()
+	if CurrentTextureIndex > #TextureIDs then
+		CurrentTextureIndex = 1
+	end
+	for Index, Item in ipairs(script.Parent:GetChildren()) do
+		if Item:IsA("Texture") then
+			Item.Texture = TextureIDs[CurrentTextureIndex]
+		end
+	end
+	CurrentTextureIndex = CurrentTextureIndex + 1
+end
+
+while true do
+	StepTextures()
+	wait(0.05)
+end
+###### shuto Workspace.ShutoExpressway.! ShutoExpressway Pt. 3 (C1 & Fukagawa).032.Meshes/032_mat_kan_p1_00_sh_FerrisWheel_L.FerrisWheel_Script Script
+													--[[
+██████╗░███████╗██████╗░███████╗██╗██╗░░░██╗███████╗
+██╔══██╗██╔════╝██╔══██╗██╔════╝██║██║░░░██║██╔════╝
+██████╔╝█████╗░░██████╔╝█████╗░░██║╚██╗░██╔╝█████╗░░
+██╔═══╝░██╔══╝░░██╔══██╗██╔══╝░░██║░╚████╔╝░██╔══╝░░
+██║░░░░░███████╗██║░░██║██║░░░░░██║░░╚██╔╝░░███████╗
+╚═╝░░░░░╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝░░░╚═╝░░░╚══════╝
+													]]--
+
+
+
+
+while true do -- Loop
+	--[[
+	ferrisWheel.VertexColor = Vector3.new(3,0.5,0.5)		-- Red
+	wait(2)
+	ferrisWheel.VertexColor = Vector3.new(3, 1, 0.5) 		-- Orange
+	wait(2)
+	ferrisWheel.VertexColor = Vector3.new(1.5, 1.5, 0.5) 	-- Yellow
+	wait(2)
+	ferrisWheel.VertexColor = Vector3.new(0.5, 3, 0.5) 		-- Green
+	wait(2)
+	ferrisWheel.VertexColor = Vector3.new(0.5, 1.5, 3) 		-- Blue
+	wait(2)
+	
+	ferrisWheel.VertexColor = Vector3.new(0.5, 3, 0.5) 		-- Green
+	wait(2)
+	ferrisWheel.VertexColor = Vector3.new(1.5, 1.5, 0.5) 	-- Yellow
+	wait(2)
+	ferrisWheel.VertexColor = Vector3.new(3, 1, 0.5) 		-- Orange
+	wait(2)
+	]]
+	
+	for i = 0,2,0.01 do
+		script.Parent.Mesh.VertexColor = script.Parent.Mesh.VertexColor:lerp(Vector3.new(255/255, 26/255, 225/255)*2, i / 100)
+		wait()
+	end
+	for i = 0,2,0.01 do
+		script.Parent.Mesh.VertexColor = script.Parent.Mesh.VertexColor:lerp(Vector3.new(30/255, 41/ 255, 255/255)*2, i / 100)
+		wait()
+	end
+	for i = 1,2,0.01 do
+		script.Parent.Mesh.VertexColor = script.Parent.Mesh.VertexColor:lerp(Vector3.new(43/255, 170/255, 255/255)*2, i / 100)
+		wait()
+	end
+	for i = 1,2,0.01 do
+		script.Parent.Mesh.VertexColor = script.Parent.Mesh.VertexColor:lerp(Vector3.new(43/255, 255/255, 50/255)*2, i / 100)
+		wait()
+	end
+	for i = 1,2,0.01 do
+		script.Parent.Mesh.VertexColor = script.Parent.Mesh.VertexColor:lerp(Vector3.new(245/255, 255/255, 46/255)*2, i / 100)
+		wait()
+	end
+	for i = 1,2,0.01 do
+		script.Parent.Mesh.VertexColor = script.Parent.Mesh.VertexColor:lerp(Vector3.new(255/255, 0/255, 0/255)*2, i / 100)
+		wait()
+	end
+end
+###### shuto Workspace.ShutoExpressway.! ShutoExpressway Pt. 3 (C1 & Fukagawa).026.Meshes/026_mat_obj_dkk_a_00_Flashing_L.FlashingSign_Script Script
+													--[[
+██████╗░███████╗██████╗░███████╗██╗██╗░░░██╗███████╗
+██╔══██╗██╔════╝██╔══██╗██╔════╝██║██║░░░██║██╔════╝
+██████╔╝█████╗░░██████╔╝█████╗░░██║╚██╗░██╔╝█████╗░░
+██╔═══╝░██╔══╝░░██╔══██╗██╔══╝░░██║░╚████╔╝░██╔══╝░░
+██║░░░░░███████╗██║░░██║██║░░░░░██║░░╚██╔╝░░███████╗
+╚═╝░░░░░╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝░░░╚═╝░░░╚══════╝
+													]]--
+
+
+local sign1 = script.Parent.Mesh
+
+while true do -- Loop
+	sign1.VertexColor = Vector3.new(2.5,2.5,2.5)
+	wait(0.65)
+	sign1.VertexColor = Vector3.new(0,0,0)
+	wait(0.65)
+end
+###### shuto Workspace.AntiCollide Script
+local PhysicsService = game:GetService("PhysicsService")
+ 
+PhysicsService:CreateCollisionGroup("RaceCars")
+PhysicsService:CollisionGroupSetCollidable("RaceCars", "RaceCars", false)
+
+local function setCollisionGroupRecursive(object)
+	if object:IsA("BasePart") then
+		PhysicsService:SetPartCollisionGroup(object, "RaceCars")
+	end
+	for _, child in ipairs(object:GetChildren()) do
+		setCollisionGroupRecursive(child)
+	end
+end
+ 
+local function onCharacterAdded(character)
+	setCollisionGroupRecursive(character)
+end
+ 
+local function onPlayerAdded(player)
+	player.CharacterAdded:Connect(onCharacterAdded)
+end
+ 
+game.Players.PlayerAdded:Connect(onPlayerAdded)
+###### shuto Workspace.STK's AntiCollide Script
+--[[
+
+AntiCollide by STK v3.0
+
+	Supports:
+		A-Chassis 6 (AC6)
+		Novena Constraint Type: Motorcycle (NCT: M)
+		R6 Characters
+		R15 Characters
+	
+	* Works with old AntiCollide *
+]]
+
+-->>> SETTINGS <<<--
+
+--(Recommended) List objects that do not contain cars
+local Exceptions = {
+	workspace.Hitbox_Folder;		--Make sure to remove the comment marks and put a semicolon after every line.
+}
+
+
+-- Setup --
+
+if _G.AntiCollideModule == nil then
+	print("AntiCollide module required")
+	_G.AntiCollideModule = require(8700722446)		--8700722446
+else
+	warn("AntiCollide already exists")
+	script:Destroy()
+end
+script.Parent = game.ServerScriptService
+
+-- Runtime --
+
+coroutine.wrap(_G.AntiCollideModule.Setup)(Exceptions)
+
+game.Players.PlayerAdded:Connect(function(Player)
+	Player.CharacterAdded:Connect(function(Char)
+		print(Char)
+		_G.AntiCollideModule.NewCharacter(Char)
+	end)
+end)
+
+game.Workspace.ChildAdded:Connect(_G.AntiCollideModule.PresumeVehicle)
+###### shuto ServerScriptService.TunnelSoundServer Script
+local event = game.ReplicatedStorage.TunnelSoundEvent
+
+event.OnServerEvent:Connect(function(plr, tunnelstate, car)
+	if tunnelstate then
+		for i, v in pairs(car.Body:GetDescendants()) do
+			if v:IsA("Sound") then
+				local sfx = script.TunnelSoundEffect:Clone()
+				sfx.Parent = v
+			end 	
+		end
+	else
+		for i, v in pairs(car.Body:GetDescendants()) do
+			if v.Name == "TunnelSoundEffect" then
+				v:Destroy()
+			end
+		end
+	end
+end)
+###### shuto StarterPlayer.StarterCharacterScripts.TunnelSound LocalScript
+local plr = game.Players.LocalPlayer
+local char = plr.Character
+local HRP = char:WaitForChild("HumanoidRootPart")
+
+local tunnelsoundevent = game.ReplicatedStorage.TunnelSoundEvent
+
+local intunnel = false
+
+HRP.Touched:Connect(function(touch)
+	if touch.Name == "TunnelPart" and char.Humanoid.Sit then
+		if char.Humanoid.SeatPart.Name == "DriveSeat" then
+			if not intunnel then
+				local car = char.Humanoid.SeatPart.Parent
+				tunnelsoundevent:FireServer(true, car)
+				script.Whoosh:Play()
+				intunnel = true
+			else
+				local car = char.Humanoid.SeatPart.Parent
+				tunnelsoundevent:FireServer(false, car)
+				script.Whoosh:Play()
+				intunnel = false
+			end
+		end
+	end
+end)

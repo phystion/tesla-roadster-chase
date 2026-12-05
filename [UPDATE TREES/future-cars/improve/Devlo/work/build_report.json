@@ -1,0 +1,62 @@
+{
+ "column": {
+  "dash_face_along_axis": 2.263,
+  "dash_hit": [
+   -1.100000023841858,
+   1.8459999561309814,
+   -4.077000141143799
+  ],
+  "tris": 152
+ },
+ "set": {
+  "Paint": {
+   "changed": false,
+   "sha256": "c88557b523b702e18883f72132267b9245eac740a474689ad5171d408242cb9c"
+  },
+  "Trim": {
+   "changed": false,
+   "sha256": "2a5ff3168b7c862bfb5a71801754a5382a881db64773215eeef8ba09452add9d"
+  },
+  "Accent": {
+   "changed": false,
+   "sha256": "83848611d91ff3829e2e65579227af4ea5af9d828adac8c8130737f6654b8f98"
+  },
+  "HeadLamp": {
+   "changed": false,
+   "sha256": "54f90b2c1be8e040ba8d72a01c4b70f7ca357da7dfa86a4405bb7b18b74d7569"
+  },
+  "TailLamp": {
+   "changed": false,
+   "sha256": "51dfc841acd71e2237e124a7f08420fe4afa5d2382f88bc85ec2b3e3044cf7cb"
+  },
+  "Glass": {
+   "changed": false,
+   "sha256": "355556db83940bf415eb1cc63559579e773683619baf19d4a21338f21ddf16c3"
+  },
+  "Interior": {
+   "tris": 152,
+   "verts": 167,
+   "center": [
+    -0.485,
+    1.69,
+    -2.5699
+   ],
+   "size": [
+    1.57,
+    1.9,
+    3.2398
+   ],
+   "faces_agreeing_with_normals": 1.0,
+   "changed": true,
+   "sha256": "4a208c562b1b4c9712b8f92db35e5c403a30c5af505c19e09f8dbe1a43847558"
+  },
+  "Rim": {
+   "changed": false,
+   "sha256": "6e5781649ed09b4cf54fa341cee205cbf3ff43917bdbb45b98ed3de976fe82c2"
+  },
+  "Tyre": {
+   "changed": false,
+   "sha256": "effb6cd96eacf41e609d3018b4f450fdc3689b306d5385165bd29f97f50a2fd3"
+  }
+ }
+}

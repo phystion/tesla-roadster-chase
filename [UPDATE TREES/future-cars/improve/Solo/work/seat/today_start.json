@@ -1,0 +1,211 @@
+{
+ "row": {
+  "seat": {
+   "hip": [
+    0.0,
+    1.85,
+    -1.0
+   ],
+   "headTop": 4.05
+  },
+  "passenger": false
+ },
+ "driver": {
+  "scale": 0.7454,
+  "head_top": 4.05,
+  "head_centre": [
+   0.0,
+   3.609,
+   -0.55
+  ],
+  "eye_at_face": [
+   0.0,
+   3.759,
+   -0.9
+  ],
+  "hip_mid": [
+   0.0,
+   1.703,
+   -1.03
+  ],
+  "seat_of_pants": 1.33,
+  "head_box": {
+   "most_through_outside": -0.123,
+   "at": [
+    0.43,
+    4.05,
+    -0.98
+   ],
+   "most_into_underside": -0.061,
+   "into_at": [
+    0.43,
+    4.05,
+    -0.98
+   ]
+  },
+  "head_ellipsoid": {
+   "most_through_outside": -0.172,
+   "at": [
+    0.0,
+    4.05,
+    -0.55
+   ],
+   "most_into_underside": -0.172,
+   "into_at": [
+    0.0,
+    4.05,
+    -0.55
+   ]
+  },
+  "shoulders": {
+   "least_gap_to_side_inside": -0.243,
+   "at": [
+    "LeftUpperArm",
+    [
+     -1.45,
+     2.88,
+     -0.89
+    ]
+   ],
+   "most_past_outside": 0.072,
+   "past_at": [
+    "LeftUpperArm",
+    [
+     -1.45,
+     3.33,
+     -0.95
+    ]
+   ]
+  },
+  "seat_of_pants_into_what_is_under": {
+   "most": 0.859,
+   "at": [
+    0.69,
+    1.31,
+    -0.98
+   ]
+  },
+  "feet_into_floor": {
+   "most": 0.599,
+   "at": [
+    0.65,
+    1.65,
+    -2.29
+   ]
+  },
+  "parts_least_distance": {
+   "head": {
+    "to_shell": 0.06,
+    "shell_at": [
+     0.43,
+     4.05,
+     -0.98
+    ],
+    "to_everything": 0.06,
+    "at": [
+     0.43,
+     4.05,
+     -0.98
+    ]
+   },
+   "torso": {
+    "to_shell": 0.0,
+    "shell_at": [
+     -0.75,
+     2.28,
+     -0.45
+    ],
+    "to_everything": 0.0,
+    "at": [
+     -0.75,
+     2.28,
+     -0.45
+    ]
+   },
+   "upper arms": {
+    "to_shell": 0.0,
+    "shell_at": [
+     -1.11,
+     2.8,
+     -0.65
+    ],
+    "to_everything": 0.0,
+    "at": [
+     -1.11,
+     2.8,
+     -0.65
+    ]
+   },
+   "forearms": {
+    "to_shell": 0.005,
+    "shell_at": [
+     1.07,
+     2.5,
+     -1.29
+    ],
+    "to_everything": 0.005,
+    "at": [
+     1.07,
+     2.5,
+     -1.29
+    ]
+   },
+   "hands": {
+    "to_shell": 0.255,
+    "shell_at": [
+     0.69,
+     2.56,
+     -1.97
+    ],
+    "to_everything": 0.255,
+    "at": [
+     0.69,
+     2.56,
+     -1.97
+    ]
+   },
+   "thighs": {
+    "to_shell": 0.0,
+    "shell_at": [
+     -0.73,
+     1.61,
+     -1.58
+    ],
+    "to_everything": 0.0,
+    "at": [
+     -0.73,
+     1.61,
+     -1.58
+    ]
+   },
+   "shins": {
+    "to_shell": 0.0,
+    "shell_at": [
+     0.67,
+     1.45,
+     -1.71
+    ],
+    "to_everything": 0.0,
+    "at": [
+     0.67,
+     1.45,
+     -1.71
+    ]
+   },
+   "feet": {
+    "to_shell": 0.011,
+    "shell_at": [
+     0.63,
+     2.0,
+     -2.57
+    ],
+    "to_everything": 0.011,
+    "at": [
+     0.63,
+     2.0,
+     -2.57
+    ]
+   }
+  }
+ }
+}

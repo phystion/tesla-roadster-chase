@@ -1,0 +1,62 @@
+{
+ "notes": {
+  "passenger": "passenger = false: the row has one seat. BodyKits.seat does not support false yet (seats1 REPORT section 3: about 40 lines in 4 .. 5 files); until it does, leaving the entry out gives the passenger the driver's hip mirrored = the same centred spot (the passenger would sit inside the driver). No passenger body was measured.",
+  "eye": "at the seated head's face (head centre + (0, 0.15, -0.35)), as the starting numbers; a higher eye (3.85) would show more road (0.155) but it is not needed (0.132 > Solara 0.098)",
+  "elbow": "(-1, -1, 0): the elbows down and in at 45 degrees; with (-0.4, -1, 0) the outer upper arms stood 0.033 into the tub's ledge, with (-1, -1, 0) the shoulders clear it by 0.072 and the hands stay on the grips",
+  "yoke": "(0, 3.0, -1.95): on the centre line, where both hands reach the grips (0.000 off); at z -2.10 they fall 0.10 short (the game's arm solver stops short of a straight arm)",
+  "screen": "just above the yoke's hub, 0.8 wide (the brief: 0.6 .. 1.1), on a stalk into the binnacle; its top stays 4.8 degrees under the car's own line",
+  "cockpit": {
+   "tub_width_between_ledges": 1.9,
+   "today_tub_width": 1.4,
+   "floor_y": 1.18,
+   "seat": {
+    "origin_y_z": [
+     1.306,
+     -0.754
+    ],
+    "lip_y": 1.554,
+    "back_top_y": 3.18,
+    "headrest_front_z": -0.097,
+    "recline_deg": 18.0
+   },
+   "column": {
+    "length": 0.5,
+    "enters_binnacle_at": [
+     0.0,
+     2.829,
+     -2.42
+    ]
+   },
+   "cut_tops_by_slice": [
+    2.68,
+    2.627,
+    2.573,
+    2.529,
+    2.491,
+    2.453,
+    2.417,
+    2.386,
+    2.355,
+    2.496,
+    2.866
+   ]
+  },
+  "outside_pixels_changed": {
+   "front3q": {
+    "pixels_changed": 683,
+    "of": 614400,
+    "share": 0.00111
+   },
+   "side": {
+    "pixels_changed": 304,
+    "of": 614400,
+    "share": 0.00049
+   },
+   "rear3q": {
+    "pixels_changed": 577,
+    "of": 614400,
+    "share": 0.00094
+   }
+  }
+ }
+}

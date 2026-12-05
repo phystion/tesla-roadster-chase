@@ -1,0 +1,1535 @@
+{
+ "car": "Orbit",
+ "frame": "Roblox studs, +Y up, nose toward -Z, +X = the car's right, road at y = 0",
+ "measurements": {
+  "tris": {
+   "Paint": 3466,
+   "Trim": 5706,
+   "Accent": 876,
+   "HeadLamp": 90,
+   "TailLamp": 30,
+   "Glass": 792,
+   "Interior": 654,
+   "total": 11614
+  },
+  "quality": {
+   "Paint": {
+    "tris": 3466,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 4,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0,
+    "faces_without_mirror_at": []
+   },
+   "Trim": {
+    "tris": 5706,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 1,
+    "islands_open": 15,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.725957,
+    "faces_without_mirror": 72,
+    "faces_without_mirror_at": [
+     [
+      -1.32,
+      2.59,
+      -1.18
+     ],
+     [
+      -1.35,
+      2.57,
+      -1.18
+     ],
+     [
+      -1.37,
+      2.54,
+      -1.18
+     ],
+     [
+      -1.36,
+      2.5,
+      -1.17
+     ]
+    ]
+   },
+   "Accent": {
+    "tris": 876,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 9,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0,
+    "faces_without_mirror_at": []
+   },
+   "HeadLamp": {
+    "tris": 90,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0,
+    "faces_without_mirror_at": []
+   },
+   "TailLamp": {
+    "tris": 30,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0,
+    "faces_without_mirror_at": []
+   },
+   "Glass": {
+    "tris": 792,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0,
+    "faces_without_mirror_at": []
+   },
+   "Interior": {
+    "tris": 654,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 8,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0,
+    "faces_without_mirror_at": []
+   }
+  },
+  "coplanar_overlaps": {},
+  "lowest_y": 0.86,
+  "lowest_at": [
+   0.0,
+   0.86,
+   -6.12
+  ],
+  "flat_wheels": {
+   "wheels": [
+    {
+     "corner": "FL",
+     "tilt": 37.0,
+     "min_clearance": 0.133,
+     "closest_at": [
+      -3.295,
+      2.574,
+      -5.578
+     ],
+     "radial_to_liner": 0.133,
+     "over_back": 0.15,
+     "hub_stub_gap": 0.02,
+     "lowest_cylinder_y": 0.5501,
+     "lowest_tyre_y": 0.5877,
+     "highest_cylinder_y": 2.7457,
+     "highest_tyre_y": 2.7457,
+     "outermost_cylinder_x": 3.7087,
+     "outermost_tyre_x": 3.6728
+    },
+    {
+     "corner": "FR",
+     "tilt": 37.0,
+     "min_clearance": 0.133,
+     "closest_at": [
+      2.55,
+      1.875,
+      -6.316
+     ],
+     "radial_to_liner": 0.133,
+     "over_back": 0.15,
+     "hub_stub_gap": 0.02,
+     "lowest_cylinder_y": 0.5501,
+     "lowest_tyre_y": 0.5877,
+     "highest_cylinder_y": 2.7457,
+     "highest_tyre_y": 2.7457,
+     "outermost_cylinder_x": 3.7087,
+     "outermost_tyre_x": 3.6728
+    },
+    {
+     "corner": "RL",
+     "tilt": 37.0,
+     "min_clearance": 0.133,
+     "closest_at": [
+      -3.339,
+      2.169,
+      5.578
+     ],
+     "radial_to_liner": 0.133,
+     "over_back": 0.15,
+     "hub_stub_gap": 0.02,
+     "lowest_cylinder_y": 0.5501,
+     "lowest_tyre_y": 0.5877,
+     "highest_cylinder_y": 2.8993,
+     "highest_tyre_y": 2.8993,
+     "outermost_cylinder_x": 3.7666,
+     "outermost_tyre_x": 3.7227
+    },
+    {
+     "corner": "RR",
+     "tilt": 37.0,
+     "min_clearance": 0.133,
+     "closest_at": [
+      1.877,
+      0.86,
+      5.578
+     ],
+     "radial_to_liner": 0.133,
+     "over_back": 0.15,
+     "hub_stub_gap": 0.02,
+     "lowest_cylinder_y": 0.5501,
+     "lowest_tyre_y": 0.5877,
+     "highest_cylinder_y": 2.8993,
+     "highest_tyre_y": 2.8993,
+     "outermost_cylinder_x": 3.7666,
+     "outermost_tyre_x": 3.7227
+    }
+   ],
+   "lowest_cylinder_y": [
+    0.5501,
+    0.5501,
+    0.5501,
+    0.5501
+   ],
+   "lowest_tyre_y": [
+    0.5877,
+    0.5877,
+    0.5877,
+    0.5877
+   ],
+   "body_lowest_y": 0.86
+  },
+  "caps": {
+   "FL": {
+    "rays": 200,
+    "escaping": 0,
+    "at": []
+   },
+   "FR": {
+    "rays": 200,
+    "escaping": 0,
+    "at": []
+   },
+   "RL": {
+    "rays": 202,
+    "escaping": 0,
+    "at": []
+   },
+   "RR": {
+    "rays": 202,
+    "escaping": 0,
+    "at": []
+   }
+  },
+  "tyre_visibility": {
+   "side_y2": {
+    "FL": 0.5,
+    "FR": 18.5,
+    "RL": 0.2,
+    "RR": 19.8
+   },
+   "side_y5": {
+    "FL": 0.0,
+    "FR": 17.1,
+    "RL": 0.0,
+    "RR": 16.0
+   },
+   "front3q_y5": {
+    "FL": 0.0,
+    "FR": 21.5,
+    "RL": 0.0,
+    "RR": 9.0
+   },
+   "rear3q_y5": {
+    "FL": 0.0,
+    "FR": 8.8,
+    "RL": 0.0,
+    "RR": 12.2
+   }
+  },
+  "rim_visibility": {
+   "side_y2": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 98.4,
+     "mean_cos": 0.551
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 98.4,
+     "mean_cos": 0.554
+    }
+   },
+   "side_y5": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 94.5,
+     "mean_cos": 0.41
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 94.9,
+     "mean_cos": 0.412
+    }
+   },
+   "front3q_y5": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 87.2,
+     "mean_cos": 0.285
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 63.2,
+     "mean_cos": 0.199
+    }
+   },
+   "rear3q_y5": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 51.0,
+     "mean_cos": 0.197
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 87.4,
+     "mean_cos": 0.279
+    }
+   }
+  },
+  "rim_visibility_white_only": {
+   "side_y2": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 51.5,
+     "mean_cos": 0.551
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 51.6,
+     "mean_cos": 0.555
+    }
+   },
+   "side_y5": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 43.6,
+     "mean_cos": 0.41
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 44.9,
+     "mean_cos": 0.412
+    }
+   },
+   "front3q_y5": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 33.0,
+     "mean_cos": 0.285
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 14.0,
+     "mean_cos": 0.198
+    }
+   },
+   "rear3q_y5": {
+    "FL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "FR": {
+     "seen": 11.5,
+     "mean_cos": 0.196
+    },
+    "RL": {
+     "seen": 0.0,
+     "mean_cos": 0.0
+    },
+    "RR": {
+     "seen": 32.4,
+     "mean_cos": 0.279
+    }
+   }
+  },
+  "size": [
+   7.46,
+   3.497,
+   13.8
+  ],
+  "bounds": {
+   "min": [
+    -3.73,
+    0.86,
+    -6.85
+   ],
+   "max": [
+    3.73,
+    4.357,
+    6.95
+   ]
+  },
+  "seats": {
+   "driver": {
+    "hip_z": 0.6,
+    "head": {
+     "min_clearance": 0.271,
+     "closest_at": [
+      -1.9,
+      3.83,
+      0.791
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "torso": {
+     "min_clearance": 0.18,
+     "closest_at": [
+      -2.3,
+      2.519,
+      0.975
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "legs_crossing_face_pairs": 0,
+    "glass_over_head_centre": 4.237,
+    "head_top": 3.83
+   },
+   "passenger": {
+    "hip_z": 0.6,
+    "head": {
+     "min_clearance": 0.271,
+     "closest_at": [
+      1.9,
+      3.83,
+      0.791
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "torso": {
+     "min_clearance": 0.18,
+     "closest_at": [
+      2.3,
+      2.519,
+      0.975
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "legs_crossing_face_pairs": 0,
+    "glass_over_head_centre": 4.237,
+    "head_top": 3.83
+   },
+   "driver_hip_0.75": {
+    "hip_z": 0.75,
+    "head": {
+     "min_clearance": 0.262,
+     "closest_at": [
+      -1.9,
+      3.83,
+      0.941
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "torso": {
+     "min_clearance": 0.18,
+     "closest_at": [
+      -2.3,
+      2.519,
+      1.125
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "legs_crossing_face_pairs": 0,
+    "glass_over_head_centre": 4.21,
+    "head_top": 3.83
+   },
+   "passenger_hip_0.75": {
+    "hip_z": 0.75,
+    "head": {
+     "min_clearance": 0.262,
+     "closest_at": [
+      1.9,
+      3.83,
+      0.941
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "torso": {
+     "min_clearance": 0.18,
+     "closest_at": [
+      2.3,
+      2.519,
+      1.125
+     ],
+     "enclosed": true,
+     "rays_out": []
+    },
+    "legs_crossing_face_pairs": 0,
+    "glass_over_head_centre": 4.21,
+    "head_top": 3.83
+   }
+  },
+  "dash_top": {
+   "-1.0": 2.612,
+   "-1.1": 2.604
+  },
+  "yoke_disc_min_clearance": 0.386,
+  "yoke_disc_closest": {
+   "disc_point": [
+    -0.856,
+    2.618,
+    -0.659
+   ],
+   "surface": [
+    -0.85,
+    2.52,
+    -1.032
+   ]
+  },
+  "wing": {
+   "at": [
+    0.0,
+    3.0479,
+    5.66
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "flat_width": 4.48,
+   "width": 4.48,
+   "deck_rise_in_blade_rectangle": 0.1188,
+   "posts_below_at": [
+    0.0593,
+    0.0816,
+    0.0593,
+    0.0816
+   ],
+   "endplate_air_deployed": [
+    0.16,
+    0.16
+   ]
+  },
+  "plate": {
+   "centre": [
+    0.0,
+    2.3,
+    6.751
+   ],
+   "normal": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "size": [
+    1.6,
+    0.5
+   ],
+   "max_off_plane": 0.0
+  },
+  "enclosure": {
+   "body_open_edges": 0,
+   "body_open_edges_at": [],
+   "cabin_points_inside_furniture_skipped": 136,
+   "cabin_rays": 20000,
+   "cabin_rays_escaping": 0,
+   "cabin_escapes_at": [],
+   "up_tested": 9166,
+   "up_through": 0,
+   "up_through_at": []
+  },
+  "first_person": {
+   "eye": [
+    -1.3,
+    3.5,
+    1.1
+   ],
+   "above_horizon_covered_pct": 0.0,
+   "road_seen_down_to_deg": 6.5,
+   "nose_from_deg": 6.5,
+   "cabin_from_deg": 13.25,
+   "widest_column_above_horizon": 0.0,
+   "widest_column_at_deg": null,
+   "lower_view_pct": {
+    "eye [-1.3, 3.5, 1.1]": {
+     "Paint": 1.47,
+     "Trim": 56.92,
+     "Interior": 14.48,
+     "road": 27.13
+    },
+    "eye [-1.3, 3.45, 1.05]": {
+     "Paint": 1.4,
+     "Trim": 58.01,
+     "Interior": 15.21,
+     "road": 25.38
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "triangles <= 12,000 (whole car)",
+   "ok": true,
+   "value": 11614
+  },
+  {
+   "check": "each mesh < 10,000 triangles",
+   "ok": true,
+   "value": 5706
+  },
+  {
+   "check": "Interior <= 4,000 triangles",
+   "ok": true,
+   "value": 654
+  },
+  {
+   "check": "Paint: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "Trim: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "Accent: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "HeadLamp: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "TailLamp: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "Glass: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "Interior: no degenerate / doubled / inward faces",
+   "ok": true,
+   "value": {
+    "degenerate": 0,
+    "doubled": 0,
+    "closed_islands_turned_inward": 0
+   }
+  },
+  {
+   "check": "Paint: left-right mirrored",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "Accent: left-right mirrored",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "HeadLamp: left-right mirrored",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "TailLamp: left-right mirrored",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "Glass: left-right mirrored",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "Interior: left-right mirrored",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "no coplanar overlaps between roles (z-fighting)",
+   "ok": true,
+   "value": {}
+  },
+  {
+   "check": "lowest body point 0.8 .. 1.1 over the road (hover)",
+   "ok": true,
+   "value": 0.8600000143051147
+  },
+  {
+   "check": "FL flat wheel: no body point inside its tilted cylinder + 0.12 all round (the hub stub aside)",
+   "ok": true,
+   "value": 0.133
+  },
+  {
+   "check": "FR flat wheel: no body point inside its tilted cylinder + 0.12 all round (the hub stub aside)",
+   "ok": true,
+   "value": 0.133
+  },
+  {
+   "check": "RL flat wheel: no body point inside its tilted cylinder + 0.12 all round (the hub stub aside)",
+   "ok": true,
+   "value": 0.133
+  },
+  {
+   "check": "RR flat wheel: no body point inside its tilted cylinder + 0.12 all round (the hub stub aside)",
+   "ok": true,
+   "value": 0.133
+  },
+  {
+   "check": "flat wheels' lowest points (their rim faces' inboard edges) 0.55 or more over the road and under every body point (the hover look)",
+   "ok": true,
+   "value": {
+    "cylinder": [
+     0.5501,
+     0.5501,
+     0.5501,
+     0.5501
+    ],
+    "tyre": [
+     0.5877,
+     0.5877,
+     0.5877,
+     0.5877
+    ],
+    "body": 0.86
+   }
+  },
+  {
+   "check": "FL pod covers its tyre's back and its housing closes the tyre's inboard side",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "FR pod covers its tyre's back and its housing closes the tyre's inboard side",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "RL pod covers its tyre's back and its housing closes the tyre's inboard side",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "RR pod covers its tyre's back and its housing closes the tyre's inboard side",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "FR rim 30 % or more seen from camera side_y2, mean cosine 0.35 or more",
+   "ok": true,
+   "value": {
+    "seen": 98.4,
+    "mean_cos": 0.551
+   }
+  },
+  {
+   "check": "RR rim 30 % or more seen from camera side_y2, mean cosine 0.35 or more",
+   "ok": true,
+   "value": {
+    "seen": 98.4,
+    "mean_cos": 0.554
+   }
+  },
+  {
+   "check": "FR rim 30 % or more seen from camera side_y5, mean cosine 0.35 or more",
+   "ok": true,
+   "value": {
+    "seen": 94.5,
+    "mean_cos": 0.41
+   }
+  },
+  {
+   "check": "RR rim 30 % or more seen from camera side_y5, mean cosine 0.35 or more",
+   "ok": true,
+   "value": {
+    "seen": 94.9,
+    "mean_cos": 0.412
+   }
+  },
+  {
+   "check": "FR rim 20 % or more seen from camera front3q_y5",
+   "ok": true,
+   "value": {
+    "seen": 87.2,
+    "mean_cos": 0.285
+   }
+  },
+  {
+   "check": "RR rim 20 % or more seen from camera front3q_y5",
+   "ok": true,
+   "value": {
+    "seen": 63.2,
+    "mean_cos": 0.199
+   }
+  },
+  {
+   "check": "FR rim 20 % or more seen from camera rear3q_y5",
+   "ok": true,
+   "value": {
+    "seen": 51.0,
+    "mean_cos": 0.197
+   }
+  },
+  {
+   "check": "RR rim 20 % or more seen from camera rear3q_y5",
+   "ok": true,
+   "value": {
+    "seen": 87.4,
+    "mean_cos": 0.279
+   }
+  },
+  {
+   "check": "driver head: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.271
+  },
+  {
+   "check": "driver torso: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.18
+  },
+  {
+   "check": "driver legs (z -2.05 .. +0.6) cross nothing of the body / cabin",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "passenger head: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.271
+  },
+  {
+   "check": "passenger torso: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.18
+  },
+  {
+   "check": "passenger legs (z -2.05 .. +0.6) cross nothing of the body / cabin",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "driver_hip_0.75 head: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.262
+  },
+  {
+   "check": "driver_hip_0.75 torso: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.18
+  },
+  {
+   "check": "driver_hip_0.75 legs (z -2.05 .. +0.6) cross nothing of the body / cabin",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "passenger_hip_0.75 head: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.262
+  },
+  {
+   "check": "passenger_hip_0.75 torso: 0.15 clear of body / glass and inside the cabin",
+   "ok": true,
+   "value": 0.18
+  },
+  {
+   "check": "passenger_hip_0.75 legs (z -2.05 .. +0.6) cross nothing of the body / cabin",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "dash top <= 2.75 at z -1.0 (and -1.1)",
+   "ok": true,
+   "value": {
+    "-1.0": 2.612,
+    "-1.1": 2.604
+   }
+  },
+  {
+   "check": "yoke disc 0.92 x 0.55 round the hub clear (the column stub aside)",
+   "ok": true,
+   "value": 0.386
+  },
+  {
+   "check": "wing pad flat >= 4.4 wide x 0.9 long (the blade's rectangle)",
+   "ok": true,
+   "value": 4.48
+  },
+  {
+   "check": "deck at the wing posts within 0.15 of `at`",
+   "ok": true,
+   "value": [
+    0.0593,
+    0.0816,
+    0.0593,
+    0.0816
+   ]
+  },
+  {
+   "check": "deployed endplates (feet 0.105 under `at`, outside the pad) 0.1 clear of the body",
+   "ok": true,
+   "value": [
+    0.16,
+    0.16
+   ]
+  },
+  {
+   "check": "plate patch 1.6 x 0.5 flat within 0.02",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "body shell closed (every edge between two faces)",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "cabin enclosed below its glass (rays level and down all meet the body)",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "no gap seen from under the car",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "first person: the view above the horizon mostly open (the glass is hidden)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "first person: no pillar or rail wider than 0.25 across the view above the horizon",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "first person: the nose seen from 12 degrees down (the road over it above that)",
+   "ok": true,
+   "value": 6.5
+  },
+  {
+   "check": "Paint.obj read back = the mesh",
+   "ok": true,
+   "value": 5e-06
+  },
+  {
+   "check": "Trim.obj read back = the mesh",
+   "ok": true,
+   "value": 5e-06
+  },
+  {
+   "check": "Accent.obj read back = the mesh",
+   "ok": true,
+   "value": 5e-06
+  },
+  {
+   "check": "HeadLamp.obj read back = the mesh",
+   "ok": true,
+   "value": 5e-06
+  },
+  {
+   "check": "TailLamp.obj read back = the mesh",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Glass.obj read back = the mesh",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Interior.obj read back = the mesh",
+   "ok": true,
+   "value": 5e-06
+  }
+ ],
+ "points": {
+  "size_box": [
+   7.46,
+   3.497,
+   13.8
+  ],
+  "size_row": [
+   7.46,
+   4.36,
+   13.8
+  ],
+  "hover": true,
+  "wheels": [
+   {
+    "corner": "FL",
+    "at": [
+     -2.45,
+     1.6479,
+     -4.95
+    ],
+    "radius": 1.25,
+    "flat": true,
+    "tilt": 37.0,
+    "steer": false,
+    "rim_normal": [
+     -0.6018,
+     -0.7986,
+     0.0
+    ],
+    "tyre_width": 0.8654,
+    "lowest_y": 0.5877,
+    "lowest_cylinder_y": 0.5501,
+    "highest_y": 2.7457,
+    "outermost_x": 3.6728
+   },
+   {
+    "corner": "FR",
+    "at": [
+     2.45,
+     1.6479,
+     -4.95
+    ],
+    "radius": 1.25,
+    "flat": true,
+    "tilt": 37.0,
+    "steer": false,
+    "rim_normal": [
+     0.6018,
+     -0.7986,
+     0.0
+    ],
+    "tyre_width": 0.8654,
+    "lowest_y": 0.5877,
+    "lowest_cylinder_y": 0.5501,
+    "highest_y": 2.7457,
+    "outermost_x": 3.6728
+   },
+   {
+    "corner": "RL",
+    "at": [
+     -2.45,
+     1.7247,
+     4.6
+    ],
+    "radius": 1.25,
+    "flat": true,
+    "tilt": 37.0,
+    "steer": false,
+    "rim_normal": [
+     -0.6018,
+     -0.7986,
+     0.0
+    ],
+    "tyre_width": 1.0577,
+    "lowest_y": 0.5877,
+    "lowest_cylinder_y": 0.5501,
+    "highest_y": 2.8993,
+    "outermost_x": 3.7227
+   },
+   {
+    "corner": "RR",
+    "at": [
+     2.45,
+     1.7247,
+     4.6
+    ],
+    "radius": 1.25,
+    "flat": true,
+    "tilt": 37.0,
+    "steer": false,
+    "rim_normal": [
+     0.6018,
+     -0.7986,
+     0.0
+    ],
+    "tyre_width": 1.0577,
+    "lowest_y": 0.5877,
+    "lowest_cylinder_y": 0.5501,
+    "highest_y": 2.8993,
+    "outermost_x": 3.7227
+   }
+  ],
+  "wheels_row_lines": [
+   "{ corner = \"FL\", at = Vector3.new(-2.45, 1.6479, -4.95), radius = 1.25, flat = true, tilt = 37, steer = false },",
+   "{ corner = \"FR\", at = Vector3.new(2.45, 1.6479, -4.95), radius = 1.25, flat = true, tilt = 37, steer = false },",
+   "{ corner = \"RL\", at = Vector3.new(-2.45, 1.7247, 4.6), radius = 1.25, flat = true, tilt = 37, steer = false },",
+   "{ corner = \"RR\", at = Vector3.new(2.45, 1.7247, 4.6), radius = 1.25, flat = true, tilt = 37, steer = false },"
+  ],
+  "wheels_note": "the game's own wheel (Visuals.Kit.wheel, scaled about its axle to `radius`) laid by BodyKits.flatFrame: `at` = the tyre's middle, the rim's outer face looking `tilt` degrees outward from straight down (rim_normal); front tyres TW 0.9 x 0.9615 wide, rear TWR 1.1 x 0.9615, as Kit.wheel builds them; fixed to the body (no suspension travel): 0.15 round each tilted tyre to its housing and over its back",
+  "jets_FL_FR_RL_RR": [
+   [
+    -2.45,
+    1.6479,
+    -4.95
+   ],
+   [
+    2.45,
+    1.6479,
+    -4.95
+   ],
+   [
+    -2.45,
+    1.7247,
+    4.6
+   ],
+   [
+    2.45,
+    1.7247,
+    4.6
+   ]
+  ],
+  "jets_direction": [
+   0,
+   -1,
+   0
+  ],
+  "glow": {
+   "halfX": 3.73,
+   "front": -6.85,
+   "back": 6.95,
+   "corner": 3.15,
+   "sillX": 3.1,
+   "sillY": 0.86,
+   "endY": 0.8,
+   "noseW": 3.99,
+   "tailW": 3.6,
+   "tailZ": 6.35,
+   "sideZ0": -3.45,
+   "sideZ1": 3.1,
+   "trailX": 2.45,
+   "trailZ": 6.15,
+   "_note": "the side strips stop 0.1 short of the wheels' openings; the nose strip at front + 0.75 (KitCar) between the front housings; the tail strip under the diffuser"
+  },
+  "lamps": {
+   "HeadLamp": {
+    "centre": [
+     0.0,
+     1.693,
+     -6.57
+    ],
+    "size": [
+     4.634,
+     0.246,
+     0.46
+    ]
+   },
+   "TailLamp": {
+    "centre": [
+     0.0,
+     2.771,
+     6.602
+    ],
+    "size": [
+     4.374,
+     0.086,
+     0.569
+    ]
+   }
+  },
+  "wing": {
+   "at": [
+    0.0,
+    3.0479,
+    5.66
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "width": 4.48
+  },
+  "plate": {
+   "at": [
+    0.0,
+    2.3,
+    6.751
+   ],
+   "normal": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "size": [
+    1.6,
+    0.5
+   ]
+  },
+  "palette": {
+   "body": [
+    255,
+    198,
+    26
+   ],
+   "accent": [
+    176,
+    72,
+    255
+   ],
+   "interior": [
+    54,
+    56,
+    62
+   ],
+   "trim": [
+    30,
+    31,
+    35
+   ],
+   "glass": [
+    24,
+    26,
+    30
+   ],
+   "glass_transparency": 0.4
+  },
+  "accent": [
+   176,
+   72,
+   255
+  ],
+  "trim": [
+   30,
+   31,
+   35
+  ],
+  "thrusters": [
+   [
+    -0.82,
+    1.467,
+    6.144
+   ],
+   [
+    0.82,
+    1.467,
+    6.144
+   ]
+  ],
+  "thruster_out": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "thruster_radius": 0.19,
+  "eye": [
+   -1.3,
+   3.5,
+   1.1
+  ],
+  "eyePassenger": [
+   1.3,
+   3.5,
+   1.1
+  ],
+  "hit": [
+   3.73,
+   6.95
+  ],
+  "hit_note": "half width over the tilted tyres and the pods (the tyres' outer edges 3.723, their bounding cylinders' 3.767)",
+  "yoke": {
+   "hub": [
+    -1.3,
+    2.6,
+    -0.36
+   ],
+   "tilt_deg": 20.0,
+   "column_from": [
+    -1.3,
+    2.5,
+    -1.52
+   ],
+   "column_to": [
+    -1.3,
+    2.585,
+    -0.47
+   ],
+   "clear_disc": [
+    0.92,
+    0.55
+   ]
+  },
+  "tail_blade_y": 2.76,
+  "head_blade_y_centre": 1.62,
+  "plate_recess": {
+   "at": [
+    0.0,
+    2.309,
+    6.753
+   ],
+   "normal": [
+    0.0,
+    -0.287,
+    0.958
+   ]
+  }
+ },
+ "meshes": {
+  "Paint": {
+   "tris": 3466,
+   "vertices": 2462,
+   "center": [
+    0.0,
+    2.1718,
+    0.05
+   ],
+   "size": [
+    7.3279,
+    2.4423,
+    13.8
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 5e-06,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  },
+  "Trim": {
+   "tris": 5706,
+   "vertices": 5548,
+   "center": [
+    0.0,
+    2.1319,
+    0.05
+   ],
+   "size": [
+    7.4603,
+    2.5438,
+    13.8
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 5e-06,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  },
+  "Accent": {
+   "tris": 876,
+   "vertices": 891,
+   "center": [
+    0.0,
+    1.7133,
+    0.0983
+   ],
+   "size": [
+    7.4485,
+    1.6043,
+    13.0166
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 5e-06,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  },
+  "HeadLamp": {
+   "tris": 90,
+   "vertices": 91,
+   "center": [
+    0.0,
+    1.6931,
+    -6.5701
+   ],
+   "size": [
+    4.6343,
+    0.2461,
+    0.4603
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 5e-06,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  },
+  "TailLamp": {
+   "tris": 30,
+   "vertices": 35,
+   "center": [
+    0.0,
+    2.7706,
+    6.6021
+   ],
+   "size": [
+    4.3738,
+    0.0859,
+    0.5689
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 0.0,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  },
+  "Glass": {
+   "tris": 792,
+   "vertices": 442,
+   "center": [
+    0.0,
+    3.4904,
+    0.0
+   ],
+   "size": [
+    5.794,
+    1.7324,
+    8.794
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 0.0,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  },
+  "Interior": {
+   "tris": 654,
+   "vertices": 633,
+   "center": [
+    0.0,
+    2.1369,
+    -0.35
+   ],
+   "size": [
+    4.96,
+    2.5338,
+    5.6
+   ],
+   "zero_area_dropped": 0,
+   "readback_max_diff": 5e-06,
+   "readback_ok": true,
+   "bytes_as_written_equal_uploaded": false,
+   "triangles_same_as_uploaded": false,
+   "surface_same_as_uploaded": false,
+   "changed_vs_uploaded": true
+  }
+ },
+ "renders": [
+  "renders\\front3q.png",
+  "renders\\rear3q.png",
+  "renders\\side.png",
+  "renders\\top.png",
+  "renders\\front.png",
+  "renders\\rear.png",
+  "renders\\low_side.png",
+  "renders\\silhouette_side.png",
+  "renders\\old_vs_new_side.png",
+  "renders\\interior_cutaway.png",
+  "renders\\interior_cutaway_empty.png",
+  "renders\\below.png",
+  "renders\\housing_FR_no_wheel.png",
+  "renders\\interior_driver.png",
+  "renders\\wire.png",
+  "renders\\front3q_colour.png",
+  "renders\\rear3q_colour.png",
+  "renders\\wheel_closeup.png",
+  "renders\\colours.png"
+ ],
+ "failed": []
+}

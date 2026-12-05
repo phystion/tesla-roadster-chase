@@ -1,0 +1,2002 @@
+-- RoadsterGeometry: pure-Luau generator for the hero Roadster body shell.
+-- No Instances are created here. build(res) returns triangle lists per material
+-- group so Visuals can turn the same shape into EditableMesh MeshParts or into
+-- exact WedgePart triangles (fallback).
+-- Car faces -Z, wheels rest on y = 0, centred on x = 0 / z = 0. Units are studs.
+--
+-- Faceted body after the user's reference sheet (assets/references/roadster-rear/reference_sheet.png), read off it 1:1 on 2026-11-04. Flat panels,
+-- crisp straight creases, only the glass roof gently arced. Each half-section is a fixed chain of points with one panel between neighbours:
+--   C    centre line (hood plane / roof glass / deck plane)
+--   ...  roof arc points (on the flat plane on the hood and deck)
+--   X1   hood: the plane's edge; cabin: roof-glass edge
+--   F    cabin: the white roof rail's lower edge = the side window's top (hood, deck: a row on the facet)
+--   B    hood: K1, the fender's inner crease; cabin: side-window bottom (the belt); deck: where the buttress begins
+--   K    hood: K2, the fender's outer crease; door: a row on the shoulder between the belt and M
+--   M    the widest crease, the car's main line from the nose's corner to the tail's sharp corner
+--   D    where the paint ends and the black lower body begins (also the door's bottom edge)
+--   L    a row on the black
+--   E    lower edge: sill line, or the wheel-arch circle inside the arches
+-- Inside a region the vertex normals are angle-weighted averages across every edge folding less than CREASE_DEG (smoothNormals); region borders stay
+-- crisp. Strips that meet share their edge points and a final pass splits any triangle with a vertex inside its edge (T-junctions crack open as
+-- sparkling seams). The cabin sees the canopy frame and C-pillar from inside through reversed copies in the Cabin group.
+
+local Geometry = {}
+
+local V3 = Vector3.new
+local sqrt, abs, max, min, clamp = math.sqrt, math.abs, math.max, math.min, math.clamp
+
+local P = {
+	-- 2026-11-04, the user's reference sheet, 1:1 ("add 1:1 rounding, car shape and depth in that image", "make back and car sharp like
+	-- referenced model"): every number below was read off the sheet's side and top views through a grid in car coordinates (scale: studs per
+	-- pixel that fits our 1.3 radius wheels; a 3 % shorter wheelbase between the axles, which are the physics and don't move).
+	-- 2026-11-04 evening, the real car (the user's photos and "The Ramp Roadster.mp4"; "back of the car needs to be more accurate", "back sticks out too much", "make the car body sharper"):
+	-- the side photo, its perspective taken out with the two wheels: the tail ends 0.75 behind the tyre (the drawn sheet had it 1.2), its top a flat shelf; a long pointed nose;
+	-- the windshield one straight line up to a corner at the roof's front, the roof then falling in nearly a straight line to the shelf.
+	-- 2026-11-04 night (user: "back sticks out way too much", "back needs to be improved too to look shaped and sharper like actual model"), the daylight photo straight from behind and the side
+	-- photo, with the wheels' true size as the scale: the tail's top is a thin flat shelf at y 3.24, the wall under it leans in 0.31 a stud, so low down the tyres are the rearmost thing; the
+	-- fender's rear edge runs straight from the shelf's corner down to the arch at z 6.2, and behind that edge there is no body side at all.
+	ZNOSE = -8.0, ZTAIL = 6.9,        -- the body's ends; nothing stands further back than the tail's top edge
+	ZFEND = 6.2,                      -- where the rear arch stops and the fender's rear edge starts
+	ZF = -4.8, ZR = 5.0,              -- axles, wheelbase 9.8
+	WX = 3.08, RW = 1.3, TW = 0.9,    -- visual wheel centre x (the physics wheel is at 3.2: on the sheet the tyres sit under the body's edge), radius (2.6 dia), tyre width
+	TWR = 1.1,                        -- wider rear tyres (visual only; rear sheet)
+	RA = 1.42, RAR = 1.48, LEG = 0.14, -- arch radius front, rear (the sheet's rear arch is bigger), near-vertical arch leg ramp
+	XIN = 2.42,                       -- inner wheel-well wall
+	ZCOWL = -4.46, ZAP = -3.66,       -- windshield base across the hood; the A-pillar's foot, where the glass is widest
+	ZRG = 4.1,                        -- the cabin's rear wall
+	ZSW = 3.0,                        -- rear end of the side windows
+	ZGE = 4.7, ZTIP = 4.8,            -- the roof glass's chopped rear end (the top views): corners, middle of its very shallow V
+	ZBP0 = 1.17, ZBP1 = 1.31,         -- where the door's glass ends; no pillar between them (user: "dont add a gap in the window")
+	-- cabin floor top (0.95 until 2026-10-21; lowered 0.2 with the seats so the more upright
+	-- occupants sit lower in the cabin, user: "it needs to be a little lower")
+	FLOOR_IN = 0.75,
+	ROOFCTL = 0.7,                    -- roof glass arc: flat top rounding gently to its edge
+	FRAME = 0.13,                     -- width of the body-colour frame strip (A-pillar / roof rail)
+	-- Nose: a slightly convex edge in plan, the face under the hood leaning back. Tail: leaning forward toward the bottom.
+	WARPN = 0.08, LEANN = 0.26, WARPPOWN = 4, WARPLN = 1.2,
+	LEANT = 0.31, WARPLT = 0.35,
+}
+P.YA = P.RW
+Geometry.P = P
+
+-- Monotone cubic (Fritsch-Carlson) interpolation through {x, y} keys.
+local function curve(keys)
+	local n = #keys
+	local xs, ys, ms, ds = table.create(n), table.create(n), table.create(n), table.create(n)
+	for i, k in ipairs(keys) do xs[i], ys[i] = k[1], k[2] end
+	for i = 1, n - 1 do ds[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) end
+	ms[1], ms[n] = ds[1], ds[n - 1]
+	for i = 2, n - 1 do
+		if ds[i - 1] * ds[i] <= 0 then ms[i] = 0 else ms[i] = (ds[i - 1] + ds[i]) / 2 end
+	end
+	for i = 1, n - 1 do
+		if ds[i] == 0 then
+			ms[i], ms[i + 1] = 0, 0
+		else
+			local a, b = ms[i] / ds[i], ms[i + 1] / ds[i]
+			local s = a * a + b * b
+			if s > 9 then
+				local t = 3 / sqrt(s)
+				ms[i], ms[i + 1] = t * a * ds[i], t * b * ds[i]
+			end
+		end
+	end
+	return function(x)
+		if x <= xs[1] then return ys[1] end
+		if x >= xs[n] then return ys[n] end
+		local lo, hi = 1, n
+		while hi - lo > 1 do
+			local mid = (lo + hi) // 2
+			if xs[mid] <= x then lo = mid else hi = mid end
+		end
+		local h = xs[hi] - xs[lo]
+		local t = (x - xs[lo]) / h
+		local t2, t3 = t * t, t * t * t
+		return (2 * t3 - 3 * t2 + 1) * ys[lo] + (t3 - 2 * t2 + t) * h * ms[lo]
+			+ (-2 * t3 + 3 * t2) * ys[hi] + (t3 - t2) * h * ms[hi]
+	end
+end
+
+local function lerp(a, b, t) return a + (b - a) * t end
+
+-- Straight between its keys: the sheet's creases are straight lines.
+local function straight(keys)
+	return function(z)
+		if z <= keys[1][1] then return keys[1][2] end
+		for i = 1, #keys - 1 do
+			local a, b = keys[i], keys[i + 1]
+			if z <= b[1] then return a[2] + (b[2] - a[2]) * (z - a[1]) / (b[1] - a[1]) end
+		end
+		return keys[#keys][2]
+	end
+end
+
+-- Feature lines as functions of z (right half; the left side mirrors).
+local C = {}
+-- Hood: one flat plane between straight parallel edges, from the light bar up to the windshield base.
+-- 2026-11-05, user: "car needs to be more flat for its shape". The side photo laid over this car with the wheels matched: the real nose is about 2.4 studs longer, so its hood rises less steeply (about 11 degrees; ours rose 18, 13 now),
+-- and the cabin hunched up at the end of it. The nose's length stays (the collision box), so: its edge up to the real car's height (1.95), the cowl and the roof down, the shoulder M one straight line from the door to the tail.
+local NOSE_Y, COWL_Y = 1.95, 2.75
+local TAIL_Y = 3.24 -- the shelf
+C.hoodY = function(z) return lerp(NOSE_Y, COWL_Y, clamp((z - P.ZNOSE) / (P.ZCOWL - P.ZNOSE), 0, 1)) end
+C.xHood = straight({ { P.ZNOSE, 2.2 }, { P.ZCOWL, 2.0 } })
+-- The fender's top is two flat facets meeting at the hood's front corner (the sheet's front 3/4 and top): K1 runs from that corner to the
+-- high point beside the A-pillar's foot, K2 out to the wheel arch, then back along the arch's top to the same high point.
+C.xK1 = straight({ { P.ZNOSE, 2.2 }, { -4.37, 3.0 }, { P.ZAP, 2.9 } })
+C.yK1 = straight({ { P.ZNOSE, NOSE_Y }, { -4.37, 2.86 }, { P.ZAP, 2.88 } }) -- one straight line
+C.xK2 = straight({ { P.ZNOSE, 2.2 }, { -5.98, 3.42 }, { -4.37, 3.0 }, { P.ZAP, 2.9 } })
+C.yK2 = straight({ { P.ZNOSE, NOSE_Y }, { -5.98, 2.18 }, { -5.83, 2.34 }, { -5.5, 2.6 }, { -5.2, 2.7 }, { -5, 2.76 }, { -4.37, 2.84 }, { P.ZAP, 2.88 } })
+-- M: the car's main line, the widest crease: from the nose's corner over the front arch, along the top of the side to the tail's sharp corner.
+C.xM = straight({ { P.ZNOSE, 2.2 }, { -5.98, 3.42 }, { -5.4, 3.46 }, { -4.8, 3.47 }, { -4.2, 3.5 }, { -3.85, 3.54 }, { -2.75, 3.53 }, { 1.41, 3.46 }, { 3, 3.42 }, { 5, 3.34 }, { P.ZTAIL, 3.2 } })
+C.yMbody = straight({ { P.ZNOSE, NOSE_Y }, { -5.98, 2.18 }, { -3.85, 2.33 }, { -2.75, 2.44 }, { P.ZTAIL, TAIL_Y } }) -- one straight line from the door to the tail's top corner
+-- D: where the paint ends and the black lower body begins: level at the front, rising toward the rear wheel; behind it from the arch up to the
+-- tail's corner. Its x is the arch lip's where the lip is lower than M, so the haunch flares from M out to the lip.
+C.xD = straight({ { P.ZNOSE, 2.38 }, { -5.98, 3.46 }, { -5.4, 3.5 }, { -4.8, 3.52 }, { -4.2, 3.56 }, { -3.38, 3.56 }, { -3, 3.5 }, { 1, 3.42 }, { 3.5, 3.46 }, { 4.2, 3.58 }, { 5, 3.62 },
+	{ P.ZFEND, 3.6 }, { P.ZTAIL, 3.2 } }) -- behind the arch: the fender's rear edge, seen from behind it flares out from the shelf's corner down to the widest point
+C.yD = straight({ { P.ZNOSE, 0.98 }, { -3, 0.98 }, { 0.52, 1.13 }, { 1.17, 1.19 }, { 2.04, 1.33 }, { 3.5, 1.62 }, { P.ZFEND, 2.166 }, { P.ZTAIL, TAIL_Y - 0.02 } })
+-- The fender's rear edge in the side view: from the arch (at ZFEND the arch circle is at y 2.166) straight up to the shelf's corner.
+C.yRear = straight({ { P.ZFEND, 2.166 }, { P.ZTAIL, TAIL_Y - 0.02 } })
+-- (No black cheek in the side skin any more: behind the arch the black is on the wall, rear_model.py's plates.)
+-- Behind the rear arch the side stops at about the axle's height: under it the tyre stands in the open, seen from behind too (the stage photo's tread)
+local xSillBase = straight({ { P.ZNOSE, 2.44 }, { -6.36, 3.25 }, { -3.24, 3.15 }, { 3.38, 3.15 }, { P.ZFEND, 3.58 } })
+local ySillBase = straight({ { P.ZNOSE, 0.6 }, { -6.36, 0.5 }, { -3.24, 0.46 }, { 3.38, 0.45 }, { P.ZFEND, 0.45 } })
+C.xSill = function(z) return z >= P.ZFEND and C.xD(z) or xSillBase(z) end
+C.ySill = function(z) return z >= P.ZFEND and C.yRear(z) or ySillBase(z) end
+-- Side windows: bottom edge (beltline) in plan and height, straight from the door's front to the sharp rear tip.
+C.xBelt = straight({ { P.ZAP, 2.9 }, { -2.77, 2.9 }, { -1.62, 2.88 }, { 0.09, 2.78 }, { 1.7, 2.6 }, { 2.7, 2.46 }, { P.ZSW, 2.21 } })
+C.yBelt = straight({ { P.ZAP, 2.88 }, { -2.6, 2.84 }, { -0.64, 2.97 }, { 2.7, 3.33 }, { P.ZSW, 3.6 } })
+-- Roof glass: one long sheet from the hood to the blunt end on the deck. X1 is its half-width: widest at the A-pillar's foot, narrowing in a
+-- straight line, a convex arc across its rear end.
+-- The roof, off the side photo: the windshield is one straight line up to a corner at z -1.96, then a shallow top, then nearly straight down to the tail's shelf.
+local roofTop = curve({ { -1.96, 3.92 }, { -1.08, 3.99 }, { -0.18, 4.02 }, { 0.74, 4.0 }, { 1.68, 3.89 }, { 2.64, 3.77 }, { 3.63, 3.64 }, { P.ZTIP, 3.5 } })
+C.roofY = function(z)
+	if z <= -1.96 then return lerp(COWL_Y, 3.92, clamp((z - P.ZCOWL) / (-1.96 - P.ZCOWL), 0, 1)) end
+	return roofTop(z)
+end
+C.crown = straight({ { P.ZCOWL, 0 }, { P.ZAP, 0.16 }, { -3, 0.08 }, { -1, 0.07 }, { 1, 0.05 }, { P.ZGE, 0.05 }, { P.ZTIP, 0 } })
+-- The roof glass from above (the top views): straight sides narrowing from the A-pillar's foot, narrowing harder behind the side windows, a chopped end.
+local xGlass = straight({ { P.ZCOWL, 2.0 }, { P.ZAP, 2.78 }, { P.ZSW, 1.85 }, { P.ZGE, 1.0 } })
+C.xX1 = function(z)
+	if z <= P.ZGE then return xGlass(z) end
+	return xGlass(P.ZGE) * clamp(1 - (z - P.ZGE) / (P.ZTIP - P.ZGE), 0, 1)
+end
+-- The white rail between the roof glass and the side windows: thin at the front, wider going back (the top views).
+C.frame = straight({ { P.ZAP, 0.13 }, { 0, 0.16 }, { 1.7, 0.26 }, { P.ZSW, 0.36 }, { P.ZGE, 0.55 } })
+-- The white roof rail's lower edge = the side windows' top edge: straight lines under the roof's.
+C.yF = straight({ { P.ZAP, 2.88 }, { -3, 3.2 }, { -1.96, 3.72 }, { -1, 3.87 }, { 0, 3.9 }, { 1, 3.85 }, { 1.68, 3.77 }, { 2.64, 3.65 }, { P.ZSW, 3.6 }, { 3.63, 3.5 }, { P.ZGE, 3.36 } })
+-- Deck, behind the glass: it comes down to the flat shelf at y 3.33 (the side photo). B and K: the plane's edge and the row outside it, on to M, the tail's top corner.
+C.deckY = straight({ { P.ZTIP, 3.5 }, { P.ZTAIL, TAIL_Y } })
+C.xBd = straight({ { P.ZGE, 2.15 }, { 5.6, 2.35 }, { P.ZTAIL, 2.65 } })
+C.yBd = straight({ { P.ZGE, 3.38 }, { 5.6, 3.31 }, { P.ZTAIL, TAIL_Y } })
+C.xKd = straight({ { P.ZGE, 2.75 }, { 5.6, 2.85 }, { P.ZTAIL, 3.0 } })
+C.yKd = straight({ { P.ZGE, 3.3 }, { 5.6, 3.27 }, { P.ZTAIL, TAIL_Y } })
+-- Tail face: a black band under the sharp top edge (Visuals lays the red bar on it); under REAR_OPEN_Y it's open: the tail panel, the grill
+-- and the side plates are build/tools rear_model.py's meshes (no mesh: Visuals' TailCover parts).
+local REAR_PAINT_Y = 2.9
+local REAR_OPEN_Y = 2.96
+Geometry.curves = C
+-- Doors (2026-10-21): the shut lines Visuals draws, which also cut the doors out of the shell.
+-- Painted panel from FRONT back to a rear edge leaning from (door bottom, REAR_BOTTOM) up to
+-- (ridge K, REAR_TOP), from ABOVE_SILL over the sill crease up to the window bottom; the side
+-- window (cowl to the B-pillar) and the cabin wall behind the panel go with it. A gull-wing door
+-- also takes its half of the roof glass and the roof rail from GULL_FRONT to the B-pillar.
+local DOOR = { FRONT = -3.05, REAR_BOTTOM = 0.52, REAR_TOP = 1.41, ABOVE_SILL = 0.16, GULL_FRONT = -2.0 }
+Geometry.DOOR = DOOR
+
+local function nearestAxle(z)
+	local dF, dR = z - P.ZF, z - P.ZR
+	if abs(dF) < abs(dR) then return dF, P.ZF, P.RA end
+	return dR, P.ZR, P.RAR
+end
+
+-- Lower edge of the side panel: arch circle, steep leg ramp, or sill line.
+-- mode "sill"/"arch" pins one side of a vertical leg (low-resolution build).
+local function lowerEdge(z, mode)
+	if z >= P.ZFEND then return C.yRear(z) end
+	local dz, _, R = nearestAxle(z)
+	local a = abs(dz)
+	local sill = C.ySill(z)
+	if mode == "sill" then return sill end
+	if a <= R + 1e-6 then return P.YA + sqrt(max(0, R * R - dz * dz)) end
+	if mode == "arch" then return P.YA end
+	if a < R + P.LEG then
+		local t = (a - R) / P.LEG
+		t = t * t * (3 - 2 * t)
+		return P.YA + (sill - P.YA) * t
+	end
+	return sill
+end
+Geometry.lowerEdge = lowerEdge
+
+-- Height of the widest crease M: its line, lifted onto the arch lip where the lip rises above it.
+local function maxWidthY(z)
+	local y = C.yMbody(z)
+	local dz, _, R = nearestAxle(z)
+	if abs(dz) <= R then
+		y = max(y, P.YA + sqrt(max(0, R * R - dz * dz)))
+	end
+	return y
+end
+
+local function section(z, mode)
+	local s = { z = z, mode = mode }
+	s.xM, s.yM = C.xM(z), maxWidthY(z)
+	s.xD, s.yD = C.xD(z), C.yD(z)
+	s.xSill, s.ySill = C.xSill(z), C.ySill(z)
+	s.yL = s.yD - DOOR.ABOVE_SILL
+	s.yE = lowerEdge(z, mode)
+	local function onLine(ax, ay, bx, by, d)
+		local len = sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay))
+		local f = len > 1e-6 and min(d / len, 1) or 0
+		return lerp(ax, bx, f), lerp(ay, by, f)
+	end
+	if z <= P.ZCOWL + 1e-6 then
+		-- the hood: plane out to X1, the fender's inner facet (F is a row on it), the top facet from B to K, the outer one from K to M
+		s.region = "hood"
+		s.yC = C.hoodY(z)
+		s.xX1, s.yX1 = C.xHood(z), s.yC
+		s.xB, s.yB = C.xK1(z), C.yK1(z)
+		s.xK, s.yK = C.xK2(z), C.yK2(z)
+		s.xF, s.yF = onLine(s.xX1, s.yX1, s.xB, s.yB, P.FRAME)
+	elseif z >= P.ZTIP - 1e-6 then
+		-- the deck behind the glass: its plane from the centre line to B, then the buttress down to M
+		s.region = "deck"
+		s.yC = C.deckY(z)
+		s.xX1, s.yX1 = 0, s.yC
+		s.xB, s.yB = C.xBd(z), C.yBd(z)
+		s.xK, s.yK = C.xKd(z), C.yKd(z)
+		s.xF, s.yF = onLine(0, s.yC, s.xB, s.yB, P.FRAME)
+	else
+		s.region = "glass"
+		s.yC = C.roofY(z)
+		s.xX1 = C.xX1(z)
+		s.yX1 = s.yC - C.crown(z)
+		s.roofCtl = P.ROOFCTL
+		if z <= P.ZAP + 1e-6 then
+			-- the windshield's lower corners, out over the fender's inner facet
+			s.xB, s.yB = C.xK1(z), C.yK1(z)
+			s.xK, s.yK = C.xK2(z), C.yK2(z)
+			s.xF, s.yF = onLine(s.xX1, s.yX1, s.xB, s.yB, P.FRAME)
+		else
+			s.xF = s.xX1 + C.frame(z)
+			s.yF = C.yF(z)
+			if z <= P.ZSW + 1e-6 then
+				s.xB, s.yB = C.xBelt(z), C.yBelt(z)
+				local kf = clamp((z - P.ZAP) / 0.89, 0, 1) * 0.5
+				s.xK, s.yK = lerp(s.xB, s.xM, kf), lerp(s.yB, s.yM, kf)
+			elseif z <= P.ZGE then
+				-- behind the side window: one big surface from the roof rail down to M; the rows leave the window's tip over a long way (over 0.5 they made a small steep facet at the tip: user, "smoother")
+				local w = clamp((z - P.ZSW) / 1.3, 0, 1)
+				w = w * w * (3 - 2 * w)
+				local xB0, yB0 = C.xBelt(P.ZSW), C.yBelt(P.ZSW)
+				s.xB, s.yB = lerp(xB0, lerp(s.xF, s.xM, 0.33), w), lerp(yB0, lerp(s.yF, s.yM, 0.33), w)
+				local xM0, yM0 = C.xM(P.ZSW), C.yMbody(P.ZSW)
+				s.xK, s.yK = lerp(lerp(xB0, xM0, 0.5), lerp(s.xF, s.xM, 0.66), w), lerp(lerp(yB0, yM0, 0.5), lerp(s.yF, s.yM, 0.66), w)
+			else
+				s.xB, s.yB = C.xBd(z), C.yBd(z)
+				s.xK, s.yK = C.xKd(z), C.yKd(z)
+			end
+			if z > P.ZGE - 0.3 then
+				-- the rail runs out on the deck's plane round the glass's chopped end
+				local t = clamp((z - (P.ZGE - 0.3)) / (P.ZTIP - P.ZGE + 0.3), 0, 1)
+				t = t * t * (3 - 2 * t)
+				local yC = C.roofY(z)
+				s.yF = lerp(s.yF, yC + (s.yB - yC) * clamp(s.xF / s.xB, 0, 1), t)
+			end
+		end
+	end
+	return s
+end
+Geometry.section = section
+
+-- Side polyline B -> K -> M -> D -> L -> sill bottom, and the point on it at height y.
+local function sidePolyline(s)
+	local yD = max(s.yD, s.yE)
+	local xL, yL = s.xD - 0.1, s.yL
+	if s.z >= P.ZFEND then
+		xL, yL = s.xD, yD - 0.001 -- no black here: every row below M ends on the fender's rear edge
+	elseif s.z > P.ZR then
+		xL = s.xD
+	elseif s.z < P.ZF - P.RA - P.LEG then
+		xL = s.xD + (s.xSill - s.xD) * 0.3 -- the nose: no step in under the silver corner
+	end
+	return { { s.xB, s.yB }, { s.xK, s.yK }, { s.xM, s.yM }, { s.xD, yD }, { xL, min(yL, yD - 0.001) }, { s.xSill, s.ySill } }
+end
+local function pointAtY(poly, y)
+	for k = 1, #poly - 1 do
+		local a, b = poly[k], poly[k + 1]
+		if y <= a[2] + 1e-9 and y >= b[2] - 1e-9 then
+			local t = (a[2] - y) / max(1e-9, a[2] - b[2])
+			return { a[1] + (b[1] - a[1]) * t, y }
+		end
+	end
+	if y > poly[1][2] then return { poly[1][1], poly[1][2] } end
+	return { poly[#poly][1], y }
+end
+
+-- Nose: slight plan rounding of the edge plus the face under it leaning back. Tail: leaning forward toward the bottom. Both decay away from the ends.
+local YTT = C.deckY(P.ZTAIL)
+local XREFN = C.xHood(P.ZNOSE)
+local function endWarp(x, y, z)
+	local dz = 0
+	local tn = (z - P.ZNOSE) / P.WARPLN
+	if tn < 1 then
+		local w = (1 - max(0, tn)) ^ 2
+		dz += (P.WARPN * min(1, abs(x) / XREFN) ^ P.WARPPOWN + P.LEANN * max(0, NOSE_Y - y)) * w
+	end
+	local tt = (P.ZTAIL - z) / P.WARPLT
+	if tt < 1 then
+		local w = (1 - max(0, tt)) ^ 2
+		dz -= P.LEANT * max(0, YTT - y) * w
+	end
+	return dz
+end
+
+-- Half-section points {x, y} from the centre line outward and down, plus band indices.
+local function sectionPoints(s, res)
+	local pts = {}
+	local nA = res.nArc
+	if s.region == "glass" then
+		-- Gently arced roof glass from the centre line to its edge X1.
+		local ctl = (s.roofCtl or P.ROOFCTL) * s.xX1
+		for j = 0, nA do
+			local t = j / nA
+			local b, c = 2 * (1 - t) * t, t * t
+			pts[#pts + 1] = { b * ctl + c * s.xX1, (1 - c) * s.yC + c * s.yX1 }
+		end
+	else
+		-- hood / deck: points on the flat plane from the centre line to X1
+		for j = 0, nA do
+			pts[#pts + 1] = { s.xX1 * j / nA, s.yC }
+		end
+	end
+	local iX1 = #pts
+	pts[#pts + 1] = { s.xF, s.yF }
+	local iF = #pts
+	pts[#pts + 1] = { s.xB, s.yB }
+	local iB = #pts
+	pts[#pts + 1] = { s.xK, s.yK }
+	local iK = #pts
+	local poly = sidePolyline(s)
+	local yE = s.yE
+	pts[#pts + 1] = { s.xM, s.yM }
+	-- D: the paint's lower edge and the door's bottom edge
+	pts[#pts + 1] = pointAtY(poly, max(poly[4][2], yE))
+	local iD = #pts
+	pts[#pts + 1] = pointAtY(poly, max(poly[5][2], yE))
+	local iL = #pts
+	pts[#pts + 1] = pointAtY(poly, yE)
+	return pts, { iX1 = iX1, iF = iF, iB = iB, iK = iK, iD = iD, iL = iL, iE = #pts }
+end
+
+local RES = {
+	-- hi: the EditableMesh body (nArc 6 since the smoothing pass: a rounder canopy cross-section)
+	hi = { nArc = 6, capCols = 6, archSteps = 15, ramps = true, tubSegs = 3 },
+	lo = { nArc = 1, capCols = 2, archSteps = 0, ramps = false, tubSegs = 1 },
+}
+
+local function sectionList(res)
+	local list = {}
+	local function add(z, mode, breakAfter) list[#list + 1] = { z = z, mode = mode, breakAfter = breakAfter } end
+	if res.ramps then
+		for _, z in ipairs({ P.ZNOSE, -7.7, -7.3, -6.9, -6.4, -6.2 }) do add(z) end
+		for _, axle in ipairs({ P.ZF, P.ZR }) do
+			local R = axle == P.ZF and P.RA or P.RAR
+			add(axle - R - P.LEG)
+			for k = 0, res.archSteps do
+				local z = axle - R * math.cos(k / res.archSteps * math.pi)
+				if z < P.ZFEND - 0.02 then add(z) end
+			end
+			if axle + R + P.LEG < P.ZFEND then add(axle + R + P.LEG) end
+		end
+		for _, z in ipairs({ P.ZCOWL, -4.37, P.ZAP, -2.75, -2.33, -1.96, -1.62, -1.2, -0.77, -0.4, 0.09, 0.85, P.ZBP0, P.ZBP1, 1.68, 2.04, 2.7, P.ZSW, 3.25, 3.5, 3.75, P.ZRG, 4.4,
+			P.ZGE, P.ZTIP, 5.2, 5.6, P.ZFEND, 6.55, P.ZTAIL, DOOR.FRONT, DOOR.REAR_BOTTOM, DOOR.REAR_TOP }) do add(z) end
+	else
+		for _, z in ipairs({ P.ZNOSE, -7.0, P.ZCOWL, P.ZAP, -2.3, -1.0, 1.0, P.ZSW, P.ZTIP, P.ZFEND, P.ZTAIL }) do add(z) end
+		for _, axle in ipairs({ P.ZF, P.ZR }) do
+			local R = axle == P.ZF and P.RA or P.RAR
+			add(axle - R, "sill", true)
+			add(axle - R, "arch")
+			add(axle - 0.62 * R)
+			add(axle)
+			add(axle + 0.62 * R)
+			if axle + R < P.ZFEND then
+				add(axle + R, "arch", true)
+				add(axle + R, "sill")
+			end
+		end
+		add(P.ZRG)
+	end
+	-- Stable sort by z keeps each break pair in insertion order.
+	for i = 2, #list do
+		local item, j = list[i], i - 1
+		while j >= 1 and list[j].z > item.z + 1e-9 do list[j + 1] = list[j]; j -= 1 end
+		list[j + 1] = item
+	end
+	local out = {}
+	for _, item in ipairs(list) do
+		local last = out[#out]
+		if last and abs(last.z - item.z) < 1e-4 and not last.breakAfter and item.mode == nil and last.mode == nil then
+			-- duplicate z: keep one
+		elseif res.ramps and abs(item.z - P.ZTIP) > 1e-4 and abs(item.z - P.ZTIP) < 0.02 then
+			-- a rear-arch step 3 mm ahead of the glass tip (6.297) made a sliver strip between the
+			-- canopy's lip profile and the deck plane: the tip section samples the arch there instead
+		else
+			out[#out + 1] = item
+		end
+	end
+	return out
+end
+
+-- Mesh group builder with keyed vertex sharing. Each triangle keeps the tag that was current when
+-- it was made (curTag: side, panel, section span), so the door pass can lift the door panels out
+-- of the finished shell, and its smoothing region (curRegion, see regionOf / smoothNormals).
+local function newGroup() return { verts = {}, tris = {}, keys = {}, tags = {}, regions = {} } end
+local curTag = nil
+local curRegion = nil
+local function vert(g, key, p)
+	if key ~= nil then
+		local id = g.keys[key]
+		if id then return id end
+	end
+	local id = #g.verts + 1
+	g.verts[id] = p
+	if key ~= nil then g.keys[key] = id end
+	return id
+end
+local function tri(g, a, b, c)
+	local pa, pb, pc = g.verts[a], g.verts[b], g.verts[c]
+	if (pb - pa):Cross(pc - pa).Magnitude < 1e-6 then return end
+	g.tris[#g.tris + 1] = { a, b, c }
+	g.tags[#g.tris] = curTag
+	g.regions[#g.tris] = curRegion
+end
+local function triH(g, a, b, c, hint)
+	local pa, pb, pc = g.verts[a], g.verts[b], g.verts[c]
+	local n = (pb - pa):Cross(pc - pa)
+	if n.Magnitude < 1e-6 then return end
+	if n:Dot(hint) < 0 then b, c = c, b end
+	g.tris[#g.tris + 1] = { a, b, c }
+	g.tags[#g.tris] = curTag
+	g.regions[#g.tris] = curRegion
+end
+local function quadH(g, a, b, c, d, hint)
+	triH(g, a, b, c, hint)
+	triH(g, a, c, d, hint)
+end
+
+-- Panel namespaces (vertex keys, door tags, smoothing regions).
+local NS = {
+	HOOD = 1, DECK = 2, ROOF = 3, FRAME = 4, WINDOW = 5, CPILLAR = 6,
+	RIDGE_IN = 7, UPPER = 8, LOWER = 9, ROCKER = 10, BPILLAR = 11,
+	FENDER_IN = 12, FENDER_TOP = 13, FENDER_OUT = 14,
+}
+local function vkey(ns, side, i, j) return ns * 10000000 + side * 1000000 + i * 1000 + j end
+
+-- Smoothing regions of the lofted panels: normals only average between faces of one region, so region borders are the crisp feature lines.
+-- Both halves of the hood, the deck and the roof glass share one (no crease down the centre line). What runs from the belt or the roof rail
+-- down to M is one surface (a door's two top strips, the C-pillar, the buttress); M itself is the hard line.
+local function regionOf(ns, side)
+	if ns == NS.HOOD or ns == NS.DECK or ns == NS.ROOF then return ns * 10 end
+	if ns == NS.CPILLAR or ns == NS.RIDGE_IN then return NS.UPPER * 10 + (side < 0 and 2 or 1) end
+	return ns * 10 + (side < 0 and 2 or 1)
+end
+
+-- How a panel shades (2026-11-05, user: "car needs to look sharper and smoother with no clipping", "the back wing part it should be smooth the part of the car that turns into wing", "fix the gap in the windows too theres no gap"):
+-- hard edges only on the car's real lines, M and the paint's lower edge above all; between them no steps. (One flat normal per panel, tried first for "more flat", put a step in the shade at every shut line and read as blocks.)
+--   TOP_REGION   the deck, the buttresses, the door's shoulder, the C-pillar and the fender's top: one smooth surface, folding only where it really folds (CREASE_DEG). So the part of the deck that becomes the wing has no creases
+--   BAND_REGION  the side under M behind the front axle: its normal goes by z alone. A long thin quad round an arch has triangles that fold more than any crease angle and drew fans of streaks; this can't
+--   FACET_REGION one normal: the side window, door glass and rear glass alike, so the reflection across it is one calm tone with no seam and no hard horizon in it; the cheek ahead of the front arch
+local TOP_REGION = 900
+local FACET_REGION = 1000
+local BAND_REGION = 1100
+local BAND_BIN, BAND_SIGMA = 0.5, 0.9
+local function isFacet(r) return r >= FACET_REGION and r < FACET_REGION + 100 end
+local function isBand(r) return r >= BAND_REGION and r < BAND_REGION + 10 end
+local function shadeRegion(ns, side, zm)
+	local s = side < 0 and 2 or 1
+	if ns == NS.WINDOW then return FACET_REGION + 80 + s end
+	if ns == NS.LOWER then
+		if zm < P.ZF then return FACET_REGION + 40 + s end
+		return BAND_REGION + s
+	end
+	if ns == NS.DECK or ns == NS.UPPER or ns == NS.RIDGE_IN or ns == NS.CPILLAR or ns == NS.FENDER_IN or ns == NS.FENDER_TOP or ns == NS.FENDER_OUT then return TOP_REGION end
+	if ns == NS.FRAME and zm > P.ZSW then return TOP_REGION end
+	return nil
+end
+
+-- Faces of one region meeting at an edge that folds more than this stay crisp there.
+local CREASE_DEG = 20 -- (40 until the photos: "make the car body sharper")
+local CREASE_COS = math.cos(math.rad(CREASE_DEG))
+local TOP_COS = math.cos(math.rad(32))
+
+-- Position key (numeric, 0.001-stud grid; the car fits in +-32 studs): welds equal positions.
+local floor = math.floor
+local function posKeyOf(p)
+	return ((floor(p.X * 1000 + 0.5) + 32768) * 65536 + (floor(p.Y * 1000 + 0.5) + 32768)) * 65536
+		+ (floor(p.Z * 1000 + 0.5) + 32768)
+end
+
+-- T-junction repair: a vertex of any group lying inside another triangle's edge (where strips
+-- with different sampling meet) leaves pixel cracks along the seam, so every such triangle is
+-- split there and all surfaces meet vertex to vertex. withNormals (after the normal pass) gives
+-- each new vertex the normal interpolated along its edge. Tags and regions follow the triangle.
+local TJ_TOL = 1e-3
+local TJ_CELL = 0.5
+local function cellKeyOf(cx, cy, cz) return ((cx + 1024) * 2048 + (cy + 1024)) * 2048 + (cz + 1024) end
+local function repairTJunctions(groups, withNormals, zMin, zMax)
+	-- optional z band: only triangles reaching into it are checked (the door cut)
+	zMin, zMax = zMin or -math.huge, zMax or math.huge
+	local function outside(p1, p2, p3)
+		return (p1.Z < zMin and p2.Z < zMin and p3.Z < zMin) or (p1.Z > zMax and p2.Z > zMax and p3.Z > zMax)
+	end
+	local cells, seen = {}, {}
+	for _, g in pairs(groups) do
+		local verts = g.verts
+		for _, tr in ipairs(g.tris) do
+			for k = 1, 3 do
+				local p = verts[tr[k]]
+				local key = posKeyOf(p)
+				if p.Z >= zMin - 1 and p.Z <= zMax + 1 and not seen[key] then
+					seen[key] = true
+					local ck = cellKeyOf(floor(p.X / TJ_CELL), floor(p.Y / TJ_CELL), floor(p.Z / TJ_CELL))
+					local list = cells[ck]
+					if not list then
+						list = {}
+						cells[ck] = list
+					end
+					list[#list + 1] = p
+				end
+			end
+		end
+	end
+	local tol2 = TJ_TOL * TJ_TOL
+	-- positions strictly inside segment a..b, sorted from a
+	local function inside(a, b)
+		local ax, ay, az, bx, by, bz = a.X, a.Y, a.Z, b.X, b.Y, b.Z
+		local dx, dy, dz = bx - ax, by - ay, bz - az
+		local len = sqrt(dx * dx + dy * dy + dz * dz)
+		if len < 4 * TJ_TOL then return nil, len end
+		local ux, uy, uz = dx / len, dy / len, dz / len
+		local tMax = len - TJ_TOL
+		local found = nil
+		for cx = floor((min(ax, bx) - TJ_TOL) / TJ_CELL), floor((max(ax, bx) + TJ_TOL) / TJ_CELL) do
+			for cy = floor((min(ay, by) - TJ_TOL) / TJ_CELL), floor((max(ay, by) + TJ_TOL) / TJ_CELL) do
+				for cz = floor((min(az, bz) - TJ_TOL) / TJ_CELL), floor((max(az, bz) + TJ_TOL) / TJ_CELL) do
+					local list = cells[cellKeyOf(cx, cy, cz)]
+					if list then
+						for _, p in ipairs(list) do
+							local rx, ry, rz = p.X - ax, p.Y - ay, p.Z - az
+							local t = rx * ux + ry * uy + rz * uz
+							if t > TJ_TOL and t < tMax then
+								local ox, oy, oz = rx - ux * t, ry - uy * t, rz - uz * t
+								if ox * ox + oy * oy + oz * oz < tol2 then
+									found = found or {}
+									found[#found + 1] = { t = t, p = p }
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+		if found and #found > 1 then table.sort(found, function(m, n) return m.t < n.t end) end
+		return found, len
+	end
+	local splits = 0
+	for _, g in pairs(groups) do
+		local tags, regions = g.tags, g.regions
+		local outT, outTags, outRegions = {}, tags and {} or nil, regions and {} or nil
+		local made = {}
+		local function vidAt(p, ia, ib, t)
+			if withNormals then
+				local id = #g.verts + 1
+				g.verts[id] = p
+				local n = g.normals[ia]:Lerp(g.normals[ib], t)
+				g.normals[id] = n.Magnitude > 1e-9 and n.Unit or g.normals[ia]
+				if g.colors then g.colors[id] = g.colors[ia]:Lerp(g.colors[ib], t) end
+				return id
+			end
+			local key = posKeyOf(p)
+			local id = made[key]
+			if not id then
+				id = #g.verts + 1
+				g.verts[id] = p
+				made[key] = id
+			end
+			return id
+		end
+		for t, tr in ipairs(g.tris) do
+			local stack = { { tr[1], tr[2], tr[3] } }
+			local budget = outside(g.verts[tr[1]], g.verts[tr[2]], g.verts[tr[3]]) and 0 or 64
+			while #stack > 0 do
+				local f = table.remove(stack)
+				local split = false
+				if budget > 0 then
+					for e = 1, 3 do
+						local ia, ib, ic = f[e], f[e % 3 + 1], f[(e + 1) % 3 + 1]
+						local found, len = inside(g.verts[ia], g.verts[ib])
+						if found then
+							budget -= 1
+							splits += 1
+							local prev = ia
+							for _, h in ipairs(found) do
+								local id = vidAt(h.p, ia, ib, h.t / len)
+								stack[#stack + 1] = { prev, id, ic }
+								prev = id
+							end
+							stack[#stack + 1] = { prev, ib, ic }
+							split = true
+							break
+						end
+					end
+				end
+				if not split then
+					outT[#outT + 1] = f
+					if outTags then outTags[#outT] = tags[t] end
+					if outRegions then outRegions[#outT] = regions[t] end
+				end
+			end
+		end
+		g.tris, g.tags, g.regions = outT, outTags, outRegions
+	end
+	return splits
+end
+
+-- Vertex normals: at every position, the faces of one region joined through edges folding less
+-- than CREASE_DEG share one angle-weighted normal; the rest keep their own, so the feature lines
+-- stay crisp and everything between them shades smoothly. Vertices are re-made per (position,
+-- normal) in every group (a region can span groups: the hood's paint and its dark vent shade as
+-- one surface); triangle order (and so tags / regions) is kept.
+local exp = math.exp
+local function smoothNormals(groups)
+	-- flat arrays; corner c = 3 * (face - 1) + k
+	local fN, fA, fRegion, fGroup, fT = {}, {}, {}, {}, {}
+	local cKey, cNormal, cComp = {}, {}, {}
+	local byPos = {}
+	local facetSum, bandBins = {}, {}
+	local nf = 0
+	for _, g in pairs(groups) do
+		local verts, regions = g.verts, g.regions
+		for t, tr in ipairs(g.tris) do
+			nf += 1
+			local p1, p2, p3 = verts[tr[1]], verts[tr[2]], verts[tr[3]]
+			local n = (p2 - p1):Cross(p3 - p1)
+			fN[nf] = n.Magnitude > 1e-12 and n.Unit or Vector3.yAxis
+			fA[nf] = n
+			local region = regions and regions[t] or 0
+			fRegion[nf] = region
+			if isFacet(region) then
+				facetSum[region] = (facetSum[region] or Vector3.zero) + n
+			elseif isBand(region) then
+				local bins = bandBins[region]
+				if not bins then
+					bins = {}
+					bandBins[region] = bins
+				end
+				local b = floor(((p1.Z + p2.Z + p3.Z) / 3 + 10) / BAND_BIN)
+				bins[b] = (bins[b] or Vector3.zero) + n
+			end
+			fGroup[nf], fT[nf] = g, t
+			local base = 3 * (nf - 1)
+			cKey[base + 1], cKey[base + 2], cKey[base + 3] = posKeyOf(p1), posKeyOf(p2), posKeyOf(p3)
+			for k = 1, 3 do
+				local key = cKey[base + k]
+				local at = byPos[key]
+				if not at then
+					at = {}
+					byPos[key] = at
+				end
+				at[#at + 1] = base + k
+			end
+		end
+	end
+	local function bandNormal(region, z)
+		local sum = Vector3.zero
+		for b, v in pairs(bandBins[region]) do
+			local d = ((b + 0.5) * BAND_BIN - 10 - z) / BAND_SIGMA
+			sum += v * exp(-d * d)
+		end
+		return sum
+	end
+	local nextComp = 0
+	local parent = {}
+	for _, at in pairs(byPos) do
+		local m = #at
+		for i = 1, m do parent[i] = i end
+		for i = 1, m - 1 do
+			local ci = at[i]
+			local fi = (ci - 1) // 3 + 1
+			local bi, ki = 3 * (fi - 1), (ci - 1) % 3 + 1
+			local ri, ni = fRegion[fi], fN[fi]
+			local whole = isFacet(ri) or isBand(ri)
+			local foldCos = ri == TOP_REGION and TOP_COS or CREASE_COS
+			-- the face's other two corners: joined only across a shared edge (a second common position)
+			local o1, o2 = cKey[bi + ki % 3 + 1], cKey[bi + (ki + 1) % 3 + 1]
+			for j = i + 1, m do
+				local cj = at[j]
+				local fj = (cj - 1) // 3 + 1
+				if fRegion[fj] == ri and (whole or ni:Dot(fN[fj]) >= foldCos) then
+					local bj, kj = 3 * (fj - 1), (cj - 1) % 3 + 1
+					local q1, q2 = cKey[bj + kj % 3 + 1], cKey[bj + (kj + 1) % 3 + 1]
+					if o1 == q1 or o1 == q2 or o2 == q1 or o2 == q2 then
+						local ra = i
+						while parent[ra] ~= ra do ra = parent[ra] end
+						local rb = j
+						while parent[rb] ~= rb do rb = parent[rb] end
+						if ra ~= rb then parent[ra] = rb end
+					end
+				end
+			end
+		end
+		-- by area: a big flat panel keeps its shade right up to its edge, a sliver can't swing a corner's normal (by angle one did: blotches)
+		local sums, ids = {}, {}
+		for i = 1, m do
+			local r = i
+			while parent[r] ~= r do r = parent[r] end
+			parent[i] = r
+			local ci = at[i]
+			sums[r] = (sums[r] or Vector3.zero) + fA[(ci - 1) // 3 + 1]
+			if not ids[r] then
+				nextComp += 1
+				ids[r] = nextComp
+			end
+		end
+		for i = 1, m do
+			local ci, r = at[i], parent[i]
+			local s = sums[r]
+			local fi = (ci - 1) // 3 + 1
+			local fr = fRegion[fi]
+			if isFacet(fr) then
+				s = facetSum[fr]
+			elseif isBand(fr) then
+				local g = fGroup[fi]
+				s = bandNormal(fr, g.verts[g.tris[fT[fi]][(ci - 1) % 3 + 1]].Z)
+			end
+			cNormal[ci] = s.Magnitude > 1e-9 and s.Unit or fN[fi]
+			cComp[ci] = ids[r]
+		end
+	end
+	-- one vertex per (position, normal) in every group, triangle order kept
+	local state = {}
+	for fi = 1, nf do
+		local g = fGroup[fi]
+		local s = state[g]
+		if not s then
+			s = { verts = {}, normals = {}, ids = {} }
+			state[g] = s
+		end
+		local t = fT[fi]
+		local old = g.tris[t]
+		local tr = {}
+		for k = 1, 3 do
+			local ci = 3 * (fi - 1) + k
+			local comp = cComp[ci]
+			local id = s.ids[comp]
+			if not id then
+				id = #s.verts + 1
+				s.verts[id] = g.verts[old[k]]
+				s.normals[id] = cNormal[ci]
+				s.ids[comp] = id
+			end
+			tr[k] = id
+		end
+		g.tris[t] = tr
+	end
+	for _, g in pairs(groups) do
+		local s = state[g]
+		if s then
+			g.verts, g.normals = s.verts, s.normals
+		else
+			g.normals = {}
+		end
+		g.keys = {}
+	end
+end
+
+function Geometry.build(resName)
+	local res = RES[resName] or RES.hi
+	local groups = {
+		Paint = newGroup(), Trim = newGroup(), Glass = newGroup(), Liner = newGroup(), Cabin = newGroup(),
+		-- the canopy's part over the rear deck (behind the cabin's rear wall): the same dark glass,
+		-- opaque, since there is no cabin under it to see into
+		GlassDeck = newGroup(),
+	}
+	local boxes = {}
+	local secs = sectionList(res)
+	local data = {}
+	for i, item in ipairs(secs) do
+		local s = section(item.z, item.mode)
+		local pts, ix = sectionPoints(s, res)
+		local w = {}
+		for j, p in ipairs(pts) do
+			w[j] = V3(p[1], p[2], s.z + endWarp(p[1], p[2], s.z))
+		end
+		data[i] = { s = s, pts = pts, w = w, ix = ix, breakAfter = item.breakAfter }
+	end
+
+	-- 1. Lofted outer shell, one panel (namespace + smoothing region) per strip.
+	local function shellVert(g, ns, side, i, j, shareCentre)
+		local p = data[i].w[j]
+		if j == 1 and shareCentre then return vert(g, vkey(ns, 0, i, j), p) end
+		if side < 0 then p = V3(-p.X, p.Y, p.Z) end
+		return vert(g, vkey(ns, side < 0 and 2 or 1, i, j), p)
+	end
+	-- inner: also the quad seen from the cabin (reversed winding, at the same place) in that group,
+	-- for panels the first-person eye sees from behind: from inside only the copy renders, from
+	-- outside only the panel (single-sided faces, so no z-fighting)
+	local function emitQuadStrip(g, ns, share, i, ja, jb, inner)
+		for _, side in ipairs({ 1, -1 }) do
+			curTag = { side = side, ns = ns, ja = ja, za = data[i].s.z, zb = data[i + 1].s.z }
+			curRegion = shadeRegion(ns, side, (data[i].s.z + data[i + 1].s.z) / 2) or regionOf(ns, side)
+			local a = shellVert(g, ns, side, i, ja, share)
+			local b = shellVert(g, ns, side, i + 1, ja, share)
+			local c = shellVert(g, ns, side, i + 1, jb, share)
+			local d = shellVert(g, ns, side, i, jb, share)
+			local acShorter = (g.verts[a] - g.verts[c]).Magnitude <= (g.verts[b] - g.verts[d]).Magnitude
+			if side > 0 then
+				if acShorter then tri(g, a, b, c); tri(g, a, c, d) else tri(g, a, b, d); tri(g, b, c, d) end
+			else
+				if acShorter then tri(g, a, c, b); tri(g, a, d, c) else tri(g, a, d, b); tri(g, b, d, c) end
+			end
+			if inner then
+				curTag = { side = side, ns = ns, ja = ja, za = data[i].s.z, zb = data[i + 1].s.z, inner = true }
+				curRegion = 600 + ns * 10 + (side < 0 and 2 or 1)
+				local ia = shellVert(inner, 60 + ns, side, i, ja, false)
+				local ib = shellVert(inner, 60 + ns, side, i + 1, ja, false)
+				local ic = shellVert(inner, 60 + ns, side, i + 1, jb, false)
+				local id = shellVert(inner, 60 + ns, side, i, jb, false)
+				if side > 0 then
+					if acShorter then tri(inner, ia, ic, ib); tri(inner, ia, id, ic) else tri(inner, ia, id, ib); tri(inner, ib, id, ic) end
+				else
+					if acShorter then tri(inner, ia, ib, ic); tri(inner, ia, ic, id) else tri(inner, ia, ib, id); tri(inner, ib, ic, id) end
+				end
+			end
+		end
+		curTag, curRegion = nil, nil
+	end
+	for i = 1, #data - 1 do
+		local A, Bd = data[i], data[i + 1]
+		if not A.breakAfter and Bd.s.z - A.s.z > 1e-5 then
+			local zm = (A.s.z + Bd.s.z) / 2
+			local ix = A.ix
+			local spans = {}
+			local paint, trim = groups.Paint, groups.Trim
+			local function fender()
+				spans[#spans + 1] = { ix.iF, ix.iB, paint, NS.FENDER_IN, false }
+				spans[#spans + 1] = { ix.iB, ix.iK, paint, NS.FENDER_TOP, false }
+				spans[#spans + 1] = { ix.iK, ix.iK + 1, paint, NS.FENDER_OUT, false }
+			end
+			if zm < P.ZCOWL then
+				-- the hood's flat plane: a strip between every pair of plane points in hi, the same edge points the canopy and the end caps have
+				if res.ramps then
+					for j = 1, ix.iX1 - 1 do spans[#spans + 1] = { j, j + 1, paint, NS.HOOD, true } end
+				else
+					spans[#spans + 1] = { 1, ix.iX1, paint, NS.HOOD, false }
+				end
+				spans[#spans + 1] = { ix.iX1, ix.iF, paint, NS.FENDER_IN, false }
+				fender()
+			elseif zm > P.ZTIP then
+				if res.ramps then
+					for j = 1, ix.iB - 1 do spans[#spans + 1] = { j, j + 1, paint, NS.DECK, true } end
+				else
+					spans[#spans + 1] = { 1, ix.iB, paint, NS.DECK, false }
+				end
+				spans[#spans + 1] = { ix.iB, ix.iK, paint, NS.RIDGE_IN, false }
+				spans[#spans + 1] = { ix.iK, ix.iK + 1, paint, NS.UPPER, false }
+			else
+				local roof = zm > P.ZRG and groups.GlassDeck or groups.Glass
+				-- the cabin side of the frame and pillars (hi; up to the cabin's rear wall)
+				local inner = res.ramps and zm < P.ZRG and groups.Cabin or nil
+				for j = 1, ix.iX1 - 1 do spans[#spans + 1] = { j, j + 1, roof, NS.ROOF, true } end
+				-- body-colour frame strip (A-pillar and roof rail) between the roof sheet and the side windows
+				spans[#spans + 1] = { ix.iX1, ix.iF, paint, NS.FRAME, false, inner }
+				if zm < P.ZAP then
+					fender()
+				else
+					if zm < P.ZSW then -- one sheet of glass, no pillar in it (user: "dont add a gap in the window")
+						spans[#spans + 1] = { ix.iF, ix.iB, groups.Glass, NS.WINDOW, false }
+					else
+						spans[#spans + 1] = { ix.iF, ix.iB, paint, NS.CPILLAR, false, inner }
+					end
+					spans[#spans + 1] = { ix.iB, ix.iK, paint, NS.RIDGE_IN, false }
+					spans[#spans + 1] = { ix.iK, ix.iK + 1, paint, NS.UPPER, false }
+				end
+			end
+			-- from M to D paint; below D the black lower body, all along the car (the sheet's rising black band and rear cheek)
+			spans[#spans + 1] = { ix.iK + 1, ix.iD, paint, NS.LOWER, false }
+			spans[#spans + 1] = { ix.iD, ix.iL, trim, NS.ROCKER, false }
+			spans[#spans + 1] = { ix.iL, ix.iE, trim, NS.ROCKER, false }
+			for _, sp in ipairs(spans) do
+				emitQuadStrip(sp[3], sp[4], sp[5], i, sp[1], sp[2], sp[6])
+			end
+		end
+	end
+
+	-- 2. End caps: zipper from the top chain to a grid that spans the face row by row.
+	-- Separate smoothing groups, so the nose and the Kamm tail edges stay crisp.
+	local function cap(idx, front, nsBase)
+		local D = data[idx]
+		local s = D.s
+		local ix = D.ix
+		local hint = front and V3(0, 0, -1) or V3(0, 0, 1)
+		local blackBelow = NOSE_Y - 0.03 -- nose: black from just under the silver edge: the light bar sits on it
+		-- the mouth lies back behind the sharp silver corners (the sheet's front detail): 0 under the light bar, MOUTH at its foot
+		local MOUTH = 0.32
+		local function at(x, y, back) return V3(x, y, s.z + endWarp(x, y, s.z) + (back or 0)) end
+		local paint, trim = groups.Paint, groups.Trim
+		curRegion = 100 + nsBase
+		-- top chain = the loft's top edge; hi: every plane point, lo: centre -> B -> K
+		local chain = {}
+		local onPlane = s.region ~= "glass"
+		local function use(j) return res.ramps or not onPlane or j == 1 or j >= ix.iB end
+		for j = ix.iK, 2, -1 do if use(j) then chain[#chain + 1] = { -D.pts[j][1], D.pts[j][2] } end end
+		for j = 1, ix.iK do if use(j) then chain[#chain + 1] = { D.pts[j][1], D.pts[j][2] } end end
+		-- both ends of this car have a straight flat top edge: the first row IS the loft's edge
+		local yTop, xTop = D.pts[ix.iK][2], D.pts[ix.iK][1]
+		local us = {}
+		for _, c in ipairs(chain) do
+			local u = c[1] / xTop
+			if #us == 0 or abs(us[#us] - u) > 1e-3 then us[#us + 1] = u end
+		end
+		-- columns: the outer edge, then just inside it the mouth's wall (front), the rest across
+		local fr = {}
+		for i, u in ipairs(us) do
+			fr[#fr + 1] = u
+			if front and i == 1 then fr[#fr + 1] = -0.97 end
+			if front and i == #us - 1 then fr[#fr + 1] = 0.97 end
+		end
+		local rowAt = {} -- {xr, yr} per row
+		for k = ix.iK, ix.iE do
+			rowAt[#rowAt + 1] = { D.pts[k][1], D.pts[k][2] }
+		end
+		-- an extra row where the black begins (nose) or where the tail's face stops
+		local splitY = front and blackBelow or REAR_OPEN_Y
+		for r = 1, #rowAt - 1 do
+			local a, b = rowAt[r], rowAt[r + 1]
+			if a[2] > splitY + 0.02 and b[2] < splitY - 0.02 then
+				local t = (a[2] - splitY) / (a[2] - b[2])
+				table.insert(rowAt, r + 1, { a[1] + (b[1] - a[1]) * t, splitY })
+				break
+			end
+		end
+		local rows = {}
+		for _, rr in ipairs(rowAt) do
+			local xr, yr = rr[1], rr[2]
+			local row = {}
+			local back = front and MOUTH * clamp((NOSE_Y - 0.12 - yr) / 0.6, 0, 1) or 0
+			for c, u in ipairs(fr) do row[c] = { u * xr, yr, abs(u) < 0.999 and back or 0 } end
+			rows[#rows + 1] = row
+		end
+		local function cv(g, key, xy) return vert(g, key, at(xy[1], xy[2], xy[3])) end
+		local cols = #fr - 1
+		for r = 1, #rows - 1 do
+			local yNext = rows[r + 1][1][2]
+			-- the tail is open below REAR_OPEN_Y (no flat black panel: you look in at the tyres); rear_model.py is what hangs in that cavity
+			if front or yNext >= REAR_OPEN_Y - 1e-4 then
+				local isTrim = not front or yNext < blackBelow - 1e-4
+				local g = isTrim and trim or paint
+				for c = 1, cols do
+					local k1 = nsBase * 10000000 + (isTrim and 500000 or 0) + r * 100 + c
+					local k2 = nsBase * 10000000 + (isTrim and 500000 or 0) + (r + 1) * 100 + c
+					local a = cv(g, k1, rows[r][c])
+					local b = cv(g, k1 + 1, rows[r][c + 1])
+					local cc = cv(g, k2 + 1, rows[r + 1][c + 1])
+					local d = cv(g, k2, rows[r + 1][c])
+					quadH(g, a, b, cc, d, hint)
+				end
+			end
+		end
+		curRegion = nil
+	end
+	cap(1, true, 11)
+	cap(#data, false, 12)
+
+	-- 3. Wheel-arch liner tunnels (lip -> inner wall); the lip stays a crisp edge. Where the
+	-- hood sits low over the front arch, the inner end ducks under the hood surface.
+	local function innerY(D)
+		local y = D.w[D.ix.iE].Y
+		if D.s.z < P.ZAP then
+			for j = 1, D.ix.iK - 1 do
+				local a, b = D.pts[j], D.pts[j + 1]
+				if P.XIN >= a[1] and P.XIN <= b[1] and b[1] > a[1] then
+					y = min(y, a[2] + (b[2] - a[2]) * (P.XIN - a[1]) / (b[1] - a[1]) - 0.06)
+					break
+				end
+			end
+		end
+		return y
+	end
+	for ai, axle in ipairs({ P.ZF, P.ZR }) do
+		local idx = {}
+		for i, D in ipairs(data) do
+			local a = abs(D.s.z - axle)
+			if a <= (axle == P.ZF and P.RA or P.RAR) + P.LEG + 1e-4 and D.s.mode ~= "sill" then idx[#idx + 1] = i end
+		end
+		for _, side in ipairs({ 1, -1 }) do
+			local g = groups.Liner
+			for n = 1, #idx - 1 do
+				local i0, i1 = idx[n], idx[n + 1]
+				local D0, D1 = data[i0], data[i1]
+				if D1.s.z - D0.s.z > 1e-5 then
+					local function lip(D) local p = D.w[D.ix.iE]; return V3(p.X * side, p.Y, p.Z) end
+					local function inner(D) local p = D.w[D.ix.iE]; return V3(P.XIN * side, innerY(D), p.Z) end
+					local ns = 20 + ai * 2 + (side > 0 and 0 or 1)
+					curRegion = 200 + ns
+					local a = vert(g, ns * 10000000 + i0 * 10 + 1, lip(D0))
+					local b = vert(g, ns * 10000000 + i1 * 10 + 1, lip(D1))
+					local c = vert(g, ns * 10000000 + i1 * 10 + 2, inner(D1))
+					local d = vert(g, ns * 10000000 + i0 * 10 + 2, inner(D0))
+					local mid = (lip(D0) + inner(D1)) / 2
+					local hint = V3(0, P.YA, axle) - V3(0, mid.Y, mid.Z)
+					quadH(g, a, b, c, d, hint)
+				end
+			end
+		end
+		-- Inner wall of the wheel well: a fan following the arch curve. In the low-res build
+		-- the vertical legs are thin boxes.
+		for _, side in ipairs({ 1, -1 }) do
+			local g = groups.Liner
+			local x = P.XIN * side
+			local first, last = data[idx[1]], data[idx[#idx]]
+			local poly = { V3(x, C.ySill(first.s.z), first.w[first.ix.iE].Z) }
+			for _, i in ipairs(idx) do
+				local p = data[i].w[data[i].ix.iE]
+				poly[#poly + 1] = V3(x, innerY(data[i]), p.Z)
+			end
+			poly[#poly + 1] = V3(x, C.ySill(last.s.z), last.w[last.ix.iE].Z)
+			local ns = 30 + ai * 2 + (side > 0 and 0 or 1)
+			curRegion = 300 + ns
+			local c = vert(g, ns * 10000000, V3(x, C.ySill(axle), axle))
+			for k = 1, #poly - 1 do
+				local a = vert(g, ns * 10000000 + k, poly[k])
+				local b = vert(g, ns * 10000000 + k + 1, poly[k + 1])
+				triH(g, c, a, b, V3(side, 0, 0))
+			end
+			if not res.ramps then
+				for _, zl in ipairs({ axle - (axle == P.ZF and P.RA or P.RAR), axle + (axle == P.ZF and P.RA or P.RAR) }) do
+					local s0 = section(zl, "sill")
+					local xo = pointAtY(sidePolyline(s0), (P.YA + s0.ySill) / 2)[1] - 0.03
+					boxes[#boxes + 1] = { name = "WheelWellLeg", group = "Liner",
+						cf = CFrame.new(side * (P.XIN + xo) / 2, (P.YA + s0.ySill) / 2, zl),
+						size = V3(xo - P.XIN, P.YA - s0.ySill, 0.06) }
+				end
+			end
+		end
+	end
+
+	-- 4. Cabin tub walls under the side-window bottom edge, facing into the cabin.
+	-- The wall's half-section {x, y} from the window bottom B down to the cabin floor.
+	local function tubProfile(D)
+		local xB, yB = D.pts[D.ix.iB][1], D.pts[D.ix.iB][2]
+		-- over the wheel arches the wall stays inside the wheel wells
+		local dz, _, R = nearestAxle(D.s.z)
+		local cap = abs(dz) < R + P.LEG + 0.05 and P.XIN - 0.02 or math.huge
+		if res.tubSegs >= 3 then
+			return {
+				{ xB, yB }, { xB - 0.02, yB - 0.03 }, { min(2.9, cap), min(yB - 0.2, 2.72) }, { min(2.84, cap), P.FLOOR_IN },
+			}
+		end
+		return { { xB, yB }, { min(2.84, cap), P.FLOOR_IN } }
+	end
+	do
+		local cab = {}
+		for i, D in ipairs(data) do
+			if D.s.z >= P.ZCOWL - 1e-4 and D.s.z <= P.ZRG + 1e-4 then
+				local last = cab[#cab]
+				if not last or D.s.z - data[last].s.z > 1e-4 then cab[#cab + 1] = i end
+			end
+		end
+		local g = groups.Cabin
+		local profile = tubProfile
+		for n = 1, #cab - 1 do
+			local D0, D1 = data[cab[n]], data[cab[n + 1]]
+			local p0, p1 = profile(D0), profile(D1)
+			for _, side in ipairs({ 1, -1 }) do
+				curTag = { side = side, cabin = true, za = D0.s.z, zb = D1.s.z }
+				curRegion = 400 + (side > 0 and 1 or 2)
+				for k = 1, #p0 - 1 do
+					local function wp(D, p) return V3(p[1] * side, p[2], D.w[D.ix.iB].Z) end
+					local key = 40 * 10000000 + (side > 0 and 0 or 500000)
+					local a = vert(g, key + n * 100 + k, wp(D0, p0[k]))
+					local b = vert(g, key + (n + 1) * 100 + k, wp(D1, p1[k]))
+					local c = vert(g, key + (n + 1) * 100 + k + 1, wp(D1, p1[k + 1]))
+					local d = vert(g, key + n * 100 + k + 1, wp(D0, p0[k + 1]))
+					local hint = (k == 1 and #p0 > 2) and V3(0, 1, 0) or V3(-side, 0, 0)
+					quadH(g, a, b, c, d, hint)
+				end
+			end
+		end
+		curTag, curRegion = nil, nil
+	end
+
+	-- 5. Flat underbody plates and cabin boxes (Parts in both build paths).
+	do
+		local zA, zB = P.ZF + P.RA + P.LEG, P.ZR - P.RAR - P.LEG
+		local function plate(name, x0, x1, z0, z1, y)
+			boxes[#boxes + 1] = { name = name, group = "Trim",
+				cf = CFrame.new((x0 + x1) / 2, y - 0.03, (z0 + z1) / 2), size = V3(x1 - x0, 0.06, z1 - z0) }
+		end
+		-- stops short of the tail (2026-11-04, user: "the bottom of the grill shouldnt be there"): its shiny top showed under the grill's lip
+		-- like a tray. rear_model.py's ramp rises from here to the lip; no mesh: Visuals' DiffuserPlate
+		plate("Underbody", -P.XIN - 0.04, P.XIN + 0.04, -7.45, 5.62, 0.46)
+		for _, side in ipairs({ 1, -1 }) do
+			local xo = 3.1
+			local x0, x1 = side > 0 and P.XIN or -xo, side > 0 and xo or -P.XIN
+			plate("SillFloor", x0, x1, zA, zB, 0.44)
+			plate("NoseFloor", side > 0 and P.XIN or -2.7, side > 0 and 2.7 or -P.XIN, -7.35, P.ZF - P.RA - P.LEG, 0.5)
+		end
+		local cowlTop = COWL_Y
+		local halfIn = 2.3
+		boxes[#boxes + 1] = { name = "CabinFloor", group = "Cabin",
+			cf = CFrame.new(0, P.FLOOR_IN - 0.05, (P.ZCOWL + P.ZRG) / 2), size = V3(2 * halfIn, 0.1, P.ZRG - P.ZCOWL) }
+		boxes[#boxes + 1] = { name = "Firewall", group = "Cabin",
+			cf = CFrame.new(0, (P.FLOOR_IN + cowlTop - 0.04) / 2, P.ZCOWL + 0.05),
+			size = V3(2 * (P.XIN - 0.02), cowlTop - 0.04 - P.FLOOR_IN, 0.1) }
+		-- the cabin's rear wall: full width up to just under the scoop's valley, narrower above it
+		-- up to just under the glass, so nothing pokes through the scooped panels outside
+		local sR = section(P.ZRG)
+		local lowTop, upTop = sR.yB - 0.05, sR.yX1 - 0.05
+		boxes[#boxes + 1] = { name = "RearBulkhead", group = "Cabin",
+			cf = CFrame.new(0, (P.FLOOR_IN + lowTop) / 2, P.ZRG - 0.06), size = V3(2 * halfIn, lowTop - P.FLOOR_IN, 0.1) }
+		boxes[#boxes + 1] = { name = "RearBulkhead", group = "Cabin",
+			cf = CFrame.new(0, (lowTop + upTop) / 2, P.ZRG - 0.06), size = V3(2 * (sR.xX1 - 0.08), upTop - lowTop, 0.1) }
+		-- (no parcel shelf since the 2026-10-21 interior sheet: two small rear seats sit there, 2+2)
+	end
+
+	curRegion = nil
+	-- Seams vertex to vertex (hi), then the vertex normals of the whole shell (smoothNormals),
+	-- carried into any group a vertex moves to, so the doors cut out below shade exactly like the
+	-- closed shell did.
+	local tjSplits = res.ramps and repairTJunctions(groups, false) or 0
+	smoothNormals(groups)
+
+	-- 6. Doors (hi-res build): each side's door is lifted out of the finished shell into its own
+	-- groups, which Visuals hinges (butterfly or gull-wing). Triangles go by their tags; those
+	-- that straddle the leaning rear edge are clipped against it. Painted jambs close the
+	-- aperture in the body and the door's own edges, so neither is hollow when the door is open.
+	local doors = nil
+	if res.ramps then
+		doors = {}
+		local EPS = 1e-4
+		local ix0 = data[1].ix
+		local function findData(z)
+			for i, D in ipairs(data) do
+				if abs(D.s.z - z) < EPS and D.s.mode == nil then return D end
+			end
+			return nil
+		end
+		local Dfront, Drb, Drt, Dglass = findData(DOOR.FRONT), findData(DOOR.REAR_BOTTOM), findData(DOOR.REAR_TOP), findData(P.ZBP0)
+		local y0 = Drb.pts[Drb.ix.iD][2]
+		local y1 = Drt.pts[Drt.ix.iK + 1][2]
+		local y2 = Dglass.pts[Dglass.ix.iB][2]
+		-- the rear edge: z of the shut line at height y: leaning back up to the crease M, then forward to where the door's glass ends, as the real car's
+		local function rearZ(y)
+			if y <= y1 then return DOOR.REAR_BOTTOM + (DOOR.REAR_TOP - DOOR.REAR_BOTTOM) * (y - y0) / (y1 - y0) end
+			return DOOR.REAR_TOP + (P.ZBP0 - DOOR.REAR_TOP) * clamp((y - y1) / (y2 - y1), 0, 1)
+		end
+		local function sfx(side) return side < 0 and "L" or "R" end
+		local function within(tag, z0, z1) return tag.za >= z0 - EPS and tag.zb <= z1 + EPS end
+		-- destination group (and whether to clip) for a tagged triangle of a shell group
+		local function classify(name, tag)
+			if not tag then return nil end
+			local s = tag.side and sfx(tag.side)
+			if tag.cabin then
+				if name ~= "Cabin" then return nil end
+				if within(tag, DOOR.FRONT, DOOR.REAR_BOTTOM) then return "DoorCard" .. s end
+				if within(tag, DOOR.REAR_BOTTOM, DOOR.REAR_TOP) then return "DoorCard" .. s, true end
+				return nil
+			end
+			if name == "Paint" then
+				local skin = tag.ns == NS.RIDGE_IN or tag.ns == NS.UPPER or tag.ns == NS.LOWER
+				if skin then
+					if within(tag, DOOR.FRONT, DOOR.REAR_BOTTOM) then return "DoorPaint" .. s end
+					if within(tag, DOOR.REAR_BOTTOM, DOOR.REAR_TOP) then return "DoorPaint" .. s, true end
+				elseif tag.ns == NS.FRAME and within(tag, DOOR.GULL_FRONT, P.ZBP0) then
+					return "DoorRoofFrame" .. s
+				end
+			elseif name == "Glass" then
+				if tag.ns == NS.WINDOW and within(tag, P.ZCOWL, P.ZBP0) then return "DoorGlass" .. s end
+				if tag.ns == NS.ROOF and within(tag, DOOR.GULL_FRONT, P.ZBP0) then return "DoorRoofGlass" .. s end
+			elseif name == "Cabin" then
+				-- the cabin side of the gull-wing door's roof rail goes up with it
+				if tag.inner and tag.ns == NS.FRAME and within(tag, DOOR.GULL_FRONT, P.ZBP0) then return "DoorRoofFrameIn" .. s end
+			end
+			return nil
+		end
+		local out = {}
+		local function dest(name)
+			local g = out[name]
+			if not g then
+				g = { verts = {}, tris = {}, normals = {}, remap = {}, pkeys = {} }
+				out[name] = g
+			end
+			return g
+		end
+		local function copyV(g, src, i)
+			local id = g.remap[i]
+			if not id then
+				id = #g.verts + 1
+				g.verts[id] = src.verts[i]
+				g.normals[id] = src.normals[i]
+				g.remap[i] = id
+			end
+			return id
+		end
+		local function posV(g, p, n)
+			local key = string.format("%.4f|%.4f|%.4f|%.3f|%.3f|%.3f", p.X, p.Y, p.Z, n.X, n.Y, n.Z)
+			local id = g.pkeys[key]
+			if not id then
+				id = #g.verts + 1
+				g.verts[id] = p
+				g.normals[id] = n
+				g.pkeys[key] = id
+			end
+			return id
+		end
+		-- Sutherland-Hodgman against the rear edge: keep z <= rearZ(y) (inside) or the rest
+		local function clipPoly(vs, keepInside)
+			local res2 = {}
+			for k = 1, #vs do
+				local A, B = vs[k], vs[k % #vs + 1]
+				local fa, fb = rearZ(A.p.Y) - A.p.Z, rearZ(B.p.Y) - B.p.Z
+				local ina, inb = (fa >= 0) == keepInside, (fb >= 0) == keepInside
+				if ina then res2[#res2 + 1] = A end
+				if ina ~= inb then
+					local t = fa / (fa - fb)
+					res2[#res2 + 1] = { p = A.p:Lerp(B.p, t), n = A.n:Lerp(B.n, t).Unit }
+				end
+			end
+			return res2
+		end
+		local function emitPoly(g, src, poly)
+			if #poly < 3 then return end
+			local ids = {}
+			for k, v in ipairs(poly) do
+				ids[k] = v.i and copyV(g, src, v.i) or posV(g, v.p, v.n)
+			end
+			for k = 2, #poly - 1 do
+				local pa, pb, pc = g.verts[ids[1]], g.verts[ids[k]], g.verts[ids[k + 1]]
+				if (pb - pa):Cross(pc - pa).Magnitude > 1e-7 then
+					g.tris[#g.tris + 1] = { ids[1], ids[k], ids[k + 1] }
+				end
+			end
+		end
+		for name, src in pairs(groups) do
+			for t, tr in ipairs(src.tris) do
+				local to, clip = classify(name, src.tags[t])
+				if not to then
+					local g = dest(name)
+					g.tris[#g.tris + 1] = { copyV(g, src, tr[1]), copyV(g, src, tr[2]), copyV(g, src, tr[3]) }
+				elseif not clip then
+					local g = dest(to)
+					g.tris[#g.tris + 1] = { copyV(g, src, tr[1]), copyV(g, src, tr[2]), copyV(g, src, tr[3]) }
+				else
+					local poly = {}
+					for k = 1, 3 do poly[k] = { p = src.verts[tr[k]], n = src.normals[tr[k]], i = tr[k] } end
+					emitPoly(dest(to), src, clipPoly(poly, true))
+					emitPoly(dest(name), src, clipPoly(poly, false))
+				end
+			end
+		end
+
+		-- Jambs: flat painted strips between two polylines (resampled to the same count), one copy
+		-- in the body facing the opening and one in the door facing the body.
+		local function resample(line, n)
+			local len, acc = 0, { 0 }
+			for k = 2, #line do
+				len += (line[k] - line[k - 1]).Magnitude
+				acc[k] = len
+			end
+			local res3 = {}
+			for m = 0, n - 1 do
+				local d = len * m / (n - 1)
+				local k = 2
+				while k < #line and acc[k] < d do k += 1 end
+				local seg = acc[k] - acc[k - 1]
+				res3[m + 1] = line[k - 1]:Lerp(line[k], seg > 1e-9 and (d - acc[k - 1]) / seg or 0)
+			end
+			return res3
+		end
+		local function flatTri(g, a, b, c)
+			local n = (b - a):Cross(c - a)
+			if n.Magnitude < 1e-9 then return end
+			n = n.Unit
+			local i0 = #g.verts
+			g.verts[i0 + 1], g.verts[i0 + 2], g.verts[i0 + 3] = a, b, c
+			g.normals[i0 + 1], g.normals[i0 + 2], g.normals[i0 + 3] = n, n, n
+			g.tris[#g.tris + 1] = { i0 + 1, i0 + 2, i0 + 3 }
+		end
+		local function quad(g, a, b, c, d, hint)
+			local n = (b - a):Cross(c - a)
+			if n.Magnitude < 1e-9 then n = (c - a):Cross(d - a) end
+			if n.Magnitude < 1e-9 then return end
+			if n:Dot(hint) < 0 then b, d = d, b end
+			-- each half flat on its own (a resampled jamb quad can fold round a corner of its outline)
+			flatTri(g, a, b, c)
+			flatTri(g, a, c, d)
+		end
+		local function jamb(side, outer, inner, bodyHint, n)
+			local o, inn = resample(outer, n), resample(inner, n)
+			for k = 1, n do o[k] = o[k]:Lerp(inn[k], 0.03) end
+			local body, door = dest("Paint"), dest("DoorPaint" .. sfx(side))
+			for k = 1, n - 1 do
+				quad(body, o[k], o[k + 1], inn[k + 1], inn[k], bodyHint)
+				quad(door, o[k], o[k + 1], inn[k + 1], inn[k], -bodyHint)
+			end
+		end
+		local function tubAt(D, side)
+			local line = {}
+			for _, p in ipairs(tubProfile(D)) do line[#line + 1] = V3(side * p[1], p[2], D.s.z) end
+			return line
+		end
+		for _, side in ipairs({ 1, -1 }) do
+			local function onSide(D, j) local p = D.w[j]; return V3(side * p.X, p.Y, p.Z) end
+			-- front: B -> K -> M -> D at FRONT, to the cabin wall
+			local ixf = Dfront.ix
+			jamb(side, { onSide(Dfront, ixf.iB), onSide(Dfront, ixf.iK), onSide(Dfront, ixf.iK + 1), onSide(Dfront, ixf.iD) },
+				tubAt(Dfront, side), V3(0, 0, 1), 7)
+			-- bottom: the D row from FRONT to REAR_BOTTOM; the body's sill top runs in to the cabin
+			-- floor's edge, the door's bottom edge to the foot of its cabin wall
+			local prev = nil
+			for _, D in ipairs(data) do
+				if D.s.mode == nil and D.s.z >= DOOR.FRONT - EPS and D.s.z <= DOOR.REAR_BOTTOM + EPS then
+					local o = onSide(D, D.ix.iD)
+					local tub = tubAt(D, side)
+					local card = tub[#tub]
+					local floor = V3(side * 2.3, P.FLOOR_IN, D.s.z)
+					if prev and D.s.z - prev.z > EPS then
+						quad(dest("Paint"), prev.o, o, floor, prev.floor, V3(0, 1, 0))
+						quad(dest("DoorPaint" .. sfx(side)), prev.o, o, card, prev.card, V3(0, -1, 0))
+					end
+					prev = { z = D.s.z, o = o, card = card, floor = floor }
+				end
+			end
+			-- rear: up the leaning edge from the door bottom to the ridge, over the ledge to B
+			local outer = {}
+			for m = 0, 6 do
+				local y = y0 + (y1 - y0) * m / 6
+				local z = rearZ(y)
+				outer[#outer + 1] = V3(side * Geometry.sideX(y, z), y, z)
+			end
+			outer[#outer + 1] = onSide(Dglass, Dglass.ix.iB)
+			local inner = {}
+			local tub = tubAt(Drt, side)
+			for k = #tub, 1, -1 do
+				local p = tub[k]
+				inner[#inner + 1] = V3(p.X, p.Y, rearZ(p.Y))
+			end
+			jamb(side, outer, inner, V3(0, 0, -1), 8)
+		end
+		groups = {}
+		for name, g in pairs(out) do
+			g.remap, g.pkeys = nil, nil
+			groups[name] = g
+		end
+		-- the cut along the shut lines and the jambs leave vertices inside neighbouring edges too
+		tjSplits += repairTJunctions(groups, true, DOOR.FRONT - 0.3, DOOR.REAR_TOP + 0.3)
+		-- Hinges (Visuals builds the axes and mirrors them per side): the butterfly door turns about
+		-- the A-pillar (cowl corner up the window frame), the gull-wing door about the roof centre.
+		local sC, sA = section(P.ZAP), section(DOOR.GULL_FRONT)
+		doors.butterfly = { base = V3(sC.xB, sC.yB, P.ZAP), top = V3(sA.xF, sA.yF, DOOR.GULL_FRONT) }
+		doors.gull = { y = C.roofY((DOOR.GULL_FRONT + P.ZBP0) / 2), z = (DOOR.GULL_FRONT + P.ZBP0) / 2 }
+	else
+		for _, g in pairs(groups) do g.tags = nil end
+	end
+
+	if res.ramps then
+		Geometry.buildWingGroups(groups)
+		tjSplits += Geometry.bakeLines(groups)
+	end
+
+	local counts, total = {}, 0
+	for name, g in pairs(groups) do
+		counts[name] = #g.tris
+		total += #g.tris
+		g.keys = nil
+		g.tags = nil
+		g.regions = nil
+	end
+	counts.total = total
+	counts.tjSplits = tjSplits
+	return { groups = groups, boxes = boxes, counts = counts, sections = #data, doors = doors }
+end
+
+-- The wing (user, with the real car's photos: "make it come up and out of the car model", then "Theres no gap in the top of the car since it doesnt have a back trunk you can see it like should go into
+-- the car", "the back wing part it should be smooth the part of the car that turns into wing"): on the real car the deck's rear and the top of the tail's sides lift off, and under them there is no trunk, an open cavity going into the car. So the paint really has a hole there:
+--   WingBlade  the lid: the very triangles cut out of the paint (their shading goes with them, so shut it can't be told from the deck), and its edges. Vertex colours: the finish goes on Part.Color,
+--              the rear edges bright. Visuals clones it twice: DeckLid (the paint's, shut, no wing item) and WingBlade (the wing item's finish, on the hinge)
+--   WingUnder  the lid's underside, a part of its own with no reflectance: a finish's Reflectance would mirror the sky on it, however dark its vertex colour
+--   WingWell   the cavity's lit pieces, always there under the lid: a wall under the cut, a pale grey wall facing out over the fin (the real car's, photo 8)
+--   WingHole   the rest of the cavity in pure black: a floor (low in the middle, stepping up over the tyres), a wall behind the lamp
+-- The cut is one smooth curve: across the deck, sweeping back to the crease, then down the side, forward at the top, to a quarter of the way up the fender's rear edge: below that the fender stays.
+-- finTop, finLow: the inner edge of the pale fin (rear_model.py FIN_TOP, FIN_LOW).
+local WING_CUT = { zFront = 5.0, a = 8.965, bx = 0.143, cy = -1.273, round = 0.45, finTop = V3(3.2, 3.1, 6.84), finLow = V3(3.38, 2.4, 6.52) }
+local function wingCutZ(ax, y)
+	local A, B = WING_CUT.zFront, WING_CUT.a + WING_CUT.bx * ax + WING_CUT.cy * y
+	local d = A - B
+	return (A + B + sqrt(d * d + WING_CUT.round * WING_CUT.round)) / 2
+end
+local function wingF(p) return p.Z - wingCutZ(abs(p.X), p.Y) end
+Geometry.WING_CUT = WING_CUT
+function Geometry.wingFrontZ() return WING_CUT.zFront end
+-- The lid's lower edge, right side: where the cut meets the fender's rear edge, the shelf's corner.
+function Geometry.wingEdge()
+	local function at(z) return V3(C.xD(z), C.yRear(z), z) end
+	local z0, z1 = P.ZFEND, P.ZTAIL
+	for _ = 1, 24 do
+		local z = (z0 + z1) / 2
+		if wingF(at(z)) < 0 then z0 = z else z1 = z end
+	end
+	return { a = at(z1), c = at(P.ZTAIL) }
+end
+function Geometry.buildWingGroups(groups)
+	local paint = groups.Paint
+	local verts, normals = paint.verts, paint.normals
+	local EPS = 1e-5
+	-- the paint keeps what's outside; a new corner per position and normal
+	local added = {}
+	local function paintVertex(p, n)
+		local key = string.format("%.4f|%.4f|%.4f|%.3f|%.3f|%.3f", p.X, p.Y, p.Z, n.X, n.Y, n.Z)
+		local id = added[key]
+		if not id then
+			id = #verts + 1
+			verts[id], normals[id] = p, n
+			added[key] = id
+		end
+		return id
+	end
+	local onCut = {}
+	local function crossing(A, B, fa, fb)
+		-- always from the same end of an edge: both triangles sharing it get the very same point
+		if posKeyOf(A.p) > posKeyOf(B.p) then A, B, fa, fb = B, A, fb, fa end
+		local t = fa / (fa - fb)
+		local n = A.n:Lerp(B.n, t)
+		local X = { p = A.p:Lerp(B.p, t), n = n.Magnitude > 1e-9 and n.Unit or A.n }
+		onCut[posKeyOf(X.p)] = true
+		return X
+	end
+	local function split(poly)
+		local inside, outside = {}, {}
+		for k = 1, #poly do
+			local A, B = poly[k], poly[k % #poly + 1]
+			local fa, fb = wingF(A.p), wingF(B.p)
+			if fa >= -EPS then inside[#inside + 1] = A end
+			if fa <= EPS then outside[#outside + 1] = A end
+			if abs(fa) <= EPS then onCut[posKeyOf(A.p)] = true end
+			if (fa > EPS and fb < -EPS) or (fa < -EPS and fb > EPS) then
+				local X = crossing(A, B, fa, fb)
+				inside[#inside + 1] = X
+				outside[#outside + 1] = X
+			end
+		end
+		return inside, outside
+	end
+	-- the triangles the cut runs through, split at their edges' middles; their neighbours split at the same points, so no seam opens. Edges on the panel's own border stay whole: they're shared with other groups
+	for _ = 1, 1 do
+		local uses, marked = {}, {}
+		local function edgeKey(a, b)
+			local ka, kb = posKeyOf(verts[a]), posKeyOf(verts[b])
+			return ka < kb and (ka .. "_" .. kb) or (kb .. "_" .. ka)
+		end
+		for _, tr in ipairs(paint.tris) do
+			for k = 1, 3 do
+				local key = edgeKey(tr[k], tr[k % 3 + 1])
+				uses[key] = (uses[key] or 0) + 1
+			end
+		end
+		for _, tr in ipairs(paint.tris) do
+			local fa, fb, fc = wingF(verts[tr[1]]), wingF(verts[tr[2]]), wingF(verts[tr[3]])
+			if max(fa, fb, fc) > 0 and min(fa, fb, fc) < 0 and max(verts[tr[1]].Z, verts[tr[2]].Z, verts[tr[3]].Z) > 4.9 then
+				for k = 1, 3 do
+					local a, b = tr[k], tr[k % 3 + 1]
+					local key = edgeKey(a, b)
+					if uses[key] == 2 and (verts[a] - verts[b]).Magnitude > 0.2 then marked[key] = true end
+				end
+			end
+		end
+		local mids = {}
+		local function midOf(a, b)
+			local ka, kb = posKeyOf(verts[a]), posKeyOf(verts[b])
+			if ka > kb then a, b = b, a end
+			local key = a .. "_" .. b
+			local id = mids[key]
+			if not id then
+				id = #verts + 1
+				verts[id] = (verts[a] + verts[b]) / 2
+				local n = normals[a] + normals[b]
+				normals[id] = n.Magnitude > 1e-9 and n.Unit or normals[a]
+				mids[key] = id
+			end
+			return id
+		end
+		local out = {}
+		for _, tr in ipairs(paint.tris) do
+			local a, b, c = tr[1], tr[2], tr[3]
+			local ab, bc, ca = marked[edgeKey(a, b)], marked[edgeKey(b, c)], marked[edgeKey(c, a)]
+			if ab and bc and ca then
+				local p, q, r = midOf(a, b), midOf(b, c), midOf(c, a)
+				out[#out + 1], out[#out + 2], out[#out + 3], out[#out + 4] = { a, p, r }, { p, b, q }, { r, q, c }, { p, q, r }
+			elseif ab and bc then
+				local p, q = midOf(a, b), midOf(b, c)
+				out[#out + 1], out[#out + 2], out[#out + 3] = { p, b, q }, { a, p, q }, { a, q, c }
+			elseif bc and ca then
+				local q, r = midOf(b, c), midOf(c, a)
+				out[#out + 1], out[#out + 2], out[#out + 3] = { r, q, c }, { b, q, r }, { b, r, a }
+			elseif ca and ab then
+				local r, p = midOf(c, a), midOf(a, b)
+				out[#out + 1], out[#out + 2], out[#out + 3] = { a, p, r }, { c, r, p }, { c, p, b }
+			elseif ab then
+				local p = midOf(a, b)
+				out[#out + 1], out[#out + 2] = { a, p, c }, { p, b, c }
+			elseif bc then
+				local q = midOf(b, c)
+				out[#out + 1], out[#out + 2] = { b, q, a }, { q, c, a }
+			elseif ca then
+				local r = midOf(c, a)
+				out[#out + 1], out[#out + 2] = { c, r, b }, { r, a, b }
+			else
+				out[#out + 1] = tr
+			end
+		end
+		paint.tris = out
+	end
+	local keep, skin = {}, {}
+	local function keepPoly(poly)
+		if #poly < 3 then return end
+		local ids = {}
+		for k, v in ipairs(poly) do ids[k] = v.i or paintVertex(v.p, v.n) end
+		for k = 2, #poly - 1 do
+			local pa, pb, pc = verts[ids[1]], verts[ids[k]], verts[ids[k + 1]]
+			if (pb - pa):Cross(pc - pa).Magnitude > 1e-7 then keep[#keep + 1] = { ids[1], ids[k], ids[k + 1] } end
+		end
+	end
+	local function skinPoly(poly)
+		for k = 2, #poly - 1 do
+			local a, b, c = poly[1], poly[k], poly[k + 1]
+			if (b.p - a.p):Cross(c.p - a.p).Magnitude > 1e-7 then skin[#skin + 1] = { a, b, c } end
+		end
+	end
+	for _, tr in ipairs(paint.tris) do
+		local poly = {}
+		for k = 1, 3 do poly[k] = { p = verts[tr[k]], n = normals[tr[k]], i = tr[k] } end
+		if poly[1].p.Z < WING_CUT.zFront - EPS and poly[2].p.Z < WING_CUT.zFront - EPS and poly[3].p.Z < WING_CUT.zFront - EPS then
+			keep[#keep + 1] = tr
+		else
+			local inside, outside = split(poly)
+			keepPoly(outside)
+			if #inside >= 3 then skinPoly(inside) end
+		end
+	end
+	paint.tris = keep
+
+	local function newFlat() return { verts = {}, normals = {}, colors = {}, tris = {} } end
+	local function grey(k) return Color3.new(k, k, k) end
+	local function addTri(g, a, b, c, na, nb, nc, ca, cb, cc)
+		local i = #g.verts
+		g.verts[i + 1], g.verts[i + 2], g.verts[i + 3] = a, b, c
+		g.normals[i + 1], g.normals[i + 2], g.normals[i + 3] = na, nb, nc
+		g.colors[i + 1], g.colors[i + 2], g.colors[i + 3] = ca, cb, cc
+		g.tris[#g.tris + 1] = { i + 1, i + 2, i + 3 }
+	end
+	local function flatTri(g, a, b, c, hint, ca, cb, cc)
+		local n = (b - a):Cross(c - a)
+		if n.Magnitude < 1e-7 then return end
+		n = n.Unit
+		if n:Dot(hint) < 0 then
+			addTri(g, a, c, b, -n, -n, -n, ca, cc or ca, cb or ca)
+		else
+			addTri(g, a, b, c, n, n, n, ca, cb or ca, cc or ca)
+		end
+	end
+	local function flatQuad(g, a, b, c, d, hint, ca, cb, cc, cd)
+		flatTri(g, a, b, c, hint, ca, cb or ca, cc or ca)
+		flatTri(g, a, c, d, hint, ca, cc or ca, cd or ca)
+	end
+
+	-- the lid
+	local lid, under, well = newFlat(), newFlat(), newFlat()
+	local THICK = 0.05
+	local white = grey(1)
+	local edges = {}
+	local function edgeOf(A, B)
+		local ka, kb = posKeyOf(A.p), posKeyOf(B.p)
+		local key = ka < kb and (ka .. "_" .. kb) or (kb .. "_" .. ka)
+		local e = edges[key]
+		if e then
+			e.n += 1
+		else
+			edges[key] = { n = 1, A = A, B = B }
+		end
+	end
+	-- the underside: one normal for the top, one for each flap, so it shades as smooth dark sheets
+	local underSum = {}
+	local function underClass(n)
+		if n.Y < -0.5 then return 0 end
+		return n.X >= 0 and 1 or -1
+	end
+	for _, t in ipairs(skin) do
+		local a, b, c = t[1], t[2], t[3]
+		local k = underClass(-(a.n + b.n + c.n).Unit)
+		underSum[k] = (underSum[k] or Vector3.zero) - (b.p - a.p):Cross(c.p - a.p)
+	end
+	for _, t in ipairs(skin) do
+		local a, b, c = t[1], t[2], t[3]
+		addTri(lid, a.p, b.p, c.p, a.n, b.n, c.n, white, white, white)
+		local nu = underSum[underClass(-(a.n + b.n + c.n).Unit)].Unit
+		local ua, ub, uc = a.p - a.n * THICK, b.p - b.n * THICK, c.p - c.n * THICK
+		if (ub - ua):Cross(uc - ua):Dot(nu) < 0 then ub, uc = uc, ub end
+		addTri(under, ua, ub, uc, nu, nu, nu, grey(0.07), grey(0.07), grey(0.07))
+		edgeOf(a, b)
+		edgeOf(b, c)
+		edgeOf(c, a)
+	end
+
+	-- the boundary: the cut, the tail's top edge, the fender's rear edge
+	local cuts, rears, sides = {}, {}, {}
+	for _, e in pairs(edges) do
+		if e.n == 1 then
+			if onCut[posKeyOf(e.A.p)] and onCut[posKeyOf(e.B.p)] then
+				cuts[#cuts + 1] = e
+			elseif e.A.p.Z > P.ZTAIL - 0.02 and e.B.p.Z > P.ZTAIL - 0.02 then
+				rears[#rears + 1] = e
+			else
+				sides[#sides + 1] = e
+			end
+		end
+	end
+	local function lidEdge(e, hint, k)
+		local a, b = e.A, e.B
+		flatQuad(lid, a.p, b.p, b.p - b.n * THICK, a.p - a.n * THICK, hint, grey(k))
+	end
+	for _, e in ipairs(cuts) do lidEdge(e, V3(0, 0.1, -1), 0.3) end
+	for _, e in ipairs(rears) do lidEdge(e, V3(0, 0, 1), 0.92) end
+	for _, e in ipairs(sides) do
+		local s = (e.A.p.X + e.B.p.X) >= 0 and 1 or -1
+		lidEdge(e, V3(s * 0.6, -0.8, 0.5), 0.8)
+	end
+
+	-- the cavity
+	local hole = newFlat()
+	local YF, YO, X1, X2, X3 = 2.55, 2.85, 2.3, 2.42, 3.0 -- the floor: YF in the middle up to X1, steps up to YO by X2 (over the tyres), out to X3
+	local tip, FT, FL = Geometry.wingEdge().a, WING_CUT.finTop, WING_CUT.finLow
+	tip = V3(tip.X - 0.06, tip.Y, tip.Z) -- (a little inside the skin: on it, the wall's last pieces poked through the fender by a hair, a bright sliver by the flap's point)
+	local function yf(ax)
+		if ax <= X1 then return YF end
+		if ax >= X2 then return YO end
+		return lerp(YF, YO, (ax - X1) / (X2 - X1))
+	end
+	local function zR(y) return P.ZTAIL - P.LEANT * (TAIL_Y - y) - 0.3 end
+	-- the cut's z against |x|, off its own edges
+	local cutAt = {}
+	for _, e in ipairs(cuts) do
+		cutAt[#cutAt + 1] = { abs(e.A.p.X), e.A.p.Z }
+		cutAt[#cutAt + 1] = { abs(e.B.p.X), e.B.p.Z }
+	end
+	table.sort(cutAt, function(a, b) return a[1] < b[1] end)
+	local function cutZ(ax)
+		for k = 1, #cutAt - 1 do
+			local a, b = cutAt[k], cutAt[k + 1]
+			if ax <= b[1] then
+				if b[1] - a[1] < 1e-5 then return max(a[2], b[2]) end
+				return lerp(a[2], b[2], clamp((ax - a[1]) / (b[1] - a[1]), 0, 1))
+			end
+		end
+		return cutAt[#cutAt][2]
+	end
+	local W = V3(X3, YO, cutZ(X3))
+	-- straight down from the cut to the floor; past X3 in to the grey wall's front edge, by how far out the cut is, so the wall's pieces never bunch up into a fan
+	local function foot(p)
+		local ax, s = abs(p.X), p.X >= 0 and 1 or -1
+		if ax <= X3 then return V3(p.X, yf(ax), p.Z) end
+		local q = W:Lerp(tip, clamp((ax - X3) / (tip.X - X3), 0, 1))
+		return V3(s * q.X, q.Y, q.Z)
+	end
+	-- the wall under the cut: one smooth surface, lit at its top and falling to black, so it reads as a drop into the car
+	local function topK(ax) return grey(lerp(0.16, 0.1, clamp((ax - 2.4) / 1, 0, 1))) end
+	local function footK(ax) return grey(lerp(0.004, 0.02, clamp((ax - 2.4) / 1, 0, 1))) end
+	-- its top edge tucked a hair under the skin, on the paint's side of the cut: flush with it, it showed along the cut as a dark hairline
+	local function tucked(v)
+		local p, n = v.p, v.n
+		local h = 0.01
+		local g = V3(wingF(p + V3(h, 0, 0)) - wingF(p - V3(h, 0, 0)), wingF(p + V3(0, h, 0)) - wingF(p - V3(0, h, 0)), wingF(p + V3(0, 0, h)) - wingF(p - V3(0, 0, h)))
+		g -= n * g:Dot(n)
+		local q = p - n * 0.012
+		if g.Magnitude > 1e-6 then q -= g.Unit * 0.02 end
+		return q
+	end
+	local wallN = {}
+	for _, e in ipairs(cuts) do
+		local a, b = tucked(e.A), tucked(e.B)
+		local n = (foot(e.B.p) - a):Cross(foot(e.A.p) - b)
+		if n:Dot(V3(0, 0.1, 1)) < 0 then n = -n end
+		for _, p in ipairs({ e.A.p, e.B.p }) do
+			local key = posKeyOf(p)
+			wallN[key] = (wallN[key] or Vector3.zero) + n
+		end
+	end
+	for _, e in ipairs(cuts) do
+		local a, b = tucked(e.A), tucked(e.B)
+		local c, d = foot(e.B.p), foot(e.A.p)
+		local na, nb = wallN[posKeyOf(e.A.p)], wallN[posKeyOf(e.B.p)]
+		na = na.Magnitude > 1e-9 and na.Unit or V3(0, 0, 1)
+		nb = nb.Magnitude > 1e-9 and nb.Unit or V3(0, 0, 1)
+		local ka, kb, kc, kd = topK(abs(e.A.p.X)), topK(abs(e.B.p.X)), footK(abs(e.B.p.X)), footK(abs(e.A.p.X))
+		if (b - a):Cross(c - a):Dot(na + nb) >= 0 then
+			addTri(well, a, b, c, na, nb, nb, ka, kb, kc)
+			addTri(well, a, c, d, na, nb, na, ka, kc, kd)
+		else
+			addTri(well, a, c, b, na, nb, nb, ka, kc, kb)
+			addTri(well, a, d, c, na, na, nb, ka, kd, kc)
+		end
+	end
+	for _, s in ipairs({ 1, -1 }) do
+		local function Q(x, y, z) return V3(s * x, y, z) end
+		-- the floor in the middle (a little past the wall's foot: no slit between them where the cut curves)
+		local xs = { 0, 0.7, 1.4, 2.1, X1 }
+		for k = 1, #xs - 1 do
+			local x0, x1 = xs[k], xs[k + 1]
+			flatQuad(hole, Q(x0, YF, cutZ(x0) - 0.06), Q(x1, YF, cutZ(x1) - 0.06), Q(x1, YF, zR(YF)), Q(x0, YF, zR(YF)), V3(0, 1, 0), white)
+		end
+		-- the step up
+		flatQuad(hole, Q(X1, YF, cutZ(X1) - 0.06), Q(X1, YF, zR(YF)), Q(X2, YO, zR(YO)), Q(X2, YO, cutZ(X2) - 0.06), V3(-s, 0.5, 0), white)
+		-- over the tyre, to the grey wall's top edge
+		local A, R = Q(X2, YO, cutZ(X2) - 0.06), Q(X2, YO, zR(YO))
+		local Wq, FTq = Q(W.X, W.Y, W.Z), Q(FT.X, FT.Y, FT.Z)
+		flatTri(hole, A, Wq, FTq, V3(0, 1, 0), white)
+		flatTri(hole, A, FTq, R, V3(0, 1, 0), white)
+		-- the pale grey wall facing out, over the fin: one flat tone, its edges a hair behind the fin so they never poke through
+		local tq, FLq, FT2 = Q(tip.X, tip.Y, tip.Z):Lerp(Wq, 0.03), Q(FL.X, FL.Y, FL.Z):Lerp(Wq, 0.03), FTq:Lerp(Wq, 0.03)
+		local n = (FLq - Wq):Cross(tq - FT2)
+		if n:Dot(V3(s * 0.8, 0.6, 0)) < 0 then n = -n end
+		n = n.Unit
+		local g42 = grey(0.42)
+		for _, t in ipairs({ { Wq, tq, FLq }, { Wq, FLq, FT2 } }) do
+			local a, b, c = t[1], t[2], t[3]
+			if (b - a):Cross(c - a):Dot(n) < 0 then b, c = c, b end
+			addTri(well, a, b, c, n, n, n, g42, g42, g42)
+		end
+	end
+	-- the black wall behind the lamp: from the tail's top edge down to the floor's back
+	local function wallFoot(p)
+		local ax, s = abs(p.X), p.X >= 0 and 1 or -1
+		if ax <= X1 then return V3(p.X, YF, zR(YF)) end
+		if ax <= X2 then
+			local t = (ax - X1) / (X2 - X1)
+			return V3(p.X, lerp(YF, YO, t), lerp(zR(YF), zR(YO), t))
+		end
+		local t = clamp((ax - X2) / (FT.X - X2), 0, 1)
+		return V3(s * lerp(X2, FT.X, t), lerp(YO, FT.Y, t), lerp(zR(YO), FT.Z, t))
+	end
+	for _, e in ipairs(rears) do
+		local a, b = e.A.p, e.B.p
+		flatQuad(hole, a, b, wallFoot(b), wallFoot(a), V3(0, 0.2, -1), white)
+	end
+	hole.colors = nil -- (Visuals draws it pure black: no light on it at all, so it reads as going into the car)
+	groups.WingBlade, groups.WingUnder, groups.WingWell, groups.WingHole = lid, under, well, hole
+end
+
+-- The car's lines (user: "door lines too thick", then "the car lines are way too thick", "no clipping"): soft ribbons in the panels' own meshes, a hair off the surface, dark along the middle and the paint's own shade at their edges.
+-- The boxes laid on the body until now stood off it, showed a side of their own and dipped in and out of a curved panel. These follow the mesh (each corner is looked up on it, with its normal), take every paint (vertex colours
+-- multiply Part.Color), cost no part and hardly a triangle (cutting them into the panels cost 1,800), and fade out with distance instead of flickering. The doors carry their half.
+local LINE_W, LINE_DARK, LINE_OFF = 0.016, 0.45, 0.004
+local BLADE_DARK = 0.03
+function Geometry.bakeLines(groups)
+	local WHITE = Color3.new(1, 1, 1)
+	for _, name in ipairs({ "Paint", "DoorPaintL", "DoorPaintR" }) do
+		local g = groups[name]
+		g.colors = {}
+		for i = 1, #g.verts do g.colors[i] = WHITE end
+	end
+	local function grey(k) return Color3.new(k, k, k) end
+	local function tri(g, a, b, c, n, ca, cb, cc)
+		if (b.p - a.p):Cross(c.p - a.p):Dot(n) < 0 then
+			b, c, cb, cc = c, b, cc, cb
+		end
+		local i = #g.verts
+		for k, v in ipairs({ { a, ca }, { b, cb }, { c, cc } }) do
+			g.verts[i + k] = v[1].p + v[1].n * LINE_OFF
+			g.normals[i + k] = v[1].n
+			g.colors[i + k] = v[2]
+		end
+		g.tris[#g.tris + 1] = { i + 1, i + 2, i + 3 }
+	end
+	-- the side skin the lines lie on, door and body: faces looking out, not the jambs, which look along the car
+	local function skin(side)
+		local list = {}
+		for _, name in ipairs({ "Paint", side > 0 and "DoorPaintR" or "DoorPaintL" }) do
+			local g = groups[name]
+			for _, tr in ipairs(g.tris) do
+				local a, b, c = g.verts[tr[1]], g.verts[tr[2]], g.verts[tr[3]]
+				local n = (b - a):Cross(c - a)
+				if a.X * side > 0 and max(a.Z, b.Z, c.Z) > DOOR.FRONT - 0.8 and min(a.Z, b.Z, c.Z) < DOOR.REAR_TOP + 0.2 and n.Magnitude > 1e-9 then
+					local nn = g.normals[tr[1]] + g.normals[tr[2]] + g.normals[tr[3]]
+					if nn.X * side + nn.Y * 0.9 > 0.2 * nn.Magnitude then
+						list[#list + 1] = { a, b, c, g.normals[tr[1]], g.normals[tr[2]], g.normals[tr[3]] }
+					end
+				end
+			end
+		end
+		return list
+	end
+	-- the point of the skin at (y, z), with its normal: the outermost face over it
+	local function surface(list, y, z)
+		local best, bestN = nil, nil
+		for _, t in ipairs(list) do
+			local a, b, c = t[1], t[2], t[3]
+			local d = (b.Y - a.Y) * (c.Z - a.Z) - (c.Y - a.Y) * (b.Z - a.Z)
+			if abs(d) > 1e-9 then
+				local u = ((y - a.Y) * (c.Z - a.Z) - (c.Y - a.Y) * (z - a.Z)) / d
+				local v = ((b.Y - a.Y) * (z - a.Z) - (y - a.Y) * (b.Z - a.Z)) / d
+				if u >= -1e-4 and v >= -1e-4 and u + v <= 1 + 1e-4 then
+					local x = a.X + (b.X - a.X) * u + (c.X - a.X) * v
+					if not best or abs(x) > abs(best) then
+						best = x
+						bestN = (t[4] * (1 - u - v) + t[5] * u + t[6] * v)
+					end
+				end
+			end
+		end
+		if not best then return nil end
+		return V3(best, y, z), bestN.Unit
+	end
+	local function bottomY(z)
+		local s = section(z)
+		return max(s.yD, s.yE)
+	end
+	for _, side in ipairs({ 1, -1 }) do
+		local list = skin(side)
+		local door = groups[side > 0 and "DoorPaintR" or "DoorPaintL"]
+		local paint = groups.Paint
+		-- the line from (y0, z0) to (y1, z1): a station wherever it crosses an edge of the panels, the only places the surface can fold, so the ribbon lies exactly on it. Each has its centre, its normal and the way across the line
+		local function stations(y0, z0, y1, z1)
+			local dy, dz = y1 - y0, z1 - z0
+			local len = sqrt(dy * dy + dz * dz)
+			local function dist(p) return ((p.Y - y0) * dz - (p.Z - z0) * dy) / len end
+			local function along(p) return ((p.Y - y0) * dy + (p.Z - z0) * dz) / (len * len) end
+			local ts = { 0.002, 0.998 }
+			for _, t in ipairs(list) do
+				for k = 1, 3 do
+					local pa, pb = t[k], t[k % 3 + 1]
+					local da, db = dist(pa), dist(pb)
+					if abs(da) < 1e-4 then
+						ts[#ts + 1] = along(pa)
+					elseif da * db < 0 then
+						ts[#ts + 1] = along(pa:Lerp(pb, da / (da - db)))
+					end
+				end
+			end
+			table.sort(ts)
+			local out, last = {}, -1
+			for _, t in ipairs(ts) do
+				if t >= 0.002 and t <= 0.998 and (t - last) * len > 0.03 then
+					local p, n = surface(list, lerp(y0, y1, t), lerp(z0, z1, t))
+					if p then
+						out[#out + 1] = { p = p, n = n }
+						last = t
+					end
+				end
+			end
+			for k, s in ipairs(out) do
+				local along2 = out[min(k + 1, #out)].p - out[max(k - 1, 1)].p
+				s.across = along2:Cross(s.n).Unit
+				-- toward the rear of the car
+				if s.across.Z < 0 then s.across = -s.across end
+			end
+			return out
+		end
+		local function halfStrip(g, st, sign)
+			local c, e = grey(LINE_DARK), WHITE
+			for k = 1, #st - 1 do
+				local A, B = st[k], st[k + 1]
+				local Ae, Be = { p = A.p + A.across * sign * LINE_W, n = A.n }, { p = B.p + B.across * sign * LINE_W, n = B.n }
+				tri(g, A, B, Be, A.n, c, c, e)
+				tri(g, A, Be, Ae, A.n, c, e, e)
+			end
+		end
+		-- the door's front: from the paint's lower edge up to M, on the cut; then back over the shoulder to the window, on the door
+		local yMf = section(DOOR.FRONT).yM
+		local st = stations(bottomY(DOOR.FRONT), DOOR.FRONT, yMf, DOOR.FRONT)
+		halfStrip(paint, st, -1)
+		halfStrip(door, st, 1)
+		st = stations(yMf, DOOR.FRONT, section(-2.77).yB, -2.77)
+		halfStrip(door, st, -1)
+		halfStrip(door, st, 1)
+		-- its rear: leaning back up to M, then forward to where its glass ends, on the cut
+		local yMr = section(DOOR.REAR_TOP).yM
+		st = stations(bottomY(DOOR.REAR_BOTTOM), DOOR.REAR_BOTTOM, yMr, DOOR.REAR_TOP)
+		halfStrip(door, st, -1)
+		halfStrip(paint, st, 1)
+		st = stations(yMr, DOOR.REAR_TOP, section(P.ZBP0).yB, P.ZBP0)
+		halfStrip(door, st, -1)
+		halfStrip(paint, st, 1)
+		-- the hood's shut line, along the hood's edge: its plane on one side, the fender's inner facet on the other
+		local zs = { P.ZNOSE + 0.1, -6.9, -5.6, P.ZCOWL }
+		local up = V3(0, 1, 0)
+		for k = 1, #zs - 1 do
+			local function at(z)
+				local s0 = section(z)
+				local c = V3(side * s0.xX1, s0.yX1, z)
+				local out = V3(side * (s0.xF - s0.xX1), s0.yF - s0.yX1, 0)
+				out = out.Magnitude > 1e-6 and out.Unit or V3(side, 0, 0)
+				return { p = c, n = up, out = c + out * LINE_W, inn = c - V3(side * LINE_W, 0, 0) }
+			end
+			local A, B = at(zs[k]), at(zs[k + 1])
+			local dark = grey(LINE_DARK)
+			local Ao, Bo, Ai, Bi = { p = A.out, n = up }, { p = B.out, n = up }, { p = A.inn, n = up }, { p = B.inn, n = up }
+			tri(paint, A, B, Bo, up, dark, dark, WHITE)
+			tri(paint, A, Bo, Ao, up, dark, WHITE, WHITE)
+			tri(paint, A, B, Bi, up, dark, dark, WHITE)
+			tri(paint, A, Bi, Ai, up, dark, WHITE, WHITE)
+		end
+		-- the blade ahead of the door: a thin dark slit under M, a point toward the arch
+		local zr, zp = -2.86, -3.5
+		local yr, yp = C.yMbody(zr) - 0.05, C.yMbody(zp) - 0.065
+		local function pt(y, z)
+			local p, n = surface(list, y, z)
+			return p and { p = p + n * 0.001, n = n } or nil
+		end
+		local t = (DOOR.FRONT - zr) / (zp - zr)
+		local R1, R2, F1, F2, Tp = pt(yr, zr), pt(yr - 0.06, zr), pt(lerp(yr, yp, t), DOOR.FRONT + 0.001), pt(lerp(yr - 0.06, yp, t), DOOR.FRONT + 0.001), pt(yp, zp)
+		if R1 and R2 and F1 and F2 and Tp then
+			local k = grey(BLADE_DARK)
+			tri(door, R1, R2, F2, R1.n, k, k, k)
+			tri(door, R1, F2, F1, R1.n, k, k, k)
+			tri(paint, F1, F2, Tp, Tp.n, k, k, k)
+		end
+	end
+	return 0
+end
+
+-- Surface queries for placing accessories exactly on the body ---------------------------
+
+-- Right-half section points (hi-res sampling) and their band indices at z.
+function Geometry.profile(z)
+	return sectionPoints(section(z), RES.hi)
+end
+
+-- Height of the top chain (roof / hood / deck, window, ridge) at half-width |x| and z.
+function Geometry.edgeY(x, z)
+	local pts, ix = sectionPoints(section(z), RES.hi)
+	local ax = abs(x)
+	for j = 1, ix.iK - 1 do
+		local a, b = pts[j], pts[j + 1]
+		if ax <= b[1] and b[1] > a[1] then
+			local t = (ax - a[1]) / max(1e-6, b[1] - a[1])
+			return a[2] + (b[2] - a[2]) * clamp(t, 0, 1)
+		end
+	end
+	return pts[ix.iK][2]
+end
+
+-- Half-width of the body side at height y (between the ridge and the sill) and z.
+function Geometry.sideX(y, z)
+	local s = section(z)
+	return pointAtY(sidePolyline(s), clamp(y, s.ySill, s.yB))[1]
+end
+
+-- z of the nose (front = true) or tail face at (x, y).
+function Geometry.endZ(x, y, front)
+	local z = front and P.ZNOSE or P.ZTAIL
+	return z + endWarp(x, y, z)
+end
+
+-- Outward unit normal of the nose / tail face at (x, y) (finite differences).
+function Geometry.endNormal(x, y, front)
+	local e = 0.05
+	local dzdx = (Geometry.endZ(x + e, y, front) - Geometry.endZ(x - e, y, front)) / (2 * e)
+	local dzdy = (Geometry.endZ(x, y + e, front) - Geometry.endZ(x, y - e, front)) / (2 * e)
+	local n = V3(-dzdx, -dzdy, 1)
+	if front then n = V3(dzdx, dzdy, -1) end
+	return n.Unit
+end
+
+-- Cabin wall line: half-width and height of the side-window bottom edge at z.
+function Geometry.glassEdge(z)
+	local s = section(z)
+	return s.xB, s.yB
+end
+
+Geometry.NOSE_Y = NOSE_Y
+Geometry.REAR_PAINT_Y = REAR_PAINT_Y
+return Geometry

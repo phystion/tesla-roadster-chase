@@ -1,0 +1,205 @@
+studio: TOTAL 745 parts more than 6 under their road, 1092 under the lowest road, 335 flat floors
+SkyLoop: laps 3, closed nil, catch boxes 30, killY 400 (lowest road 506), length 2702, cps 9, 874 parts [Features=145 Gates=48 Start=137 Catch=132 Road=354 Lines=158 Barriers=50]
+  UNDER Loop.LoopRail top 69 under the road (578) at (-24, -409)
+  UNDER Loop.LoopRail top 65 under the road (576) at (-31, -409)
+  UNDER Loop.LoopRail top 63 under the road (576) at (-37, -409)
+  UNDER Loop.LoopRail top 52 under the road (570) at (-43, -409)
+  UNDER Loop.LoopRail top 47 under the road (570) at (-48, -409)
+  UNDER Loop.LoopRail top 32 under the road (560) at (-51, -408)
+  LOW Catch.CatchPad top 440, the lowest road 506
+  LOW Catch.PadEdge top 440, the lowest road 506
+  LOW Catch.PadEdge top 440, the lowest road 506
+  LOW Catch.PadEdge top 440, the lowest road 506
+  LOW Catch.PadEdge top 440, the lowest road 506
+  LOW Catch.FlagPole top 456, the lowest road 506
+  FLAT Catch.CatchPad 200 x 280 at y 439
+  FLAT Catch.CatchPad 120 x 280 at y 439
+  FLAT Catch.CatchPad 40 x 280 at y 439
+  FLAT Catch.CatchPad 160 x 880 at y 439
+  FLAT Catch.CatchPad 160 x 600 at y 439
+  FLAT Catch.CatchPad 40 x 200 at y 439
+SkyHalo: laps 3, closed nil, catch boxes 28, killY 340 (lowest road 452), length 2785, cps 8, 692 parts [Features=77 Gates=42 Start=141 Catch=110 Road=283 Lines=126 Barriers=66]
+  UNDER Catch.CatchPad top 60 under the road (460) at (820, 300)
+  UNDER Catch.FlagPole top 44 under the road (460) at (820, 300)
+  UNDER Catch.Flag top 44 under the road (460) at (823, 300)
+  UNDER Catch.CatchPad top 80 under the road (460) at (800, 440)
+  UNDER Catch.PadEdge top 80 under the road (460) at (800, 320)
+  UNDER Catch.PadEdge top 79 under the road (459) at (800, 560)
+  LOW Catch.CatchPad top 400, the lowest road 452
+  LOW Catch.FlagPole top 416, the lowest road 452
+  LOW Catch.Flag top 416, the lowest road 452
+  LOW Catch.CatchPad top 380, the lowest road 452
+  LOW Catch.PadEdge top 380, the lowest road 452
+  LOW Catch.PadEdge top 380, the lowest road 452
+  FLAT Catch.CatchPad 280 x 40 at y 399
+  FLAT Catch.CatchPad 240 x 240 at y 379
+  FLAT Catch.CatchPad 320 x 80 at y 399
+  FLAT Catch.CatchPad 240 x 800 at y 379
+  FLAT Catch.CatchPad 640 x 40 at y 399
+  FLAT Catch.CatchPad 560 x 40 at y 399
+SkySpiral: laps 2, closed nil, catch boxes 39, killY 380 (lowest road 480), length 4348, cps 13, 1400 parts [Features=84 Gates=72 Start=133 Catch=133 Road=729 Lines=128 Barriers=284]
+  UNDER Boost.BoostPad top 64 under the road (544) at (992, -300)
+  UNDER Boost.Chevron top 64 under the road (544) at (1000, -302)
+  UNDER Boost.Chevron top 64 under the road (544) at (1000, -298)
+  UNDER Boost.Chevron top 64 under the road (544) at (994, -302)
+  UNDER Boost.Chevron top 64 under the road (544) at (994, -298)
+  UNDER Boost.Chevron top 58 under the road (538) at (987, -302)
+  LOW Catch.CatchPad top 420, the lowest road 480
+  LOW Catch.PadEdge top 420, the lowest road 480
+  LOW Catch.PadEdge top 420, the lowest road 480
+  LOW Catch.PadEdge top 420, the lowest road 480
+  LOW Catch.PadEdge top 420, the lowest road 480
+  LOW Catch.FlagPole top 436, the lowest road 480
+  FLAT Catch.CatchPad 680 x 200 at y 419
+  FLAT Catch.CatchPad 480 x 80 at y 419
+  FLAT Catch.CatchPad 600 x 40 at y 419
+  FLAT Catch.CatchPad 520 x 80 at y 419
+  FLAT Catch.CatchPad 480 x 80 at y 419
+  FLAT Catch.CatchPad 880 x 520 at y 419
+SkyForge: laps 3, closed nil, catch boxes 25, killY 460 (lowest road 560), length 2758, cps 8, 567 parts [Features=28 Gates=42 Start=133 Catch=89 Road=290 Lines=72 Barriers=82]
+  UNDER Catch.CatchPad top 60 under the road (560) at (-1080, -1000)
+  UNDER Catch.PadEdge top 60 under the road (560) at (-1080, -1080)
+  UNDER Catch.PadEdge top 60 under the road (560) at (-1080, -920)
+  UNDER Catch.PadEdge top 60 under the road (560) at (-960, -1000)
+  UNDER Catch.FlagPole top 44 under the road (560) at (-1080, -1000)
+  UNDER Catch.Flag top 44 under the road (560) at (-1077, -1000)
+  LOW Catch.CatchPad top 500, the lowest road 560
+  LOW Catch.PadEdge top 500, the lowest road 560
+  LOW Catch.PadEdge top 500, the lowest road 560
+  LOW Catch.PadEdge top 500, the lowest road 560
+  LOW Catch.PadEdge top 500, the lowest road 560
+  LOW Catch.FlagPole top 516, the lowest road 560
+  FLAT Catch.CatchPad 240 x 160 at y 499
+  FLAT Catch.CatchPad 1480 x 80 at y 499
+  FLAT Catch.CatchPad 1440 x 120 at y 499
+  FLAT Catch.CatchPad 360 x 120 at y 499
+  FLAT Catch.CatchPad 1360 x 40 at y 499
+  FLAT Catch.CatchPad 320 x 40 at y 499
+SkySwitchback: laps 2, closed nil, catch boxes 48, killY 500 (lowest road 600), length 3808, cps 10, 1097 parts [Features=48 Gates=54 Start=121 Catch=160 Road=445 Lines=302 Barriers=88]
+  UNDER Catch.CatchPad top 92 under the road (652) at (-560, 1020)
+  UNDER Catch.PadEdge top 87 under the road (647) at (-560, 1120)
+  UNDER Catch.PadEdge top 105 under the road (665) at (-360, 1020)
+  UNDER Catch.FlagPole top 76 under the road (652) at (-560, 1020)
+  UNDER Catch.Flag top 76 under the road (652) at (-557, 1020)
+  UNDER Catch.CatchPad top 95 under the road (635) at (-560, 1420)
+  LOW Catch.CatchPad top 560, the lowest road 600
+  LOW Catch.PadEdge top 560, the lowest road 600
+  LOW Catch.PadEdge top 560, the lowest road 600
+  LOW Catch.PadEdge top 560, the lowest road 600
+  LOW Catch.PadEdge top 560, the lowest road 600
+  LOW Catch.FlagPole top 576, the lowest road 600
+  FLAT Catch.CatchPad 400 x 200 at y 559
+  FLAT Catch.CatchPad 40 x 40 at y 579
+  FLAT Catch.CatchPad 40 x 160 at y 559
+  FLAT Catch.CatchPad 320 x 120 at y 539
+  FLAT Catch.CatchPad 240 x 40 at y 559
+  FLAT Catch.CatchPad 200 x 120 at y 559
+SkyCoaster: laps 2, closed nil, catch boxes 52, killY 300 (lowest road 414), length 4251, cps 10, 1220 parts [Features=199 Gates=54 Start=137 Catch=186 Road=515 Lines=233 Barriers=67]
+  UNDER Loop.LoopRail top 69 under the road (512) at (768, 2625)
+  UNDER Loop.LoopRail top 65 under the road (510) at (775, 2625)
+  UNDER Loop.LoopRail top 63 under the road (510) at (781, 2625)
+  UNDER Loop.LoopRail top 52 under the road (504) at (787, 2625)
+  UNDER Loop.LoopRail top 47 under the road (504) at (792, 2625)
+  UNDER Loop.LoopRail top 32 under the road (494) at (795, 2624)
+  LOW Catch.CatchPad top 340, the lowest road 414
+  LOW Catch.PadEdge top 340, the lowest road 414
+  LOW Catch.PadEdge top 340, the lowest road 414
+  LOW Catch.PadEdge top 340, the lowest road 414
+  LOW Catch.PadEdge top 340, the lowest road 414
+  LOW Catch.FlagPole top 356, the lowest road 414
+  FLAT Catch.CatchPad 280 x 240 at y 339
+  FLAT Catch.CatchPad 1080 x 40 at y 339
+  FLAT Catch.CatchPad 840 x 80 at y 339
+  FLAT Catch.CatchPad 1040 x 120 at y 339
+  FLAT Catch.CatchPad 360 x 40 at y 339
+  FLAT Catch.CatchPad 680 x 40 at y 339
+SkyLeap: laps 3, closed nil, catch boxes 40, killY 540 (lowest road 650), length 3250, cps 11, 873 parts [Features=91 Gates=60 Start=137 Catch=136 Road=307 Lines=234 Barriers=52]
+  UNDER Hoop.Ring top 9 under the road (668) at (-1354, 899)
+  UNDER Hoop.Ring top 9 under the road (668) at (-1346, 899)
+  UNDER Hoop.Ring top 9 under the road (664) at (-2026, 1107)
+  UNDER Hoop.Ring top 9 under the road (664) at (-2034, 1107)
+  UNDER Catch.CatchPad top 93 under the road (673) at (-2060, 820)
+  UNDER Catch.FlagPole top 77 under the road (673) at (-2060, 820)
+  LOW Catch.CatchPad top 600, the lowest road 650
+  LOW Catch.PadEdge top 600, the lowest road 650
+  LOW Catch.PadEdge top 600, the lowest road 650
+  LOW Catch.PadEdge top 600, the lowest road 650
+  LOW Catch.PadEdge top 600, the lowest road 650
+  LOW Catch.FlagPole top 616, the lowest road 650
+  FLAT Catch.CatchPad 80 x 240 at y 599
+  FLAT Catch.CatchPad 280 x 40 at y 579
+  FLAT Catch.CatchPad 280 x 120 at y 599
+  FLAT Catch.CatchPad 240 x 880 at y 579
+  FLAT Catch.CatchPad 240 x 200 at y 599
+  FLAT Catch.CatchPad 160 x 40 at y 579
+SkyStratos: laps 2, closed nil, catch boxes 73, killY 540 (lowest road 656), length 4006, cps 12, 1376 parts [Features=310 Gates=66 Start=137 Catch=253 Road=458 Lines=178 Barriers=134]
+  UNDER Loop.LoopRail top 69 under the road (832) at (2055, -374)
+  UNDER Loop.LoopRail top 65 under the road (830) at (2055, -381)
+  UNDER Loop.LoopRail top 63 under the road (830) at (2055, -387)
+  UNDER Loop.LoopRail top 52 under the road (824) at (2055, -393)
+  UNDER Loop.LoopRail top 47 under the road (824) at (2055, -398)
+  UNDER Loop.LoopRail top 32 under the road (814) at (2056, -401)
+  LOW Catch.CatchPad top 600, the lowest road 656
+  LOW Catch.PadEdge top 600, the lowest road 656
+  LOW Catch.PadEdge top 600, the lowest road 656
+  LOW Catch.PadEdge top 600, the lowest road 656
+  LOW Catch.PadEdge top 600, the lowest road 656
+  LOW Catch.FlagPole top 616, the lowest road 656
+  FLAT Catch.CatchPad 200 x 40 at y 679
+  FLAT Catch.CatchPad 40 x 80 at y 699
+  FLAT Catch.CatchPad 200 x 80 at y 679
+  FLAT Catch.CatchPad 160 x 120 at y 679
+  FLAT Catch.CatchPad 40 x 560 at y 699
+  FLAT Catch.CatchPad 200 x 40 at y 679
+
+src: TOTAL 274 parts more than 6 under their road, 23 under the lowest road, 0 flat floors
+SkyLoop: laps 1, closed true, catch boxes 0, killY 406 (lowest road 506), length 2702, cps 9, 744 parts [Features=147 Gates=48 Start=137 Road=354 Lines=158 Barriers=50]
+  UNDER Loop.LoopRail top 69 under the road (578) at (-24, -409)
+  UNDER Loop.LoopRail top 65 under the road (576) at (-31, -409)
+  UNDER Loop.LoopRail top 63 under the road (576) at (-37, -409)
+  UNDER Loop.LoopRail top 52 under the road (570) at (-43, -409)
+  UNDER Loop.LoopRail top 47 under the road (570) at (-48, -409)
+  UNDER Loop.LoopRail top 32 under the road (560) at (-51, -408)
+SkyHalo: laps 1, closed true, catch boxes 0, killY 352 (lowest road 452), length 2785, cps 8, 594 parts [Features=89 Gates=42 Start=141 Road=283 Lines=126 Barriers=66]
+  UNDER Lines.EdgeLine top 7 under the road (460) at (1261, 332)
+  UNDER Lines.EdgeLine top 7 under the road (460) at (1252, 315)
+  UNDER Lines.EdgeLine top 7 under the road (460) at (1240, 296)
+  UNDER Lines.EdgeLine top 7 under the road (460) at (1226, 279)
+  UNDER Lines.EdgeLine top 7 under the road (460) at (1211, 264)
+  UNDER Lines.EdgeLine top 7 under the road (460) at (1194, 250)
+  LOW Lines.EdgeLine top 445, the lowest road 452
+  LOW Lines.EdgeLine top 445, the lowest road 452
+  LOW Lines.EdgeLine top 445, the lowest road 452
+  LOW Lines.EdgeLine top 445, the lowest road 452
+  LOW Lines.EdgeLine top 445, the lowest road 452
+  LOW Lines.EdgeLine top 445, the lowest road 452
+SkySpiral: laps 1, closed true, catch boxes 0, killY 380 (lowest road 480), length 4348, cps 13, 1277 parts [Features=94 Gates=72 Start=133 Road=729 Lines=128 Barriers=284]
+  UNDER Boost.BoostPad top 64 under the road (544) at (992, -300)
+  UNDER Boost.Chevron top 64 under the road (544) at (1000, -302)
+  UNDER Boost.Chevron top 64 under the road (544) at (1000, -298)
+  UNDER Boost.Chevron top 64 under the road (544) at (994, -302)
+  UNDER Boost.Chevron top 64 under the road (544) at (994, -298)
+  UNDER Boost.Chevron top 58 under the road (538) at (987, -302)
+SkyForge: laps 1, closed true, catch boxes 0, killY 460 (lowest road 560), length 2758, cps 8, 478 parts [Features=28 Gates=42 Start=133 Road=290 Lines=72 Barriers=82]
+SkySwitchback: laps 1, closed true, catch boxes 0, killY 500 (lowest road 600), length 3808, cps 10, 937 parts [Features=48 Gates=54 Start=121 Road=445 Lines=302 Barriers=88]
+SkyCoaster: laps 1, closed true, catch boxes 0, killY 314 (lowest road 414), length 4251, cps 10, 1042 parts [Features=207 Gates=54 Start=137 Road=515 Lines=233 Barriers=67]
+  UNDER Loop.LoopRail top 69 under the road (512) at (768, 2625)
+  UNDER Loop.LoopRail top 65 under the road (510) at (775, 2625)
+  UNDER Loop.LoopRail top 63 under the road (510) at (781, 2625)
+  UNDER Loop.LoopRail top 52 under the road (504) at (787, 2625)
+  UNDER Loop.LoopRail top 47 under the road (504) at (792, 2625)
+  UNDER Loop.LoopRail top 32 under the road (494) at (795, 2624)
+SkyLeap: laps 1, closed true, catch boxes 0, killY 550 (lowest road 650), length 3250, cps 11, 753 parts [Features=107 Gates=60 Start=137 Road=307 Lines=234 Barriers=52]
+  UNDER Hoop.Ring top 7 under the road (668) at (-1359, 899)
+  UNDER Hoop.Ring top 10 under the road (668) at (-1353, 899)
+  UNDER Hoop.Ring top 10 under the road (668) at (-1347, 899)
+  UNDER Hoop.Ring top 7 under the road (668) at (-1341, 899)
+  UNDER Hoop.Ring top 7 under the road (664) at (-2021, 1107)
+  UNDER Hoop.Ring top 10 under the road (664) at (-2027, 1107)
+SkyStratos: laps 1, closed true, catch boxes 0, killY 556 (lowest road 656), length 4006, cps 12, 1131 parts [Features=318 Gates=66 Start=137 Road=458 Lines=178 Barriers=134]
+  UNDER Loop.LoopRail top 69 under the road (832) at (2055, -374)
+  UNDER Loop.LoopRail top 65 under the road (830) at (2055, -381)
+  UNDER Loop.LoopRail top 63 under the road (830) at (2055, -387)
+  UNDER Loop.LoopRail top 52 under the road (824) at (2055, -393)
+  UNDER Loop.LoopRail top 47 under the road (824) at (2055, -398)
+  UNDER Loop.LoopRail top 32 under the road (814) at (2056, -401)

@@ -1,0 +1,27 @@
+diff --git a/pre/src/Shared/NetDefs.lua b/src/Shared/NetDefs.lua
+index b8701d7..a6635a5 100644
+--- a/pre/src/Shared/NetDefs.lua
++++ b/src/Shared/NetDefs.lua
+@@ -72,2 +72,4 @@ return {
+ 		-- said while the MONEY RUN or the RING RUN is on or coming, and goes to both)
++		-- (V5 2026-11-28: + the command "panel" { ax, ay, k, h, order }: UI/AdminAbusePanel's layout, at most once a second, kept in
++		-- the admin's profile.adminPanel by AdminAbuseService; it does not use up the commands' CommandGap. Name and rate unchanged)
+ 		AdminCine = { rate = 3, args = { "string", "string" } }, -- my client about its own Admin Abuse film: "freeze" | "skip" | "done", film id
+@@ -96,2 +98,4 @@ return {
+ 		-- I am in the RING RUN with time left: Lib/AdminSky.againOk). Rate unchanged.
++		-- V5 2026-11-28 (GLIDERS): "buy" is IGNORED (the sale is gone: a glider is bought in the shop, the "Buy" remote above);
++		-- "open" / "cut" are taken at ANY height (only the 0.35 s debounce). Names and rate unchanged.
+ 		Skydive = { rate = 6, args = { "string" } },
+@@ -119,2 +123,5 @@ return {
+ 		-- { id, why = "time" | "stop" | "replaced", rings, paid, best, dives, goal }) the RING RUN ended: my results
++		-- V5 2026-11-28 (GLIDERS): ("skyGlider", { id, why = "event" }) a glider was GIVEN to me for good (SkydiveService:give: RING
++		-- RUN's CLASSIC); "skyPaid" { from = 10, to = 10 } = the target landing's mark (the ADMIN GLIDER); "skyOver" adds glider (the
++		-- landing's glider id) once that mark is paid, and may come after the event's end (a dive under way at the end: its landing)
+ 		"AdminAbuse",
+@@ -151,2 +158,6 @@ return {
+ 		-- off from: the car's ground, else the body's). "introEnd" why may be "stopped" (the admin's STOP: the car is put back).
++		-- V5 2026-11-28 (GLIDERS): "offer" is NEVER sent (no sale on a pad: the Notice "needGlider"); "start" adds glider (the id
++		-- the dive opens, = the player attribute SkyGlider) and free = true for THE FREE DIVE (EXIT in the air with a glider,
++		-- anywhere: total = 0, need = 0, no rings, no target); "end" result "free" { where = "islet" | "sea" | "ground" | "land" |
++		-- "judge" | "bounds" | "time" } = a free dive's end (it just stops there: no put-back).
+ 		"Skydive",

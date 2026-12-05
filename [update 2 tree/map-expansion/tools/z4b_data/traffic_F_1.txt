@@ -1,0 +1,13 @@
+layout seed 8: 2521 cars, 85 tours (1 empty), 1 dropped, 0 forced, attempt 5, 236.0 s | EOver1 3.1, EOver2 4.3, EOver3 3.1, Z4Foot 4.5, Z4T1a 1.7, Z4T1b 1.7, Z4T2a 1.7, Z4T2b 1.7
+    DROP tour 82 len 7346 express false blockers 44: closing at MXE_W_16200_200 (signal) x3; turn at MXE_T_O2_16 x45
+layout seed 9: 2525 cars, 78 tours (2 empty), 0 dropped, 0 forced, attempt 1, 31.5 s | EOver1 3.3, EOver2 8.6, EOver3 3.4, Z4Foot 4.9, Z4T1a 1.9, Z4T1b 1.9, Z4T2a 1.9, Z4T2b 1.9
+layout seed 10: 2515 cars, 78 tours (3 empty), 0 dropped, 0 forced, attempt 1, 32.4 s | EOver1 3.4, EOver2 8.6, EOver3 3.4, Z4Foot 4.7, Z4T1a 1.8, Z4T1b 1.8, Z4T2a 1.9, Z4T2b 2.0
+layout seed 11: 2511 cars, 84 tours (4 empty), 0 dropped, 0 forced, attempt 6, 195.8 s | EOver1 3.3, EOver2 8.6, EOver3 3.3, Z4Foot 4.7, Z4T1a 1.8, Z4T1b 1.8, Z4T2a 1.8, Z4T2b 1.8
+layout seed 12: 2498 cars, 86 tours (2 empty), 0 dropped, 0 forced, attempt 2, 58.9 s | EOver1 3.0, EOver2 8.6, EOver3 3.0, Z4Foot 5.0, Z4T1a 1.7, Z4T1b 1.7, Z4T2a 1.6, Z4T2b 1.6
+layout seed 13: 2497 cars, 87 tours (5 empty), 1 dropped, 0 forced, attempt 7, 232.8 s | EOver1 3.4, EOver2 3.4, EOver3 3.4, Z4Foot 4.7, Z4T1a 1.9, Z4T1b 1.9, Z4T2a 1.8, Z4T2b 1.9
+    DROP tour 85 len 7346 express false blockers 44: turn at MXE_T_X12 x48
+layout seed 14: 2468 cars, 79 tours (1 empty), 2 dropped, 0 forced, attempt 2, 255.8 s | EOver1 3.1, EOver2 4.8, EOver3 3.3, Z4Foot 4.4, Z4T1a 2.0, Z4T1b 2.0, Z4T2a 2.0, Z4T2b 2.0
+    DROP tour 1 len 24910 express false blockers 73: closing at B2 (signal) x16; turn at C2 x32
+    DROP tour 77 len 7326 express false blockers 44: closing at MXE_W_16200_200 (signal) x3; turn at MXE_T_X22 x45
+layout seed 15: 2495 cars, 82 tours (5 empty), 1 dropped, 0 forced, attempt 1, 258.8 s | EOver1 2.8, EOver2 7.2, EOver3 2.7, Z4Foot 4.4, Z4T1a 0.8, Z4T1b 0.8, Z4T2a 0.8, Z4T2b 0.8
+    DROP tour 81 len 4736 express false blockers 6: closing at MXE_T_T1b_01 (turn) x4; closing at MXE_T_T2a_29 (turn) x7; closing at MXE_T_X22 (turn) x9; turn at MXE_T_X12 x20; turn at MXE_T_X22 x8

@@ -1,0 +1,1104 @@
+{
+ "car": "Solara",
+ "design": {
+  "from_the_picture": "pearl-white teardrop: one flowing body, the front wheels in rounded pods that rise above a low bonnet, a long glass canopy split down the middle, glowing channels along the flanks and round the nose, big turbine wheels set flush in close-fitting openings",
+  "own": "the nose is a narrow beak between two slanted oval caves that glow, each with a white lamp line running along its upper lip; the canopy is one long oval of glass from the bonnet to the deck with a painted spine down its middle; the flank channel is a trapezoid slot (its walls flare outward, its floor glows) pointed at both ends; the tail narrows to a rounded teardrop with a thin red lamp arc, two bezelled BOOST outlets and a dark diffuser; the turbine rims have fourteen thin swept blades set back inside a silver lip, a dark barrel and back plate, and a domed hub",
+  "numbers": {
+   "length": 16.0,
+   "width": 7.0,
+   "canopy_apex": 3.74,
+   "floor": 0.45,
+   "wheels": "radius 1.35, width 1.02, centres x +-2.83, z -4.9 / 5.1 (wheelbase 10.0)",
+   "canopy": "z_roblox -4.62 .. 3.75",
+   "channel": "z_roblox -3.3 .. 3.5, height 0.85 max"
+  }
+ },
+ "notes": {
+  "frame": "Roblox studs, +Y up, nose toward -Z, +X = the car's right; origin at the centre of the footprint; Tyre and Rim at the origin, axle along X, outer face +X (clone at each wheels.<corner>.centre; turn the left ones 180 degrees about Y). Roblox places an imported MeshPart by its box centre: see each box.",
+  "modelling": "built procedurally by tools\\model_cars.py: a half body lofted from tabulated cross-sections (floor, tumble-under, side, shoulder, bonnet / deck) closed by Coons-patch end caps, cut by boolean solids (cabin, intakes, pockets, wheel wells, channels, outlets), mirrored exactly; light lines as thin bars standing 0.03-0.035 proud of the surface with their walls sunk 0.04 into it; glass as its own lofted surface tucked 0.04 under the body at its edge.",
+  "normals": "smooth by angle: edges sharper than 40 degrees are hard, and the designed creases (Nightfall's shoulder and widest lines, the end caps' outlines, the light bars' top edges) are hard whatever their angle; then face-area weighted normals (sharp edges kept).",
+  "tris_as_drawn": "the sum of every mesh, Tyre and Rim counted four times"
+ },
+ "meshes": {
+  "Paint": {
+   "tris": 4786,
+   "box": {
+    "centre": [
+     0.0,
+     2.1189,
+     -0.035
+    ],
+    "size": [
+     6.852,
+     3.3378,
+     16.67
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 4786,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 2,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.426,
+     0.45,
+     -8.37
+    ],
+    "vertices_max": [
+     3.426,
+     3.7878,
+     8.3
+    ],
+    "triangles": 4786,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 2986,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Trim": {
+   "tris": 1796,
+   "box": {
+    "centre": [
+     0.0,
+     1.6424,
+     0.1703
+    ],
+    "size": [
+     6.852,
+     2.3847,
+     16.2405
+    ]
+   },
+   "vertex_colours": true,
+   "tones_srgb": [
+    [
+     24,
+     24,
+     27
+    ],
+    [
+     74,
+     76,
+     82
+    ]
+   ],
+   "quality": {
+    "tris": 1796,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 3,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.426,
+     0.45,
+     -7.95
+    ],
+    "vertices_max": [
+     3.426,
+     2.8347,
+     8.2905
+    ],
+    "triangles": 1796,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      24,
+      24,
+      27
+     ],
+     [
+      74,
+      76,
+      82
+     ]
+    ],
+    "has_normals": true,
+    "readback": {
+     "vertices": 1224,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Accent": {
+   "tris": 788,
+   "box": {
+    "centre": [
+     0.0,
+     1.2316,
+     -2.3878
+    ],
+    "size": [
+     6.08,
+     0.7362,
+     11.7756
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 788,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 4,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.04,
+     0.8635,
+     -8.2756
+    ],
+    "vertices_max": [
+     3.04,
+     1.5997,
+     3.5
+    ],
+    "triangles": 788,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 554,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "HeadLamp": {
+   "tris": 236,
+   "box": {
+    "centre": [
+     0.0,
+     1.4042,
+     -7.8519
+    ],
+    "size": [
+     4.4536,
+     0.5691,
+     0.7421
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 236,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 2,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.2268,
+     1.1197,
+     -8.223
+    ],
+    "vertices_max": [
+     2.2268,
+     1.6888,
+     -7.4809
+    ],
+    "triangles": 236,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 160,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "TailLamp": {
+   "tris": 188,
+   "box": {
+    "centre": [
+     0.0,
+     1.6742,
+     8.1224
+    ],
+    "size": [
+     3.2317,
+     0.1995,
+     0.3427
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 188,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 2,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -1.6159,
+     1.5744,
+     7.9511
+    ],
+    "vertices_max": [
+     1.6159,
+     1.7739,
+     8.2938
+    ],
+    "triangles": 188,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 128,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Glass": {
+   "tris": 972,
+   "box": {
+    "centre": [
+     0.0,
+     2.971,
+     -0.435
+    ],
+    "size": [
+     4.52,
+     1.5362,
+     8.37
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 972,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.26,
+     2.2029,
+     -4.62
+    ],
+    "vertices_max": [
+     2.26,
+     3.7391,
+     3.75
+    ],
+    "triangles": 972,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 530,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Interior": {
+   "tris": 522,
+   "box": {
+    "centre": [
+     0.0,
+     1.8094,
+     -0.435
+    ],
+    "size": [
+     4.36,
+     2.0188,
+     8.21
+    ]
+   },
+   "vertex_colours": true,
+   "tones_srgb": [
+    [
+     86,
+     60,
+     42
+    ],
+    [
+     150,
+     118,
+     92
+    ],
+    [
+     214,
+     204,
+     190
+    ]
+   ],
+   "quality": {
+    "tris": 522,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 17,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.18,
+     0.8,
+     -4.54
+    ],
+    "vertices_max": [
+     2.18,
+     2.8188,
+     3.67
+    ],
+    "triangles": 522,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      86,
+      60,
+      42
+     ],
+     [
+      150,
+      118,
+      92
+     ],
+     [
+      214,
+      204,
+      190
+     ]
+    ],
+    "has_normals": true,
+    "readback": {
+     "vertices": 398,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Tyre": {
+   "tris": 192,
+   "box": {
+    "centre": [
+     0.02,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     0.96,
+     2.7,
+     2.7
+    ]
+   },
+   "vertex_colours": true,
+   "tones_srgb": [
+    [
+     26,
+     26,
+     28
+    ]
+   ],
+   "quality": {
+    "tris": 192,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror": "n/a: one wheel, cloned and turned for the left side"
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -0.46,
+     -1.35,
+     -1.35
+    ],
+    "vertices_max": [
+     0.5,
+     1.35,
+     1.35
+    ],
+    "triangles": 192,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      26,
+      26,
+      28
+     ]
+    ],
+    "has_normals": true,
+    "readback": {
+     "vertices": 120,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Rim": {
+   "tris": 288,
+   "box": {
+    "centre": [
+     0.03,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     0.84,
+     2.2,
+     2.2
+    ]
+   },
+   "vertex_colours": true,
+   "tones_srgb": [
+    [
+     120,
+     123,
+     130
+    ],
+    [
+     198,
+     200,
+     205
+    ],
+    [
+     236,
+     104,
+     28
+    ]
+   ],
+   "quality": {
+    "tris": 288,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 16,
+    "closed_islands_turned_inward": 0,
+    "mirror": "n/a: one wheel, cloned and turned for the left side"
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -0.39,
+     -1.1,
+     -1.1
+    ],
+    "vertices_max": [
+     0.45,
+     1.1,
+     1.1
+    ],
+    "triangles": 288,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      120,
+      123,
+      130
+     ],
+     [
+      198,
+      200,
+      205
+     ],
+     [
+      236,
+      104,
+      28
+     ]
+    ],
+    "has_normals": true,
+    "readback": {
+     "vertices": 245,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  }
+ },
+ "tris_as_drawn": 11208,
+ "size": [
+  6.852,
+  3.338,
+  16.67
+ ],
+ "size_with_wheels": [
+  6.852,
+  3.788,
+  16.67
+ ],
+ "lowest_point_y": 0.0,
+ "measurements": {
+  "budget": {
+   "car_max": 12000,
+   "tris_as_drawn": 11208,
+   "mesh_max": 10000,
+   "largest_mesh": 4786,
+   "interior_max": 600,
+   "interior": 522,
+   "wheel_pair_max": 520,
+   "wheel_pair": 480,
+   "all_within": true
+  },
+  "daylight": {
+   "across_tested": 3371,
+   "across_through": 0,
+   "up_tested": 10245,
+   "up_through": 0,
+   "across_through_at": [],
+   "up_through_at": [],
+   "band_tested": 2598,
+   "band_through": 7,
+   "band_through_outside_section": 7,
+   "band_through_at": [
+    [
+     0.0,
+     0.84,
+     7.95
+    ],
+    [
+     0.0,
+     1.7185,
+     -7.75
+    ],
+    [
+     0.0,
+     0.6664,
+     -7.95
+    ],
+    [
+     0.0,
+     1.41,
+     -8.05
+    ],
+    [
+     0.0,
+     0.7267,
+     -8.15
+    ],
+    [
+     0.0,
+     0.7646,
+     -8.25
+    ]
+   ]
+  },
+  "light_separation": {
+   "Accent": {
+    "faces": 788,
+    "faces_over_a_parallel_surface": 116,
+    "min_separation": 0.03,
+    "under_0.02": 0,
+    "under_0.02_at": []
+   },
+   "HeadLamp": {
+    "faces": 236,
+    "faces_over_a_parallel_surface": 76,
+    "min_separation": 0.0296,
+    "under_0.02": 0,
+    "under_0.02_at": []
+   },
+   "TailLamp": {
+    "faces": 188,
+    "faces_over_a_parallel_surface": 62,
+    "min_separation": 0.0288,
+    "under_0.02": 0,
+    "under_0.02_at": []
+   }
+  },
+  "coplanar_overlaps": {},
+  "interior": {
+   "Glass": {
+    "min_distance": 0.3856,
+    "closest_at": [
+     1.24,
+     2.7215,
+     2.1787
+    ],
+    "crossing_face_pairs": 0
+   },
+   "Paint": {
+    "min_distance": 0.3591,
+    "closest_at": [
+     1.48,
+     2.4173,
+     2.0773
+    ],
+    "crossing_face_pairs": 0
+   },
+   "Trim": {
+    "min_distance": 0.35,
+    "closest_at": [
+     0.0,
+     0.8,
+     1.5
+    ],
+    "crossing_face_pairs": 0
+   },
+   "vertices_with_nothing_above": 0,
+   "tris": 522,
+   "furniture_tris": 228
+  },
+  "wheel_clearance": {
+   "FL": {
+    "at_rest": 0.1347,
+    "least_over_steering": 0.1334,
+    "least_at_steer_deg": -17.0,
+    "least_at": [
+     -3.2704,
+     2.8234,
+     -5.2136
+    ]
+   },
+   "FR": {
+    "at_rest": 0.1347,
+    "least_over_steering": 0.1334,
+    "least_at_steer_deg": 17.0,
+    "least_at": [
+     3.2704,
+     2.8234,
+     -5.2136
+    ]
+   },
+   "RL": {
+    "at_rest": 0.1288,
+    "least_over_steering": 0.1288,
+    "least_at_steer_deg": 0.0,
+    "least_at": [
+     -3.2322,
+     1.8777,
+     3.7185
+    ]
+   },
+   "RR": {
+    "at_rest": 0.1288,
+    "least_over_steering": 0.1288,
+    "least_at_steer_deg": 0.0,
+    "least_at": [
+     3.2322,
+     1.8777,
+     3.7185
+    ]
+   }
+  },
+  "eye": {
+   "at": [
+    -0.98,
+    2.873,
+    1.656
+   ],
+   "nearest_surface": 0.281,
+   "glass_above": 0.616,
+   "level_look_ahead_meets_glass": true,
+   "level_look_ahead_first_hit": [
+    -0.98,
+    2.873,
+    -3.7754
+   ],
+   "level_look_ahead_first_role": "Glass"
+  }
+ },
+ "wheels": {
+  "FL": {
+   "centre": [
+    -2.83,
+    1.35,
+    -4.9
+   ],
+   "radius": 1.35,
+   "width": 1.02,
+   "axle_tilt_deg": 0.0
+  },
+  "FR": {
+   "centre": [
+    2.83,
+    1.35,
+    -4.9
+   ],
+   "radius": 1.35,
+   "width": 1.02,
+   "axle_tilt_deg": 0.0
+  },
+  "RL": {
+   "centre": [
+    -2.83,
+    1.35,
+    5.1
+   ],
+   "radius": 1.35,
+   "width": 1.02,
+   "axle_tilt_deg": 0.0
+  },
+  "RR": {
+   "centre": [
+    2.83,
+    1.35,
+    5.1
+   ],
+   "radius": 1.35,
+   "width": 1.02,
+   "axle_tilt_deg": 0.0
+  },
+  "built_from": "modelled at the origin (axle X, outer face +X)"
+ },
+ "points": {
+  "fly_jets": {
+   "FL": {
+    "at": [
+     -1.8,
+     0.44,
+     -4.9
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "under the floor just inboard of the wheel well (Solara has no pods)"
+   },
+   "FR": {
+    "at": [
+     1.8,
+     0.44,
+     -4.9
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "under the floor just inboard of the wheel well (Solara has no pods)"
+   },
+   "RL": {
+    "at": [
+     -1.8,
+     0.44,
+     5.1
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "under the floor just inboard of the wheel well (Solara has no pods)"
+   },
+   "RR": {
+    "at": [
+     1.8,
+     0.44,
+     5.1
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "under the floor just inboard of the wheel well (Solara has no pods)"
+   }
+  },
+  "boost_outlets": [
+   [
+    -0.85,
+    1.12,
+    8.291
+   ],
+   [
+    0.85,
+    1.12,
+    8.291
+   ]
+  ],
+  "boost_outlet_radius": 0.26,
+  "lamps_right": {
+   "HeadLamp": {
+    "centre": [
+     1.3854,
+     1.4042,
+     -7.8519
+    ],
+    "size": [
+     1.6829,
+     0.5691,
+     0.7421
+    ]
+   },
+   "TailLamp": {
+    "centre": [
+     0.808,
+     1.6742,
+     8.1224
+    ],
+    "size": [
+     1.6156,
+     0.1995,
+     0.3427
+    ]
+   }
+  },
+  "eye": [
+   -0.98,
+   2.873,
+   1.656
+  ],
+  "eye_passenger": [
+   0.98,
+   2.873,
+   1.656
+  ],
+  "hip": [
+   -0.98,
+   1.25,
+   1.0
+  ],
+  "hip_passenger": [
+   0.98,
+   1.25,
+   1.0
+  ]
+ },
+ "stills": [
+  "shots\\modelled\\Solara_ref2.png",
+  "shots\\modelled\\Solara_front3q.png",
+  "shots\\modelled\\Solara_rear3q.png",
+  "shots\\modelled\\Solara_side.png",
+  "shots\\modelled\\Solara_top.png",
+  "shots\\modelled\\Solara_front_low.png",
+  "shots\\modelled\\Solara_wire.png",
+  "shots\\modelled\\Solara_red_front3q.png"
+ ]
+}

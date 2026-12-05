@@ -1,0 +1,70 @@
+﻿
+=== THE LOOP (Jackpot City) ===
+length 3405 studs (runs LoopWest 610, LoopEast 680, LoopEastGate 102, LoopSouth 1541; helices CarParkSpiral 471)
+sections: tube 2308, cut 484, road 142, shaft 471
+decks: deepest node -36.0 (deck top -35.6), highest 0.0; kill line -60: margin 26.2
+steepest grade on a run 9.5 %; ground over the roof's top in the tubes: least 4.1 (need 4)
+  run LoopWest         610 studs, steepest 8.0 %, y -36.0 .. 0.0; road 40, cut 317, tube 253
+  run LoopEast         680 studs, steepest 4.0 %, y -36.0 .. -30.0; tube 680
+  run LoopEastGate     102 studs, steepest 0.0 %, y 0.0 .. 0.0; road 102
+  run LoopSouth       1541 studs, steepest 9.5 %, y -36.0 .. -12.0; tube 1375, cut 167
+  helix CarParkSpiral: radius 60, 1.25 turns, 7.6 %, 28.8 between a turn and the one over it (clear 26.8 under a 2-stud deck)
+roads over the tunnels: 14; the least ground between a road's bed and the roof's top: JStarOutWb 5.3, JStrip 7.4, JSt2_0 7.4, JSt2_1 7.4, JStarN 7.4, JStarOutEa 7.4, JStarOutWa 7.4, JStarIn0a 7.8
+  roads with less than 4 over the roof: none
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: COURSE POINT over the tunnel course_neonmile         37  (LoopSouth)
+  near: quest person spot_jackpot_east                      142  (CarParkSpiral)
+  near: Bank jackpot                                        211  (LoopWest)
+  near: course course_neonmile (nearest point)              344  (LoopWest)
+
+=== THE HARBOUR TUBE (Neon Harbor <-> the west town) ===
+length 3798 studs (runs HarbourTube 3798; helices none)
+sections: tube 630, glass 1773, cut 791, road 604
+decks: deepest node -46.0 (deck top -45.6), highest 0.0; kill line -60: margin 16.3
+steepest grade on a run 8.1 %; ground over the roof's top in the tubes: least 4.1 (need 4)
+  run HarbourTube     3798 studs, steepest 8.1 %, y -46.0 .. 0.0; road 604, cut 791, tube 630, glass 1773
+roads over the tunnels: 0; the least ground between a road's bed and the roof's top: 
+  roads with less than 4 over the roof: none
+  near: course course_cargospill (nearest point)            174  (HarbourTube)
+
+=== THE ICE LINE (Summit City) ===
+length 2860 studs (runs IceLine 2255; helices Corkscrew 605)
+sections: tube 2214, cut 264, road 381
+decks: deepest node 0.0 (deck top 0.4), highest 60.0; kill line -60: margin 62.2
+steepest grade on a run 7.4 %; ground over the roof's top in the tubes: least 4.1 (need 4)
+  run IceLine         2255 studs, steepest 4.8 %, y 0.0 .. 15.0; road 381, cut 264, tube 1609
+  helix Corkscrew: radius 55, 1.75 turns, 7.4 %, 25.7 between a turn and the one over it (clear 23.7 under a 2-stud deck)
+roads over the tunnels: 5; the least ground between a road's bed and the roof's top: Z4T1b 7.4, Z4Lane1bs 7.4, Z4Lane2bs 26.7, Z4T2b 31.4, ECrestS 52.4
+  roads with less than 4 over the roof: none
+  parts of LoopWest       about 183
+  parts of LoopEast       about 246
+  parts of LoopEastGate   about 3
+  parts of LoopSouth      about 540
+  parts of CarParkSpiral  about 314
+THE LOOP: about 1584 parts, 4 lights
+  parts of HarbourTube    about 880
+THE HARBOUR TUBE: about 994 parts, 0 lights
+  parts of IceLine        about 608
+  parts of Corkscrew      about 332
+THE ICE LINE: about 1135 parts, 4 lights
+  THE LOOP WEST GATE: about 780 of its parts within 1,024
+  THE LOOP THE SPIRAL: about 825 of its parts within 1,024
+  THE LOOP THE WELL: about 562 of its parts within 1,024
+  THE HARBOUR TUBE DOCK GATE: about 290 of its parts within 1,024
+  THE HARBOUR TUBE TOWN GATE: about 282 of its parts within 1,024
+  THE ICE LINE BREWERY GATE: about 479 of its parts within 1,024
+  THE ICE LINE FLANK GATE: about 408 of its parts within 1,024
+  THE ICE LINE CORKSCREW TOP (optional): about 987 of its parts within 1,024
+THE LOOP: district buildings over or beside it: 2 (J2B_005 LoopSouth [tube], J2B_032 LoopSouth [tube])
+THE HARBOUR TUBE: district buildings over or beside it: 0 ()
+THE ICE LINE: district buildings over or beside it: 14 (H006 IceLine [road], H047 IceLine [road], H110 IceLine [road], H123 IceLine [tube], H183 IceLine [tube], H184 IceLine [tube], H205 IceLine [tube], H206 IceLine [tube], H268 IceLine [tube], H300 IceLine [tube], H335 Corkscrew [tube], H336 Corkscrew [tube])
+THE LOOP: within 1,024 of (412, -5248): 10471 -> 12055 parts, 107 -> 111 lights (Starburst's check in the place (CLAUDE.md, 72_district_J "check"))
+THE HARBOUR TUBE: within 1,024 of (-14200, -2200): 10405 -> 10405 parts, 167 -> 167 lights (Z1's check (Neon Harbor's densest circle; the docks are lighter))
+THE ICE LINE: within 1,024 of (16300, 100): 8503 -> 8703 parts, 118 -> 118 lights (Highstep's check in the place)
+new road-data nodes (about): LOOP 111, HARBOUR 94, ICE 86
+written C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\tools\t1_data\design.json

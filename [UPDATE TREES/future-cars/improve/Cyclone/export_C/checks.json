@@ -1,0 +1,456 @@
+{
+ "A1 unchanged meshes byte-identical to upload\\Cyclone": {
+  "ok": true,
+  "value": {
+   "Trim": true,
+   "HeadLamp": true,
+   "TailLamp": true,
+   "Rim": true,
+   "Tyre": true
+  }
+ },
+ "A1c variant C: every mesh but Interior / CabinTrim byte-identical to variant B's; those two hold B's triangles (corners within 1.1e-5, normals), only moved from Interior to CabinTrim": {
+  "ok": true,
+  "value": {
+   "same_as_B": {
+    "Paint": true,
+    "GlassRoof": true,
+    "Glass": true,
+    "Trim": true,
+    "HeadLamp": true,
+    "TailLamp": true,
+    "Rim": true,
+    "Tyre": true,
+    "roof_split.json": true
+   },
+   "cabin_triangles_B": 1354,
+   "cabin_triangles_C": 1354,
+   "pairs": {
+    "Interior -> Interior": 494,
+    "CabinTrim -> CabinTrim": 810,
+    "Interior -> CabinTrim": 50
+   },
+   "worst_corner_shift": 5.000000000032756e-06,
+   "unmatched_or_other": 0
+  }
+ },
+ "A2 every new glass triangle is an uploaded one (same corners within 5e-5, same normals)": {
+  "ok": true,
+  "value": {
+   "exported": 196,
+   "uploaded": 247,
+   "unmatched": 0,
+   "worst_corner": 0.0,
+   "worst_normal": 0.0001
+  }
+ },
+ "A5 variant B's Paint: every triangle an uploaded one or a piece of one (corners on it, its normals)": {
+  "ok": true,
+  "value": {
+   "triangles": 5058,
+   "whole_uploaded": 4865,
+   "pieces": 193,
+   "worst_corner_off_parent": 0.000177,
+   "worst_normal_error": 0.00065
+  }
+ },
+ "A6 variant B's GlassRoof: every triangle a piece of today's outside roof surface (corners on it, its normals; its face seen from outside)": {
+  "ok": true,
+  "value": {
+   "triangles": 106,
+   "faces": 66,
+   "faces_not_seen_from_outside": [],
+   "faces_looking_up": 33,
+   "worst_corner_off_parent": 4.5e-05,
+   "worst_normal_error": 8e-05
+  }
+ },
+ "A7 variant B: the cut faces' pieces add up to them (no hole in the skin); no dropped piece is seen from outside (only the inner skin and the walls between the panels)": {
+  "ok": true,
+  "value": {
+   "parents_cut": 158,
+   "worst_area_error": 4.8e-05,
+   "worst_skin_area_error": 4.8e-05,
+   "dropped_pieces": 179,
+   "dropped_pieces_seen_from_outside": 0,
+   "dropped_faces_looking_up": 7
+  }
+ },
+ "A3 no cabin face turned to the cabin seen from outside except through the glass (rays from 220 cameras)": {
+  "ok": true,
+  "value": {
+   "rays": 198000,
+   "cabin_seen_through_glass": 36021,
+   "interior_seen_through_the_body": 0,
+   "first": []
+  }
+ },
+ "A3b variant B: where the same rays met today's paint inside the panel, B's glass roof is met; none met a face B dropped": {
+  "ok": true,
+  "value": {
+   "rays_on_todays_paint_in_the_panel": 17567,
+   "met_the_glass_roof_in_B": 17567,
+   "met_a_dropped_face": 0,
+   "first": []
+  }
+ },
+ "A4 the closing slabs' outer sides seen through the body's own gaps (rays)": {
+  "rays": 409,
+  "first": [
+   [
+    [
+     -1.07,
+     2.6,
+     -20.76
+    ],
+    [
+     -2.2809998989105225,
+     1.3739999532699585,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     -1.07,
+     2.6,
+     -20.76
+    ],
+    [
+     -2.190999984741211,
+     1.371999979019165,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     -1.07,
+     2.6,
+     -20.76
+    ],
+    [
+     -2.369999885559082,
+     1.5219999551773071,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     13.7,
+     1.16,
+     -6.88
+    ],
+    [
+     -0.8539999723434448,
+     0.734000027179718,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     13.7,
+     1.16,
+     -6.88
+    ],
+    [
+     1.4589999914169312,
+     0.7559999823570251,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     13.7,
+     1.16,
+     -6.88
+    ],
+    [
+     0.4860000014305115,
+     0.8059999942779541,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     13.7,
+     1.16,
+     -6.88
+    ],
+    [
+     1.9140000343322754,
+     0.8700000047683716,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ],
+   [
+    [
+     13.7,
+     1.16,
+     -6.88
+    ],
+    [
+     1.1679999828338623,
+     0.875,
+     -3.0299999713897705
+    ],
+    "CabinTrim"
+   ]
+  ]
+ },
+ "B1 driver: every ray leaves the car only through a window (free look yaw +-150, pitch -45..35)": {
+  "ok": true,
+  "value": {
+   "rays": 9906,
+   "holes": 0,
+   "first": []
+  }
+ },
+ "B2 driver: the body's paint seen inside the cabin (share of free-look rays; fails over 1 %)": {
+  "ok": true,
+  "value": {
+   "rays": 9906,
+   "paint_inside": 43,
+   "share": 0.0043,
+   "by_place_0.5": {
+    "(-2.5, 1.0, -2.5)": 1,
+    "(-2.5, 2.5, 2.0)": 12,
+    "(2.5, 1.0, -2.5)": 1,
+    "(-2.5, 3.0, 1.0)": 1,
+    "(-2.5, 3.0, 1.5)": 2,
+    "(-2.5, 3.0, 2.0)": 1,
+    "(3.0, 2.5, 1.5)": 1,
+    "(-2.5, 2.5, -3.5)": 2,
+    "(2.5, 2.5, 1.5)": 1,
+    "(-2.5, 2.5, -4.0)": 2,
+    "(-1.0, 2.5, -5.5)": 1,
+    "(-0.5, 2.5, -5.5)": 1,
+    "(3.0, 2.5, -3.5)": 1,
+    "(2.5, 2.5, -4.5)": 1,
+    "(2.5, 2.5, -4.0)": 2,
+    "(-2.0, 3.5, 2.0)": 1,
+    "(1.5, 3.5, 2.0)": 1,
+    "(0.5, 3.5, 2.0)": 1,
+    "(-2.0, 3.5, 1.5)": 3,
+    "(0.0, 3.5, 2.0)": 6,
+    "(-0.5, 3.5, 2.0)": 1
+   }
+  }
+ },
+ "B1 passenger: every ray leaves the car only through a window (free look yaw +-150, pitch -45..35)": {
+  "ok": true,
+  "value": {
+   "rays": 9906,
+   "holes": 0,
+   "first": []
+  }
+ },
+ "B2 passenger: the body's paint seen inside the cabin (share of free-look rays; fails over 1 %)": {
+  "ok": true,
+  "value": {
+   "rays": 9906,
+   "paint_inside": 47,
+   "share": 0.0047,
+   "by_place_0.5": {
+    "(2.5, 2.0, 1.5)": 1,
+    "(2.5, 1.0, -2.5)": 1,
+    "(3.0, 2.0, 1.5)": 1,
+    "(3.0, 2.5, 1.5)": 1,
+    "(3.0, 2.5, 2.0)": 3,
+    "(2.5, 2.5, 2.0)": 6,
+    "(2.5, 3.0, 1.5)": 1,
+    "(-2.5, 2.5, 1.5)": 4,
+    "(3.0, 2.5, -3.5)": 2,
+    "(2.5, 2.5, -4.0)": 2,
+    "(2.5, 2.5, -3.5)": 1,
+    "(0.5, 2.5, -5.5)": 1,
+    "(1.0, 2.5, -5.5)": 1,
+    "(2.5, 2.5, -5.5)": 1,
+    "(2.5, 2.5, -5.0)": 1,
+    "(-2.5, 2.5, -4.0)": 2,
+    "(-1.0, 3.5, 2.0)": 2,
+    "(2.0, 3.5, 2.0)": 4,
+    "(-0.5, 3.5, 2.0)": 2,
+    "(2.0, 3.5, 1.5)": 4,
+    "(0.0, 3.5, 2.0)": 6
+   }
+  }
+ },
+ "C0 seat fit (numbers)": {
+  "driver": {
+   "head_top": 3.83,
+   "liner_over_head_least_y": 3.434,
+   "roof_outer_skin_over_head_least_y": 3.632,
+   "head_over_liner_by": 0.396,
+   "head_over_outer_skin_by": 0.198,
+   "shoulders_least_distance_to_shell": 0.004
+  },
+  "passenger": {
+   "head_top": 3.83,
+   "liner_over_head_least_y": 3.442,
+   "roof_outer_skin_over_head_least_y": 3.636,
+   "head_over_liner_by": 0.388,
+   "head_over_outer_skin_by": 0.194,
+   "shoulders_least_distance_to_shell": 0.004
+  }
+ },
+ "C0b variant B: pieces inside a round seated head (radius 0.55), today's cap 3.83 / the proposed cap": {
+  "3.83": {
+   "CabinTrim": 0.086,
+   "Paint": 0.071,
+   "GlassRoof": 0.125
+  },
+  "3.58": {}
+ },
+ "C0 proposed per-body head cap (maxHead, road frame)": 3.58,
+ "C0 closed cabin pieces": 11,
+ "C1 seated legs clear of the dash / console / firewall (least distance, dummy boxes)": {
+  "ok": true,
+  "value": {
+   "driver": 0.008,
+   "passenger": 0.008
+  }
+ },
+ "D1 the yoke's swept solid (full turn) and clear zone free of the car": {
+  "ok": true,
+  "value": {
+   "points": 2912,
+   "least_distance": 0.065,
+   "inside_dash": 0
+  }
+ },
+ "D2 the dash top at z -1.0 in front of the driver no higher than 2.75": {
+  "ok": true,
+  "value": 2.399
+ },
+ "D3 the cabin-colour mesh is mirror-symmetric (seats, door cards)": {
+  "ok": true,
+  "value": 0.0
+ },
+ "D4 no cabin geometry under y 0.25": {
+  "ok": true,
+  "value": 0.715
+ },
+ "D5 the new meshes clear of the game's tyres (rest, steered 30, raised to the arch 1.14)": {
+  "ok": true,
+  "value": {
+   "new_meshes": {
+    "FL": 0.223,
+    "FR": 0.225,
+    "RL": 9.0,
+    "RR": 9.0
+   },
+   "worst_at": {
+    "FL": [
+     [
+      -2.464,
+      2.41,
+      -4.202
+     ],
+     0.09179999999999988,
+     30
+    ],
+    "FR": [
+     [
+      2.525,
+      2.41,
+      -4.209
+     ],
+     0.09179999999999988,
+     -30
+    ],
+    "RL": null,
+    "RR": null
+   },
+   "the_body_itself_today": {
+    "FL": -0.129,
+    "FR": -0.136,
+    "RL": -0.047,
+    "RR": -0.049
+   }
+  }
+ },
+ "E1 road share of the lower half / clear share of the upper half (Solara 0.098 lower)": {
+  "pitch_-8": [
+   0.114,
+   0.751
+  ],
+  "pitch_-5_rest": [
+   0.165,
+   0.752
+  ]
+ },
+ "E2b first thing straight over the eye": {
+  "role": "GlassRoof",
+  "height_over_eye": 0.427
+ },
+ "E2 view geometry": {
+  "headliner_above_the_eye": null,
+  "nearest_surface_to_the_eye": 0.425,
+  "windscreen_band_at_yaw_0_deg_from_level": [
+   -6.5,
+   30.0
+  ],
+  "band_in_the_rest_picture_deg_from_its_centre": [
+   -1.5,
+   35.0
+  ],
+  "band_share_of_the_picture_height": 0.521,
+  "passenger_band_at_yaw_0": [
+   -6.5,
+   30.0
+  ],
+  "eye_to_yoke_hub": [
+   0.0,
+   -0.85,
+   -1.41
+  ]
+ },
+ "F0 screen search: tests failed by the places tried": {
+  "hidden_points": 32,
+  "yoke": 4,
+  "bezel_gap": 3
+ },
+ "F1 a centre screen place passing every test (found among 33 tried)": {
+  "ok": true,
+  "value": {
+   "at": [
+    0.1,
+    2.42,
+    -0.957
+   ],
+   "yaw": 22,
+   "tilt": 12,
+   "width": 1.3,
+   "stalk": [
+    0.05,
+    2.3,
+    -1.62
+   ],
+   "proof": {
+    "hidden_points": 0,
+    "corner_reach_16_9": 0.993,
+    "corner_reach_19_5_9": 0.939,
+    "rim_points_into_the_road_view": 0,
+    "rim_highest_elevation_deg": -11.49,
+    "off_normal_deg": 17.6,
+    "distance": 2.449,
+    "bezel_least_gap_to_car": 0.023,
+    "bezel_points_inside_dash": 0,
+    "clear_of_yoke_swept_solid": 0.291,
+    "clear_of_driver_arm": 0.537,
+    "clear_of_passenger_body": 0.602,
+    "stalk_end_inside_dash": true
+   }
+  }
+ },
+ "F2 the screen from the passenger's eye": {
+  "hidden_points": 0,
+  "off_normal_deg": 53.8
+ }
+}

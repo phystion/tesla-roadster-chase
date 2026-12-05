@@ -1,0 +1,6 @@
+layout seed 24: 2511 cars, 87 tours (1 empty), 0 dropped, 0 forced, attempt 4, 97.9 s | EOver1 3.2, EOver2 8.1, EOver3 3.2, Z4Foot 4.5, Z4T1a 1.8, Z4T1b 1.8
+layout seed 25: 2510 cars, 90 tours (4 empty), 0 dropped, 0 forced, attempt 2, 62.7 s | EOver1 3.0, EOver2 8.6, EOver3 3.2, Z4Foot 4.4, Z4T1a 1.8, Z4T1b 1.8
+layout seed 26: 2499 cars, 88 tours (4 empty), 0 dropped, 0 forced, attempt 2, 43.3 s | EOver1 2.8, EOver2 9.1, EOver3 2.8, Z4Foot 4.3, Z4T1a 1.6, Z4T1b 1.7
+layout seed 27: 2510 cars, 84 tours (0 empty), 0 dropped, 0 forced, attempt 2, 44.6 s | EOver1 2.9, EOver2 8.1, EOver3 2.9, Z4Foot 4.5, Z4T1a 1.4, Z4T1b 1.4
+layout seed 28: 2499 cars, 89 tours (4 empty), 0 dropped, 0 forced, attempt 3, 85.8 s | EOver1 2.7, EOver2 7.7, EOver3 2.7, Z4Foot 4.8, Z4T1a 1.5, Z4T1b 1.5
+layout seed 29: 2485 cars, 81 tours (3 empty), 0 dropped, 0 forced, attempt 1, 29.4 s | EOver1 3.1, EOver2 7.7, EOver3 3.1, Z4Foot 4.6, Z4T1a 2.0, Z4T1b 2.0

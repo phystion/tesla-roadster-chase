@@ -1,0 +1,2 @@
+layout seed 9: 2525 cars, 78 tours (2 empty), 0 dropped, 0 forced, attempt 1, 39.8 s | EOver1 3.3, EOver2 8.6, EOver3 3.4, Z4Foot 4.9, Z4T1a 1.9, Z4T1b 1.9, Z4T2a 1.9, Z4T2b 1.9
+layout seed 10: 2515 cars, 78 tours (3 empty), 0 dropped, 0 forced, attempt 1, 35.9 s | EOver1 3.4, EOver2 8.6, EOver3 3.4, Z4Foot 4.7, Z4T1a 1.8, Z4T1b 1.8, Z4T2a 1.9, Z4T2b 2.0

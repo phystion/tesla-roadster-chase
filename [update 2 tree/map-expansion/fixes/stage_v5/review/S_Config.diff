@@ -1,0 +1,42 @@
+diff --git a/pre/src/Shared/Config.lua b/src/Shared/Config.lua
+index f550d8f..af2fd99 100644
+--- a/pre/src/Shared/Config.lua
++++ b/src/Shared/Config.lua
+@@ -348,2 +348,23 @@ Config.Cosmetics = {
+ 	},
++	-- V5 2026-11-28 (GLIDERS; design [update 2 tree/map-expansion/reports/V5_design.md G1): THE GLIDER, a PLAYER'S item opened in
++	-- every dive (Services/SkydiveService sets the player attribute SkyGlider; Shared/Gliders builds the `style`), NOT a car
++	-- attribute: Glider is deliberately NOT in Config.SlotOrder (lookAttributes never sees it). Looks only (no `stat`), cash only
++	-- (no crate, robux or pass), no `default` row (Config.newProfile gives a slot's item only when a row is `default`: nobody gets
++	-- a glider for free). Fields: color = main, accent, third? (a third colour), style = a Shared/Gliders.Styles key (the shape),
++	-- anim? = a Config.AnimPalettes key, card = the shop card's image id (0 = none yet: the swatch is drawn), event (the Admin row:
++	-- shown only to its owner, Config.ownedOnly). Classic = the old parachute's canopy and price (SkydiveConfig.Shop.Price; owning
++	-- the old parachute = owning Classic: SkydiveService's migration); its colours are the car's paint in turn with White in a
++	-- dive (Red when the paint is a galaxy or unknown). Every other name, price, shape and colour is the design's [MINE].
++	Glider = {
++		{ id = "Classic", name = "Classic", color = { 214, 52, 48 }, accent = { 240, 240, 236 }, rarity = "Epic", cost = 25000, style = "ram", card = 0 },
++		{ id = "Dome", name = "Sunset Dome", color = { 236, 108, 38 }, accent = { 240, 240, 236 }, rarity = "Epic", cost = 28000, style = "dome", card = 0 },
++		{ id = "Para", name = "Paraglider", color = { 120, 220, 80 }, accent = { 20, 120, 110 }, rarity = "Legendary", cost = 32000, style = "para", card = 0 },
++		{ id = "Kite", name = "Diamond Kite", color = { 214, 40, 46 }, accent = { 255, 214, 0 }, rarity = "Legendary", cost = 36000, style = "kite", card = 0 },
++		{ id = "Delta", name = "Delta Wing", color = { 35, 107, 237 }, accent = { 240, 244, 250 }, third = { 60, 64, 72 }, rarity = "Legendary", cost = 40000, style = "delta", card = 0 },
++		{ id = "Twin", name = "Twin Arc", color = { 180, 30, 50 }, accent = { 235, 239, 244 }, rarity = "Legendary", cost = 45000, style = "twin", card = 0 },
++		{ id = "Checker", name = "Checker", color = { 27, 31, 40 }, accent = { 240, 240, 236 }, rarity = "Legendary", cost = 50000, style = "checker", card = 0 },
++		{ id = "Neon", name = "Neon Pulse", color = { 255, 60, 200 }, accent = { 150, 80, 255 }, third = { 60, 230, 255 }, rarity = "Legendary", cost = 60000, style = "ram", anim = "gliderNeon", card = 0 },
++		-- RING RUN's landing prize (AdminAbuse/SkyConfig.Marks[10]): no price; shown only to its owner
++		{ id = "Admin", name = "Admin Glider", color = { 232, 178, 52 }, accent = { 40, 43, 50 }, third = { 14, 15, 18 }, rarity = "Event", event = "Ring Run event", style = "admin", card = 0 },
++	},
+ }
+@@ -359,2 +380,4 @@ Config.AnimPalettes = {
+ 	skyring = { period = 3.6, colors = { { 95, 215, 255 }, { 235, 248, 255 }, { 255, 206, 90 } } },
++	-- NEON PULSE (V5 2026-11-28, the glider): magenta -> violet -> cyan; Shared/Gliders sweeps it across the canopy's cells
++	gliderNeon = { period = 3.0, colors = { { 255, 60, 200 }, { 150, 80, 255 }, { 60, 230, 255 } } },
+ }
+@@ -545,2 +568,8 @@ function Config.newProfile()
+ 		local item = Config.defaultItem(slot)
++		-- V5 2026-11-28 (design G1): a slot's item is owned and equipped only when its row is `default = true`. Every car slot has
++		-- one (its tables come out as before); the Glider has none, so a new profile owns no glider (defaultItem's first-row
++		-- fallback would have handed CLASSIC to everyone). defaultItem itself is unchanged.
++		if item and item.default ~= true then
++			item = nil
++		end
+ 		equipped[slot] = item and item.id

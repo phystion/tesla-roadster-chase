@@ -1,0 +1,73 @@
+{
+ "cut_Paint": [
+  {
+   "kept_whole": 4095,
+   "split": 104,
+   "removed_whole": 77,
+   "pieces": 203
+  },
+  {
+   "kept_whole": 4118,
+   "split": 103,
+   "removed_whole": 77,
+   "pieces": 196
+  }
+ ],
+ "cut_Trim": [
+  {
+   "kept_whole": 3697,
+   "split": 2,
+   "removed_whole": 4,
+   "pieces": 2
+  },
+  {
+   "kept_whole": 3693,
+   "split": 2,
+   "removed_whole": 4,
+   "pieces": 2
+  }
+ ],
+ "cut_Accent": [
+  {
+   "kept_whole": 811,
+   "split": 0,
+   "removed_whole": 0,
+   "pieces": 0
+  },
+  {
+   "kept_whole": 811,
+   "split": 0,
+   "removed_whole": 0,
+   "pieces": 0
+  }
+ ],
+ "cut_TailLamp": [
+  {
+   "kept_whole": 177,
+   "split": 0,
+   "removed_whole": 0,
+   "pieces": 0
+  },
+  {
+   "kept_whole": 177,
+   "split": 0,
+   "removed_whole": 0,
+   "pieces": 0
+  }
+ ],
+ "cut_HeadLamp": [
+  {
+   "kept_whole": 424,
+   "split": 0,
+   "removed_whole": 0,
+   "pieces": 0
+  },
+  {
+   "kept_whole": 424,
+   "split": 0,
+   "removed_whole": 0,
+   "pieces": 0
+  }
+ ],
+ "skin_tris": 374
+}

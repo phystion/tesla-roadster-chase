@@ -1,0 +1,9 @@
+b3_check: 70 passed, 0 failed; 14 files compile; 0 warnings from the modules
+  BOWL_ICE from the pins' poses: 0 + 4 + 10 = 14 pins, 1 strike(s), +$1180
+  restand: a knock with the deck clear stood again after 6.13 s
+  ownership calls in the whole run: 350 (20 pins, 478 ticks)
+  judge, quick: the deck 1.0 s after the line: start:1 | result:false:quick:nil:nil
+  judge, MinRoll exactly: the deck 1.2 s after (not quick), then off it: start:1 | deck:1:nil:nil
+  judge, 15 s roll timeout = 0, then idle 90 s = over (1 roll): start:1 | pins:1:0:nil | result:true:nil:0:1
+  judge, three timeouts = over (3 rolls, 0 pins): start:1 | pins:1:0:nil | roll:2:nil:1 | pins:2:0:nil | roll:3:nil:1 | pins:3:0:nil | result:true:nil:0:3
+  judge, idle 89 s: still on; at 91 s over: start:1 | pins:1:0:nil | result:true:nil:0:1

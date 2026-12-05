@@ -1,0 +1,609 @@
+diff --git a/pre/src/Client/UI/AdminAbusePanel.lua b/src/Client/UI/AdminAbusePanel.lua
+index 8158f8e..69b76d1 100644
+--- a/pre/src/Client/UI/AdminAbusePanel.lua
++++ b/src/Client/UI/AdminAbusePanel.lua
+@@ -8,4 +8,18 @@
+ -- where it was left.
+ --   Panel.toggle(), Panel.isOpen(), Panel.mount() (the button), Panel.debugSection(id) -> frame, Panel.debugDragTo(x, y)
++-- V5 2026-11-28 (reports/V5_design.md section 6; the user's three asks: resize, scroll, re-order; kept in the admin's profile):
++--   (a) SIZE: a corner grip (bottom right, 26 units, three diagonal lines on a raised square, hit area 44 screen px or more):
++--       left / right = the scale k (x fitFor's, 0.6 .. 1.6; the corner follows the finger), up / down = the visible height h
++--       (units: MIN_H .. every row; the rows scroll inside). k 1 and h 0 (= every row) = exactly today's fitFor.
++--   (b) SCROLL: the bar shown (8 units, silver), never over a row (VerticalScrollBarInset); a gamepad's right stick scrolls while
++--       the panel is open (700 units/s at full tilt).
++--   (c) ORDER: a grip at the right of each section's title line (2 x 3 dots, hit area 44 px or more, under the line's buttons so
++--       they keep their presses): drag up / down (the card lifts, a see-through copy follows, a cyan line shows where it drops);
++--       with a gamepad (the last input) two arrow buttons beside it move it one place.
++--   (d) KEPT: profile.adminPanel = { ax, ay, k, h, order } (the centre as a share of the screen, k, h, the section ids), read at
++--       build (unknown ids dropped, new rows after in Config.Panel order); sent at each drag's end / arrow press, at most once a
++--       second: Net "AdminAbuse" "panel" (the server checks and clamps it, admins only). Nothing of the commands changes.
++--   Panel.layoutFor(size, rows, k, h) -> (scale, height)    Panel.layoutState() -> { ax, ay, k, h, order }   Panel.debugProfile
++--   Panel.debugResize(dx, dy) / Panel.debugMove(id, dir) / Panel.debugReorder(id, toIndex) / Panel.debugStick(y, dt) (checks)
+ 
+ local Players = game:GetService("Players")
+@@ -38,4 +52,18 @@ local live: { [string]: any } = {} -- buttons that show the state of what they s
+ local dragOffset = Vector2.zero -- px from the screen's centre
+ local drag: any = nil
++-- V5 2026-11-28: the kept layout (k, h in units: 0 = every row; order = section ids top to bottom) and what is under the finger
++local lay = { k = 1, h = 0, order = {} :: { string } }
++local resize: any = nil -- the corner grip's drag
++local reorder: any = nil -- a section grip's drag
++local sizeGrip: any = nil -- { square, hit }
++local gripHits: { any } = {} -- each section's grip hit area (sized to 44 px at the panel's scale)
++local stickY = 0 -- the gamepad's right stick, -1 .. 1
++local sentAt = -math.huge
++local sendQueued = false
++local KMIN, KMAX = 0.6, 1.6
++local MIN_H = 160 -- units: the header and about two rows
++local HIT_PX = 44 -- a grip's least hit area, screen px
++local STICK_SPEED = 700 -- units/s at full tilt
++local buildLayout: () -> () = function() end -- (set below the build)
+ 
+ local BLUE = Color3.fromRGB(46, 112, 255)
+@@ -136,4 +164,11 @@ local function keepOnScreen()
+ 	end
+ 	local size, box = gui.AbsoluteSize, root.AbsoluteSize
++	if Panel.debugScreen then
++		-- (V5 2026-11-28, tools: no layout engine: the box from the panel's size and scale)
++		size = Panel.debugScreen
++		local sc = root:FindFirstChildOfClass("UIScale")
++		local s = if sc then sc.Scale else 1
++		box = Vector2.new(root.Size.X.Offset * s, root.Size.Y.Offset * s)
++	end
+ 	local mx, my = math.max(0, (size.X - box.X) / 2), math.max(0, (size.Y - box.Y) / 2)
+ 	dragOffset = Vector2.new(math.clamp(dragOffset.X, -mx, mx), math.clamp(dragOffset.Y, -my, my))
+@@ -166,6 +201,28 @@ local function dragZone(o: GuiObject)
+ end
+ 
++local onResizeMove: (Vector2) -> () = function() end -- V5 2026-11-28 (set below)
++local onReorderMove: (Vector2) -> () = function() end
++local onResizeEnd: () -> () = function() end
++local onReorderEnd: () -> () = function() end
++local saveLayout: () -> () = function() end
++local function same(d: any, input: InputObject): boolean
++	return d ~= nil and (input == d.input or (d.mouse and input.UserInputType == Enum.UserInputType.MouseMovement))
++end
+ local function watchDrag()
+ 	UserInputService.InputChanged:Connect(function(input: InputObject)
++		-- V5 2026-11-28: the gamepad's right stick scrolls the rows
++		if input.KeyCode == Enum.KeyCode.Thumbstick2 then
++			local y = input.Position.Y
++			stickY = if math.abs(y) < 0.15 then 0 else y
++			return
++		end
++		if resize and same(resize, input) then
++			onResizeMove(Vector2.new(input.Position.X, input.Position.Y))
++			return
++		end
++		if reorder and same(reorder, input) then
++			onReorderMove(Vector2.new(input.Position.X, input.Position.Y))
++			return
++		end
+ 		if not drag then
+ 			return
+@@ -177,6 +234,14 @@ local function watchDrag()
+ 	end)
+ 	UserInputService.InputEnded:Connect(function(input: InputObject)
++		local mouseUp = input.UserInputType == Enum.UserInputType.MouseButton1
++		if resize and (input == resize.input or (resize.mouse and mouseUp)) then
++			onResizeEnd()
++		end
++		if reorder and (input == reorder.input or (reorder.mouse and mouseUp)) then
++			onReorderEnd()
++		end
+ 		if drag and (input == drag.input or (drag.mouse and input.UserInputType == Enum.UserInputType.MouseButton1)) then
+ 			drag = nil
++			saveLayout() -- (V5 2026-11-28: the place is kept)
+ 		end
+ 	end)
+@@ -185,4 +250,57 @@ end
+ ---------------------------------------------------------------------------------------------
+ 
++---------------------------------------------------------------------------------------------
++-- V5 2026-11-28: ORDER. Each section's grip (2 x 3 dots at its title line's right end), its hit area (44 px or more, UNDER the
++-- line's buttons: ZIndex 1, they keep their presses), the gamepad's arrows (shown while the last input is a gamepad).
++---------------------------------------------------------------------------------------------
++local GRIP_W, GRIP_H, ARROW = 18, 22, 22
++local function dots(parent: Instance, w: number, h: number)
++	for ix = 0, 1 do
++		for iy = 0, 2 do
++			local dot = frame(parent, { BackgroundTransparency = 0, BackgroundColor3 = C.dim, Size = UDim2.fromOffset(4, 4), Position = UDim2.fromOffset(math.floor((w - 12) / 2) + ix * 8, math.floor((h - 18) / 2) + iy * 7), ZIndex = 4 })
++			corner(dot, "full")
++		end
++	end
++end
++local startReorder: (string, InputObject) -> () = function() end
++local moveSection: (string, number) -> () = function() end
++local function sectionGrip(holder: any, id: string)
++	local grip = frame(holder, { Name = "OrderGrip", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -6, 0, 1), Size = UDim2.fromOffset(GRIP_W, GRIP_H), ZIndex = 4 })
++	dots(grip, GRIP_W, GRIP_H)
++	local hit = new("TextButton", {
++		Name = "OrderHit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false, Selectable = false, AnchorPoint = Vector2.new(0.5, 0.5),
++		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(GRIP_W, GRIP_H), ZIndex = 1,
++	}, grip)
++	hit.InputBegan:Connect(function(input: InputObject)
++		local kind = input.UserInputType
++		if kind == Enum.UserInputType.MouseButton1 or kind == Enum.UserInputType.Touch then
++			startReorder(id, input)
++		end
++	end)
++	table.insert(gripHits, hit)
++	-- the gamepad's arrows: up / down one place
++	for i, dir in { -1, 1 } do
++		local b = new("TextButton", {
++			Name = if dir < 0 then "OrderUp" else "OrderDown", Text = "", AutoButtonColor = true, BackgroundColor3 = C.raised, BorderSizePixel = 0,
++			AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -6 - GRIP_W - 4 - (2 - i) * (ARROW + 4), 0, 1), Size = UDim2.fromOffset(ARROW, ARROW),
++			ZIndex = 4, Visible = false,
++		}, holder)
++		corner(b, 6)
++		strokeOf(b, shade(C.raised, 0.6))
++		-- a chevron from two bars
++		for _, side in { -1, 1 } do
++			local bar = frame(b, {
++				BackgroundTransparency = 0, BackgroundColor3 = C.silver, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(9, 3),
++				Position = UDim2.new(0.5, side * 3, 0.5, 0), Rotation = side * dir * -40, ZIndex = 5,
++			})
++			corner(bar, "full")
++		end
++		b.Activated:Connect(function()
++			UIKit.sound("click", b)
++			moveSection(id, dir)
++		end)
++	end
++end
++
+ -- One section card: depth (a darker lip under the face), its title, then the boxes and, at the line's end, its buttons.
+ local function section(parent: Instance, row: any, order: number)
+@@ -199,4 +317,5 @@ local function section(parent: Instance, row: any, order: number)
+ 	local title = label(card, row.title, 10, F.display, C.cyan, { Name = "Title", Size = UDim2.new(1, 0, 0, 14), LayoutOrder = 1 })
+ 	title.TextSize = 10
++	sectionGrip(holder, row.id) -- V5 2026-11-28 (ORDER)
+ 	local line = frame(card, { Name = "Line", Size = UDim2.new(1, 0, 0, LINE_H), LayoutOrder = 2 })
+ 	UIKit.list(line, "x", 6)
+@@ -334,4 +453,22 @@ function Panel.fitFor(size: Vector2, rows: number): (number, number)
+ end
+ 
++-- V5 2026-11-28: the kept layout on a screen: k (x fitFor's scale, KMIN .. KMAX; never under the phone's floor, never wider than the
++-- screen) and h (the visible height in units, MIN_H .. every row; 0 = every row). k 1 and h 0 = fitFor exactly.
++function Panel.layoutFor(size: Vector2, rows: number, k: number?, h: number?): (number, number)
++	local s0, h0 = Panel.fitFor(size, rows)
++	local kk = math.clamp(tonumber(k) or 1, KMIN, KMAX)
++	local hh = tonumber(h) or 0
++	if math.abs(kk - 1) < 1e-6 and hh <= 0 then
++		return s0, h0
++	end
++	local s = s0 * kk
++	s = math.min(s, (size.X - 8) / PANEL_W, size.Y / (MIN_H + 8))
++	s = math.max(SCALE_FLOOR, s)
++	local want = if rows > 0 then HEADER_H + rows + 8 else 420
++	local most = math.floor(math.min(want, size.Y / s - 8) + 0.01)
++	local hv = if hh > 0 then math.clamp(math.floor(hh + 0.5), math.min(MIN_H, most), most) else most
++	return s, hv
++end
++
+ local function fit()
+ 	if not root or not gui then
+@@ -344,5 +481,19 @@ local function fit()
+ 	local at = if scale then scale.Scale else 1
+ 	local rows = if rowsLayout then math.floor(rowsLayout.AbsoluteContentSize.Y / at + 0.5) else 0
+-	local s, h = Panel.fitFor(size, rows)
++	if Panel.debugScreen then
++		size = Panel.debugScreen -- (V5 2026-11-28, tools)
++		rows = Panel.debugRows or rows
++	end
++	local s, h = Panel.layoutFor(size, rows, lay.k, lay.h) -- (V5 2026-11-28: fitFor's at k 1 / h 0)
++	-- V5 2026-11-28: every grip's hit area 44 screen px or more at this scale
++	local hitU = math.ceil(HIT_PX / math.max(0.1, s))
++	for _, hit in gripHits do
++		if hit.Parent then
++			hit.Size = UDim2.fromOffset(math.max(GRIP_W, hitU), math.max(GRIP_H, hitU))
++		end
++	end
++	if sizeGrip then
++		sizeGrip.hit.Size = UDim2.fromOffset(math.max(26, hitU), math.max(26, hitU))
++	end
+ 	if scale and math.abs(scale.Scale - s) > 1e-4 then
+ 		scale.Scale = s
+@@ -425,5 +576,6 @@ local function build()
+ 	scroll = new("ScrollingFrame", {
+ 		Name = "Scroll", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(0, HEADER_H), Size = UDim2.new(1, 0, 1, -HEADER_H - 4),
+-		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = 4, ScrollBarImageColor3 = C.dim,
++		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = 8, ScrollBarImageColor3 = C.silver,
++		ScrollBarImageTransparency = 0.15, VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar, -- (V5 2026-11-28: the bar shown, never over a row)
+ 	}, root)
+ 	dragZone(scroll)
+@@ -436,4 +588,5 @@ local function build()
+ 		end
+ 	end
++	buildLayout() -- V5 2026-11-28: the size grip, the kept layout (order, k, h, the place)
+ 	g:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+ 	rowsLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(fit)
+@@ -441,4 +594,377 @@ local function build()
+ end
+ 
++---------------------------------------------------------------------------------------------
++-- V5 2026-11-28: THE KEPT LAYOUT, THE SIZE GRIP, THE RE-ORDER, THE STICK
++---------------------------------------------------------------------------------------------
++Panel.debugScreen = nil :: Vector2? -- tools: the screen (no layout engine)
++Panel.debugRows = nil :: number? -- tools: the rows' height in units
++Panel.debugProfile = nil :: any -- tools: the profile's adminPanel
++Panel.debugClock = nil :: (() -> number)? -- tools: the clock the send's once-a-second rule reads
++
++local function clock(): number
++	return if Panel.debugClock then Panel.debugClock() else os.clock()
++end
++
++local function screenSize(): Vector2
++	if Panel.debugScreen then
++		return Panel.debugScreen
++	end
++	return if gui then gui.AbsoluteSize else Vector2.new(1280, 720)
++end
++
++local function panelScale(): number
++	local sc = root and root:FindFirstChildOfClass("UIScale")
++	return if sc then sc.Scale else 1
++end
++
++-- the built sections' ids in Config.Panel order
++local function builtIds(): { string }
++	local out = {}
++	for _, row in Config.Panel do
++		if sections[row.id] then
++			table.insert(out, row.id)
++		end
++	end
++	return out
++end
++
++-- a kept order cleaned: unknown ids and repeats dropped, the built rows it lacks appended in Config.Panel order
++function Panel.cleanOrder(saved: any, ids: { string }): { string }
++	local known: { [string]: boolean } = {}
++	for _, id in ids do
++		known[id] = true
++	end
++	local out, seen = {}, {}
++	if type(saved) == "table" then
++		for _, id in saved do
++			if type(id) == "string" and known[id] and not seen[id] then
++				seen[id] = true
++				table.insert(out, id)
++			end
++		end
++	end
++	for _, id in ids do
++		if not seen[id] then
++			seen[id] = true
++			table.insert(out, id)
++		end
++	end
++	return out
++end
++
++local function applyOrder()
++	for i, id in lay.order do
++		local s = sections[id]
++		if s then
++			s.holder.LayoutOrder = i
++		end
++	end
++end
++
++function Panel.layoutState(): any
++	local size = screenSize()
++	return {
++		ax = math.clamp(0.5 + dragOffset.X / math.max(1, size.X), 0, 1), ay = math.clamp(0.5 + dragOffset.Y / math.max(1, size.Y), 0, 1),
++		k = lay.k, h = lay.h, order = table.clone(lay.order),
++	}
++end
++
++-- the server keeps it (admins only, clamped there); at most once a second, the last state wins
++saveLayout = function()
++	if not root then
++		return
++	end
++	local function send()
++		sentAt = clock()
++		sendQueued = false
++		pcall(Net.send, "AdminAbuse", "panel", Panel.layoutState())
++	end
++	local wait = 1 - (clock() - sentAt)
++	if wait <= 0 then
++		send()
++	elseif not sendQueued then
++		sendQueued = true
++		task.delay(wait, send)
++	end
++end
++
++local function profileLayout(): any
++	if Panel.debugProfile ~= nil then
++		return Panel.debugProfile
++	end
++	local got: any = nil
++	pcall(function()
++		local UI = require(script.Parent:WaitForChild("UIController") :: any) :: any
++		got = UI.profile and UI.profile.adminPanel
++	end)
++	return got
++end
++
++-- the size grip: bottom right, a raised square with three diagonal lines; its hit area is sized in fit()
++local function buildSizeGrip()
++	local sq = frame(root, {
++		Name = "SizeGrip", BackgroundTransparency = 0, BackgroundColor3 = C.raised, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -3, 1, -3),
++		Size = UDim2.fromOffset(26, 26), ZIndex = 5,
++	})
++	corner(sq, 6)
++	strokeOf(sq, shade(C.raised, 0.6))
++	for i, len in { 14, 9, 4 } do
++		local ln = frame(sq, {
++			BackgroundTransparency = 0, BackgroundColor3 = C.dim, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(len, 2),
++			Position = UDim2.fromOffset(13 + (i - 1) * 3.5, 13 + (i - 1) * 3.5), Rotation = -45, ZIndex = 6,
++		})
++		corner(ln, "full")
++	end
++	local hit = new("TextButton", {
++		Name = "SizeHit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false, Selectable = false, AnchorPoint = Vector2.new(0.5, 0.5),
++		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(26, 26), ZIndex = 6,
++	}, sq)
++	hit.InputBegan:Connect(function(input: InputObject)
++		local kind = input.UserInputType
++		if kind ~= Enum.UserInputType.MouseButton1 and kind ~= Enum.UserInputType.Touch then
++			return
++		end
++		local s = panelScale()
++		resize = {
++			input = input, mouse = kind == Enum.UserInputType.MouseButton1, from = Vector2.new(input.Position.X, input.Position.Y),
++			k = lay.k, s = s, w = PANEL_W * s, h = root.Size.Y.Offset * s, at = dragOffset,
++		}
++	end)
++	sizeGrip = { square = sq, hit = hit }
++end
++
++-- the corner follows the finger: the width sets k (through the scale), the height the visible rows; the top left stays put
++onResizeMove = function(p: Vector2)
++	local r = resize
++	if not r or not root then
++		return
++	end
++	local d = p - r.from
++	local s0 = r.s / math.max(1e-6, r.k) -- fitFor's own scale
++	local w1 = math.max(1, r.w + d.X)
++	lay.k = math.clamp(w1 / PANEL_W / math.max(1e-6, s0), KMIN, KMAX)
++	fit()
++	local s1 = panelScale()
++	local h1 = math.max(1, r.h + d.Y)
++	lay.h = math.max(MIN_H, math.floor(h1 / s1 + 0.5)) -- (never under the header and two rows: 0 would read as every row)
++	fit()
++	-- every row shown = 0 (it stays "all" when rows are added)
++	if root.Size.Y.Offset < lay.h then
++		lay.h = 0
++		fit()
++	end
++	-- the top left corner where it was
++	local w2, h2 = PANEL_W * panelScale(), root.Size.Y.Offset * panelScale()
++	dragOffset = r.at + Vector2.new((w2 - r.w) / 2, (h2 - r.h) / 2)
++	keepOnScreen()
++end
++onResizeEnd = function()
++	resize = nil
++	saveLayout()
++end
++Panel.debugResize = function(dx: number, dy: number)
++	build()
++	local s = panelScale()
++	resize = { from = Vector2.zero, k = lay.k, s = s, w = PANEL_W * s, h = root.Size.Y.Offset * s, at = dragOffset }
++	onResizeMove(Vector2.new(dx, dy))
++	onResizeEnd()
++end
++
++-- where a section sits now (units in the root, from the holders' places in the list) and which slot a point falls in
++local function slotAt(yPx: number, moving: string): number
++	-- the order without the moving one; the slot = how many of the others' middles lie above the point
++	local n = 0
++	for _, id in lay.order do
++		if id ~= moving then
++			local h = sections[id].holder
++			local mid = h.AbsolutePosition.Y + h.AbsoluteSize.Y / 2
++			if yPx > mid then
++				n += 1
++			end
++		end
++	end
++	return n + 1
++end
++
++local function setOrder(id: string, to: number)
++	local list = {}
++	for _, x in lay.order do
++		if x ~= id then
++			table.insert(list, x)
++		end
++	end
++	table.insert(list, math.clamp(to, 1, #list + 1), id)
++	lay.order = list
++	applyOrder()
++end
++
++startReorder = function(id: string, input: InputObject)
++	if not root or reorder then
++		return
++	end
++	local s = sections[id]
++	if not s then
++		return
++	end
++	local h = s.holder
++	-- the card lifts: its lip deeper; a see-through copy follows the pointer; a cyan line where it will drop
++	local lip = h:FindFirstChild("Lip")
++	if lip then
++		lip.Position = UDim2.fromOffset(0, 5)
++	end
++	local sc = panelScale()
++	local ghost = Instance.new("CanvasGroup")
++	ghost.Name = "OrderGhost"
++	ghost.BackgroundTransparency = 1
++	ghost.GroupTransparency = 0.5
++	ghost.ZIndex = 8
++	ghost.Size = UDim2.fromOffset(math.floor(h.AbsoluteSize.X / sc), math.floor(h.AbsoluteSize.Y / sc))
++	ghost.Position = UDim2.fromOffset(math.floor((h.AbsolutePosition.X - root.AbsolutePosition.X) / sc), math.floor((h.AbsolutePosition.Y - root.AbsolutePosition.Y) / sc))
++	local copy = h:Clone()
++	copy.Position = UDim2.new()
++	copy.Size = UDim2.fromScale(1, 1)
++	copy.AutomaticSize = Enum.AutomaticSize.None
++	for _, d in copy:GetDescendants() do
++		if d:IsA("GuiButton") or d:IsA("TextBox") then
++			(d :: any).Active = false
++			d.Selectable = false
++		end
++	end
++	copy.Parent = ghost
++	ghost.Parent = root
++	local line = frame(root, { Name = "OrderDrop", BackgroundTransparency = 0, BackgroundColor3 = C.cyan, Size = UDim2.new(1, -20, 0, 3), Position = UDim2.fromOffset(10, 0), ZIndex = 9, Visible = false })
++	corner(line, "full")
++	reorder = {
++		id = id, input = input, mouse = input.UserInputType == Enum.UserInputType.MouseButton1, from = Vector2.new(input.Position.X, input.Position.Y),
++		ghost = ghost, line = line, lip = lip, top = ghost.Position.Y.Offset, slot = table.find(lay.order, id) or 1,
++	}
++end
++
++onReorderMove = function(p: Vector2)
++	local r = reorder
++	if not r or not root then
++		return
++	end
++	local sc = panelScale()
++	r.ghost.Position = UDim2.fromOffset(r.ghost.Position.X.Offset, math.floor(r.top + (p.Y - r.from.Y) / sc))
++	r.slot = slotAt(p.Y, r.id)
++	-- the drop line: over the slot's section (or under the last one)
++	local others = {}
++	for _, id in lay.order do
++		if id ~= r.id then
++			table.insert(others, id)
++		end
++	end
++	local yPx: number
++	if others[r.slot] then
++		yPx = sections[others[r.slot]].holder.AbsolutePosition.Y - 4
++	elseif #others > 0 then
++		local last = sections[others[#others]].holder
++		yPx = last.AbsolutePosition.Y + last.AbsoluteSize.Y + 3
++	else
++		yPx = root.AbsolutePosition.Y + HEADER_H * sc
++	end
++	r.line.Position = UDim2.fromOffset(10, math.floor((yPx - root.AbsolutePosition.Y) / sc))
++	r.line.Visible = true
++end
++
++onReorderEnd = function()
++	local r = reorder
++	reorder = nil
++	if not r then
++		return
++	end
++	r.ghost:Destroy()
++	r.line:Destroy()
++	if r.lip and r.lip.Parent then
++		r.lip.Position = UDim2.fromOffset(0, 2)
++	end
++	local was = table.find(lay.order, r.id)
++	setOrder(r.id, r.slot)
++	if table.find(lay.order, r.id) ~= was then
++		saveLayout()
++	end
++end
++
++moveSection = function(id: string, dir: number)
++	local i = table.find(lay.order, id)
++	if not i then
++		return
++	end
++	local to = math.clamp(i + dir, 1, #lay.order)
++	if to ~= i then
++		setOrder(id, to)
++		saveLayout()
++	end
++end
++Panel.debugMove = moveSection
++Panel.debugReorder = function(id: string, to: number)
++	build()
++	setOrder(id, to)
++	saveLayout()
++end
++
++-- the arrows only while the last input is a gamepad (nothing to drag with)
++local function padArrows()
++	local pad = false
++	pcall(function()
++		pad = string.find(tostring(UserInputService:GetLastInputType()), "Gamepad") ~= nil
++	end)
++	for _, s in sections do
++		for _, nm in { "OrderUp", "OrderDown" } do
++			local b = s.holder:FindFirstChild(nm)
++			if b and b.Visible ~= pad then
++				b.Visible = pad
++			end
++		end
++	end
++end
++
++-- the stick: 700 units/s at full tilt (the canvas is in units: the panel's UIScale is over it)
++local function stepStick(dt: number)
++	if not scroll or stickY == 0 or not Panel.isOpen() then
++		return
++	end
++	local maxY = math.max(0, scroll.CanvasSize.Y.Offset - scroll.AbsoluteWindowSize.Y / math.max(0.1, panelScale()))
++	local y = math.clamp(scroll.CanvasPosition.Y - stickY * STICK_SPEED * dt, 0, maxY)
++	scroll.CanvasPosition = Vector2.new(0, y)
++end
++Panel.debugStick = function(y: number, dt: number)
++	stickY = y
++	stepStick(dt)
++	stickY = 0
++end
++
++-- at build: the grip, then the kept layout (Config.Panel order for rows it doesn't know; k, h; the place, kept on screen)
++buildLayout = function()
++	buildSizeGrip()
++	local saved = profileLayout()
++	local ids = builtIds()
++	lay.order = Panel.cleanOrder(if type(saved) == "table" then saved.order else nil, ids)
++	if type(saved) == "table" then
++		local k, h = tonumber(saved.k), tonumber(saved.h)
++		lay.k = if k and k == k then math.clamp(k, KMIN, KMAX) else 1
++		lay.h = if h and h == h and h > 0 then math.clamp(h, 120, 4000) else 0
++		local ax, ay = tonumber(saved.ax), tonumber(saved.ay)
++		if ax and ay and ax == ax and ay == ay then
++			local size = screenSize()
++			dragOffset = Vector2.new((math.clamp(ax, 0, 1) - 0.5) * size.X, (math.clamp(ay, 0, 1) - 0.5) * size.Y)
++		end
++	end
++	applyOrder()
++	local acc = 0
++	RunService.Heartbeat:Connect(function(dt)
++		if not Panel.isOpen() then
++			return
++		end
++		stepStick(dt)
++		acc += dt
++		if acc >= 0.5 then
++			acc = 0
++			padArrows()
++		end
++	end)
++end
++
+ local function openable(): boolean
+ 	local mode = player:GetAttribute("ClientMode")
+@@ -467,4 +993,10 @@ end
+ function Panel.close()
+ 	drag = nil
++	if resize then
++		onResizeEnd() -- (V5 2026-11-28)
++	end
++	if reorder then
++		onReorderEnd()
++	end
+ 	if gui then
+ 		gui.Enabled = false

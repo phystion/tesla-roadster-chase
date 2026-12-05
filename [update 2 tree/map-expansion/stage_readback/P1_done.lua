@@ -1,0 +1,19 @@
+9599 parts in 2 files
+MXLand.Activities 10
+MXLand.DistrictC 2372
+MXLand.DistrictE 1594
+MXLand.DistrictJ 1972
+MXLand.DistrictNH 2133
+MXLand.SidewalksC 124
+MXLand.SidewalksEE 76
+MXLand.SidewalksEW 55
+MXLand.SidewalksJ 40
+MXLand.SidewalksNH 214
+MXLand.SidewalksSK 346
+MXLand.SidewalksTE 29
+MXLand.SidewalksTN 55
+MXLand.SidewalksTW 29
+MXLand.SkyRock 2
+MXLand.StructJ 334
+MXLand.StructNH 110
+MXLand.Tunnels 104

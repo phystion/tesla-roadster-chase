@@ -1,0 +1,774 @@
+{
+"legs": {
+"CZAxisa1|R": [
+6,
+7
+],
+"CZAxisb|L": [
+4,
+5
+],
+"CZAxisb|R": [
+4,
+5
+],
+"CZEgret2|L": [
+5,
+6
+],
+"CZHeron2|L": [
+6,
+7
+],
+"CZIbis2|L": [
+5,
+6
+],
+"CZPlover|L": [
+3
+],
+"CZPlover|R": [
+4,
+5
+],
+"CZSandpiper|L": [
+4,
+5
+],
+"CZSandpiper|R": [
+4,
+5
+],
+"CZSpine|L": [
+2,
+6,
+78,
+79,
+80,
+81,
+82
+],
+"CZSpine|R": [
+5,
+81,
+82
+],
+"JAvWest|L": [
+5,
+6
+],
+"JSt2_1|R": [
+1
+],
+"JSt4_1|L": [
+1
+],
+"JStarCircus|L": [
+1,
+13,
+14,
+26
+],
+"JStarFeedE|L": [
+21,
+22
+],
+"JStarFeedE|R": [
+12,
+13,
+18,
+19,
+21,
+22
+],
+"JStarOutEa|L": [
+12
+],
+"JStarOutEb|R": [
+13,
+16
+],
+"JStarOutEmid|L": [
+2
+],
+"JStarOutWa|R": [
+13,
+16
+],
+"JStarOutWb|L": [
+12
+],
+"JStarOutWmid|L": [
+2
+],
+"JStarRayNEa|R": [
+8,
+9,
+10,
+11
+],
+"JStarRayNWa|R": [
+10,
+11
+],
+"JStarRaySEa|R": [
+10,
+11
+],
+"JStarRaySWa|R": [
+8,
+9,
+10,
+11
+],
+"JTowerRing|R": [
+1,
+16
+],
+"JWelcomeRing|R": [
+1,
+15,
+16
+],
+"JWelcomeSpoke|L": [
+1
+],
+"SkyRing|R": [
+25,
+26
+],
+"TC1a|L": [
+5,
+6,
+7
+],
+"TC1a|R": [
+5,
+6,
+7
+],
+"TC1b1|L": [
+1,
+2
+],
+"TC1c1|L": [
+1,
+2
+],
+"TC1c2|L": [
+1,
+2
+],
+"TC1e|L": [
+3,
+4,
+5,
+8,
+9,
+10
+],
+"TC1e|R": [
+3,
+4,
+5,
+8,
+9,
+10,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26
+],
+"TC2Na|R": [
+5,
+6,
+7
+],
+"TC2Nb2|R": [
+1,
+2
+],
+"TC2Nc1|L": [
+4,
+5,
+7
+],
+"TC2Nc1|R": [
+4,
+5,
+7
+],
+"TC2Sa|R": [
+1,
+2
+],
+"TC2Sb2|R": [
+4
+],
+"TC2Sc2|L": [
+1,
+2
+],
+"TL10|L": [
+14,
+15
+],
+"TL4|L": [
+38,
+39,
+40,
+41,
+42,
+43
+],
+"TL4|R": [
+38,
+39
+],
+"TL5|L": [
+4,
+9,
+38,
+39,
+44,
+46
+],
+"TL5|R": [
+36,
+37,
+51,
+52,
+56,
+57,
+62,
+63
+],
+"TL6|L": [
+51,
+52,
+53,
+55,
+56,
+57,
+58
+],
+"TL6|R": [
+51,
+52,
+53,
+55,
+56,
+57,
+58,
+61,
+62
+],
+"TL7|L": [
+7,
+8,
+10,
+23,
+28,
+29,
+40,
+42,
+45,
+46,
+47,
+48
+],
+"TL7|R": [
+40,
+41,
+42,
+45,
+46,
+48
+],
+"TL8|L": [
+14,
+15
+],
+"TL9|L": [
+32
+],
+"TL9|R": [
+1,
+2,
+21,
+22,
+37,
+38
+],
+"TNSt1_0|R": [
+1
+],
+"TRopeA1|L": [
+1,
+2
+],
+"TRopeB2|L": [
+1,
+2
+],
+"WAv1|L": [
+4,
+5,
+6,
+7,
+10
+],
+"WAv6|R": [
+6
+],
+"WAv7|L": [
+4
+],
+"WAv7|R": [
+5,
+10
+],
+"WAv8|L": [
+3,
+10
+],
+"WAv8|R": [
+3,
+4
+],
+"WDiagT2|L": [
+3,
+4,
+5,
+6
+],
+"WDiagT4|L": [
+15,
+16
+],
+"WSt11_2|R": [
+1
+],
+"WSt11_3|L": [
+1
+],
+"WSt11_3|R": [
+1
+],
+"WSt11_4|L": [
+1
+],
+"WSt11_6|L": [
+1
+],
+"WSt1_3|R": [
+1
+],
+"WSt1_4|R": [
+1
+],
+"WSt1_5|R": [
+1
+],
+"WSt1_6|R": [
+1
+],
+"WSt5_7|R": [
+1
+],
+"Z4BendN|L": [
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27
+],
+"Z4BendN|R": [
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27
+],
+"Z4BendS|L": [
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22
+],
+"Z4BendS|R": [
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22
+]
+},
+"noCorner": {
+"1": [
+"MXJ_SO12>MXJ_SOJ056>MXJ_SO11",
+"MXJ_SO14>MXJ_SO15>MXJ_SOJ056",
+"MXJ_SO29>MXJ_SOJ122>MXJ_SO28",
+"MXJ_SO31>MXJ_SO32>MXJ_SOJ122",
+"MXJ_SO56>MXJ_SOJ236>MXJ_SO55",
+"MXJ_SO58>MXJ_SO59>MXJ_SOJ236",
+"MXJ_SO73>MXJ_SOJ302>MXJ_SO72",
+"MXJ_SO75>MXJ_SO76>MXJ_SOJ302"
+]
+},
+"noCross": {
+"1": [
+"MXJ_1300_m6120>MXJ_1300_m6760",
+"MXJ_1300_m6120>MXJ_400_m6120",
+"MXJ_1300_m6120>MXJ_CE4",
+"MXJ_1300_m6760>MXJ_1300_m7400",
+"MXJ_1300_m6760>MXJ_400_m6760",
+"MXJ_1300_m6760>MXJ_KF3",
+"MXJ_m300_m6120>MXJ_400_m6120",
+"MXJ_m300_m6760>MXJ_400_m6760",
+"MXJ_m300_m6760>MXJ_CR02",
+"MXJ_m300_m6760>MXJ_OT1",
+"MXJ_m300_m6760>MXJ_m300_m6120",
+"MXJ_m300_m6760>MXJ_m300_m7400"
+],
+"2": [
+"MXWT_C1_40>MXWT_C1_42",
+"MXWT_C1_42>MXWT_C1_40",
+"MXWT_J23>MXWT_Tar_01",
+"MXWT_J24>MXWT_Tar_04",
+"MXWX_A1>MXW_m14980_m320",
+"MXWX_A1>MXW_m14980_m616",
+"MXWX_A4>MXW_m13369_m1208",
+"MXW_m11757_m320>MXW_m11220_m320",
+"MXW_m11757_m3280>MXW_m11220_m3280",
+"MXW_m12831_m3280>MXW_m12831_m2984",
+"MXW_m13369_m2984>MXW_m13369_m3280",
+"MXW_m13369_m320>MXW_m12831_m320",
+"MXW_m13906_m1504>MXW_m13906_m1800",
+"MXW_m14980_m1504>MXW_m14980_m1208"
+],
+"3": [
+"MXC_FEgret_14>MXC_FEgret_15",
+"MXC_FEgret_16>MXC_FEgret_15",
+"MXC_FIbis_16>MXC_FIbis_17",
+"MXC_FIbis_18>MXC_FIbis_17",
+"MXC_FLN_27>MXC_FLN_26",
+"MXC_FLN_27>MXC_FLN_28",
+"MXC_FPlover_03>MXC_FPlover_04",
+"MXC_FSandpiper_03>MXC_FSandpiper_04",
+"MXC_FSandpiper_05>MXC_FSandpiper_04",
+"MXC_FSandpiper_14>MXC_5506_5120"
+],
+"5": [
+"MXSK_1523_4560>MXSK_1760_4560",
+"MXSK_1523_4560>MXSK_R02",
+"MXSK_1526_4820>MXSK_1760_4820",
+"MXSK_1526_4820>MXSK_R23",
+"MXSK_1760_4346>MXSK_1760_4560",
+"MXSK_1760_4346>MXSK_R04",
+"MXSK_1760_5028>MXSK_1760_4820",
+"MXSK_1760_5028>MXSK_R21",
+"MXSK_2240_4346>MXSK_2240_4560",
+"MXSK_2240_4346>MXSK_R09",
+"MXSK_2240_5028>MXSK_2240_4820",
+"MXSK_2240_5028>MXSK_R16",
+"MXSK_2474_4820>MXSK_2240_4820",
+"MXSK_2474_4820>MXSK_R14",
+"MXSK_2477_4560>MXSK_2240_4560",
+"MXSK_2477_4560>MXSK_R11"
+]
+},
+"why": {
+"CZAxisa1|R|6": "cov",
+"CZAxisa1|R|7": "cov",
+"CZAxisb|L|4": "height",
+"CZAxisb|L|5": "height",
+"CZHeron2|L|6": "cov",
+"CZHeron2|L|7": "cov",
+"CZSpine|L|2": "cov",
+"CZSpine|L|6": "cov",
+"CZSpine|L|78": "cov",
+"CZSpine|L|79": "cov",
+"CZSpine|L|80": "cov",
+"CZSpine|L|81": "cov",
+"CZSpine|L|82": "cov",
+"CZSpine|R|5": "cov",
+"CZSpine|R|81": "cov",
+"CZSpine|R|82": "cov",
+"JAvWest|L|5": "cov",
+"JSt2_1|R|1": "cov",
+"JSt4_1|L|1": "cov",
+"JStarCircus|L|1": "road",
+"JStarCircus|L|13": "road",
+"JStarCircus|L|14": "road",
+"JStarCircus|L|26": "road",
+"JStarFeedE|L|21": "road",
+"JStarFeedE|L|22": "road",
+"JStarFeedE|R|12": "cov",
+"JStarFeedE|R|13": "cov",
+"JStarFeedE|R|18": "cov",
+"JStarFeedE|R|19": "cov",
+"JStarFeedE|R|21": "road",
+"JStarFeedE|R|22": "road",
+"JStarRayNEa|R|8": "road",
+"JStarRayNEa|R|9": "road",
+"JStarRayNEa|R|10": "road",
+"JStarRayNEa|R|11": "road",
+"JStarRayNWa|R|10": "road",
+"JStarRayNWa|R|11": "road",
+"JStarRaySEa|R|10": "road",
+"JStarRaySEa|R|11": "road",
+"JStarRaySWa|R|8": "road",
+"JStarRaySWa|R|9": "road",
+"JStarRaySWa|R|10": "road",
+"JStarRaySWa|R|11": "road",
+"JTowerRing|R|1": "road",
+"JTowerRing|R|16": "road",
+"JWelcomeRing|R|1": "road",
+"JWelcomeRing|R|15": "cov",
+"JWelcomeRing|R|16": "road",
+"JWelcomeSpoke|L|1": "cov",
+"SkyRing|R|25": "cov",
+"SkyRing|R|26": "cov",
+"TC1a|L|5": "height",
+"TC1a|L|6": "height",
+"TC1a|L|7": "height",
+"TC1a|R|5": "height",
+"TC1a|R|6": "height",
+"TC1a|R|7": "height",
+"TC1b1|L|1": "road",
+"TC1b1|L|2": "road",
+"TC1c1|L|1": "road",
+"TC1c1|L|2": "road",
+"TC1c2|L|1": "road",
+"TC1c2|L|2": "road",
+"TC1e|L|3": "height",
+"TC1e|L|4": "height",
+"TC1e|L|5": "height",
+"TC1e|L|8": "height",
+"TC1e|L|9": "height",
+"TC1e|L|10": "height",
+"TC1e|R|3": "height",
+"TC1e|R|4": "height",
+"TC1e|R|5": "height",
+"TC1e|R|8": "height",
+"TC1e|R|9": "height",
+"TC1e|R|10": "height",
+"TC1e|R|19": "cov",
+"TC1e|R|20": "cov",
+"TC1e|R|21": "cov",
+"TC1e|R|22": "cov",
+"TC1e|R|23": "cov",
+"TC1e|R|24": "cov",
+"TC1e|R|25": "cov",
+"TC1e|R|26": "cov",
+"TC2Na|R|5": "cov",
+"TC2Na|R|6": "cov",
+"TC2Na|R|7": "cov",
+"TC2Nb2|R|1": "road",
+"TC2Nb2|R|2": "road",
+"TC2Nc1|L|4": "height",
+"TC2Nc1|L|5": "height",
+"TC2Nc1|R|4": "height",
+"TC2Nc1|R|5": "height",
+"TC2Nc1|R|7": "height",
+"TC2Sa|R|1": "road",
+"TC2Sa|R|2": "road",
+"TC2Sb2|R|4": "height",
+"TC2Sc2|L|1": "road",
+"TC2Sc2|L|2": "road",
+"TL10|L|14": "road",
+"TL10|L|15": "road",
+"TL4|L|38": "height",
+"TL4|L|39": "height",
+"TL4|L|40": "cov",
+"TL4|L|41": "cov",
+"TL4|L|42": "cov",
+"TL4|L|43": "cov",
+"TL4|R|38": "height",
+"TL4|R|39": "height",
+"TL5|L|4": "cov",
+"TL5|L|9": "cov",
+"TL5|L|38": "road",
+"TL5|L|39": "road",
+"TL5|L|44": "cov",
+"TL5|L|46": "cov",
+"TL5|R|36": "road",
+"TL5|R|37": "road",
+"TL5|R|51": "road",
+"TL5|R|52": "road",
+"TL5|R|56": "cov",
+"TL5|R|57": "cov",
+"TL5|R|62": "cov",
+"TL5|R|63": "cov",
+"TL6|L|51": "cov",
+"TL6|L|52": "height",
+"TL6|L|53": "height",
+"TL6|L|55": "height",
+"TL6|L|56": "height",
+"TL6|L|57": "height",
+"TL6|L|58": "cov",
+"TL6|R|51": "cov",
+"TL6|R|52": "height",
+"TL6|R|53": "height",
+"TL6|R|55": "height",
+"TL6|R|56": "height",
+"TL6|R|57": "height",
+"TL6|R|58": "cov",
+"TL6|R|61": "height",
+"TL6|R|62": "height",
+"TL7|L|7": "cov",
+"TL7|L|8": "cov",
+"TL7|L|10": "cov",
+"TL7|L|23": "road",
+"TL7|L|28": "road",
+"TL7|L|29": "road",
+"TL7|L|40": "height",
+"TL7|L|45": "height",
+"TL7|L|46": "height",
+"TL7|L|47": "height",
+"TL7|L|48": "height",
+"TL7|R|40": "height",
+"TL7|R|41": "height",
+"TL7|R|42": "height",
+"TL7|R|45": "height",
+"TL7|R|46": "height",
+"TL8|L|14": "road",
+"TL8|L|15": "road",
+"TL9|L|32": "road",
+"TL9|R|1": "road",
+"TL9|R|2": "road",
+"TL9|R|21": "road",
+"TL9|R|22": "road",
+"TL9|R|37": "road",
+"TL9|R|38": "road",
+"TRopeA1|L|1": "road",
+"TRopeA1|L|2": "road",
+"TRopeB2|L|1": "road",
+"TRopeB2|L|2": "road",
+"WAv1|L|4": "cov",
+"WAv1|L|5": "cov",
+"WAv1|L|6": "cov",
+"WAv6|R|6": "cov",
+"WAv7|L|4": "cov",
+"WAv7|R|5": "cov",
+"WAv7|R|10": "cov",
+"WAv8|L|3": "cov",
+"WAv8|L|10": "cov",
+"WAv8|R|3": "road",
+"WAv8|R|4": "road",
+"WDiagT2|L|3": "road",
+"WDiagT2|L|4": "road",
+"WDiagT2|L|5": "road",
+"WDiagT2|L|6": "road",
+"WDiagT4|L|15": "road",
+"WDiagT4|L|16": "road",
+"WSt11_2|R|1": "cov",
+"WSt11_3|L|1": "cov",
+"WSt11_3|R|1": "cov",
+"WSt11_6|L|1": "cov",
+"WSt1_3|R|1": "cov",
+"WSt1_4|R|1": "cov",
+"WSt1_5|R|1": "cov",
+"WSt1_6|R|1": "cov",
+"Z4BendN|L|16": "cov",
+"Z4BendN|L|17": "cov",
+"Z4BendN|L|18": "cov",
+"Z4BendN|L|19": "cov",
+"Z4BendN|L|20": "cov",
+"Z4BendN|L|21": "cov",
+"Z4BendN|L|22": "cov",
+"Z4BendN|L|23": "cov",
+"Z4BendN|L|24": "cov",
+"Z4BendN|L|25": "cov",
+"Z4BendN|L|26": "cov",
+"Z4BendN|L|27": "cov",
+"Z4BendN|R|16": "cov",
+"Z4BendN|R|17": "cov",
+"Z4BendN|R|18": "cov",
+"Z4BendN|R|19": "cov",
+"Z4BendN|R|20": "cov",
+"Z4BendN|R|21": "cov",
+"Z4BendN|R|22": "cov",
+"Z4BendN|R|23": "cov",
+"Z4BendN|R|24": "cov",
+"Z4BendN|R|25": "cov",
+"Z4BendN|R|26": "cov",
+"Z4BendN|R|27": "cov",
+"Z4BendS|L|14": "cov",
+"Z4BendS|L|15": "cov",
+"Z4BendS|L|16": "cov",
+"Z4BendS|L|17": "cov",
+"Z4BendS|L|18": "cov",
+"Z4BendS|L|19": "cov",
+"Z4BendS|L|20": "cov",
+"Z4BendS|L|21": "cov",
+"Z4BendS|L|22": "cov",
+"Z4BendS|R|14": "cov",
+"Z4BendS|R|15": "cov",
+"Z4BendS|R|16": "cov",
+"Z4BendS|R|17": "cov",
+"Z4BendS|R|18": "cov",
+"Z4BendS|R|19": "cov",
+"Z4BendS|R|20": "cov",
+"Z4BendS|R|21": "cov",
+"Z4BendS|R|22": "cov",
+"JStarOutEa|L|12": "road",
+"JStarOutEmid|L|2": "road",
+"JStarOutEb|R|16": "road",
+"JStarOutEb|R|13": "cov",
+"JStarOutWb|L|12": "road",
+"JStarOutWmid|L|2": "cov",
+"JStarOutWa|R|16": "road",
+"JStarOutWa|R|13": "road",
+"JAvWest|L|6": "cov",
+"TC2Nc1|L|7": "height",
+"TL7|L|42": "height",
+"TL7|R|48": "height",
+"WAv1|L|10": "road",
+"WSt5_7|R|1": "blocker",
+"WSt11_4|L|1": "cov",
+"WAv1|L|7": "cov",
+"CZAxisb|R|4": "height",
+"CZAxisb|R|5": "height",
+"CZEgret2|L|6": "cov",
+"CZEgret2|L|5": "cov",
+"CZIbis2|L|6": "cov",
+"CZIbis2|L|5": "cov",
+"CZPlover|R|4": "height",
+"CZPlover|R|5": "height",
+"CZSandpiper|L|4": "height",
+"CZSandpiper|R|4": "height",
+"CZSandpiper|L|5": "height",
+"CZSandpiper|R|5": "height",
+"TNSt1_0|R|1": "blocker",
+"CZPlover|L|3": "port-floor"
+}
+}

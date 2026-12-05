@@ -1,0 +1,6 @@
+[
+ [
+  "\t{ id = \"BankSummit\", kind = \"bank\", icon = \"bank\", at = Vector3.new(15611.5, 2.3, 150.0), color = BANK_COLOR, ready = \"BankReadyAt_summit\", mission = \"bankjob_summit\" },\n}\n",
+  "\t{ id = \"BankSummit\", kind = \"bank\", icon = \"bank\", at = Vector3.new(15611.5, 2.3, 150.0), color = BANK_COLOR, ready = \"BankReadyAt_summit\", mission = \"bankjob_summit\" },\n\t-- HALO ROBBERY 2026-11-25 (contract S4b, the same rule and the same way): Halo City's bank (BankHeist.Places row `halo`).\n\t-- Its two shops' badges come from their BankHeist.Places rows by themselves, as every store's.\n\t{ id = \"BankHalo\", kind = \"bank\", icon = \"bank\", at = Vector3.new(12192.0, 2.3, -4594.0), color = BANK_COLOR, ready = \"BankReadyAt_halo\", mission = \"bankjob_halo\" },\n}\n"
+ ]
+]

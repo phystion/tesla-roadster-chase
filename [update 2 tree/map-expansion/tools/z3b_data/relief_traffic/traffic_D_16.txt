@@ -1,0 +1,14 @@
+file seed 16: 2495 cars, 82 tours (4 empty), 0 dropped, 0 forced, attempt 4, 147.8 s | CZBeach 4.6
+    density: Beach Drive 4.6 cars / 2596 studs = 1.77 per 1,000; Coral Key's grid streets 37.2 cars / 17010 studs = 2.18 per 1,000; Coral Key's avenues 32.1 cars / 14880 studs = 2.15 per 1,000; Coral Key's links 12.2 cars / 5120 studs = 2.38 per 1,000
+file seed 17: 2492 cars, 72 tours (3 empty), 0 dropped, 0 forced, attempt 2, 73.4 s | CZBeach 1.7
+    density: Beach Drive 1.7 cars / 2596 studs = 0.66 per 1,000; Coral Key's grid streets 32.9 cars / 17010 studs = 1.93 per 1,000; Coral Key's avenues 29.8 cars / 14880 studs = 2.00 per 1,000; Coral Key's links 9.6 cars / 5120 studs = 1.87 per 1,000
+file seed 18: 2492 cars, 83 tours (5 empty), 0 dropped, 0 forced, attempt 1, 40.0 s | CZBeach 3.4
+    density: Beach Drive 3.4 cars / 2596 studs = 1.33 per 1,000; Coral Key's grid streets 37.2 cars / 17010 studs = 2.19 per 1,000; Coral Key's avenues 33.0 cars / 14880 studs = 2.22 per 1,000; Coral Key's links 11.3 cars / 5120 studs = 2.20 per 1,000
+file seed 19: 2484 cars, 74 tours (3 empty), 0 dropped, 0 forced, attempt 2, 79.4 s | CZBeach 4.6
+    density: Beach Drive 4.6 cars / 2596 studs = 1.77 per 1,000; Coral Key's grid streets 36.4 cars / 17010 studs = 2.14 per 1,000; Coral Key's avenues 31.8 cars / 14880 studs = 2.14 per 1,000; Coral Key's links 12.2 cars / 5120 studs = 2.38 per 1,000
+file seed 20: 2483 cars, 73 tours (5 empty), 0 dropped, 0 forced, attempt 1, 43.5 s | CZBeach 3.4
+    density: Beach Drive 3.4 cars / 2596 studs = 1.33 per 1,000; Coral Key's grid streets 32.9 cars / 17010 studs = 1.93 per 1,000; Coral Key's avenues 33.3 cars / 14880 studs = 2.24 per 1,000; Coral Key's links 11.4 cars / 5120 studs = 2.22 per 1,000
+file seed 21: 2494 cars, 76 tours (3 empty), 0 dropped, 0 forced, attempt 4, 164.8 s | CZBeach 3.4
+    density: Beach Drive 3.4 cars / 2596 studs = 1.33 per 1,000; Coral Key's grid streets 36.2 cars / 17010 studs = 2.13 per 1,000; Coral Key's avenues 30.8 cars / 14880 studs = 2.07 per 1,000; Coral Key's links 11.5 cars / 5120 studs = 2.26 per 1,000
+file seed 22: 2503 cars, 82 tours (3 empty), 0 dropped, 0 forced, attempt 1, 39.6 s | CZBeach 4.0
+    density: Beach Drive 4.0 cars / 2596 studs = 1.55 per 1,000; Coral Key's grid streets 34.8 cars / 17010 studs = 2.05 per 1,000; Coral Key's avenues 33.3 cars / 14880 studs = 2.24 per 1,000; Coral Key's links 11.9 cars / 5120 studs = 2.32 per 1,000

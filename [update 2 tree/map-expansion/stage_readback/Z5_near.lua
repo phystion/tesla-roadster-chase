@@ -1,0 +1,17 @@
+within 1,024 (horizontal distance) of each point: parts, lights; then the same with everything whose own position lies inside the district's edge left out
+RING (12288, -4544): parts 2343, lights 104; without the district's inside: parts 847, lights 34
+   by folder: City2Buildings/Outer 1049, Roads/City2 650, City2Buildings/Lower 175, City2Land/Woods 129, Roads/City2 [L] 104, City2Land/Signals 81, City2Buildings/Shore 60, City2Buildings/Market 54, Roads/SlipRoads 42, Roads/RoadFixes 38, Roads/MXRural 31, City2Buildings/Landmarks 13, MXLand/Rural 11, City2Land/StopSigns 10
+DOCK (12027, -5338): parts 2170, lights 112; without the district's inside: parts 1014, lights 55
+   by folder: City2Buildings/Outer 1005, Roads/City2 714, City2Buildings/Lower 157, Roads/City2 [L] 112, City2Land/Woods 109, City2Land/Signals 96, City2Buildings/Shore 71, City2Land/StopSigns 8, Roads/RoadFixes 6, City2Buildings/Landmarks 3, Roads/SlipRoads 1
+LAB (12252, -4851): parts 2282, lights 113; without the district's inside: parts 863, lights 40
+   by folder: City2Buildings/Outer 1039, Roads/City2 667, City2Buildings/Lower 199, Roads/City2 [L] 113, City2Land/Woods 103, City2Land/Signals 86, City2Buildings/Shore 49, Roads/SlipRoads 40, Roads/RoadFixes 36, City2Buildings/Market 22, City2Buildings/Landmarks 13, Roads/MXRural 12, City2Land/StopSigns 12, MXLand/Rural 4
+CAPE (12248, -4217): parts 2360, lights 115; without the district's inside: parts 886, lights 41
+   by folder: City2Buildings/Outer 997, Roads/City2 699, City2Buildings/Lower 167, City2Land/Woods 142, Roads/City2 [L] 115, City2Land/Signals 89, City2Buildings/Market 73, City2Buildings/Shore 49, Roads/SlipRoads 42, Roads/RoadFixes 36, Roads/MXRural 28, MXLand/Rural 13, City2Buildings/Landmarks 13, City2Land/StopSigns 12
+GARDEN (12012, -3730): parts 2307, lights 109; without the district's inside: parts 1109, lights 55
+   by folder: City2Buildings/Outer 1016, Roads/City2 688, City2Buildings/Lower 170, Roads/City2 [L] 109, City2Buildings/Market 101, City2Land/Woods 98, City2Land/Signals 96, City2Buildings/Shore 89, City2Buildings/Landmarks 19, Roads/RoadFixes 15, City2Land/StopSigns 8, Roads/SlipRoads 6, Roads/MXRural 1
+FORK_N (11674, -5670): parts 2066, lights 97; without the district's inside: parts 1348, lights 60
+   by folder: City2Buildings/Outer 868, Roads/City2 660, City2Buildings/Lower 216, City2Land/Woods 124, Roads/City2 [L] 97, City2Buildings/Market 54, City2Buildings/Shore 33, City2Land/Signals 33, Roads/SlipRoads 22, Roads/RoadFixes 22, City2Buildings/Landmarks 13, City2Land/StopSigns 8, MXLand/Rural 8, Roads/MXRural 5
+FORK_S (11674, -3418): parts 2123, lights 96; without the district's inside: parts 1331, lights 60
+   by folder: City2Buildings/Outer 881, Roads/City2 620, City2Buildings/Lower 177, City2Land/Woods 103, Roads/City2 [L] 94, City2Buildings/Shore 89, City2Buildings/Market 62, MXLand/Roadsidemain 34, City2Land/Signals 33, MXLand/Activities 30, Roads/RoadFixes 20, City2Buildings/Landmarks 19, Roads/SlipRoads 19, MXLand/Funmain 14, Roads/MXMain 14, City2Land/StopSigns 8, Roads/MXMain [L] 2
+SPIRE (10948, -4544): parts 4706, lights 192; without the district's inside: parts 4420, lights 180
+   by folder: Roads/City2 1659, City2Buildings/Lower 728, City2Buildings/Outer 662, City2Buildings/Core 366, City2Buildings/Market 348, City2Land/Signals 336, City2Buildings/Shore 315, Roads/City2 [L] 192, City2Buildings/Landmarks 108, City2Buildings/Spire 93, City2Land/Woods 61, City2Land/StopSigns 18, Roads/RoadFixes 12

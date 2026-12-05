@@ -1,0 +1,72 @@
+J2 flights over the built geometry (tools/j2_flights.py; the car's rules: tools/j2_flight.py). 'into it' = the speed
+across the surface at touchdown (studs/s); under 45 clean, 45-55 hard, over 60 a wreck. The worst of the lines across the piece.
+
+== GARDENDECK (the approach 4.97 deg, the deck 4 high; lines -5 / 0 / +5 in its lane)
+entry  BOOST | lands (along the travel)                 | into it | verdict
+   30  no    | drives up onto the deck                  |     0.0 | clean
+   30  yes   | drives up onto the deck                  |     0.0 | clean
+   50  no    |   57.7 ..   57.7 on Terrain              |    27.0 | clean
+   50  yes   |   58.8 ..   58.8 on Terrain              |    22.9 | clean
+   70  no    |   64.4 ..   64.4 on Terrain              |    27.0 | clean
+   70  yes   |   66.0 ..   66.0 on Terrain              |    22.9 | clean
+   90  no    |   70.7 ..   70.7 on Terrain              |    27.0 | clean
+   90  yes   |   72.9 ..   72.9 on Terrain              |    22.9 | clean
+  110  no    |   76.9 ..   76.9 on Terrain              |    27.0 | clean
+  110  yes   |   79.6 ..   79.6 on Terrain              |    22.9 | clean
+  130  no    |   71.6 ..   71.6 on Terrain              |    29.1 | clean
+  130  yes   |   80.5 ..   80.5 on Terrain              |    23.1 | clean
+  150  no    |   84.9 ..   84.9 on Terrain              |    30.0 | clean
+  150  yes   |   97.1 ..   97.1 on Terrain              |    23.5 | clean
+  170  no    |   98.7 ..   98.7 on Terrain              |    30.5 | clean
+  170  yes   |  116.0 ..  116.0 on Terrain              |    24.1 | clean
+  190  no    |  114.2 ..  114.2 on Terrain              |    31.3 | clean
+  190  yes   |  136.8 ..  136.8 on Terrain              |    24.5 | clean
+  210  no    |  130.9 ..  130.9 on Terrain              |    32.2 | clean
+  210  yes   |  159.3 ..  159.3 on Terrain              |    24.9 | clean
+  230  no    |  149.7 ..  149.7 on Terrain              |    33.5 | clean
+  230  yes   |  185.6 ..  185.6 on Terrain              |    25.6 | clean
+  250  no    |  168.8 ..  168.8 on Terrain              |    34.3 | clean
+  250  yes   |  214.0 ..  214.0 on Terrain              |    26.3 | clean
+  270  no    |  190.1 ..  190.1 on Terrain              |    35.6 | clean
+  270  yes   |  245.6 ..  245.6 on Terrain              |    26.9 | clean
+  290  no    |  212.8 ..  212.8 on Terrain              |    36.9 | clean
+  290  yes   |  280.8 ..  280.8 on Terrain              |    27.7 | clean
+  310  no    |  235.6 ..  235.6 on Terrain              |    37.7 | clean
+  310  yes   |  319.7 ..  319.7 on Terrain              |    28.5 | clean
+   worst into the surface over all 90 flights (3 lines): 37.7; over 45: 0; not a clean / hard landing: 0
+
+== LABSLAUNCH (plate V 120, U 28, T 0.3, heading 20; lines -12 / 0 / +12 across the plate)
+entry  BOOST | lands (along the travel)                 | into it | verdict
+   30  no    |  112.7 ..  112.7 on Terrain              |    39.5 | clean
+   30  yes   |  106.5 ..  106.5 on Terrain              |    28.8 | clean
+   50  no    |  115.6 ..  115.6 on Terrain              |    39.5 | clean
+   50  yes   |  109.6 ..  109.6 on Terrain              |    28.7 | clean
+   70  no    |  118.6 ..  118.6 on Terrain              |    39.5 | clean
+   70  yes   |  112.5 ..  112.5 on Terrain              |    28.7 | clean
+   90  no    |  121.6 ..  121.6 on Terrain              |    39.5 | clean
+   90  yes   |  115.5 ..  115.5 on Terrain              |    28.7 | clean
+  110  no    |  124.5 ..  124.5 on Terrain              |    39.5 | clean
+  110  yes   |  118.4 ..  118.4 on Terrain              |    28.7 | clean
+  130  no    |  127.5 ..  127.5 on Terrain              |    39.5 | clean
+  130  yes   |  121.4 ..  121.4 on Terrain              |    28.7 | clean
+  150  no    |  130.4 ..  130.4 on Terrain              |    39.5 | clean
+  150  yes   |  124.3 ..  124.3 on Terrain              |    28.7 | clean
+  170  no    |  133.4 ..  133.4 on Terrain              |    39.5 | clean
+  170  yes   |  127.3 ..  127.3 on Terrain              |    28.7 | clean
+  190  no    |  136.4 ..  136.4 on Terrain              |    39.5 | clean
+  190  yes   |  130.3 ..  130.3 on Terrain              |    28.7 | clean
+  210  no    |  139.3 ..  139.3 on Terrain              |    39.5 | clean
+  210  yes   |  133.3 ..  133.3 on Terrain              |    28.8 | clean
+  230  no    |  142.3 ..  142.3 on Terrain              |    39.5 | clean
+  230  yes   |  135.1 ..  135.1 on Terrain              |    28.4 | clean
+  250  no    |  148.5 ..  148.5 on Terrain              |    37.8 | clean
+  250  yes   |  143.8 ..  143.8 on Terrain              |    28.0 | clean
+  270  no    |  159.3 ..  159.3 on Terrain              |    37.3 | clean
+  270  yes   |  156.3 ..  156.3 on Terrain              |    28.0 | clean
+  290  no    |  172.2 ..  172.2 on Terrain              |    36.9 | clean
+  290  yes   |  169.3 ..  169.3 on Terrain              |    27.8 | clean
+  310  no    |  185.7 ..  185.7 on Terrain              |    36.2 | clean
+  310  yes   |  181.3 ..  181.3 on Terrain              |    27.2 | clean
+   worst into the surface over all 90 flights (3 lines): 39.5; over 45: 0; not a clean / hard landing: 0
+   LabsLaunch: clear grass after the landing: to the dump edge on every line; the dump ends about 440 along the line
+   GardenDeck: the farthest touchdown 320 along (the field's south building at about 335 along)

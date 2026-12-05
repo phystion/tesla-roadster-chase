@@ -1,0 +1,91 @@
+CityDowntown cp 1 row 4: box 52 -> 90
+CityDowntown cp 2 A north: box 52 -> 90
+CityDowntown cp 5 B north: box 52 -> 90
+CityDowntown cp 6 row 1: box 52 -> 90
+CityDowntown cp 7 C south: box 52 -> 90
+CityDowntown cp 10 D north: box 52 -> 90
+CityDowntown cp 11 boulevard: box 70 -> 90
+CityDowntown cp 12 run-up: box 36 -> 90
+CityDowntown cp 17 start / finish: box 52 -> 90
+CityDowntown boost loop run-up: on the stunt / park surface (not a road), flat (spread 0.00)
+CityRing cp 4 SW corner: centred on the road (moved 1.0)
+CityRing cp 8 west wall out: centred on the road (moved 1.2)
+CityRing cp 9 NW corner: centred on the road (moved -1.5)
+CityRing cp 14 north wall out: centred on the road (moved 1.2)
+CityRing cp 15 NE corner: centred on the road (moved 1.0)
+CityRing cp 18 SE corner: centred on the road (moved -1.5)
+CityRing boost NW corner exit: tilted 8.7 deg pitch, 0.0 roll
+CityCoast cp 1 marina north: box 52 -> 90
+CityCoast cp 3 SE corner: centred on the road (moved 1.5)
+CityCoast cp 5 viaduct: centred on the road (moved 0.2)
+CityCoast cp 6 viaduct top: centred on the road (moved -0.2)
+CityCoast cp 10 east wall out: centred on the road (moved -0.2)
+CityCoast cp 13 beach access: centred on the road (moved 8.2)
+CityCoast cp 16 BeachLoop out: box 34 -> 90
+CityCoast cp 19 exit ramp: box 34 -> 90
+CityCoast cp 20 beach exit: centred on the road (moved -4.2)
+CityCoast cp 21 marina: box 52 -> 90
+CityCoast cp 22 start / finish: box 52 -> 90
+CityCoast boost loop run-up: on the stunt / park surface (not a road), flat (spread 0.00)
+CityUptown cp 1 avenue 1: box 50 -> 90
+CityUptown cp 2 cross street: box 50 -> 90
+CityUptown cp 3 grand avenue: box 70 -> 90
+CityUptown cp 4 uptown north: box 70 -> 90
+CityUptown cp 5 skyway: centred on the road (moved -0.2)
+CityUptown cp 7 skyway down: centred on the road (moved 0.8)
+CityUptown cp 13 loop slip: box 34 -> 90
+CityUptown cp 15 east wall out: centred on the road (moved 0.2)
+CityUptown cp 16 NE corner: centred on the road (moved -1.0)
+CityUptown cp 17 north straight: centred on the road (moved -1.0)
+CityUptown cp 18 north road: centred on the road (moved 0.2)
+CityUptown cp 18 north road: box 70 -> 90
+CityUptown cp 19 uptown north west: box 70 -> 90
+CityUptown cp 20 start / finish: box 70 -> 90
+CityIndustry cp 1 yard gate: box 30 -> 90
+CityIndustry cp 6 yard north: slid -6 along the road (arch clear there)
+CityIndustry cp 6 yard north: box 40 -> 90
+CityIndustry cp 7 service road: box 40 -> 90
+CityIndustry cp 8 rail yard: box 40 -> 90
+CityIndustry cp 9 service south: centred on the road (moved 0.2)
+CityIndustry cp 9 service south: box 40 -> 90
+CityIndustry cp 12 NW corner: centred on the road (moved 1.5)
+CityIndustry cp 13 west wall in: centred on the road (moved -1.2)
+CityIndustry cp 15 west road: box 52 -> 90
+CityIndustry cp 16 ravine road: box 40 -> 90
+CityIndustry cp 18 ravine landing: box 40 -> 90
+CityIndustry cp 19 detour: centred on the road (moved 4.0)
+CityIndustry cp 19 detour: box 40 -> 90
+CityIndustry cp 20 detour north: box 40 -> 90
+CityIndustry cp 21 detour mid: box 40 -> 90
+CityIndustry cp 22 west road east: box 52 -> 90
+CityIndustry cp 23 service road north: box 40 -> 90
+CityIndustry cp 24 start / finish: box 40 -> 90
+CityIndustry boost ravine run-up: on the stunt / park surface (not a road), flat (spread 0.00)
+CityPark grid 1: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 2: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 3: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 4: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 5: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 6: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 7: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark grid 8: on Concrete/Degraded Concrete (the route's own surface), level
+CityPark cp 3 park south: box 34 -> 90
+CityPark cp 4 boulevard: box 60 -> 95
+CityPark cp 5 south plaza: box 50 -> 90
+CityPark cp 6 mega ramp in: box 50 -> 90
+CityPark cp 8 mega landing: box 50 -> 90
+CityPark cp 11 boulevard north: box 60 -> 186
+CityPark cp 16 corridor: box 60 -> 90
+CityPark cp 17 corridor mid: box 50 -> 90
+CityPark cp 18 start / finish: box 50 -> 90
+CityPark boost corridor: on the stunt / park surface (not a road), flat (spread 0.00)
+CityPark boost park south: on the stunt / park surface (not a road), flat (spread 0.00)
+CityViaduct cp 2 SW corner: centred on the road (moved 1.0)
+CityViaduct cp 8 viaduct run: box 34 -> 90
+CityViaduct cp 19 west beach: centred on the road (moved 0.2)
+CityViaduct cp 20 pine: box 56 -> 68
+CityViaduct cp 21 oak: box 50 -> 54
+CityViaduct cp 22 birch: box 56 -> 68
+CityViaduct cp 23 maple: box 56 -> 68
+CityViaduct cp 24 start / finish: box 52 -> 90
+CityViaduct boost causeway, before the creek jump (ends before the kicker): on the stunt / park surface (not a road), flat (spread 0.06)

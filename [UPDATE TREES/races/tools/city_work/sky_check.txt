@@ -1,0 +1,16 @@
+== SkyLoop (CLOUD LOOP)
+resolve: laps 1, length 2702, 9 cps (spacing 306/331/456/206/237/222/261/214), 0 catch boxes, killY 406, close 0.0000 studs 0.0000 deg, y 493..591 -> OK
+== SkyHalo (HALO)
+resolve: laps 1, length 2785, 8 cps (spacing 390/318/318/378/378/305/305), 0 catch boxes, killY 352, close 0.0001 studs 0.0000 deg, y 422..534 -> OK
+== SkySpiral (SPIRAL)
+resolve: laps 1, length 4348, 13 cps (spacing 365/400/420/381/293/383/270/270/400/286/286/224), 0 catch boxes, killY 380, close 0.0000 studs 0.0000 deg, y 467..683 -> OK
+== SkyForge (FORGE)
+resolve: laps 1, length 2758, 8 cps (spacing 357/294/407/311/311/354/363), 0 catch boxes, killY 460, close 0.0002 studs 0.0000 deg, y 546..613 -> OK
+== SkySwitchback (SWITCHBACK)
+resolve: laps 1, length 3808, 10 cps (spacing 481/465/259/269/244/510/400/408/278), 0 catch boxes, killY 500, close 0.0000 studs 0.0000 deg, y 588..727 -> OK
+== SkyCoaster (COASTER)
+resolve: laps 1, length 4251, 10 cps (spacing 400/547/455/505/400/469/315/315/442), 0 catch boxes, killY 314, close 0.0021 studs 0.0000 deg, y 401..525 -> OK
+== SkyLeap (LEAP)
+resolve: laps 1, length 3250, 11 cps (spacing 294/269/364/269/279/294/419/314/314/224), 0 catch boxes, killY 550, close 0.0000 studs 0.0000 deg, y 636..758 -> OK
+== SkyStratos (STRATOS)
+resolve: laps 1, length 4006, 12 cps (spacing 339/122/397/343/513/164/336/336/391/391/279), 0 catch boxes, killY 556, close 0.0000 studs 0.0000 deg, y 622..845 -> OK

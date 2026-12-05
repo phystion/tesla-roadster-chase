@@ -1,0 +1,42 @@
+{
+ "AdminPurplePaintIcon": {
+  "file": "build/upload/apr_AdminPurplePaintIcon.b64",
+  "asset": "NC_TRC_Icon_AdminPurplePaint",
+  "w": 512,
+  "h": 512,
+  "sa": 41618911,
+  "sr": 5023353671,
+  "op": 163066,
+  "from": "assets/event/admin_purple/paint_icon_512.png"
+ },
+ "AdminPurpleBucket": {
+  "file": "build/upload/apr_AdminPurpleBucket.b64",
+  "asset": "NC_TRC_Icon_PaintBucket_GalaxyAdminPurple",
+  "w": 512,
+  "h": 512,
+  "sa": 11285393,
+  "sr": 1058739853,
+  "op": 44793,
+  "from": "assets/icons/paintbucket/bucket_galaxy_adminpurple.png"
+ },
+ "AdminPurpleTile": {
+  "file": "build/upload/apr_AdminPurpleTile.b64",
+  "asset": "NC_TRL_Galaxy_AdminPurple",
+  "w": 1024,
+  "h": 1024,
+  "sa": 36304920,
+  "sr": 6282264007,
+  "op": 54623,
+  "from": "assets/paint/galaxy_adminpurple_tile.png"
+ },
+ "AdminRedTrailIcon": {
+  "file": "build/upload/apr_AdminRedTrailIcon.b64",
+  "asset": "NC_TRC_Icon_AdminRedTrail",
+  "w": 512,
+  "h": 512,
+  "sa": 24905911,
+  "sr": 2992408269,
+  "op": 97667,
+  "from": "assets/event/admin_red/trail_red_512.png"
+ }
+}

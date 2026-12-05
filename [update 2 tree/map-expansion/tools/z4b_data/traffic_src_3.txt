@@ -1,0 +1,8 @@
+src seed 15: 2586 cars, 89 tours (3 empty), 0 dropped, 0 forced, attempt 4, 96.5 s | EOver1 3.5, EOver2 8.1, EOver3 3.5, EWAv3 5.0
+src seed 16: 2560 cars, 85 tours (3 empty), 0 dropped, 0 forced, attempt 2, 44.5 s | EOver1 3.0, EOver2 7.8, EOver3 3.0, EWAv3 4.2
+src seed 17: 2547 cars, 84 tours (1 empty), 2 dropped, 0 forced, attempt 2, 170.0 s | EOver1 2.8, EOver3 2.8, EWAv3 4.1
+    DROP tour 81 len 7536 express false blockers 22: turn at MXE_R_18370_200 x48
+    DROP tour 82 len 7516 express false blockers 22: turn at MXE_R_18370_200 x48
+src seed 18: 2558 cars, 78 tours (2 empty), 1 dropped, 0 forced, attempt 2, 174.5 s | EOver1 3.3, EOver2 6.6, EOver3 3.3, EWAv3 4.7
+    DROP tour 59 len 5654 express false blockers 15: turn at MXTN_1100_m2700 x48
+src seed 19: 2572 cars, 82 tours (1 empty), 0 dropped, 0 forced, attempt 7, 150.8 s | EOver1 3.2, EOver2 7.0, EOver3 3.2, EWAv3 4.6

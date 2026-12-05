@@ -1,0 +1,112 @@
+{
+ "pieces_today": [
+  192,
+  92,
+  28,
+  22,
+  22,
+  22,
+  21,
+  17,
+  12,
+  8,
+  6
+ ],
+ "tone": [
+  0.1059,
+  0.1608,
+  0.2078
+ ],
+ "cut_tops": [
+  2.68,
+  2.627,
+  2.573,
+  2.529,
+  2.491,
+  2.453,
+  2.417,
+  2.386,
+  2.355,
+  2.496,
+  2.866
+ ],
+ "front_old_wall_x": [
+  -0.687,
+  0.625
+ ],
+ "seat": {
+  "origin_y_z": [
+   1.306,
+   -0.754
+  ],
+  "lip_y": 1.554,
+  "back_top_y": 3.18,
+  "headrest_front_z": -0.097,
+  "recline_deg": 18.0
+ },
+ "column": {
+  "length": 0.5,
+  "enters_binnacle_at": [
+   0.0,
+   2.829,
+   -2.42
+  ]
+ },
+ "set": {
+  "Paint": {
+   "changed": false,
+   "sha256": "c055646b26610732cadc7973dab823398dbaf71adac31d7f7f9fb6069c6a717e"
+  },
+  "Trim": {
+   "changed": false,
+   "sha256": "258f7ac72661779a3aa0b542da9efc78789b8f7d16570bd88390d91e8fd36a22"
+  },
+  "Accent": {
+   "changed": false,
+   "sha256": "cd525c8e284e771160dc43f0e1ccc29b9206c08045d5cea662db2274be0e6d57"
+  },
+  "HeadLamp": {
+   "changed": false,
+   "sha256": "85da871d8c98cffc66ab9796b2e7112fcc60c62461db5e217da99b70d2d041fb"
+  },
+  "TailLamp": {
+   "changed": false,
+   "sha256": "2bfe89c83e8825730316a3e9432888dc0124a42a06e58841432f8a31b2e2b624"
+  },
+  "Glass": {
+   "changed": false,
+   "sha256": "b780de35d7f00132f6e7e4d523a1d0e18b7ec4f28bfaf93199175b5b79127493"
+  },
+  "Interior": {
+   "tris": 789,
+   "verts": 1294,
+   "center": [
+    -0.0289,
+    2.6627,
+    -2.3131
+   ],
+   "size": [
+    3.3246,
+    3.1463,
+    5.8466
+   ],
+   "faces_agreeing_with_normals": 1.0,
+   "changed": true,
+   "sha256": "97ad24ec7a69a0e28f56e42603e8c79bc793e0872a69dc6828f33aa000d3ecd2"
+  },
+  "Rim": {
+   "changed": false,
+   "sha256": "d300089a1aa132e0199c12e6999a7f7547d8fef50f145d63651834797d38a652"
+  },
+  "Tyre": {
+   "changed": false,
+   "sha256": "004f7a85f422779641d2ace6d6c89251106e1143e8c96953d6599ae901e683ea"
+  }
+ },
+ "eye": [
+  0.0,
+  3.759,
+  -0.9
+ ],
+ "scale": 0.7454
+}

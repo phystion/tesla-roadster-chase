@@ -1,0 +1,112 @@
+[
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Cast",
+  "file": "ReplicatedStorage/Shared/Missions/Cast.luau",
+  "bytes": 19049
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.ChaseRules",
+  "file": "ReplicatedStorage/Shared/Missions/ChaseRules.luau",
+  "bytes": 8753
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Config",
+  "file": "ReplicatedStorage/Shared/Missions/Config.luau",
+  "bytes": 28367
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Places",
+  "file": "ReplicatedStorage/Shared/Missions/Places.luau",
+  "bytes": 22266
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Rules",
+  "file": "ReplicatedStorage/Shared/Missions/Rules.luau",
+  "bytes": 16195
+ },
+ {
+  "path": "ServerScriptService.Services.MissionService",
+  "file": "ServerScriptService/Services/MissionService.luau",
+  "bytes": 58748
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BillboardController",
+  "file": "StarterPlayer/StarterPlayerScripts/Controllers/BillboardController.luau",
+  "bytes": 15654
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.MissionController",
+  "file": "StarterPlayer/StarterPlayerScripts/Controllers/MissionController.luau",
+  "bytes": 38429
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.NpcController",
+  "file": "StarterPlayer/StarterPlayerScripts/Controllers/NpcController.luau",
+  "bytes": 56778
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TalkController",
+  "file": "StarterPlayer/StarterPlayerScripts/Controllers/TalkController.luau",
+  "bytes": 69177
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapData",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MapData.luau",
+  "bytes": 17639
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapIcons",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MapIcons.luau",
+  "bytes": 43989
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapLayers",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MapLayers.luau",
+  "bytes": 14388
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapMarkers",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MapMarkers.luau",
+  "bytes": 4911
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapPing",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MapPing.luau",
+  "bytes": 26817
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapRoadNames",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MapRoadNames.luau",
+  "bytes": 16167
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.Minimap",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/Minimap.luau",
+  "bytes": 15879
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MinimapPOI",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MinimapPOI.luau",
+  "bytes": 15996
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MissionChaseBar",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MissionChaseBar.luau",
+  "bytes": 23959
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MissionHud",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/MissionHud.luau",
+  "bytes": 28696
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.TalkPanel",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/TalkPanel.luau",
+  "bytes": 74396
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.WorldMap",
+  "file": "StarterPlayer/StarterPlayerScripts/UI/WorldMap.luau",
+  "bytes": 65040
+ }
+]

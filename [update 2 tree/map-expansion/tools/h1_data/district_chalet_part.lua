@@ -1,0 +1,4 @@
+----------------------------------------------------------------------------------------------------------------------------
+-- (CONTRACT H1: the part-built chalet and barn of contract Z4b are gone from here: every lot of a part-built building
+-- gets a building of the city kit, 78_citykit.lua's alpine look; kitPlan below. Their code: pre/H1/72_district_E.lua.)
+----------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,489 @@
+diff --git a/pre/src/Server/Lib/AdminSky.lua b/src/Server/Lib/AdminSky.lua
+index 2b3e2eb..6fb217f 100644
+--- a/pre/src/Server/Lib/AdminSky.lua
++++ b/src/Server/Lib/AdminSky.lua
+@@ -35,2 +35,14 @@
+ --   Sky.isIn(player) -> boolean / Sky.state(player) / Sky.debug() / Sky.step(dt)     (tests)
++-- V5 2026-11-28 (GLIDERS; design [update 2 tree/map-expansion/reports/V5_design.md G6 / R8; report reports/V5_S.md):
++--   * NO LENT PARACHUTE ANY MORE (lend and its five calls are gone): a member without a glider is GIVEN CLASSIC for good
++--     (SkydiveService:give(player, "Classic", "event"): saved, equipped, Net "AdminAbuse" "skyGlider"), before their film's
++--     order and, for a member put straight in with no film, on their first step in the event.
++--   * THE GOAL IS 20 (SkyConfig.goal()); a ring count pays only the ring marks (1 .. SkyConfig.ringMarks() = 9: 2 .. 18
++--     rings); THE LANDING MARK (SkyConfig.landMark() = 10) is paid by "land" (an islet landing: SkydiveService.landIslet) with
++--     rec.rings >= goal and the ring marks paid: rec.paid = 10 written FIRST, then the ADMIN GLIDER (equipped only when none is)
++--     and the SKY RING rims while Marks[10].rims, pushed, Net "skyPaid" { from = 10, to = 10 }. "putback" keeps the count.
++--   * LATE LANDERS: at the end (any why), a member in an intro or a dive (SkydiveService:isDiving) with the goal reached and
++--     the landing not paid is kept in `late` (their SkyEvent / SkyRings / SkyPaid stay): their "land" pays mark 10, then
++--     "skyOver"; a "putback" or a leave: "skyOver" with what they have; at most SkydiveConfig.Judge.MaxTime s. Rings after
++--     untilT never count. "skyOver" carries `glider` (the landing's glider id) once the landing is paid.
+ 
+@@ -63,2 +75,5 @@ local current: any = nil -- { id, from, untilT, cut, press, by, goal }
+ local members: { [Player]: Member } = {}
++-- V5 2026-11-28: members whose dive was under way at the end with the goal reached and the landing not paid
++type Late = { m: Member, rec: any, goal: number, id: string, from: number, untilT: number, why: string, at: number }
++local late: { [Player]: Late } = {}
+ local said: { [Player]: { on: boolean, at: number } } = {}
+@@ -99,6 +114,14 @@ end
+ 
+-local function lend(player: Player, on: boolean)
++-- V5 2026-11-28 (design G6): a member without a glider gets CLASSIC for good (was: a lent parachute while in the event)
++local function giveGlider(player: Player)
+ 	local SD = S.skydive
+-	if SD and SD.lend then
+-		pcall(SD.lend, SD, player, on)
++	if not SD or not SD.owns or not SD.give then
++		return
++	end
++	local okO, has = pcall(SD.owns, SD, player)
++	if okO and has ~= true then
++		local okG, err = pcall(SD.give, SD, player, "Classic", "event")
++		if not okG then
++			warn("[AdminSky] glider gift: " .. tostring(err))
++		end
+ 	end
+@@ -160,2 +183,15 @@ local function grant(player: Player, mark: any)
+ 	end
++	-- V5 2026-11-28: the landing's glider (the ADMIN GLIDER), equipped only when the player has none equipped
++	if type(mark.glider) == "string" then
++		local profile = profileOf(player)
++		if profile then
++			local slot = K.GliderSlot or "Glider"
++			own(profile, slot, mark.glider)
++			profile.equipped = if type(profile.equipped) == "table" then profile.equipped else {}
++			local eq = profile.equipped[slot]
++			if type(eq) ~= "string" or profile.owned[slot][eq] ~= true then
++				profile.equipped[slot] = mark.glider
++			end
++		end
++	end
+ 	if mark.crate and S.shop and S.shop.giveCrate then
+@@ -192,3 +228,3 @@ function Sky.join(player: Player)
+ 	local cur = current
+-	if not cur or members[player] then
++	if not cur or members[player] or late[player] then -- (V5 2026-11-28: a late lander of an older event joins once that dive is over)
+ 		return
+@@ -216,2 +252,7 @@ function Sky.leave(player: Player)
+ 	said[player] = nil
++	local lt = late[player] -- V5 2026-11-28: a late lander who left: nothing to send, nothing left on them
++	if lt then
++		late[player] = nil
++		clear(player, lt.m)
++	end
+ 	local m = members[player]
+@@ -221,3 +262,2 @@ function Sky.leave(player: Player)
+ 	members[player] = nil
+-	lend(player, false)
+ 	clear(player, m)
+@@ -252,5 +292,61 @@ end
+ 
++-- V5 2026-11-28: the ring marks a count has reached (never the landing's: SkyConfig.ringMarks())
++local function ringPassed(rings: number, goal: number): number
++	return math.min(K.marksPassed(rings, goal), K.ringMarks())
++end
++
++-- V5 2026-11-28: THE LANDING MARK: an islet landing with the goal reached pays SkyConfig.landMark() (the ring marks first if a
++-- step failed half way). true = paid now.
++local function payLanding(player: Player, m: Member, goal: number): boolean
++	local land = K.landMark()
++	if m.rec.rings < goal or m.rec.paid >= land or not K.Marks[land] then
++		return false
++	end
++	local rp = ringPassed(m.rec.rings, goal)
++	if rp > m.rec.paid then
++		pay(player, m, rp)
++	end
++	if m.rec.paid ~= land - 1 then
++		return false
++	end
++	pay(player, m, land)
++	return true
++end
++
++-- the results' packet: Net "AdminAbuse" "skyOver" (V5 2026-11-28: + glider once the landing is paid)
++local function sendOver(player: Player, m: Member, id: string, why: string, goal: number)
++	if not player.Parent or not S.net then
++		return
++	end
++	local land = K.landMark()
++	local landed = m.rec.paid >= land
++	local mark = K.Marks[land]
++	pcall(S.net.fire, player, "AdminAbuse", "skyOver", {
++		id = id, why = why, rings = m.rec.rings, paid = m.rec.paid, best = m.rec.best, dives = m.rec.dives, goal = goal,
++		glider = if landed and mark then mark.glider else nil,
++	})
++end
++
++-- V5 2026-11-28: a late lander's dive is over (why = "land" | "putback" | "left" | "late"): the results, then nothing left
++local function endLate(player: Player, lt: Late)
++	late[player] = nil
++	sendOver(player, lt.m, lt.id, lt.why, lt.goal)
++	clear(player, lt.m)
++end
++
+ -- SkydiveService.watch: the skydive's own events. Only the judge's "ring" counts, only for a player in the event, only
+ -- before its end.
++-- V5 2026-11-28: a ring pays only the ring marks; "land" pays the landing's mark with the goal reached; a late lander (the
++-- event over, their dive under way) is heard here too.
+ function Sky.onDive(player: Player, kind: string, _data: any?)
++	local lt = late[player]
++	if lt then
++		if kind == "land" then
++			payLanding(player, lt.m, lt.goal)
++			endLate(player, lt)
++		elseif kind == "putback" then
++			endLate(player, lt)
++		end
++		return -- (a late lander's rings never count: the event is over)
++	end
+ 	local cur = current
+@@ -268,3 +364,3 @@ function Sky.onDive(player: Player, kind: string, _data: any?)
+ 		put(player, m, "SkyRings", m.rec.rings)
+-		local passed = K.marksPassed(m.rec.rings, cur.goal)
++		local passed = ringPassed(m.rec.rings, cur.goal)
+ 		if passed > m.rec.paid then
+@@ -272,2 +368,8 @@ function Sky.onDive(player: Player, kind: string, _data: any?)
+ 		end
++	elseif kind == "land" and inTime then
++		if m.dive > m.rec.best then
++			m.rec.best = m.dive
++		end
++		m.dive = 0
++		payLanding(player, m, cur.goal)
+ 	elseif kind == "bail" then
+@@ -311,5 +413,6 @@ local function stepFilm(player: Player, m: Member, cur: any, now: number, clock:
+ 	end
+-	-- THE ORDER: saved as seen from here (a disconnect mid-film never replays it), the parachute lent (the intro needs one)
++	-- THE ORDER: saved as seen from here (a disconnect mid-film never replays it). V5 2026-11-28: a player without a glider is
++	-- GIVEN CLASSIC first (for good: the intro needs a glider; was a lent parachute)
++	giveGlider(player)
+ 	m.rec.film = true
+-	lend(player, true)
+ 	local SD = S.skydive
+@@ -327,3 +430,2 @@ local function stepFilm(player: Player, m: Member, cur: any, now: number, clock:
+ 	m.orderAt = clock
+-	lend(player, false)
+ 	if not ok then
+@@ -343,4 +445,4 @@ local function finish(why: string)
+ 	local SD = S.skydive
++	local land = K.landMark()
+ 	for player, m in members do
+-		lend(player, false)
+ 		if why == "stop" and SD and SD.introOf and SD.endIntro then
+@@ -351,6 +453,10 @@ local function finish(why: string)
+ 		end
+-		if m.wasIn and player.Parent and S.net then
+-			pcall(S.net.fire, player, "AdminAbuse", "skyOver", {
+-				id = cur.id, why = why, rings = m.rec.rings, paid = m.rec.paid, best = m.rec.best, dives = m.rec.dives, goal = cur.goal,
+-			})
++		-- V5 2026-11-28: A LATE LANDER (in an intro or a dive, the goal reached, the landing not paid): kept until that dive ends;
++		-- their attributes stay; "skyOver" then (Sky.onDive)
++		if m.wasIn and player.Parent and m.rec.rings >= cur.goal and m.rec.paid < land and diving(player) then
++			late[player] = { m = m, rec = m.rec, goal = cur.goal, id = cur.id, from = cur.from, untilT = cur.untilT, why = why, at = Sky.clock() }
++			continue
++		end
++		if m.wasIn then
++			sendOver(player, m, cur.id, why, cur.goal)
+ 		end
+@@ -384,5 +490,6 @@ local function stepPlayer(player: Player, m: Member, cur: any, now: number, cloc
+ 	put(player, m, "SkyPaid", m.rec.paid)
+-	lend(player, true) -- (kept: a no-op when it is lent already)
++	giveGlider(player) -- V5 2026-11-28: a member put straight in (no film) without a glider gets CLASSIC (was the lent parachute)
+ 	-- (a mark reached but not paid: a step that failed half way; never twice: rec.paid is the saved word)
+-	local passed = K.marksPassed(m.rec.rings, cur.goal)
++	-- V5 2026-11-28: the ring marks only (the landing's is paid by "land")
++	local passed = ringPassed(m.rec.rings, cur.goal)
+ 	if passed > m.rec.paid then
+@@ -392,6 +499,22 @@ end
+ 
++-- V5 2026-11-28: the late landers' clock: a dive no longer under way (a landing the watcher missed) or older than
++-- SkydiveConfig.Judge.MaxTime s ends with what they have
++local function stepLate(clock: number)
++	local maxT = tonumber(SkydiveConfig.Judge and SkydiveConfig.Judge.MaxTime) or 1500
++	for player, lt in late do
++		if not player.Parent then
++			late[player] = nil
++		elseif clock - lt.at > maxT or not diving(player) then
++			endLate(player, lt)
++		end
++	end
++end
++
+ local function step(_dt: number)
++	if next(late) ~= nil then -- V5 2026-11-28
++		stepLate(Sky.clock())
++	end
+ 	local cur = current
+ 	if not cur then
+-		if conn then
++		if conn and next(late) == nil then -- V5 2026-11-28: the loop runs on while a late lander waits
+ 			conn:Disconnect()
+@@ -509,3 +632,3 @@ end
+ function Sky.debug(): any
+-	return { current = current, members = members, said = said }
++	return { current = current, members = members, said = said, late = late } -- (V5 2026-11-28: + late)
+ end
+diff --git a/pre/src/Shared/Skydive.lua b/src/Shared/Skydive.lua
+index 596e149..6cd4bac 100644
+--- a/pre/src/Shared/Skydive.lua
++++ b/src/Shared/Skydive.lua
+@@ -22,2 +22,5 @@
+ -- ring given, the ring the body has just crossed: Skydive.passedRing).
++-- V5 2026-11-28 (GLIDERS; design reports/V5_design.md D10): the glider opens and closes AT ANY HEIGHT (canOpen / canCut: the
++-- Cooldown only); THE AUTO-OPEN is at the dive's floor (d.floor, set by the client from a ray; nil = Canopy.AutoOpenY) and
++-- only while d.noAuto is false; Skydive.markSwitch(d) (every hand switch) sets noAuto when the body is at or under the floor.
+ local SkydiveConfig = require(script.Parent:WaitForChild("SkydiveConfig"))
+@@ -171,2 +174,4 @@ export type Dive = {
+ 	tumble: boolean, -- thrown out of the car at the apex: Skydive.orient turns it over once
++	floor: number?, -- V5 2026-11-28: the world height the glider opens by itself at (the client sets it every frame; nil = AutoOpenY)
++	noAuto: boolean?, -- V5 2026-11-28: the switch was touched by hand at or below the floor: no auto-open any more (Skydive.markSwitch)
+ }
+@@ -182,2 +187,3 @@ function Skydive.newDive(pos: Vector3, vel: Vector3, look: Vector3?, tumble: boo
+ 		heading = h, turn = 0, lean = 0, bank = 0, flare = 0, t = 0, openAt = nil, cutAt = nil, tumble = tumble == true,
++		floor = nil, noAuto = false, -- V5 2026-11-28
+ 	}
+@@ -187,7 +193,22 @@ end
+ -- SKYDIVE 4 2026-11-27: no opening above Canopy.OpenMaxY (the switch is locked up there)
++-- V5 2026-11-28 (design D10): AT ANY HEIGHT, ANY TIME: only the Cooldown (0.35 s) since the last switch counts.
+ function Skydive.canOpen(d: Dive): boolean
+-	return d.phase == "fall" and d.p.Y <= K.Canopy.OpenMaxY and (d.cutAt == nil or d.t - d.cutAt >= K.Canopy.Cooldown)
++	return d.phase == "fall" and (d.cutAt == nil or d.t - d.cutAt >= K.Canopy.Cooldown)
+ end
+ function Skydive.canCut(d: Dive): boolean
+-	return d.phase == "canopy" and d.p.Y >= K.Canopy.CutMinY and (d.openAt == nil or d.t - d.openAt >= K.Canopy.Cooldown)
++	return d.phase == "canopy" and (d.openAt == nil or d.t - d.openAt >= K.Canopy.Cooldown)
++end
++
++-- V5 2026-11-28: the floor the glider opens by itself at (d.floor, else Canopy.AutoOpenY)
++function Skydive.floorOf(d: Dive): number
++	return if type(d.floor) == "number" then d.floor else K.Canopy.AutoOpenY
++end
++
++-- V5 2026-11-28 (design D10): EVERY HAND SWITCH calls this (the client before Skydive.open / Skydive.cut on a press; the server
++-- on an "open" / "cut" it accepts): touched by hand at or below the floor = the glider never opens by itself again this dive
++-- (a diver who closed it low by hand is left alone). A switch above the floor changes nothing: the auto-open still comes.
++function Skydive.markSwitch(d: Dive)
++	if d.p.Y <= Skydive.floorOf(d) then
++		d.noAuto = true
++	end
+ end
+@@ -374,4 +395,9 @@ function Skydive.step(d: Dive, input: Input?, dt: number): Dive
+ 	local left = dt
+-	if d.phase == "fall" then
+-		local floor = K.Canopy.AutoOpenY
++	if d.phase == "fall" and d.noAuto == true then
++		-- V5 2026-11-28: the switch was touched by hand under the floor: no auto-open (the crossing search is skipped)
++		fallStep(d, m, look, dt)
++		d.t += dt
++		left = 0
++	elseif d.phase == "fall" then
++		local floor = Skydive.floorOf(d) -- V5 2026-11-28: d.floor (the client's ray) or AutoOpenY
+ 		local function yAfter(t: number): number
+diff --git a/pre/src/Shared/Config.lua b/src/Shared/Config.lua
+index f550d8f..af2fd99 100644
+--- a/pre/src/Shared/Config.lua
++++ b/src/Shared/Config.lua
+@@ -348,2 +348,23 @@ Config.Cosmetics = {
+ 	},
++	-- V5 2026-11-28 (GLIDERS; design [update 2 tree/map-expansion/reports/V5_design.md G1): THE GLIDER, a PLAYER'S item opened in
++	-- every dive (Services/SkydiveService sets the player attribute SkyGlider; Shared/Gliders builds the `style`), NOT a car
++	-- attribute: Glider is deliberately NOT in Config.SlotOrder (lookAttributes never sees it). Looks only (no `stat`), cash only
++	-- (no crate, robux or pass), no `default` row (Config.newProfile gives a slot's item only when a row is `default`: nobody gets
++	-- a glider for free). Fields: color = main, accent, third? (a third colour), style = a Shared/Gliders.Styles key (the shape),
++	-- anim? = a Config.AnimPalettes key, card = the shop card's image id (0 = none yet: the swatch is drawn), event (the Admin row:
++	-- shown only to its owner, Config.ownedOnly). Classic = the old parachute's canopy and price (SkydiveConfig.Shop.Price; owning
++	-- the old parachute = owning Classic: SkydiveService's migration); its colours are the car's paint in turn with White in a
++	-- dive (Red when the paint is a galaxy or unknown). Every other name, price, shape and colour is the design's [MINE].
++	Glider = {
++		{ id = "Classic", name = "Classic", color = { 214, 52, 48 }, accent = { 240, 240, 236 }, rarity = "Epic", cost = 25000, style = "ram", card = 0 },
++		{ id = "Dome", name = "Sunset Dome", color = { 236, 108, 38 }, accent = { 240, 240, 236 }, rarity = "Epic", cost = 28000, style = "dome", card = 0 },
++		{ id = "Para", name = "Paraglider", color = { 120, 220, 80 }, accent = { 20, 120, 110 }, rarity = "Legendary", cost = 32000, style = "para", card = 0 },
++		{ id = "Kite", name = "Diamond Kite", color = { 214, 40, 46 }, accent = { 255, 214, 0 }, rarity = "Legendary", cost = 36000, style = "kite", card = 0 },
++		{ id = "Delta", name = "Delta Wing", color = { 35, 107, 237 }, accent = { 240, 244, 250 }, third = { 60, 64, 72 }, rarity = "Legendary", cost = 40000, style = "delta", card = 0 },
++		{ id = "Twin", name = "Twin Arc", color = { 180, 30, 50 }, accent = { 235, 239, 244 }, rarity = "Legendary", cost = 45000, style = "twin", card = 0 },
++		{ id = "Checker", name = "Checker", color = { 27, 31, 40 }, accent = { 240, 240, 236 }, rarity = "Legendary", cost = 50000, style = "checker", card = 0 },
++		{ id = "Neon", name = "Neon Pulse", color = { 255, 60, 200 }, accent = { 150, 80, 255 }, third = { 60, 230, 255 }, rarity = "Legendary", cost = 60000, style = "ram", anim = "gliderNeon", card = 0 },
++		-- RING RUN's landing prize (AdminAbuse/SkyConfig.Marks[10]): no price; shown only to its owner
++		{ id = "Admin", name = "Admin Glider", color = { 232, 178, 52 }, accent = { 40, 43, 50 }, third = { 14, 15, 18 }, rarity = "Event", event = "Ring Run event", style = "admin", card = 0 },
++	},
+ }
+@@ -359,2 +380,4 @@ Config.AnimPalettes = {
+ 	skyring = { period = 3.6, colors = { { 95, 215, 255 }, { 235, 248, 255 }, { 255, 206, 90 } } },
++	-- NEON PULSE (V5 2026-11-28, the glider): magenta -> violet -> cyan; Shared/Gliders sweeps it across the canopy's cells
++	gliderNeon = { period = 3.0, colors = { { 255, 60, 200 }, { 150, 80, 255 }, { 60, 230, 255 } } },
+ }
+@@ -545,2 +568,8 @@ function Config.newProfile()
+ 		local item = Config.defaultItem(slot)
++		-- V5 2026-11-28 (design G1): a slot's item is owned and equipped only when its row is `default = true`. Every car slot has
++		-- one (its tables come out as before); the Glider has none, so a new profile owns no glider (defaultItem's first-row
++		-- fallback would have handed CLASSIC to everyone). defaultItem itself is unchanged.
++		if item and item.default ~= true then
++			item = nil
++		end
+ 		equipped[slot] = item and item.id
+diff --git a/pre/src/Server/Services/MissionService.lua b/src/Server/Services/MissionService.lua
+index 1dc2049..e4814d5 100644
+--- a/pre/src/Server/Services/MissionService.lua
++++ b/src/Server/Services/MissionService.lua
+@@ -66,2 +66,4 @@
+ --     marked `needs = "parachute"` can't start without it.
++--     V5 2026-11-28 (GLIDERS, design reports/V5_design.md G5): NO SALE AT JETT ANY MORE: he offers LEAP OF FAITH as any giver
++--     does; "parachute" = a glider owned (SkydiveService:owns); an ACCEPT without one = the notice "needGlider".
+ -- Missions keep running in a police chase; nobody can be TALKED to in a chase or during the tutorial.
+@@ -2059,16 +2061,4 @@ local function onTalk(player: Player, npc: string): any
+ 	end
+-	-- SKYDIVE 2026-11-22: a person who sells something (SkydiveConfig.Shop: JETT's parachute) offers it first while the player
+-	-- doesn't own it: a card with its price (TalkController / TalkPanel `price`); its ACCEPT buys it and starts their quest
+-	-- (onAccept), so it is one conversation
+-	local K = sky()
+-	if K and K.Enabled and K.Shop.Npc == npc then
+-		local SD = svc("SkydiveService")
+-		if SD and SD.owns and not SD:owns(player) then
+-			st.offer = { id = K.Shop.OfferId, npc = npc, at = os.clock(), extra = nil }
+-			return {
+-				ok = true, npc = npc, convo = K.Shop.Convo, offer = K.Shop.OfferId, price = K.Shop.Price, title = K.Shop.Title,
+-				icon = K.Shop.Icon,
+-			}
+-		end
+-	end
++	-- V5 2026-11-28 (design G5): THE SALE IS GONE. JETT no longer sells a parachute on his card (a glider is bought in the shop's
++	-- GLIDER tab only); he offers LEAP OF FAITH as any giver does (below). An ACCEPT without a glider = "needGlider" (onAccept).
+ 	-- an offer
+@@ -2110,40 +2100,13 @@ end
+ 
+--- SKYDIVE 2026-11-22: ACCEPT on the parachute's card (SkydiveConfig.Shop.OfferId: not a mission): the same checks as a quest's
+--- ACCEPT (the last talk's offer, not run out, still by the person), then SkydiveService:buy (the cash, once), then the seller's
+--- quest starts when it can (Shop.StartsQuest)
+-local function acceptSale(player: Player, K: any)
+-	local st = stateOf(player)
+-	local offer = st.offer
+-	if not offer or offer.id ~= K.Shop.OfferId or os.clock() - offer.at > Rules.Offer.Expire + (offer.extra or 0) then
+-		notice(player, "talkAgain")
+-		return
+-	end
+-	local canTalk, whyNot = talkCheck(player, offer.npc)
+-	if not canTalk then
+-		notice(player, if whyNot == "far" then "closer" elseif whyNot == "busy" then "busy" else whyNot or "busy")
+-		return
+-	end
+-	local SD = svc("SkydiveService")
+-	if not SD or not SD.buy then
+-		return
+-	end
+-	local ok, why = SD:buy(player)
+-	if not ok then
+-		notice(player, if why == "cash" then "cash" else "busy")
+-		return
+-	end
+-	st.offer = nil
+-	local qid = K.Mission.Id
+-	local rec = record(player)
+-	if K.Shop.StartsQuest and Config.Missions[qid] and rec and Rules.canStart(qid, rec.done, rec.last, os.time()) then
+-		if start(player, st, qid) then
+-			skyIntro(player) -- SKYDIVE 3 2026-11-26: the intro right after the accept
+-		end
+-	end
+-end
++-- V5 2026-11-28 (design G5): acceptSale (the parachute's card's ACCEPT -> SkydiveService:buy) is REMOVED with the sale.
+ 
+ local function onAccept(player: Player, id: string)
+-	local K = sky() -- (SKYDIVE 2026-11-22: the parachute's card)
++	local K = sky()
++	-- V5 2026-11-28: an ACCEPT still carrying the old sale card's id (a client holding a card from before): "needGlider" when no
++	-- glider is owned, else nothing (no sale, no quest from it)
+ 	if K and K.Enabled and id == K.Shop.OfferId then
+-		acceptSale(player, K)
++		local SD = svc("SkydiveService")
++		if not (SD and SD.owns and SD:owns(player)) then
++			notice(player, "needGlider")
++		end
+ 		return
+@@ -2171,5 +2134,7 @@ local function onAccept(player: Player, id: string)
+ 	if m.needs == "parachute" then -- SKYDIVE 2026-11-22: LEAP OF FAITH needs the parachute (a stale card can't start it without)
++		-- V5 2026-11-28 (design G5): "parachute" (the internal id kept) = a GLIDER owned (SkydiveService:owns); without one the
++		-- notice YOU NEED A GLIDER and nothing else (was "buyFirst")
+ 		local SD = svc("SkydiveService")
+ 		if not (SD and SD.owns and SD:owns(player)) then
+-			notice(player, "buyFirst")
++			notice(player, "needGlider")
+ 			return
+diff --git a/pre/src/Server/Services/AdminAbuseService.lua b/src/Server/Services/AdminAbuseService.lua
+index 585904d..a760322 100644
+--- a/pre/src/Server/Services/AdminAbuseService.lua
++++ b/src/Server/Services/AdminAbuseService.lua
+@@ -47,2 +47,5 @@
+ --     EventReady goes to both events. State attributes: SkyId, SkyFrom, SkyUntil, SkyCut, SkyGoal, SkyPress, SkyBy.
++--   * V5 2026-11-28 (design A19; reports/V5_design.md): the command word "panel" { ax, ay, k, h, order } (the admin panel's
++--     layout, sent by UI/AdminAbusePanel at a drag's end / an arrow press, at most once a second) cleans the layout and keeps it
++--     in the admin's profile (profile.adminPanel; no push). Behind isAdmin; it does not use up CommandGap. No other command changes.
+ -- Test hooks: AdminAbuseService.debug (Studio only).
+@@ -777,2 +780,63 @@ end
+ 
++-- V5 2026-11-28 (design A19): THE PANEL'S LAYOUT, kept in the admin's own profile: profile.adminPanel = { ax, ay, k, h, order }
++-- (ax / ay = the panel's centre as a share of the screen 0 .. 1; k = its size multiplier 0.6 .. 1.6; h = its height in units,
++-- 0 = every row, else 120 .. 4000; order = the sections' ids). Behind onCommand's isAdmin like every command. Finite numbers
++-- clamped (a bad one = its default), order = known Config.Panel ids only, no duplicate, at most 40. No push: the client holds
++-- the layout; DataService saves the field as stored.
++local PANEL_DEFAULT = { ax = 0.5, ay = 0.5, k = 1, h = 0 }
++local function panelLayout(data: any): any?
++	if type(data) ~= "table" then
++		return nil
++	end
++	local function num(v: any, lo: number, hi: number, d: number): number
++		if type(v) ~= "number" or v ~= v or v == math.huge or v == -math.huge then
++			return d
++		end
++		return math.clamp(v, lo, hi)
++	end
++	local h = num(data.h, 0, 4000, PANEL_DEFAULT.h)
++	if h > 0 and h < 120 then
++		h = 120
++	end
++	local known: { [string]: boolean } = {}
++	for _, row in Config.Panel do
++		if type(row) == "table" and type(row.id) == "string" then
++			known[row.id] = true
++		end
++	end
++	local order: { string } = {}
++	local seenIds: { [string]: boolean } = {}
++	if type(data.order) == "table" then
++		for _, id in data.order do
++			if #order >= 40 then
++				break
++			end
++			if type(id) == "string" and known[id] and not seenIds[id] then
++				seenIds[id] = true
++				table.insert(order, id)
++			end
++		end
++	end
++	return {
++		ax = num(data.ax, 0, 1, PANEL_DEFAULT.ax),
++		ay = num(data.ay, 0, 1, PANEL_DEFAULT.ay),
++		k = num(data.k, 0.6, 1.6, PANEL_DEFAULT.k),
++		h = h,
++		order = order,
++	}
++end
++Service.panelLayout = panelLayout -- (checks)
++
++commands.panel = function(player, data)
++	local clean = panelLayout(data)
++	if not clean then
++		return
++	end
++	local ds = svc("DataService")
++	local profile = ds and ds:get(player)
++	if type(profile) == "table" then
++		profile.adminPanel = clean
++	end
++end
++
+ local function onCommand(player: Player, cmd: string, ...: any)
+@@ -788,2 +852,6 @@ local function onCommand(player: Player, cmd: string, ...: any)
+ 	end
++	if cmd == "panel" then -- V5 2026-11-28: the layout's save never uses up the commands' CommandGap (a press right after a drag works)
++		fn(player, ...)
++		return
++	end
+ 	local t = os.clock()

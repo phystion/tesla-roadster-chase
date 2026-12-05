@@ -1,0 +1,6 @@
+{
+ "Interior": "as today: SmoothPlastic, Color WHITE, no KitRole (its one vertex colour, today's (27, 41, 53), gives the tone of the whole cockpit: tub, seat, binnacle, column, canopy frame). Swap the MeshId only. No part of this car has KitRole Interior, as today: the shop's cabin colour does not show on the Solo. No new role is needed.",
+ "Paint": "unchanged (KitRole Paint)", "Trim": "unchanged", "Accent": "unchanged (KitRole Accent, Neon)",
+ "Glass": "unchanged (Material Glass, hidden in first person by KitCar.setInteriorView)",
+ "HeadLamp": "unchanged", "TailLamp": "unchanged", "Rim": "unchanged", "Tyre": "unchanged"
+}

@@ -1,0 +1,196 @@
+diff --git a/pre/build/81_skydive_launch.lua b/build/81_skydive_launch.lua
+index 0633ae7..73efc6b 100644
+--- a/pre/build/81_skydive_launch.lua
++++ b/build/81_skydive_launch.lua
+@@ -53,2 +53,15 @@
+ -- lays SKYDIVE 3's again) and puts back only what a SKYDIVE 4 apply took out (SkyTook = 4).
++-- V5 2026-11-28 (GLIDERS; design reports/V5_design.md B15 / B16; report reports/V5_S.md): SkyBuild = 5 (3 and 4 count as this
++-- builder's own and are replaced). Three additions:
++--   Bounce   THE BOUNCER'S KICK: Map.MXLand.Skydive2.Bounce.BounceZone, ONE invisible Part, tag RaceLaunch, at
++--            SkydiveConfig.Bounce.Centre (its middle plane ON the castle's front face), Size Bounce.Size, LookVector +Z (the way
++--            a car drives in); Transparency 1, CanCollide / CanQuery / CanTouch off, no shadow; attributes LaunchV = Bounce.V,
++--            LaunchU = Bounce.U, LaunchTime 0, MaxAngle, MinSpeed, Kick = true, KickGap, SoftLand, SoftAcc, Bounce = "castle"
++--            (all from the ONE table, read from the pushed SkydiveConfig). Controllers/RaceFeatureController kicks a car there.
++--   Boards   the pads' SKYDIVE BillboardGuis ("Label") moved clear of the castle: pad 1 StudsOffsetWorldSpace (0, 26, -7) (7.9
++--            over the castle's top, against the sky from the runway), pad 2 (0, 20, 0); AlwaysOnTop false, MaxDistance 420,
++--            LightInfluence 0 (BOARD below).
++--   Kiosk    31_skyshop.lua's sign (Map.MXLand.SkyShop ... Sign.Words.TextLabel) reads GLIDERS (attribute TextWas on the label
++--            keeps "PARACHUTES"; "undo" puts it back).
++-- Run it AFTER the push of the V5 stage (it reads SkydiveConfig.Bounce from the pushed modules).
+ local C, mode = ...
+@@ -64,8 +77,13 @@ local RS = game:GetService("ReplicatedStorage")
+ local SS = game:GetService("ServerStorage")
+-local NAME, REC, REC3, BUILD = "Skydive2", "Skydive2", "Skydive4", 4
+--- SKYDIVE 4: a folder this builder (or its SKYDIVE 3 self) made
++local NAME, REC, REC3, BUILD = "Skydive2", "Skydive2", "Skydive4", 5 -- (V5 2026-11-28: SkyBuild 5)
++-- SKYDIVE 4: a folder this builder (or its SKYDIVE 3 self) made (V5 2026-11-28: or its SKYDIVE 4 self)
+ local function ours(x: Instance?): boolean
+ 	local b = x and x:GetAttribute("SkyBuild")
+-	return b == 3 or b == 4
++	return b == 3 or b == 4 or b == 5
+ end
++-- V5 2026-11-28 (design B16): the pads' boards, by pad index: StudsOffsetWorldSpace; and every board's MaxDistance
++local BOARD = { [1] = V3(0, 26, -7), [2] = V3(0, 20, 0) }
++local BOARD_FAR = 420
++local BOARD_BOX = V3(20, 6, 4) -- (the check: nothing of the map but the pad's own parts in this box round each board)
++local KIOSK_WORD, KIOSK_WAS = "GLIDERS", "PARACHUTES"
+ local land = map:FindFirstChild("MXLand")
+@@ -113,2 +131,3 @@ local function data(): (any?, string?)
+ 		assert(K.Sky and K.Rings.Kinds and S.ringCF, "the pushed SkydiveConfig / Skydive have no SKYDIVE 4 blocks (Sky, Rings.Kinds, ringCF): push the SKYDIVE 4 stage")
++		assert(type(K.Bounce) == "table" and typeof(K.Bounce.Centre) == "Vector3" and S.markSwitch, "the pushed SkydiveConfig / Skydive have no V5 blocks (Bounce, markSwitch): push the V5 stage")
+ 		local all = S.rings()
+@@ -121,3 +140,4 @@ local function data(): (any?, string?)
+ 		return { K = K, pads = K.Launch.Pads, apex = K.Launch.Apex, rings = all, ground = ground, kinds = K.Rings.Kinds, template = K.Rings.Radius,
+-			islet = K.Land.Islet, bouncer = K.Intro.Bouncer, vest = K.Intro.Vest, runway = K.World.Runway, street = K.World.Street }
++			islet = K.Land.Islet, bouncer = K.Intro.Bouncer, vest = K.Intro.Vest, runway = K.World.Runway, street = K.World.Street,
++			bounce = K.Bounce } -- (V5 2026-11-28)
+ 	end)
+@@ -154,2 +174,37 @@ end
+ 
++-- V5 2026-11-28 (design B16): the kiosk's sign (31_skyshop.lua: a SurfaceGui "Words" on the part "Sign" over the awning)
++local function kioskLabel(): TextLabel?
++	local shop = land and land:FindFirstChild("SkyShop")
++	if not shop then
++		return nil
++	end
++	for _, x in shop:GetDescendants() do
++		if x:IsA("SurfaceGui") and x.Name == "Words" and x.Parent and x.Parent.Name == "Sign" then
++			local t = x:FindFirstChildOfClass("TextLabel")
++			if t then
++				return t
++			end
++		end
++	end
++	return nil
++end
++local function kioskBack(): boolean
++	local t = kioskLabel()
++	local was = t and t:GetAttribute("TextWas")
++	if t and type(was) == "string" then
++		t.Text = was
++		t:SetAttribute("TextWas", nil)
++		return true
++	end
++	return false
++end
++
++-- V5 2026-11-28 (design B15): the bounce zone's attributes, from the ONE table (SkydiveConfig.Bounce)
++local function bounceAttrs(b: any): { [string]: any }
++	return {
++		LaunchV = b.V, LaunchU = b.U, LaunchTime = 0, MaxAngle = b.MaxAngle, MinSpeed = b.MinSpeed,
++		Kick = true, KickGap = b.KickGap, SoftLand = b.SoftLand, SoftAcc = b.SoftAcc, Bounce = "castle",
++	}
++end
++
+ -- SKYDIVE 4: a ring's parts: RING_SEGMENTS blocks round a circle of radius r about cf (in its X / Y plane: LookVector = the
+@@ -712,2 +767,55 @@ local function runChecks(d: any, root: Instance?): (string, number)
+ 	end
++	-- V5 2026-11-28 (design B15): THE BOUNCE ZONE
++	local b = d.bounce
++	need(b.Centre.X == d.bouncer.Centre.X and math.abs(b.Centre.Z - (d.bouncer.Centre.Z - 19.4)) < 0.05,
++		"Bounce.Centre: on the castle's front face (the footprint's near edge, 19.4 before Intro.Bouncer.Centre)", ("(%.1f, %.1f, %.1f)"):format(b.Centre.X, b.Centre.Y, b.Centre.Z))
++	if root then
++		local bf = root:FindFirstChild("Bounce")
++		local z = bf and bf:FindFirstChild("BounceZone")
++		need(z ~= nil and z:IsA("BasePart"), "Map.MXLand.Skydive2.Bounce.BounceZone: one Part")
++		if z and z:IsA("BasePart") then
++			need(CS:HasTag(z, "RaceLaunch") and z.Transparency == 1 and not z.CanCollide and not z.CanQuery and not z.CanTouch and z.Anchored and not z.CastShadow,
++				"the zone: tag RaceLaunch, invisible, not solid / queried / touched, anchored, no shadow")
++			need((z.Position - b.Centre).Magnitude < 0.01 and z.CFrame.LookVector:Dot(V3(0, 0, 1)) > 0.9999 and (z.Size - b.Size).Magnitude < 0.01,
++				"the zone: at Bounce.Centre, LookVector +Z (the way in), Bounce.Size", ("(%.1f, %.1f, %.1f)"):format(z.Position.X, z.Position.Y, z.Position.Z))
++			local wrong = {}
++			for k, v in bounceAttrs(b) do
++				if z:GetAttribute(k) ~= v then
++					table.insert(wrong, k .. "=" .. tostring(z:GetAttribute(k)))
++				end
++			end
++			need(#wrong == 0, "the zone's attributes = SkydiveConfig.Bounce (LaunchV, LaunchU, LaunchTime 0, MaxAngle, MinSpeed, Kick, KickGap, SoftLand, SoftAcc, Bounce)", table.concat(wrong, ", "))
++		end
++		-- V5 2026-11-28 (design B16): THE BOARDS
++		local padsF = root:FindFirstChild("Pads")
++		for i, pad in d.pads do
++			local pm = padsF and padsF:FindFirstChild(("Pad_%s"):format(pad.id))
++			local base = pm and pm:FindFirstChild("Pad")
++			local bb = base and base:FindFirstChild("Label")
++			local want = BOARD[i] or V3(0, 15, 0)
++			need(bb ~= nil and bb:IsA("BillboardGui") and (bb.StudsOffsetWorldSpace - want).Magnitude < 0.01 and bb.AlwaysOnTop == false and bb.MaxDistance == BOARD_FAR
++				and bb.LightInfluence == 0, ("pad %d's board: offset (%g, %g, %g), not drawn through walls, MaxDistance %d, LightInfluence 0"):format(i, want.X, want.Y, want.Z, BOARD_FAR))
++			if base and base:IsA("BasePart") and pm then
++				local at = base.Position + want
++				local opB = OverlapParams.new()
++				opB.FilterType = Enum.RaycastFilterType.Exclude
++				opB.FilterDescendantsInstances = { pm }
++				local hits = {}
++				for _, p in workspace:GetPartBoundsInBox(CF(at), BOARD_BOX, opB) do
++					if p ~= workspace.Terrain and p.Transparency < 1 and #hits < 5 then
++						table.insert(hits, p:GetFullName())
++					end
++				end
++				need(#hits == 0, ("pad %d's board: nothing of the map in a %d x %d x %d box round it"):format(i, BOARD_BOX.X, BOARD_BOX.Y, BOARD_BOX.Z), table.concat(hits, "; "))
++			end
++		end
++	end
++	-- V5 2026-11-28: the kiosk's sign
++	local kl = kioskLabel()
++	if root then
++		need(kl ~= nil and kl.Text == KIOSK_WORD and kl:GetAttribute("TextWas") == KIOSK_WAS, ("the kiosk's sign reads %s (TextWas %s)"):format(KIOSK_WORD, KIOSK_WAS),
++			kl and kl.Text)
++	else
++		measured("the kiosk's sign: " .. (if kl then ("\"%s\""):format(kl.Text) else "NOT FOUND (Map.MXLand.SkyShop ... Sign.Words)"))
++	end
+ 	return table.concat(out, "\n"), fails
+@@ -744,3 +852,5 @@ local function undo(): string
+ 	end
+-	return ("%d instances of Map.MXLand.%s removed, the SkyProps asset folder removed if ours, %d things put back"):format(gone, NAME, back)
++	local sign = kioskBack() -- V5 2026-11-28: the kiosk's sign back to its old word
++	return ("%d instances of Map.MXLand.%s removed, the SkyProps asset folder removed if ours, %d things put back%s"):format(gone, NAME, back,
++		if sign then ", the kiosk's sign back to " .. KIOSK_WAS else "")
+ end
+@@ -931,4 +1041,5 @@ for i, pad in d.pads do
+ 	bb.Size = UDim2.fromScale(18, 4.5) -- (studs)
+-	bb.StudsOffsetWorldSpace = V3(0, 15, 0)
+-	bb.MaxDistance = 700
++	bb.StudsOffsetWorldSpace = BOARD[i] or V3(0, 15, 0) -- V5 2026-11-28: clear of the castle (was (0, 15, 0))
++	bb.MaxDistance = BOARD_FAR -- V5 2026-11-28: 700 -> 420
++	bb.AlwaysOnTop = false -- V5 2026-11-28: a world sign, hidden by what stands in front
+ 	bb.LightInfluence = 0
+@@ -1005,2 +1116,39 @@ end
+ 
++-- V5 2026-11-28 (design B15): THE BOUNCE ZONE (a RaceLaunch zone of the new kind KICK; numbers: SkydiveConfig.Bounce)
++do
++	local bf = Instance.new("Folder")
++	bf.Name = "Bounce"
++	local b = d.bounce
++	local z = Instance.new("Part")
++	z.Name = "BounceZone"
++	z.Size = b.Size
++	z.CFrame = CFrame.lookAt(b.Centre, b.Centre + V3(0, 0, 1)) -- (set before parenting: a new Part starts at the origin)
++	z.Anchored = true
++	z.Transparency = 1
++	z.CanCollide, z.CanQuery, z.CanTouch = false, false, false
++	z.CastShadow = false
++	z.Material = Enum.Material.SmoothPlastic
++	z.TopSurface, z.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
++	for k, v in bounceAttrs(b) do
++		z:SetAttribute(k, v)
++	end
++	CS:AddTag(z, "RaceLaunch")
++	z.Parent = bf
++	bf.Parent = root
++end
++
++-- V5 2026-11-28 (design B16): THE KIOSK's sign reads GLIDERS (its old word kept in TextWas)
++local signNow = "the kiosk's sign NOT FOUND (Map.MXLand.SkyShop ... Sign.Words)"
++do
++	local t = kioskLabel()
++	if t then
++		if t:GetAttribute("TextWas") == nil then
++			t:SetAttribute("TextWas", t.Text)
++		end
++		t.Text = KIOSK_WORD
++		signNow = ("the kiosk's sign: %s (was %s)"):format(KIOSK_WORD, tostring(t:GetAttribute("TextWas")))
++	end
++end
++measured(signNow)
++
+ -- the old rings out of the map (kept)

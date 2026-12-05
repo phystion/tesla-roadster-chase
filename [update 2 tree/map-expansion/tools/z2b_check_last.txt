@@ -1,0 +1,101 @@
+STARBURST (contract Z2b): offline checks of C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\layouts\main_z2b.lua
+
+1. THE CHAINS
+  the layout loads in Lune with all its own asserts (decks overlap only round shared nodes; 40 off the old map's roads): 124 chains, 7 lit junctions, 12 slip rows
+  the district's chains 37 (+ JStrip laid again from MXJ_SJN), gone JSt1_0 JSt1_1 JDriveW2 JCourtE2; traffic set A (the switch True)
+  curved chains 22: the longest chord on a curve 40.94 (JStarIn4b): 44 or less
+  JStrip laid again: from MXJ_SJN (400, -5382), 5 points, trim0 None, trim1 -18, junction marks 2:26 3:18 4:18 5:36; its arc begins 1,200 = 5 x 240 lamp steps = 40 x 30 paint periods north of today's (-4,182): True
+  roads that give way, each starting under the deck that runs on (the joint rule again): 34 of 34; the least depth of a start under the other deck 1.00
+  deck pieces that overlap another chain's: 84 pairs, all round a junction both chains use: True
+  turning courts 2 (radius 22): laid less their lane's own deck, 0.05 under the decks' top
+
+2. THE GROUND PLAN
+  points inside the seams (4 a stud, 32768000 of them) on no deck, turning court or block: 40 raw (seams on shared edges), 0 once every gap under half a stud is closed
+  points both on a deck and in a block (a block's kerb on a deck's edge: the raster's own edge points): 71816 (0.28% of the blocks')
+  sidewalk rings 19, pieces 768 (43 corner triangles where a kerb edge is shorter than its corner's offset): each ring tiled exactly: True
+  sidewalk pieces or lots whose middle lies on a deck: 0
+  blocks 19: carpark 5 (in4 mid1 ne se sw); court 9 (in0 in2 in3 in5 mid0 mid3 mid4 en nw); garden 3 (in1 mid5 es); square 1 (island); yard 1 (mid2)
+  block sizes (kerb areas): in0 26852, in3 26852, in2 28051, in5 28051, in1 34024, in4 34024, island 37542, mid0 51340, mid3 51340, mid2 53413, mid5 53413, mid1 62847, mid4 62847, es 66028, en 71994, nw 197356, sw 202600, ne 235995, se 249548
+
+3. THE BUILDINGS
+  buildings 64: out of their lot 0, two closer than 3 studs 0
+  the scale rule: Pack 28 (x0.63 .. 0.93), Prefab 0, the city kit's 36 (x1 on its 7.5 grid, storeys 15, doors 7.5), part-built 0; doors 6.3 .. 9.3; under the rule 0
+  buildings within 1 of a retaining wall: 0; of the 46 that front a street, more than a step (1.0) off its level at their front: 0
+  models: KIT 36, building_01 3, building_02 4, building_03 3, building_04 4, building_06 2, building_07 2, building_08 3, building_09 3, building_12 4
+  heights 33 .. 187 (median 48); towers on Jackpot Circus: in0 120, in1 187, in2 187, in3 120, in5 187
+  L / U / pair groups round paved courts: 7 (G1 U in mid0, G2 pair in mid2, G3 U in mid3, G4 L in mid4, G5 U in en, G6 U in nw, G7 L in ne)
+  every group's buildings at right angles round their court (a pair facing across it): True
+  their parts: 3670 (the catalogue's own + a foundation each); lights: 0 (the builder takes every Light out of its clones)
+
+4. THE PROPS
+  trees 141: inside a lot and clear of the buildings and walls 141
+  benchs 18: inside a lot and clear of the buildings and walls 18
+  lamps 8: inside a lot and clear of the buildings and walls 8
+  every reachable prop is one breakables.lua tags (Palm / Tree1 / Tree3 with a Trunk, Bench with a Seat, the lamps' Pole + Head + Glow); the Lucky Star, its plinth and the basin are a landmark (in MXBuildings.DistrictJ, as Z2's), no prop
+
+5. THE FIXED THINGS
+  the bank (Map.Banks.jackpot) at (360, -5626): OUTSIDE the seams
+  store jackpot1 at (729.5, -6090): OUTSIDE the seams
+  store jackpot2 at (952.5, -6790): OUTSIDE the seams
+  ACE at (433, -5923): OUTSIDE the seams
+  DICE at (1021, -5513): OUTSIDE the seams
+  57_fill's TAKEN lot x 282 .. 359, z -5649 .. -5603: outside
+  57_fill's TAKEN lot x 690 .. 769, z -6084 .. -6030: outside
+  57_fill's TAKEN lot x 908 .. 997, z -6885 .. -6796: outside
+  the Skyway's 4 chains: points inside the seams 0 (its nearest point 320 north of the wide street's line); its deck and piers stand
+  NEON MILE's gate at (400, -4413.33): over JStarS's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -4626.67): over JStarS's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -5053.33): over JStarN's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -5266.67): over JStarN's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -5693.33): over JStrip's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -5906.67): over JStrip's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -6333.33): over JStrip's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -6546.67): over JStrip's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -6973.33): over JStrip's deck, 26.0 inside its nearest edge
+  NEON MILE's gate at (400, -7186.67): over JStrip's deck, 26.0 inside its nearest edge
+
+6. PARTS AND LIGHTS WITHIN 1,024
+  the model (a 32 grid, x -900 .. 1,900, z -6,400 .. -3,600; the place file's every BasePart and Light, Terrain aside):
+    with Z2 as planned (its buildings at 130 parts: Studio counted 9,126 / 157 after it):   9158 parts at (316, -6240);  164 lights at (316, -5120)
+    with Starburst:                                                                    11236 parts at (412, -5248);  129 lights at (316, -5216)   (the budget 12,500 / 165)
+    at Studio's densest parts after Z2 (316, -6272): with Z2 9120 / 99, with Starburst 8813 / 98 (-307 parts, -1 lights)
+    at Studio's densest lights after Z2 (444, -4992): with Z2 6676 / 164, with Starburst 10389 / 127 (+3713 parts, -37 lights)
+    at the circus (412, -4832): with Z2 6504 / 159, with Starburst 10205 / 120 (+3701 parts, -39 lights)
+    the model against Studio's own count after Z2 (9,126 parts at (320, -6276), 157 lights at (448, -4996)): +32 parts, +7 lights at its densest
+    the most Starburst adds to any one circle: +4691 parts, +24 lights (round the circus: what stood there was the grid's fill and Z2's low courts)
+    what goes from inside (the place file's, less Z2's moved fill): 4372 parts: Map.MXBuildings.FillJ 4118, Map.MXLand.PalmsJ 168, Map.Roads.MXMain 70, Map.MXLand.SidewalksJ 16
+    Starburst lays (model): 8961 parts, 81 lights
+
+
+7. THE RELIEF (contract G1)
+  the district's streets: 10571 studs, on a grade or a vertical curve 7271 (68.8 %; the rule: 40 % at least)
+  heights: -12.00 .. 15.68 (a span of 27.68; the rule: 24 at least)
+  JStarLaneNW: the grade changes -16.3 % at point 10: THE KICKER's crest: meant as a jump
+  Ace Avenue        0.0 ..   9.2, steepest  7.5 %
+  Chip Lane        -4.7 ..   1.6, steepest  9.6 %
+  Club Street      -5.0 ..   0.0, steepest  7.6 %
+  Crown Ring        0.0 ..  10.5, steepest  5.6 %
+  Diamond Lane      2.0 ..   9.1, steepest  2.8 %
+  Golden Ring      -8.6 ..  15.7, steepest  5.7 %
+  Heart Lane        1.8 ..   8.1, steepest  2.8 %
+  Jack Avenue      -5.4 ..   0.0, steepest  7.5 %
+  Jackpot Circus    0.0 ..   0.0, steepest  0.0 %
+  King Avenue      -0.0 ..   8.2, steepest  7.5 %
+  Queen Avenue     -6.8 ..   0.0, steepest  7.5 %
+  Spade Street      0.0 ..  15.5, steepest  7.5 %
+  The Strip         0.0 ..   0.0, steepest  0.0 %
+  Token Lane      -12.0 ..  -6.7, steepest  6.6 %
+  junctions 21, each road level across its box (its points next to the node at the node's height): 68 of 68
+  the layout's ground under the district's decks: 5016 samples, within 0.55 of the deck's top 0 (the highest 0.60 under it)
+  sidewalk pieces 744: the ground through one's top (its middle, 0.3) 0
+  lots: 17980 points (8 apart, 6 in from their edges), off their own level 0
+  retaining walls: 360 pieces in 38 runs (one Model each); lot edges more than a step off their sidewalk 415, walled 415; a wall short of 1.2 under the lower ground or 1 over the higher top 0; the tallest 16.1
+  levels: island 0.0, in0 0.8, in1 0.6, in2 0.8, in3 -0.4, in4 -8.0, in5 -0.5, mid0 0.8, mid1 14.8, mid2 1.0, mid3 -0.8, mid4 -0.4, mid5 -0.6, ne 0.8, en 2.8, es 2.6, se 1.0, nw -0.9, sw -0.8
+  THE CREST: the Golden Ring climbs from the Strip (0) to 15.5 at Spade Street's T and down again; Spade Street climbs to it from AvEast
+  THE CAUSEWAY: the Crown Ring's west half level at 0.0 .. 0.0 across the wash (its ground down to -9.9 beside it)
+  THE PIT: in4's floor at -8.0 (its paving's top -7.4), its ramp 11 pieces from 0.8 down at 9.5 % at most
+  THE MOUND: the island's plaza at +6 (radius 58) round the Lucky Star, its spiral ramp 12 pieces at 9.0 % at most, its landing to azimuth 275
+  THE KICKER: Chip Lane's crest at (-117, -5163), 1.5 over its lane's ends' line, five stripes past it; THE WELL: Token Lane down to its court at -12.0
+  over / under crossings: none (no grade-separated crossing: every crossing is a junction at one level)
+
+RESULT: 0 failed

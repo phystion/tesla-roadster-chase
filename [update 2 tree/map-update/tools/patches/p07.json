@@ -1,0 +1,15 @@
+[
+  {
+    "file": "build/world.lua",
+    "edits": [
+      {
+        "old": "----------------------------------------------------------------------------------------\n-- The land with no roads on it\n----------------------------------------------------------------------------------------",
+        "new": "-- how far (x, z) is outside the nearest flat zone (0 inside), and that zone's name\nfunction W.zoneDist(x: number, z: number): (number, string?)\n\tlocal zn, zd = zoneAt(x, z)\n\treturn zd, if zn then zn.name else nil\nend\n\n----------------------------------------------------------------------------------------\n-- The land with no roads on it\n----------------------------------------------------------------------------------------"
+      },
+      {
+        "old": "local function bumps(list: { { number } }, x: number, z: number): number",
+        "new": "function W.bumpAt(list: { { number } }, x: number, z: number): number\n\tlocal h = 0\n\tfor _, b in list do\n\t\tlocal dx, dz = x - b[1], z - b[2]\n\t\tlocal q = (dx * dx + dz * dz) / (b[3] * b[3])\n\t\tif q < 1 then\n\t\t\th += b[4] * (1 - q) ^ 2\n\t\tend\n\tend\n\treturn h\nend\nlocal function bumps(list: { { number } }, x: number, z: number): number"
+      }
+    ]
+  }
+]

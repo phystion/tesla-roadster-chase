@@ -1,0 +1,28 @@
+{
+  "target": "Untitled Place1",
+  "title": "Roadster Escape",
+  "assetReference": 4812411796,
+  "assetMetadata": "Tesla Cybertruck [WORKING!!!] used as a geometry reference, with a custom Roadster body",
+  "removedImportedCodeContainers": 15,
+  "remainingImportedCodeContainers": 0,
+  "authoredRuntimeScripts": 7,
+  "httpEnabled": false,
+  "checks": [
+    "All seven authored Luau sources compile",
+    "No numeric require, external HTTP loader, or loadstring in runtime scripts",
+    "Keyboard steering, rocket launch, barrel roll, and tutorial completion",
+    "Xbox D-pad, ButtonA launch, ButtonX roll, and tutorial completion",
+    "iPhone 17 Pro landscape menu, garage, and gameplay touch controls",
+    "Three collision failures end the run and award server-calculated cash",
+    "Earned $291; Boost upgrade cost $200, leaving $91 with Boost level 1",
+    "Insufficient funds reject Gold paint, retaining Silver and balance",
+    "Tutorial idle time does not award survival cash or best distance",
+    "Duplicate barrel-roll command rejected",
+    "Airborne car clears traffic",
+    "Ten-minute simulation retained five traffic cars, bounded pool",
+    "Intro stage hides the Roadster before curtain reveal"
+  ],
+  "persistence": "Studio uses temporary session profiles. Published sessions use DataStore UpdateAsync and a session lock; online persistence requires a published-place test.",
+  "scope": "Per-player endless arcade chase. Deterministic arcade chassis, automated forward driving, lane assistance, continuous steering, four traffic lanes, curve following, rocket flights and rolls.",
+  "deviceTestEndState": "Default Studio viewport restored"
+}

@@ -1,0 +1,23 @@
+traffic wire from C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/wire_540951_89876_111839_20261028.json
+Traffic.inflate: 2501 cars, 79 tours, 1.56 s
+group 0 (Downtown + Uptown, Peds.build, slice 10 ms): 20 slices, 0.20 s CPU, longest slice 10.31 ms, longest stretch without a yield 1.00 ms (node set)
+  North Town       95 slices =   1.6 s at 60 fps,   3.2 s at 30 fps; 0.13 s CPU; longest slice 1.98 ms; slices over 2 ms 0; longest stretch without a yield 0.97 ms (people), stretches over 1 ms 0
+  Jackpot City    139 slices =   2.3 s at 60 fps,   4.6 s at 30 fps; 0.19 s CPU; longest slice 1.67 ms; slices over 2 ms 0; longest stretch without a yield 0.64 ms (people), stretches over 1 ms 0
+  Cloud Nine       49 slices =   0.8 s at 60 fps,   1.6 s at 30 fps; 0.07 s CPU; longest slice 1.74 ms; slices over 2 ms 0; longest stretch without a yield 0.57 ms (people), stretches over 1 ms 0
+  West Town        50 slices =   0.8 s at 60 fps,   1.7 s at 30 fps; 0.07 s CPU; longest slice 1.63 ms; slices over 2 ms 0; longest stretch without a yield 0.38 ms (people), stretches over 1 ms 0
+  Coral Key       252 slices =   4.2 s at 60 fps,   8.4 s at 30 fps; 0.35 s CPU; longest slice 1.78 ms; slices over 2 ms 0; longest stretch without a yield 0.74 ms (people), stretches over 1 ms 0
+  East Town        53 slices =   0.9 s at 60 fps,   1.8 s at 30 fps; 0.07 s CPU; longest slice 1.57 ms; slices over 2 ms 0; longest stretch without a yield 0.46 ms (people), stretches over 1 ms 0
+  Neon Harbor     391 slices =   6.5 s at 60 fps,  13.0 s at 30 fps; 0.54 s CPU; longest slice 1.94 ms; slices over 2 ms 0; longest stretch without a yield 1.64 ms (sides), stretches over 1 ms 2
+  Summit City      80 slices =   1.3 s at 60 fps,   2.7 s at 30 fps; 0.11 s CPU; longest slice 1.66 ms; slices over 2 ms 0; longest stretch without a yield 0.51 ms (chains), stretches over 1 ms 0
+ALL CITIES: longest slice 1.98 ms; longest stretch without a yield 1.64 ms (Neon Harbor: sides)
+  first picks in North Town    7 camera spots: the slowest Peds.near 1.08 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in Jackpot City  21 camera spots: the slowest Peds.near 1.16 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in Cloud Nine    6 camera spots: the slowest Peds.near 1.08 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in West Town     6 camera spots: the slowest Peds.near 1.08 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in Coral Key     37 camera spots: the slowest Peds.near 1.22 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in East Town     6 camera spots: the slowest Peds.near 1.15 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in Neon Harbor   48 camera spots: the slowest Peds.near 1.40 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+  first picks in Summit City   13 camera spots: the slowest Peds.near 1.09 ms (lap budget 1.0 ms); everyone near found within 2 picks (0.25 s)
+Peds.drop(Neon Harbor): 0.85 ms; plan 1020 peds after
+Neon Harbor dropped and built again: 473 people the same, 0 different
+server: require Peds + PedConfig + PedWalks 8.84 ms (once); Peds.groupOf 0.19 us a call; 1493 valid ids of 1..9999 (= 90 + the cities' 1403)

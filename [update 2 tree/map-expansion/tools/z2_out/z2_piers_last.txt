@@ -1,0 +1,17 @@
+pierStep  70.5: 33 piers; on a sidewalk 1 (1060, -6739); touching another deck 0 
+pierStep  70.6: 33 piers; on a sidewalk 0 ; touching another deck 1 JCourtE4 at (1060, -6319)
+pierStep  70.7: 33 piers; on a sidewalk 0 ; touching another deck 1 JCourtE4 at (1060, -6321)
+pierStep  70.8: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  70.9: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.0: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.1: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.2: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.3: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.4: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.5: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.6: 33 piers; on a sidewalk 0 ; touching another deck 0 
+pierStep  71.7: 34 piers; on a sidewalk 1 (1060, -6780); touching another deck 2 JCourtE4 at (1060, -6278) JSt4_1 at (1060, -6780)
+pierStep  71.8: 34 piers; on a sidewalk 1 (1060, -6783); touching another deck 1 JCourtE4 at (1060, -6280)
+pierStep  71.9: 33 piers; on a sidewalk 2 (1060, -6139) (1060, -6786); touching another deck 1 JSt3_1 at (1060, -6139)
+pierStep  72.0: 33 piers; on a sidewalk 2 (1060, -6142) (1060, -6790); touching another deck 0 
+steps with no pier on a sidewalk or another deck: 70.8, 70.9, 71.0, 71.1, 71.2, 71.3, 71.4, 71.5, 71.6

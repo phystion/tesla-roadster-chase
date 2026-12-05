@@ -1,0 +1,83 @@
+diff --git a/pre/build/66b_quests_skydive.lua b/build/66b_quests_skydive.lua
+index 578bae6..f43954d 100644
+--- a/pre/build/66b_quests_skydive.lua
++++ b/build/66b_quests_skydive.lua
+@@ -17,2 +17,6 @@
+ --            parachute, so it must not gate him), `needs = "parachute"`.
++--   V5 2026-11-28 (GLIDERS; design reports/V5_design.md G5 / R7; report reports/V5_S.md): THE SALE IS GONE (a glider is bought
++--            in the shop's GLIDER tab only; "jett_sell" is not written any more); NEED = 20 (SkydiveConfig.Mission.Need, a plain
++--            number; at most the course's 45); JETT's lines say "twenty", "glider" and "target" (the islet's target: LAND IN
++--            TARGET), never "parachute". `needs = "parachute"` stays (the internal id: a glider owned).
+ --   C.run("66b_quests_skydive.lua", mode[, opts])   C = this folder's common.lua (any region: nothing here reads the layout)
+@@ -39,5 +43,5 @@ local V3 = Vector3.new
+ local JETT = { x = 2033, z = 4690, along = V3(0, 0, 1), toward = V3(-1, 0, 0), district = "CloudNine", lot = { x0 = 2046, z0 = 4660, z1 = 4720 } }
+-local QUEST = { id = "leapoffaith", giver = "jett", kind = "skydive", need = 23, reward = 9000, -- (SKYDIVE 3: 6 -> 10; SKYDIVE 4 2026-11-27: 10 -> 23)
++local QUEST = { id = "leapoffaith", giver = "jett", kind = "skydive", need = 20, reward = 9000, -- (SKYDIVE 3: 6 -> 10; SKYDIVE 4 2026-11-27: 10 -> 23; V5 2026-11-28: 23 -> 20)
+  title = "LEAP OF FAITH", icon = "m_cloudring", needs = "parachute" }
+-local NEED_WORD, TOTAL = "twenty-three", 45 -- (SKYDIVE 4: the need as JETT says it; the course's whole count)
++local NEED_WORD, TOTAL = "twenty", 45 -- (V5 2026-11-28: the need as JETT says it; the course's whole count)
+ local PERSON = {
+@@ -59,8 +63,8 @@ local PERSON = {
+ -- SKYDIVE 4 2026-11-27 (contract V4 6.S): the dive starts above the cloud sea; twenty-three of his forty-five rings.
++-- V5 2026-11-28 (design R7, the designer's lines): no sale ("jett_sell" gone); a glider from the shop; twenty rings; the target.
+ local LINES = {
+-	{ "jett_hello", { { "Highest jump in the world: you start above the clouds.", "wave" }, { "Grab a parachute and my bouncer throws you sky high.", "point" } } },
+-	{ "jett_sell", { { "Nobody leaves my runway without a parachute. Twenty-five grand.", "disagree" }, { "Vest on, my bouncer does the rest. Twenty-three rings, then the islet!", "point" } } },
+-	{ "jett_offer", { { "Vest on. My bouncer sends you over the cloud sea.", "point" }, { "Fall through twenty-three of my rings, then land on the islet.", "point" } } },
+-	{ "jett_progress", { { "Twenty-three of my rings, then back in your car on the islet!", "point" }, { "Missed? My SKYDIVE pad by the bouncer sends you up again.", "point" } } },
+-	{ "jett_done", { { "Twenty-three rings from above the clouds. You were born to fall.", "cheer" } } },
++	{ "jett_hello", { { "Highest jump in the world: you start above the clouds.", "wave" }, { "Get a glider at the shop, then my bouncer throws you up.", "point" } } },
++	{ "jett_offer", { { "Vest on. My bouncer sends you over the cloud sea.", "point" }, { "Fly through twenty of my rings, then land in the target.", "point" } } },
++	{ "jett_progress", { { "Twenty of my rings, then land in the target on the islet!", "point" }, { "Missed? My SKYDIVE pad by the bouncer sends you up again.", "point" } } },
++	{ "jett_done", { { "Twenty rings and a landing in the target. Born to fly.", "cheer" } } },
+ }
+@@ -198,3 +202,3 @@ local function build(base: { [string]: string }, spot: any): { [string]: string
+ 	cast_ = after(cast_, "Cast.People = {\n", table.concat(PERSON.cast))
+-	config = after(config, "Config.People = {\n", "\t-- CLOUD NINE's jump instructor (66b_quests_skydive.lua): sells the parachute, gives LEAP OF FAITH\n\tjett = { " .. PERSON.config .. " },\n")
++	config = after(config, "Config.People = {\n", "\t-- CLOUD NINE's jump instructor (66b_quests_skydive.lua): gives LEAP OF FAITH (V5 2026-11-28: no sale; gliders are in the shop)\n\tjett = { " .. PERSON.config .. " },\n")
+ 	config = after(config, "Config.Hello = {\n", ("\tjett = %q,\n"):format(PERSON.hello))
+@@ -204,4 +208,4 @@ local function build(base: { [string]: string }, spot: any): { [string]: string
+ 		"\t-- \"skydive\" (MissionService + Services/SkydiveService: the intro's film, the dive from 10,000 over the cloud sea, `need`\n",
+-		"\t-- of the 45 rings in one dive (a majority), the islet, back in your own car). NOT IN AN ARC: an arc would hold THE BOSS's GETAWAY back behind a\n",
+-		"\t-- $25,000 parachute (Rules.arcsDone needs every arc). needs = \"parachute\": it can't start without one (MissionService).\n",
++		"\t-- of the 45 rings in one dive (V5 2026-11-28: 20), the islet, back in your own car). NOT IN AN ARC: an arc would hold THE BOSS's GETAWAY back\n",
++		"\t-- behind a $25,000 glider (Rules.arcsDone needs every arc). needs = \"parachute\": it can't start without a glider (MissionService).\n",
+ 		("\t%s = { giver = %q, kind = %q, need = %d, reward = %d, title = %q, icon = %q, needs = %q,\n"):format(Q.id, Q.giver, Q.kind, Q.need, Q.reward, Q.title, Q.icon, Q.needs),
+@@ -244,3 +248,3 @@ local function verify(F: any, base: any?): (string, number)
+ 	if m then
+-		need(m.giver == "jett" and m.kind == "skydive" and m.need == 23 and m.need == QUEST.need and m.reward == QUEST.reward and m.time == nil, "its row: JETT, skydive, need 23, $9,000, no clock", m.need)
++		need(m.giver == "jett" and m.kind == "skydive" and m.need == 20 and m.need == QUEST.need and m.reward == QUEST.reward and m.time == nil, "its row: JETT, skydive, need 20, $9,000, no clock", m.need)
+ 		need(m.arc == nil and m.after == nil and m.unlock == nil, "not in an arc, nothing before it")
+@@ -299,11 +303,13 @@ local function verify(F: any, base: any?): (string, number)
+ 		need(Sky.Shop.Npc == "jett" and Sky.Mission.Id == QUEST.id and Sky.Mission.Need == QUEST.need, "SkydiveConfig's Shop.Npc / Mission agree")
+-		need(type(Config.Convos[Sky.Shop.Convo]) == "table", "the sale's lines (SkydiveConfig.Shop.Convo) exist")
+-		-- SKYDIVE 4 2026-11-27: twenty-three is a majority of the course's 45 rings (floor(45 / 2) + 1), and the quest's need is
+-		-- the service's
++		-- V5 2026-11-28: no sale any more: no Shop.Convo, no "jett_sell" in the place's Convos
++		need(Sky.Shop.Convo == nil and Config.Convos.jett_sell == nil, "no sale: SkydiveConfig.Shop.Convo gone, no jett_sell lines")
++		-- V5 2026-11-28: twenty = SkydiveConfig.Mission.Need (a plain number) and at most the course's 45
+ 		local total = if type(Sky.Rings) == "table" and type(Sky.Rings.List) == "table" then #Sky.Rings.List else 0
+-		need(total == TOTAL and QUEST.need == math.floor(total / 2) + 1 and QUEST.need <= total, ("need %d is a majority of the %d rings"):format(QUEST.need, TOTAL), total)
++		need(total == TOTAL and QUEST.need == 20 and QUEST.need == Sky.Mission.Need and QUEST.need <= total, ("need %d = SkydiveConfig.Mission.Need, at most the %d rings"):format(QUEST.need, TOTAL), total)
+ 		need(Sky.Enabled == true, "SkydiveConfig.Enabled is true (skydiving back on)")
+ 		need(Sky.Launch.Apex.Y == 10000 and type(Sky.Sky) == "table", "the pushed SkydiveConfig is SKYDIVE 4's (the apex at 10,000, the Sky block)")
+-		-- the new flow's words in JETT's lines: twenty-three rings, the clouds, a vest, the bouncer, the car; ten and the old
+-		-- ride gone
++		need(type(Sky.Canopy) == "table" and Sky.Canopy.OpenMaxY == nil and Sky.Canopy.Cooldown == 0.35 and type(Sky.Sfx) == "table",
++			"the pushed SkydiveConfig is V5's (no OpenMaxY, Cooldown 0.35, the Sfx table)")
++		-- the new flow's words in JETT's lines (V5 2026-11-28): twenty rings, a glider, the target, the clouds, the vest, the
++		-- bouncer; never "parachute", "twenty-three", "ten", "six" or the old ride
+ 		local all = {}
+@@ -315,7 +321,8 @@ local function verify(F: any, base: any?): (string, number)
+ 		local text = table.concat(all, " | ")
+-		need(string.find(text, NEED_WORD, 1, true) ~= nil and string.find(text, "cloud", 1, true) ~= nil and string.find(text, "bouncer", 1, true) ~= nil
+-			and string.find(text, "car", 1, true) ~= nil and string.find(text, "vest", 1, true) ~= nil and not string.find(text, "%f[%a]ten%f[%A]")
++		need(string.find(text, NEED_WORD, 1, true) ~= nil and string.find(text, "glider", 1, true) ~= nil and string.find(text, "target", 1, true) ~= nil
++			and string.find(text, "cloud", 1, true) ~= nil and string.find(text, "bouncer", 1, true) ~= nil and string.find(text, "vest", 1, true) ~= nil
++			and not string.find(text, "parachute", 1, true) and not string.find(text, "twenty-three", 1, true) and not string.find(text, "%f[%a]ten%f[%A]")
+ 			and not string.find(text, "%f[%a]six%f[%A]") and not string.find(text, "ride up", 1, true) and not string.find(text, "flies you", 1, true),
+-			"JETT's lines are the new flow's (twenty-three rings, the clouds, vest, bouncer, car; no \"ten\")")
+-		need(Config.Missions[Sky.Shop.OfferId] == nil, "the sale's id is no mission id")
++			"JETT's lines are V5's (twenty, glider, target, clouds, vest, bouncer; no \"parachute\", \"twenty-three\", \"ten\")")
++		need(Config.Missions[Sky.Shop.OfferId] == nil, "the old sale's id is no mission id")
+ 	end

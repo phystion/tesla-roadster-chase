@@ -1,0 +1,525 @@
+chain EastwayStub0 | density=0.3500 kind=highway lampStep=300 lanes=6 root=MXMain speed=95 traffic=false trim0=-33 width=66
+  EastwayStub0 node C2MW_61 (6950.000, 0.000, 576.000)
+  EastwayStub0 node MXEW_02 (7100.000, 0.000, 576.000)
+chain Eastway | density=0.3500 kind=highway lampGaps={{1650, 1950}, {3698, 3998}, {650, 950}} lampStep=300 lanes=6 mouths={{half=43, i=8, side=1}, {half=43, i=15, side=-1}, {half=28, i=4, side=1}} root=MXMain speed=95 width=66
+  Eastway node MXEW_02 (7100.000, 0.000, 576.000)
+  Eastway node MXEW_03 (7366.667, 0.000, 576.000)
+  Eastway node MXEW_04 (7633.333, 0.000, 576.000)
+  Eastway node MXEW_05 (7900.000, 0.000, 576.000)
+  Eastway node MXEW_06 (8150.000, 0.000, 576.000)
+  Eastway node MXEW_07 (8400.000, 0.000, 576.000)
+  Eastway node MXEW_08 (8650.000, 0.000, 576.000)
+  Eastway node MXEW_09 (8900.000, 0.000, 576.000)
+  Eastway node MXEW_10 (9192.571, 0.000, 576.000)
+  Eastway node MXEW_11 (9485.143, 0.000, 576.000)
+  Eastway node MXEW_12 (9777.715, 0.000, 576.000)
+  Eastway node MXEW_13 (10070.285, 0.000, 576.000)
+  Eastway node MXEW_14 (10362.857, 0.000, 576.000)
+  Eastway node MXEW_15 (10655.429, 0.000, 576.000)
+  Eastway node MXEW_16 (10948.000, 0.000, 576.000)
+  Eastway node MXEW_17 (11215.334, 0.000, 576.000)
+  Eastway node MXEW_18 (11482.666, 0.000, 576.000)
+  Eastway node MXEW_19 (11750.000, 0.000, 576.000)
+chain EastwayStub1 | density=0.3500 endWall=true kind=highway lampStep=300 lanes=6 root=MXMain speed=95 traffic=false width=66
+  EastwayStub1 node MXEW_19 (11750.000, 0.000, 576.000)
+  EastwayStub1 node MXEW_20 (11900.000, 0.000, 576.000)
+chain HaloBridgeNorth | density=0.3500 kind=highway lampGaps={{-1, 67}} lampStep=300 lanes=6 root=MXMain speed=95 traffic=false trim0=33 width=66
+  HaloBridgeNorth node MXEW_09 (8900.000, 0.000, 576.000)
+  HaloBridgeNorth node MXHN_02 (8900.000, 0.000, 870.800)
+  HaloBridgeNorth node MXHN_03 (8900.000, 0.000, 1165.600)
+  HaloBridgeNorth node MXHN_04 (8900.000, 0.000, 1460.400)
+  HaloBridgeNorth node MXHN_05 (8900.000, 0.000, 1755.200)
+  HaloBridgeNorth node MXHB_01 (8900.000, 0.000, 2050.000)
+chain HaloSpurStub0 | density=0.3500 kind=highway lampGaps={{-1, 67}} lampStep=300 lanes=6 root=MXMain speed=95 traffic=false trim0=33 width=66
+  HaloSpurStub0 node MXEW_16 (10948.000, 0.000, 576.000)
+  HaloSpurStub0 node MXHS_02 (10948.000, 0.000, 426.000)
+chain HaloSpur | density=0.3500 kind=highway lampStep=300 lanes=6 root=MXMain speed=95 width=66
+  HaloSpur node MXHS_02 (10948.000, 0.000, 426.000)
+  HaloSpur node MXHS_03 (10948.000, 0.000, 147.167)
+  HaloSpur node MXHS_04 (10948.000, 0.000, -131.667)
+  HaloSpur node MXHS_05 (10948.000, 0.000, -410.500)
+  HaloSpur node MXHS_06 (10948.000, 0.000, -689.333)
+  HaloSpur node MXHS_07 (10948.000, 0.000, -968.167)
+  HaloSpur node MXHS_08 (10948.000, 0.000, -1247.000)
+  HaloSpur node MXHS_09 (10948.000, 0.000, -1525.833)
+  HaloSpur node MXHS_10 (10948.000, 0.000, -1804.667)
+  HaloSpur node MXHS_11 (10948.000, 0.000, -2083.500)
+  HaloSpur node MXHS_12 (10948.000, 0.000, -2362.333)
+  HaloSpur node MXHS_13 (10948.000, 0.000, -2641.167)
+  HaloSpur node MXHS_14 (10948.000, 0.000, -2920.000)
+chain HaloSpurStub1 | density=0.3500 kind=highway lampGaps={{50, 118}} lampStep=300 lanes=6 root=MXMain speed=95 traffic=false trim1=33 width=66
+  HaloSpurStub1 node MXHS_14 (10948.000, 0.000, -2920.000)
+  HaloSpurStub1 node C2BS_33 (10948.000, 0.000, -3070.000)
+chain MesaRoadStub0 | density=0.3500 kind=highway lampStep=300 lanes=6 root=MXMain speed=95 stop0=true traffic=false trim0=33 width=66
+  MesaRoadStub0 node C2JW (8998.000, 0.000, -4544.000)
+  MesaRoadStub0 node MXMR_02 (8848.000, 0.000, -4544.000)
+chain MesaRoad | density=0.3500 kind=highway lampStep=300 lanes=6 root=MXMain speed=95 width=66
+  MesaRoad node MXMR_02 (8848.000, 0.000, -4544.000)
+  MesaRoad node MXMR_03 (8590.785, 0.000, -4544.000)
+  MesaRoad node MXMR_04 (8333.570, 0.000, -4544.000)
+  MesaRoad node MXMR_05 (8076.355, 0.000, -4544.000)
+  MesaRoad node MXMR_06 (7819.141, 0.000, -4544.000)
+  MesaRoad node MXMR_07 (7561.926, 0.000, -4544.000)
+  MesaRoad node MXMR_08 (7304.711, 0.000, -4544.000)
+  MesaRoad node MXMR_09 (7235.752, 0.000, -4547.976)
+  MesaRoad node MXMR_10 (7167.708, 0.000, -4559.851)
+  MesaRoad node MXMR_11 (7101.479, 0.000, -4579.468)
+  MesaRoad node MXMR_12 (6834.484, 0.000, -4675.586)
+  MesaRoad node MXMR_13 (6567.489, 0.000, -4771.704)
+  MesaRoad node MXMR_14 (6300.493, 0.000, -4867.823)
+  MesaRoad node MXMR_15 (6033.498, 0.000, -4963.941)
+  MesaRoad node MXMR_16 (5766.502, 0.000, -5060.059)
+  MesaRoad node MXMR_17 (5499.507, 0.000, -5156.177)
+  MesaRoad node MXMR_18 (5232.512, 0.000, -5252.296)
+  MesaRoad node MXMR_19 (4965.517, 0.000, -5348.414)
+  MesaRoad node MXMR_20 (4698.521, 0.000, -5444.532)
+  MesaRoad node MXMR_21 (4632.292, 0.000, -5464.149)
+  MesaRoad node MXMR_22 (4564.248, 0.000, -5476.024)
+  MesaRoad node MXMR_23 (4495.289, 0.000, -5480.000)
+  MesaRoad node MXMR_24 (4218.445, 0.000, -5480.000)
+  MesaRoad node MXMR_25 (3941.600, 0.000, -5480.000)
+  MesaRoad node MXMR_26 (3664.756, 0.000, -5480.000)
+  MesaRoad node MXMR_27 (3387.911, 0.000, -5480.000)
+  MesaRoad node MXMR_28 (3111.067, 0.000, -5480.000)
+  MesaRoad node MXMR_29 (2834.222, 0.000, -5480.000)
+  MesaRoad node MXMR_30 (2557.378, 0.000, -5480.000)
+  MesaRoad node MXMR_31 (2280.533, 0.000, -5480.000)
+  MesaRoad node MXMR_32 (2003.689, 0.000, -5480.000)
+  MesaRoad node MXMR_33 (1726.844, 0.000, -5480.000)
+  MesaRoad node MXMR_34 (1450.000, 0.000, -5480.000)
+chain MesaRoadStub1 | density=0.3500 kind=highway lampStep=300 lanes=6 root=MXMain speed=95 stop1=true traffic=false trim1=18 width=66
+  MesaRoadStub1 node MXMR_34 (1450.000, 0.000, -5480.000)
+  MesaRoadStub1 node MXJ_1300_m5480 (1300.000, 0.000, -5480.000)
+chain NorthSpurStub0 | density=0.3500 kind=highway lampGaps={{-1, 67}} lampStep=300 lanes=6 root=MXMain speed=95 traffic=false trim0=33 width=66
+  NorthSpurStub0 node RN_N (360.000, 0.000, -1150.000)
+  NorthSpurStub0 node MXNS_02 (360.000, 0.000, -1300.000)
+chain NorthSpur | density=0.3500 kind=highway lampGaps={{3830.8549, 4130.8549}, {4470.8549, 4770.8549}, {5110.8549, 5410.8549}, {5750.8549, 6050.8549}, {1500, 1800}} lampStep=300 lanes=6 mouths={{half=28, i=26, side=1}, {half=36, i=29, side=1}, {half=28, i=32, side=1}, {half=28, i=35, side=1}, {half=28, i=7, side=1}} root=MXMain speed=95 width=66
+  NorthSpur node MXNS_02 (360.000, 0.000, -1300.000)
+  NorthSpur node MXNS_03 (360.000, 0.000, -1575.000)
+  NorthSpur node MXNS_04 (360.000, 0.000, -1850.000)
+  NorthSpur node MXNS_05 (360.000, 0.000, -2125.000)
+  NorthSpur node MXNS_06 (360.000, 0.000, -2400.000)
+  NorthSpur node MXNS_07 (360.000, 0.000, -2675.000)
+  NorthSpur node MXNS_08 (360.000, 0.000, -2950.000)
+  NorthSpur node MXNS_09 (360.000, 0.000, -3201.129)
+  NorthSpur node MXNS_10 (354.777, 0.000, -3280.123)
+  NorthSpur node MXNS_11 (339.200, 0.000, -3357.742)
+  NorthSpur node MXNS_12 (313.539, 0.000, -3432.635)
+  NorthSpur node MXNS_13 (278.241, 0.000, -3503.497)
+  NorthSpur node MXNS_14 (233.921, 0.000, -3569.095)
+  NorthSpur node MXNS_15 (181.350, 0.000, -3628.287)
+  NorthSpur node MXNS_16 (121.444, 0.000, -3680.042)
+  NorthSpur node MXNS_17 (-72.852, 0.000, -3826.681)
+  NorthSpur node MXNS_18 (-267.148, 0.000, -3973.319)
+  NorthSpur node MXNS_19 (-461.444, 0.000, -4119.958)
+  NorthSpur node MXNS_20 (-521.350, 0.000, -4171.713)
+  NorthSpur node MXNS_21 (-573.921, 0.000, -4230.906)
+  NorthSpur node MXNS_22 (-618.241, 0.000, -4296.504)
+  NorthSpur node MXNS_23 (-653.539, 0.000, -4367.366)
+  NorthSpur node MXNS_24 (-679.200, 0.000, -4442.258)
+  NorthSpur node MXNS_25 (-694.777, 0.000, -4519.877)
+  NorthSpur node MXNS_26 (-700.000, 0.000, -4598.872)
+  NorthSpur node MXNS_27 (-700.000, 0.000, -4840.000)
+  NorthSpur node MXNS_28 (-700.000, 0.000, -5053.333)
+  NorthSpur node MXNS_29 (-700.000, 0.000, -5266.667)
+  NorthSpur node MXNS_30 (-700.000, 0.000, -5480.000)
+  NorthSpur node MXNS_31 (-700.000, 0.000, -5693.333)
+  NorthSpur node MXNS_32 (-700.000, 0.000, -5906.667)
+  NorthSpur node MXNS_33 (-700.000, 0.000, -6120.000)
+  NorthSpur node MXNS_34 (-700.000, 0.000, -6333.333)
+  NorthSpur node MXNS_35 (-700.000, 0.000, -6546.667)
+  NorthSpur node MXNS_36 (-700.000, 0.000, -6760.000)
+  NorthSpur node MXNS_37 (-700.000, 0.000, -7043.875)
+  NorthSpur node MXNS_38 (-700.000, 0.000, -7327.750)
+  NorthSpur node MXNS_39 (-700.000, 0.000, -7611.625)
+  NorthSpur node MXNS_40 (-695.091, 0.000, -7688.220)
+  NorthSpur node MXNS_41 (-680.444, 0.000, -7763.562)
+  NorthSpur node MXNS_42 (-656.299, 0.000, -7836.417)
+  NorthSpur node MXNS_43 (-623.051, 0.000, -7905.595)
+  NorthSpur node MXNS_44 (-581.243, 0.000, -7969.961)
+  NorthSpur node MXNS_45 (-531.561, 0.000, -8028.464)
+  NorthSpur node MXNS_46 (-474.817, 0.000, -8080.146)
+  NorthSpur node MXNS_47 (-263.397, 0.000, -8249.282)
+  NorthSpur node MXNS_48 (-51.977, 0.000, -8418.419)
+  NorthSpur node MXNS_49 (159.444, 0.000, -8587.555)
+  NorthSpur node MXNS_50 (207.826, 0.000, -8633.942)
+  NorthSpur node MXNS_51 (247.165, 0.000, -8688.210)
+  NorthSpur node MXNS_52 (276.200, 0.000, -8748.622)
+  NorthSpur node MXNS_53 (294.002, 0.000, -8813.242)
+  NorthSpur node MXNS_54 (300.000, 0.000, -8880.000)
+  NorthSpur node MXNS_55 (300.000, 0.000, -8950.000)
+chain NorthSpurStub1 | density=0.3500 endWall=true kind=highway lampStep=300 lanes=6 root=MXMain speed=95 traffic=false width=66
+  NorthSpurStub1 node MXNS_55 (300.000, 0.000, -8950.000)
+  NorthSpurStub1 node MXNS_56 (300.000, 0.000, -9100.000)
+chain WestwayStub0 | barrierGaps={-1={{-1, 204.9901}}} density=0.3500 kind=highway lampGaps={{-1, 264.9901}} lampStep=300 lanes=6 lowStart=true root=MXMain speed=95 traffic=false width=66
+  WestwayStub0 node C003 (-1700.000, 0.000, -110.000)
+  WestwayStub0 node MXWW_02 (-1925.000, 0.000, -110.000)
+  WestwayStub0 node MXWW_03 (-2150.000, 0.000, -110.000)
+chain Westway | density=0.3500 kind=highway lampGaps={{4740.8546, 5040.8546}} lampStep=300 lanes=6 mouths={{half=28, i=29, side=-1}} root=MXMain speed=95 width=66
+  Westway node MXWW_03 (-2150.000, 0.000, -110.000)
+  Westway node MXWW_04 (-2392.912, 0.000, -110.000)
+  Westway node MXWW_05 (-2635.824, 0.000, -110.000)
+  Westway node MXWW_06 (-2878.736, 0.000, -110.000)
+  Westway node MXWW_07 (-2958.269, 0.000, -115.295)
+  Westway node MXWW_08 (-3036.399, 0.000, -131.085)
+  Westway node MXWW_09 (-3111.746, 0.000, -157.093)
+  Westway node MXWW_10 (-3370.208, 0.000, -266.016)
+  Westway node MXWW_11 (-3628.669, 0.000, -374.939)
+  Westway node MXWW_12 (-3887.130, 0.000, -483.862)
+  Westway node MXWW_13 (-4145.592, 0.000, -592.785)
+  Westway node MXWW_14 (-4215.311, 0.000, -617.231)
+  Westway node MXWW_15 (-4287.506, 0.000, -632.923)
+  Westway node MXWW_16 (-4361.083, 0.000, -639.622)
+  Westway node MXWW_17 (-4434.925, 0.000, -637.229)
+  Westway node MXWW_18 (-4507.913, 0.000, -625.778)
+  Westway node MXWW_19 (-4578.941, 0.000, -605.444)
+  Westway node MXWW_20 (-4646.931, 0.000, -576.535)
+  Westway node MXWW_21 (-4903.526, 0.000, -448.237)
+  Westway node MXWW_22 (-5160.122, 0.000, -319.939)
+  Westway node MXWW_23 (-5416.717, 0.000, -191.641)
+  Westway node MXWW_24 (-5673.312, 0.000, -63.344)
+  Westway node MXWW_25 (-5737.179, 0.000, -35.912)
+  Westway node MXWW_26 (-5803.789, 0.000, -16.051)
+  Westway node MXWW_27 (-5872.249, 0.000, -4.026)
+  Westway node MXWW_28 (-5941.641, 0.000, 0.000)
+  Westway node MXWW_29 (-6227.760, 0.000, 0.000)
+  Westway node MXWW_30 (-6513.880, 0.000, 0.000)
+  Westway node MXWW_31 (-6800.000, 0.000, 0.000)
+  Westway node MXWW_32 (-7050.000, 0.000, 0.000)
+  Westway node MXWW_33 (-7300.000, 0.000, 0.000)
+  Westway node MXWW_34 (-7550.000, 0.000, 0.000)
+  Westway node MXWW_35 (-7800.000, 0.000, 0.000)
+chain WestwayStub1 | density=0.3500 endWall=true kind=highway lampStep=300 lanes=6 root=MXMain speed=95 traffic=false width=66
+  WestwayStub1 node MXWW_35 (-7800.000, 0.000, 0.000)
+  WestwayStub1 node MXWW_36 (-7950.000, 0.000, 0.000)
+chain JAvWest | district=Jackpot junctions={{half=18, i=2}, {half=26, i=3}, {half=18, i=4}, {half=18, i=5}} kind=road lampGaps={{-1, 52}, {3184, 3237}} lampStep=240 lanes=2 noPaint={{-1, 37.5000}, {3198.5000, 3237}} root=MXMain speed=55 trim0=-18 trim1=-18 width=36
+  JAvWest node MXJ_m300_m4200 (-300.000, 0.000, -4200.000)
+  JAvWest node MXJ_m300_m4840 (-300.000, 0.000, -4840.000)
+  JAvWest node MXJ_m300_m5480 (-300.000, 0.000, -5480.000)
+  JAvWest node MXJ_m300_m6120 (-300.000, 0.000, -6120.000)
+  JAvWest node MXJ_m300_m6760 (-300.000, 0.000, -6760.000)
+  JAvWest node MXJ_m300_m7400 (-300.000, 0.000, -7400.000)
+chain JStrip | district=Jackpot junctions={{half=18, i=2}, {half=26, i=3}, {half=18, i=4}, {half=18, i=5}, {half=36, i=1}, {half=36, i=6}} kind=road lampStep=240 lanes=4 root=MXMain speed=70 trim0=-18 trim1=-18 width=52
+  JStrip node MXJ_400_m4200 (400.000, 0.000, -4200.000)
+  JStrip node MXJ_400_m4840 (400.000, 0.000, -4840.000)
+  JStrip node MXJ_400_m5480 (400.000, 0.000, -5480.000)
+  JStrip node MXJ_400_m6120 (400.000, 0.000, -6120.000)
+  JStrip node MXJ_400_m6760 (400.000, 0.000, -6760.000)
+  JStrip node MXJ_400_m7400 (400.000, 0.000, -7400.000)
+chain JAvEast | district=Jackpot junctions={{half=18, i=2}, {half=33, i=3}, {half=18, i=4}, {half=18, i=5}} kind=road lampGaps={{-1, 52}, {3184, 3237}} lampStep=240 lanes=2 noPaint={{-1, 37.5000}, {3198.5000, 3237}} root=MXMain speed=55 trim0=-18 trim1=-18 width=36
+  JAvEast node MXJ_1300_m4200 (1300.000, 0.000, -4200.000)
+  JAvEast node MXJ_1300_m4840 (1300.000, 0.000, -4840.000)
+  JAvEast node MXJ_1300_m5480 (1300.000, 0.000, -5480.000)
+  JAvEast node MXJ_1300_m6120 (1300.000, 0.000, -6120.000)
+  JAvEast node MXJ_1300_m6760 (1300.000, 0.000, -6760.000)
+  JAvEast node MXJ_1300_m7400 (1300.000, 0.000, -7400.000)
+chain JSt0_0 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=26 width=36
+  JSt0_0 node MXJ_m300_m4200 (-300.000, 0.000, -4200.000)
+  JSt0_0 node MXJ_400_m4200 (400.000, 0.000, -4200.000)
+chain JSt0_1 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=26 trim1=18 width=36
+  JSt0_1 node MXJ_400_m4200 (400.000, 0.000, -4200.000)
+  JSt0_1 node MXJ_1300_m4200 (1300.000, 0.000, -4200.000)
+chain JSt1_0 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=26 width=36
+  JSt1_0 node MXJ_m300_m4840 (-300.000, 0.000, -4840.000)
+  JSt1_0 node MXJ_400_m4840 (400.000, 0.000, -4840.000)
+chain JSt1_1 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=26 trim1=18 width=36
+  JSt1_1 node MXJ_400_m4840 (400.000, 0.000, -4840.000)
+  JSt1_1 node MXJ_1300_m4840 (1300.000, 0.000, -4840.000)
+chain JSt2_0 | district=Jackpot kind=road lampStep=240 lanes=4 root=MXMain speed=70 stop0=true stop1=true trim0=18 trim1=26 width=52
+  JSt2_0 node MXJ_m300_m5480 (-300.000, 0.000, -5480.000)
+  JSt2_0 node MXJ_400_m5480 (400.000, 0.000, -5480.000)
+chain JSt2_1 | district=Jackpot kind=road lampStep=240 lanes=4 root=MXMain speed=70 stop0=true stop1=true trim0=26 trim1=18 width=52
+  JSt2_1 node MXJ_400_m5480 (400.000, 0.000, -5480.000)
+  JSt2_1 node MXJ_1300_m5480 (1300.000, 0.000, -5480.000)
+chain JSt3_0 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=26 width=36
+  JSt3_0 node MXJ_m300_m6120 (-300.000, 0.000, -6120.000)
+  JSt3_0 node MXJ_400_m6120 (400.000, 0.000, -6120.000)
+chain JSt3_1 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=26 trim1=18 width=36
+  JSt3_1 node MXJ_400_m6120 (400.000, 0.000, -6120.000)
+  JSt3_1 node MXJ_1300_m6120 (1300.000, 0.000, -6120.000)
+chain JSt4_0 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=26 width=36
+  JSt4_0 node MXJ_m300_m6760 (-300.000, 0.000, -6760.000)
+  JSt4_0 node MXJ_400_m6760 (400.000, 0.000, -6760.000)
+chain JSt4_1 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=26 trim1=18 width=36
+  JSt4_1 node MXJ_400_m6760 (400.000, 0.000, -6760.000)
+  JSt4_1 node MXJ_1300_m6760 (1300.000, 0.000, -6760.000)
+chain JSt5_0 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=26 width=36
+  JSt5_0 node MXJ_m300_m7400 (-300.000, 0.000, -7400.000)
+  JSt5_0 node MXJ_400_m7400 (400.000, 0.000, -7400.000)
+chain JSt5_1 | district=Jackpot kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=26 trim1=18 width=36
+  JSt5_1 node MXJ_400_m7400 (400.000, 0.000, -7400.000)
+  JSt5_1 node MXJ_1300_m7400 (1300.000, 0.000, -7400.000)
+chain JLink0 | district=Jackpot kind=road lampGaps={{282, 401}} lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 trim1=33 width=36
+  JLink0 node MXJ_m300_m4840 (-300.000, 0.000, -4840.000)
+  JLink0 node MXNS_27 (-700.000, 0.000, -4840.000)
+chain JLink1 | district=Jackpot kind=road lampGaps={{282, 401}} lampStep=240 lanes=4 root=MXMain speed=70 stop0=true trim0=18 trim1=33 width=52
+  JLink1 node MXJ_m300_m5480 (-300.000, 0.000, -5480.000)
+  JLink1 node MXNS_30 (-700.000, 0.000, -5480.000)
+chain JLink2 | district=Jackpot kind=road lampGaps={{282, 401}} lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 trim1=33 width=36
+  JLink2 node MXJ_m300_m6120 (-300.000, 0.000, -6120.000)
+  JLink2 node MXNS_33 (-700.000, 0.000, -6120.000)
+chain JLink3 | district=Jackpot kind=road lampGaps={{282, 401}} lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 trim1=33 width=36
+  JLink3 node MXJ_m300_m6760 (-300.000, 0.000, -6760.000)
+  JLink3 node MXNS_36 (-700.000, 0.000, -6760.000)
+chain TWMain | district=TownWest junctions={{half=18, i=2}, {half=18, i=3}, {half=18, i=4}, {half=18, i=5}, {half=36, i=6}} kind=road lampGaps={{-1, 67}} lampStep=240 lanes=2 root=MXMain speed=55 trim0=33 trim1=-18 width=36
+  TWMain node MXWW_31 (-6800.000, 0.000, 0.000)
+  TWMain node MXTW_m6800_200 (-6800.000, 0.000, 200.000)
+  TWMain node MXTW_m6800_400 (-6800.000, 0.000, 400.000)
+  TWMain node MXTW_m6800_600 (-6800.000, 0.000, 600.000)
+  TWMain node MXTW_m6800_800 (-6800.000, 0.000, 800.000)
+  TWMain node MXTW_m6800_1000 (-6800.000, 0.000, 1000.000)
+chain TWSt0_0 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TWSt0_0 node MXTW_m7400_200 (-7400.000, 0.000, 200.000)
+  TWSt0_0 node MXTW_m6800_200 (-6800.000, 0.000, 200.000)
+chain TWSt0_1 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TWSt0_1 node MXTW_m6800_200 (-6800.000, 0.000, 200.000)
+  TWSt0_1 node MXTW_m6200_200 (-6200.000, 0.000, 200.000)
+chain TWSt1_0 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TWSt1_0 node MXTW_m7400_400 (-7400.000, 0.000, 400.000)
+  TWSt1_0 node MXTW_m6800_400 (-6800.000, 0.000, 400.000)
+chain TWSt1_1 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TWSt1_1 node MXTW_m6800_400 (-6800.000, 0.000, 400.000)
+  TWSt1_1 node MXTW_m6200_400 (-6200.000, 0.000, 400.000)
+chain TWSt2_0 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TWSt2_0 node MXTW_m7400_600 (-7400.000, 0.000, 600.000)
+  TWSt2_0 node MXTW_m6800_600 (-6800.000, 0.000, 600.000)
+chain TWSt2_1 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TWSt2_1 node MXTW_m6800_600 (-6800.000, 0.000, 600.000)
+  TWSt2_1 node MXTW_m6200_600 (-6200.000, 0.000, 600.000)
+chain TWSt3_0 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TWSt3_0 node MXTW_m7400_800 (-7400.000, 0.000, 800.000)
+  TWSt3_0 node MXTW_m6800_800 (-6800.000, 0.000, 800.000)
+chain TWSt3_1 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TWSt3_1 node MXTW_m6800_800 (-6800.000, 0.000, 800.000)
+  TWSt3_1 node MXTW_m6200_800 (-6200.000, 0.000, 800.000)
+chain TWSt4_0 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TWSt4_0 node MXTW_m7400_1000 (-7400.000, 0.000, 1000.000)
+  TWSt4_0 node MXTW_m6800_1000 (-6800.000, 0.000, 1000.000)
+chain TWSt4_1 | district=TownWest kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TWSt4_1 node MXTW_m6800_1000 (-6800.000, 0.000, 1000.000)
+  TWSt4_1 node MXTW_m6200_1000 (-6200.000, 0.000, 1000.000)
+chain TEMain | district=TownEast junctions={{half=18, i=2}, {half=18, i=3}, {half=18, i=4}, {half=18, i=5}, {half=36, i=6}} kind=road lampGaps={{-1, 67}} lampStep=240 lanes=2 root=MXMain speed=55 trim0=33 trim1=-18 width=36
+  TEMain node MXEW_05 (7900.000, 0.000, 576.000)
+  TEMain node MXTE_7900_800 (7900.000, 0.000, 800.000)
+  TEMain node MXTE_7900_1000 (7900.000, 0.000, 1000.000)
+  TEMain node MXTE_7900_1200 (7900.000, 0.000, 1200.000)
+  TEMain node MXTE_7900_1400 (7900.000, 0.000, 1400.000)
+  TEMain node MXTE_7900_1600 (7900.000, 0.000, 1600.000)
+chain TESt0_0 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TESt0_0 node MXTE_7300_800 (7300.000, 0.000, 800.000)
+  TESt0_0 node MXTE_7900_800 (7900.000, 0.000, 800.000)
+chain TESt0_1 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TESt0_1 node MXTE_7900_800 (7900.000, 0.000, 800.000)
+  TESt0_1 node MXTE_8500_800 (8500.000, 0.000, 800.000)
+chain TESt1_0 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TESt1_0 node MXTE_7300_1000 (7300.000, 0.000, 1000.000)
+  TESt1_0 node MXTE_7900_1000 (7900.000, 0.000, 1000.000)
+chain TESt1_1 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TESt1_1 node MXTE_7900_1000 (7900.000, 0.000, 1000.000)
+  TESt1_1 node MXTE_8500_1000 (8500.000, 0.000, 1000.000)
+chain TESt2_0 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TESt2_0 node MXTE_7300_1200 (7300.000, 0.000, 1200.000)
+  TESt2_0 node MXTE_7900_1200 (7900.000, 0.000, 1200.000)
+chain TESt2_1 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TESt2_1 node MXTE_7900_1200 (7900.000, 0.000, 1200.000)
+  TESt2_1 node MXTE_8500_1200 (8500.000, 0.000, 1200.000)
+chain TESt3_0 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TESt3_0 node MXTE_7300_1400 (7300.000, 0.000, 1400.000)
+  TESt3_0 node MXTE_7900_1400 (7900.000, 0.000, 1400.000)
+chain TESt3_1 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TESt3_1 node MXTE_7900_1400 (7900.000, 0.000, 1400.000)
+  TESt3_1 node MXTE_8500_1400 (8500.000, 0.000, 1400.000)
+chain TESt4_0 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop1=true trim1=18 width=36
+  TESt4_0 node MXTE_7300_1600 (7300.000, 0.000, 1600.000)
+  TESt4_0 node MXTE_7900_1600 (7900.000, 0.000, 1600.000)
+chain TESt4_1 | district=TownEast kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true trim0=18 width=36
+  TESt4_1 node MXTE_7900_1600 (7900.000, 0.000, 1600.000)
+  TESt4_1 node MXTE_8500_1600 (8500.000, 0.000, 1600.000)
+chain TNMain | district=TownNorth junctions={{half=18, i=2}, {half=18, i=3}, {half=18, i=4}, {half=18, i=5}, {half=18, i=6}, {half=18, i=7}, {half=36, i=8}} kind=road lampGaps={{-1, 67}} lampStep=240 lanes=2 root=MXMain speed=55 trim0=33 trim1=-18 width=36
+  TNMain node MXNS_08 (360.000, 0.000, -2950.000)
+  TNMain node MXTN_700_m2950 (700.000, 0.000, -2950.000)
+  TNMain node MXTN_900_m2950 (900.000, 0.000, -2950.000)
+  TNMain node MXTN_1100_m2950 (1100.000, 0.000, -2950.000)
+  TNMain node MXTN_1300_m2950 (1300.000, 0.000, -2950.000)
+  TNMain node MXTN_1500_m2950 (1500.000, 0.000, -2950.000)
+  TNMain node MXTN_1700_m2950 (1700.000, 0.000, -2950.000)
+  TNMain node MXTN_1900_m2950 (1900.000, 0.000, -2950.000)
+chain TNEdgeNorth | district=TownNorth junctions={{half=18, i=2}, {half=18, i=3}, {half=18, i=4}, {half=18, i=5}, {half=18, i=6}} kind=road lampGaps={{-1, 52}, {1184, 1237}} lampStep=240 lanes=2 noPaint={{-1, 37.5000}, {1198.5000, 1237}} root=MXMain speed=55 trim0=-18 trim1=-18 width=36
+  TNEdgeNorth node MXTN_700_m3500 (700.000, 0.000, -3500.000)
+  TNEdgeNorth node MXTN_900_m3500 (900.000, 0.000, -3500.000)
+  TNEdgeNorth node MXTN_1100_m3500 (1100.000, 0.000, -3500.000)
+  TNEdgeNorth node MXTN_1300_m3500 (1300.000, 0.000, -3500.000)
+  TNEdgeNorth node MXTN_1500_m3500 (1500.000, 0.000, -3500.000)
+  TNEdgeNorth node MXTN_1700_m3500 (1700.000, 0.000, -3500.000)
+  TNEdgeNorth node MXTN_1900_m3500 (1900.000, 0.000, -3500.000)
+chain TNEdgeSouth | district=TownNorth junctions={{half=18, i=2}, {half=18, i=3}, {half=18, i=4}, {half=18, i=5}, {half=18, i=6}} kind=road lampGaps={{-1, 52}, {1184, 1237}} lampStep=240 lanes=2 noPaint={{-1, 37.5000}, {1198.5000, 1237}} root=MXMain speed=55 trim0=-18 trim1=-18 width=36
+  TNEdgeSouth node MXTN_700_m2700 (700.000, 0.000, -2700.000)
+  TNEdgeSouth node MXTN_900_m2700 (900.000, 0.000, -2700.000)
+  TNEdgeSouth node MXTN_1100_m2700 (1100.000, 0.000, -2700.000)
+  TNEdgeSouth node MXTN_1300_m2700 (1300.000, 0.000, -2700.000)
+  TNEdgeSouth node MXTN_1500_m2700 (1500.000, 0.000, -2700.000)
+  TNEdgeSouth node MXTN_1700_m2700 (1700.000, 0.000, -2700.000)
+  TNEdgeSouth node MXTN_1900_m2700 (1900.000, 0.000, -2700.000)
+chain TNSt0_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt0_0 node MXTN_700_m3500 (700.000, 0.000, -3500.000)
+  TNSt0_0 node MXTN_700_m2950 (700.000, 0.000, -2950.000)
+chain TNSt0_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt0_1 node MXTN_700_m2950 (700.000, 0.000, -2950.000)
+  TNSt0_1 node MXTN_700_m2700 (700.000, 0.000, -2700.000)
+chain TNSt1_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt1_0 node MXTN_900_m3500 (900.000, 0.000, -3500.000)
+  TNSt1_0 node MXTN_900_m2950 (900.000, 0.000, -2950.000)
+chain TNSt1_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt1_1 node MXTN_900_m2950 (900.000, 0.000, -2950.000)
+  TNSt1_1 node MXTN_900_m2700 (900.000, 0.000, -2700.000)
+chain TNSt2_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt2_0 node MXTN_1100_m3500 (1100.000, 0.000, -3500.000)
+  TNSt2_0 node MXTN_1100_m2950 (1100.000, 0.000, -2950.000)
+chain TNSt2_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt2_1 node MXTN_1100_m2950 (1100.000, 0.000, -2950.000)
+  TNSt2_1 node MXTN_1100_m2700 (1100.000, 0.000, -2700.000)
+chain TNSt3_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt3_0 node MXTN_1300_m3500 (1300.000, 0.000, -3500.000)
+  TNSt3_0 node MXTN_1300_m2950 (1300.000, 0.000, -2950.000)
+chain TNSt3_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt3_1 node MXTN_1300_m2950 (1300.000, 0.000, -2950.000)
+  TNSt3_1 node MXTN_1300_m2700 (1300.000, 0.000, -2700.000)
+chain TNSt4_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt4_0 node MXTN_1500_m3500 (1500.000, 0.000, -3500.000)
+  TNSt4_0 node MXTN_1500_m2950 (1500.000, 0.000, -2950.000)
+chain TNSt4_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt4_1 node MXTN_1500_m2950 (1500.000, 0.000, -2950.000)
+  TNSt4_1 node MXTN_1500_m2700 (1500.000, 0.000, -2700.000)
+chain TNSt5_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt5_0 node MXTN_1700_m3500 (1700.000, 0.000, -3500.000)
+  TNSt5_0 node MXTN_1700_m2950 (1700.000, 0.000, -2950.000)
+chain TNSt5_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt5_1 node MXTN_1700_m2950 (1700.000, 0.000, -2950.000)
+  TNSt5_1 node MXTN_1700_m2700 (1700.000, 0.000, -2700.000)
+chain TNSt6_0 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt6_0 node MXTN_1900_m3500 (1900.000, 0.000, -3500.000)
+  TNSt6_0 node MXTN_1900_m2950 (1900.000, 0.000, -2950.000)
+chain TNSt6_1 | district=TownNorth kind=road lampStep=240 lanes=2 root=MXMain speed=55 stop0=true stop1=true trim0=18 trim1=18 width=36
+  TNSt6_1 node MXTN_1900_m2950 (1900.000, 0.000, -2950.000)
+  TNSt6_1 node MXTN_1900_m2700 (1900.000, 0.000, -2700.000)
+slip {exit=110, merge=110, node=MXEW_09, reach=80, road=HaloBridgeNorth}
+slip {exit=110, merge=110, node=MXEW_16, reach=80, road=HaloSpurStub0}
+slip {exit=110, merge=110, node=C2BS_33, reach=80, road=HaloSpurStub1}
+slip {exit=110, merge=110, node=RN_N, reach=80, road=NorthSpurStub0}
+slip {exit=110, merge=110, node=MXNS_27, reach=80, street=MXJ_m300_m4840}
+slip {exit=110, merge=110, node=MXNS_30, reach=80, street=MXJ_m300_m5480}
+slip {exit=110, merge=110, node=MXNS_33, reach=80, street=MXJ_m300_m6120}
+slip {exit=110, merge=110, node=MXNS_36, reach=80, street=MXJ_m300_m6760}
+slip {exit=110, merge=110, node=MXWW_31, reach=80, street=MXTW_m6800_200}
+slip {exit=110, merge=110, node=MXEW_05, reach=80, street=MXTE_7900_800}
+slip {exit=110, merge=110, node=MXNS_08, reach=80, street=MXTN_700_m2950}
+signal MXJ_1300_m5480
+signal MXJ_400_m4200
+signal MXJ_400_m4840
+signal MXJ_400_m5480
+signal MXJ_400_m6120
+signal MXJ_400_m6760
+signal MXJ_400_m7400
+signal MXJ_m300_m5480
+existing C003
+existing C2BS_33
+existing C2JW
+existing C2MW_61
+existing MXHB_01
+existing RN_N
+grid 1 {axis=z, box={-300, -7400, 1300, -4200}, crosses={{at=-4200, from=-300, to=1300, wide=false}, {at=-4840, from=-300, to=1300, wide=false}, {at=-5480, from=-300, to=1300, wide=true}, {at=-6120, from=-300, to=1300, wide=false}, {at=-6760, from=-300, to=1300, wide=false}, {at=-7400, from=-300, to=1300, wide=false}}, district=Jackpot, ground=-0.2000, joinClear=100, lights=true, links={e={{at=-5480, width=70}}, w={{at=-4840, width=36}, {at=-5480, width=52}, {at=-6120, width=36}, {at=-6760, width=36}}}, paved={x0=-300, x1=1300, z0=-7400, z1=-4200}, prefix=MXJ_, runs={{at=-300, from=-4200, name=AvWest, to=-7400}, {at=400, from=-4200, name=Strip, to=-7400, wide=true}, {at=1300, from=-4200, name=AvEast, to=-7400}}, sidewalk={narrow=12, wide=14}, tag=J, wideX={2=true}, wideZ={3=true}, widths={narrow=36, wide=52}, xs={-300, 400, 1300}, zs={-4200, -4840, -5480, -6120, -6760, -7400}}
+grid 2 {axis=z, box={-7400, 200, -6200, 1000}, crosses={{at=200, from=-7400, to=-6200}, {at=400, from=-7400, to=-6200}, {at=600, from=-7400, to=-6200}, {at=800, from=-7400, to=-6200}, {at=1000, from=-7400, to=-6200}}, district=TownWest, ground=-0.2000, joinClear=100, prefix=MXTW_, runs={{at=-6800, from=0, join=MXWW_31, name=Main, to=1000}}, sidewalk={narrow=12, wide=14}, tag=TW, wideX={}, wideZ={}, widths={narrow=36, wide=52}, xs={-6800}, zs={200, 400, 600, 800, 1000}}
+grid 3 {axis=z, box={7300, 800, 8500, 1600}, crosses={{at=800, from=7300, to=8500}, {at=1000, from=7300, to=8500}, {at=1200, from=7300, to=8500}, {at=1400, from=7300, to=8500}, {at=1600, from=7300, to=8500}}, district=TownEast, ground=-0.2000, joinClear=100, prefix=MXTE_, runs={{at=7900, from=576, join=MXEW_05, name=Main, to=1600}}, sidewalk={narrow=12, wide=14}, tag=TE, wideX={}, wideZ={}, widths={narrow=36, wide=52}, xs={7900}, zs={800, 1000, 1200, 1400, 1600}}
+grid 4 {axis=x, box={700, -3500, 1900, -2700}, crosses={{at=700, from=-3500, to=-2700}, {at=900, from=-3500, to=-2700}, {at=1100, from=-3500, to=-2700}, {at=1300, from=-3500, to=-2700}, {at=1500, from=-3500, to=-2700}, {at=1700, from=-3500, to=-2700}, {at=1900, from=-3500, to=-2700}}, district=TownNorth, ground=-0.2000, joinClear=100, prefix=MXTN_, runs={{at=-2950, from=360, join=MXNS_08, name=Main, to=1900}, {at=-3500, from=700, name=EdgeNorth, to=1900}, {at=-2700, from=700, name=EdgeSouth, to=1900}}, sidewalk={narrow=12, wide=14}, tag=TN, wideX={}, wideZ={}, widths={narrow=36, wide=52}, xs={700, 900, 1100, 1300, 1500, 1700, 1900}, zs={-2950, -3500, -2700}}
+bed 1 half=33 name=EastwayStub0 pts=2 first=(6950.000, 0.000, 576.000) last=(7100.000, 0.000, 576.000)
+bed 2 half=33 name=Eastway pts=18 first=(7100.000, 0.000, 576.000) last=(11750.000, 0.000, 576.000)
+bed 3 half=33 name=EastwayStub1 pts=2 first=(11750.000, 0.000, 576.000) last=(11900.000, 0.000, 576.000)
+bed 4 half=33 name=HaloBridgeNorth pts=6 first=(8900.000, 0.000, 576.000) last=(8900.000, 0.000, 2050.000)
+bed 5 half=33 name=HaloSpurStub0 pts=2 first=(10948.000, 0.000, 576.000) last=(10948.000, 0.000, 426.000)
+bed 6 half=33 name=HaloSpur pts=13 first=(10948.000, 0.000, 426.000) last=(10948.000, 0.000, -2920.000)
+bed 7 across=43 half=33 leaves={Roads, City2, BeltS} name=HaloSpurStub1 pts=2 first=(10948.000, 0.000, -3070.000) last=(10948.000, 0.000, -2920.000)
+bed 8 half=33 name=MesaRoadStub0 pts=2 first=(8998.000, 0.000, -4544.000) last=(8848.000, 0.000, -4544.000)
+bed 9 half=33 name=MesaRoad pts=33 first=(8848.000, 0.000, -4544.000) last=(1450.000, 0.000, -5480.000)
+bed 10 half=33 name=MesaRoadStub1 pts=2 first=(1450.000, 0.000, -5480.000) last=(1300.000, 0.000, -5480.000)
+bed 11 across=43 half=33 leaves={Roads, Ring} name=NorthSpurStub0 pts=2 first=(360.000, 0.000, -1150.000) last=(360.000, 0.000, -1300.000)
+bed 12 half=33 name=NorthSpur pts=54 first=(360.000, 0.000, -1300.000) last=(300.000, 0.000, -8950.000)
+bed 13 half=33 name=NorthSpurStub1 pts=2 first=(300.000, 0.000, -8950.000) last=(300.000, 0.000, -9100.000)
+bed 14 across=35 bend={r=300, x=-1700, z=190} half=33 leaves={Roads, Coast} name=WestwayStub0 open=204.9901 pts=3 first=(-1700.000, 0.000, -110.000) last=(-2150.000, 0.000, -110.000)
+bed 15 half=33 name=Westway pts=33 first=(-2150.000, 0.000, -110.000) last=(-7800.000, 0.000, 0.000)
+bed 16 half=33 name=WestwayStub1 pts=2 first=(-7800.000, 0.000, 0.000) last=(-7950.000, 0.000, 0.000)
+bed 17 half=18 name=JAvWest pts=6 first=(-300.000, 0.000, -4200.000) last=(-300.000, 0.000, -7400.000)
+bed 18 half=26 name=JStrip pts=6 first=(400.000, 0.000, -4200.000) last=(400.000, 0.000, -7400.000)
+bed 19 half=18 name=JAvEast pts=6 first=(1300.000, 0.000, -4200.000) last=(1300.000, 0.000, -7400.000)
+bed 20 half=18 name=JSt0_0 pts=2 first=(-300.000, 0.000, -4200.000) last=(400.000, 0.000, -4200.000)
+bed 21 half=18 name=JSt0_1 pts=2 first=(400.000, 0.000, -4200.000) last=(1300.000, 0.000, -4200.000)
+bed 22 half=18 name=JSt1_0 pts=2 first=(-300.000, 0.000, -4840.000) last=(400.000, 0.000, -4840.000)
+bed 23 half=18 name=JSt1_1 pts=2 first=(400.000, 0.000, -4840.000) last=(1300.000, 0.000, -4840.000)
+bed 24 half=26 name=JSt2_0 pts=2 first=(-300.000, 0.000, -5480.000) last=(400.000, 0.000, -5480.000)
+bed 25 half=26 name=JSt2_1 pts=2 first=(400.000, 0.000, -5480.000) last=(1300.000, 0.000, -5480.000)
+bed 26 half=18 name=JSt3_0 pts=2 first=(-300.000, 0.000, -6120.000) last=(400.000, 0.000, -6120.000)
+bed 27 half=18 name=JSt3_1 pts=2 first=(400.000, 0.000, -6120.000) last=(1300.000, 0.000, -6120.000)
+bed 28 half=18 name=JSt4_0 pts=2 first=(-300.000, 0.000, -6760.000) last=(400.000, 0.000, -6760.000)
+bed 29 half=18 name=JSt4_1 pts=2 first=(400.000, 0.000, -6760.000) last=(1300.000, 0.000, -6760.000)
+bed 30 half=18 name=JSt5_0 pts=2 first=(-300.000, 0.000, -7400.000) last=(400.000, 0.000, -7400.000)
+bed 31 half=18 name=JSt5_1 pts=2 first=(400.000, 0.000, -7400.000) last=(1300.000, 0.000, -7400.000)
+bed 32 half=18 name=JLink0 pts=2 first=(-300.000, 0.000, -4840.000) last=(-700.000, 0.000, -4840.000)
+bed 33 half=26 name=JLink1 pts=2 first=(-300.000, 0.000, -5480.000) last=(-700.000, 0.000, -5480.000)
+bed 34 half=18 name=JLink2 pts=2 first=(-300.000, 0.000, -6120.000) last=(-700.000, 0.000, -6120.000)
+bed 35 half=18 name=JLink3 pts=2 first=(-300.000, 0.000, -6760.000) last=(-700.000, 0.000, -6760.000)
+bed 36 half=18 name=TWMain pts=6 first=(-6800.000, 0.000, 0.000) last=(-6800.000, 0.000, 1000.000)
+bed 37 half=18 name=TWSt0_0 pts=2 first=(-7400.000, 0.000, 200.000) last=(-6800.000, 0.000, 200.000)
+bed 38 half=18 name=TWSt0_1 pts=2 first=(-6800.000, 0.000, 200.000) last=(-6200.000, 0.000, 200.000)
+bed 39 half=18 name=TWSt1_0 pts=2 first=(-7400.000, 0.000, 400.000) last=(-6800.000, 0.000, 400.000)
+bed 40 half=18 name=TWSt1_1 pts=2 first=(-6800.000, 0.000, 400.000) last=(-6200.000, 0.000, 400.000)
+bed 41 half=18 name=TWSt2_0 pts=2 first=(-7400.000, 0.000, 600.000) last=(-6800.000, 0.000, 600.000)
+bed 42 half=18 name=TWSt2_1 pts=2 first=(-6800.000, 0.000, 600.000) last=(-6200.000, 0.000, 600.000)
+bed 43 half=18 name=TWSt3_0 pts=2 first=(-7400.000, 0.000, 800.000) last=(-6800.000, 0.000, 800.000)
+bed 44 half=18 name=TWSt3_1 pts=2 first=(-6800.000, 0.000, 800.000) last=(-6200.000, 0.000, 800.000)
+bed 45 half=18 name=TWSt4_0 pts=2 first=(-7400.000, 0.000, 1000.000) last=(-6800.000, 0.000, 1000.000)
+bed 46 half=18 name=TWSt4_1 pts=2 first=(-6800.000, 0.000, 1000.000) last=(-6200.000, 0.000, 1000.000)
+bed 47 half=18 name=TEMain pts=6 first=(7900.000, 0.000, 576.000) last=(7900.000, 0.000, 1600.000)
+bed 48 half=18 name=TESt0_0 pts=2 first=(7300.000, 0.000, 800.000) last=(7900.000, 0.000, 800.000)
+bed 49 half=18 name=TESt0_1 pts=2 first=(7900.000, 0.000, 800.000) last=(8500.000, 0.000, 800.000)
+bed 50 half=18 name=TESt1_0 pts=2 first=(7300.000, 0.000, 1000.000) last=(7900.000, 0.000, 1000.000)
+bed 51 half=18 name=TESt1_1 pts=2 first=(7900.000, 0.000, 1000.000) last=(8500.000, 0.000, 1000.000)
+bed 52 half=18 name=TESt2_0 pts=2 first=(7300.000, 0.000, 1200.000) last=(7900.000, 0.000, 1200.000)
+bed 53 half=18 name=TESt2_1 pts=2 first=(7900.000, 0.000, 1200.000) last=(8500.000, 0.000, 1200.000)
+bed 54 half=18 name=TESt3_0 pts=2 first=(7300.000, 0.000, 1400.000) last=(7900.000, 0.000, 1400.000)
+bed 55 half=18 name=TESt3_1 pts=2 first=(7900.000, 0.000, 1400.000) last=(8500.000, 0.000, 1400.000)
+bed 56 half=18 name=TESt4_0 pts=2 first=(7300.000, 0.000, 1600.000) last=(7900.000, 0.000, 1600.000)
+bed 57 half=18 name=TESt4_1 pts=2 first=(7900.000, 0.000, 1600.000) last=(8500.000, 0.000, 1600.000)
+bed 58 half=18 name=TNMain pts=8 first=(360.000, 0.000, -2950.000) last=(1900.000, 0.000, -2950.000)
+bed 59 half=18 name=TNEdgeNorth pts=7 first=(700.000, 0.000, -3500.000) last=(1900.000, 0.000, -3500.000)
+bed 60 half=18 name=TNEdgeSouth pts=7 first=(700.000, 0.000, -2700.000) last=(1900.000, 0.000, -2700.000)
+bed 61 half=18 name=TNSt0_0 pts=2 first=(700.000, 0.000, -3500.000) last=(700.000, 0.000, -2950.000)
+bed 62 half=18 name=TNSt0_1 pts=2 first=(700.000, 0.000, -2950.000) last=(700.000, 0.000, -2700.000)
+bed 63 half=18 name=TNSt1_0 pts=2 first=(900.000, 0.000, -3500.000) last=(900.000, 0.000, -2950.000)
+bed 64 half=18 name=TNSt1_1 pts=2 first=(900.000, 0.000, -2950.000) last=(900.000, 0.000, -2700.000)
+bed 65 half=18 name=TNSt2_0 pts=2 first=(1100.000, 0.000, -3500.000) last=(1100.000, 0.000, -2950.000)
+bed 66 half=18 name=TNSt2_1 pts=2 first=(1100.000, 0.000, -2950.000) last=(1100.000, 0.000, -2700.000)
+bed 67 half=18 name=TNSt3_0 pts=2 first=(1300.000, 0.000, -3500.000) last=(1300.000, 0.000, -2950.000)
+bed 68 half=18 name=TNSt3_1 pts=2 first=(1300.000, 0.000, -2950.000) last=(1300.000, 0.000, -2700.000)
+bed 69 half=18 name=TNSt4_0 pts=2 first=(1500.000, 0.000, -3500.000) last=(1500.000, 0.000, -2950.000)
+bed 70 half=18 name=TNSt4_1 pts=2 first=(1500.000, 0.000, -2950.000) last=(1500.000, 0.000, -2700.000)
+bed 71 half=18 name=TNSt5_0 pts=2 first=(1700.000, 0.000, -3500.000) last=(1700.000, 0.000, -2950.000)
+bed 72 half=18 name=TNSt5_1 pts=2 first=(1700.000, 0.000, -2950.000) last=(1700.000, 0.000, -2700.000)
+bed 73 half=18 name=TNSt6_0 pts=2 first=(1900.000, 0.000, -3500.000) last=(1900.000, 0.000, -2950.000)
+bed 74 half=18 name=TNSt6_1 pts=2 first=(1900.000, 0.000, -2950.000) last=(1900.000, 0.000, -2700.000)
+Border {(900.000, 0.000, 9900.000), (2500.000, 0.000, 10700.000), (13500.000, 0.000, 10700.000), (15400.000, 0.000, 9900.000), (15400.000, 0.000, 6400.000), (15000.000, 0.000, 2900.000), (15400.000, 0.000, -2500.000), (15400.000, 0.000, -6200.000), (12600.000, 0.000, -8700.000), (6500.000, 0.000, -8900.000), (2700.000, 0.000, -9100.000), (1800.000, 0.000, -10300.000), (-1200.000, 0.000, -10300.000), (-2000.000, 0.000, -9200.000), (-4900.000, 0.000, -7500.000), (-7200.000, 0.000, -4900.000), (-10000.000, 0.000, -2700.000), (-10700.000, 0.000, 300.000), (-9600.000, 0.000, 3300.000), (-2312.000, 0.000, 4600.000)}
+Bounds {x0=-10712, x1=15412, z0=-10312, z1=10712}
+OldBounds {x0=-2300, x1=15412, z0=-1550, z1=10712}
+OldWalls {boxes={{x0=-2342, x1=-2160, z0=-1592, z1=2992}, {x0=-2342, x1=11192, z0=-1592, z1=-1510}, {x0=11120, x1=11192, z0=-1592, z1=2992}}, folders={EdgeWall, EdgeWallNorth, EdgeBlock, Bounds}, inBeds=true}
+Slabs {{x0=-11008, x1=15616, z0=-10496, z1=-2400}, {x0=-11008, x1=-2800, z0=-2400, z1=3600}, {x0=-11008, x1=-3072, z0=3600, z1=5120}, {x0=11424, x1=15616, z0=-2400, z1=2976}, {x0=12192, x1=15616, z0=2976, z1=3744}}
+Spots {{Jackpot City's middle, (500.000, 0.000, -5800.000)}, {the west town's middle, (-6800.000, 0.000, 600.000)}, {the east town's middle, (7900.000, 0.000, 1200.000)}, {the north town's middle, (1300.000, 0.000, -3100.000)}}
+Land {corners={{-7600, 2290}, {-8300, 300}, {-7700, -2200}, {-6500, -4200}, {-4200, -6900}, {-1600, -8400}, {-900, -9500}, {1500, -9500}, {2200, -8400}, {6500, -8200}, {12300, -7800}, {14600, -5800}, {14600, -3300}, {13000, -2600}, {12300, -200}, {12000, 2290}}, round=600}
+Records {beds=MainBeds, bounds=MainBounds, cuts=MainCuts, walls=MainWalls}
+net {after=-- MX SOUTH END
+, name=MX MAIN, prefix=MXJ_, run=true, wasNote= -- MX SOUTH: max was x 11150, z 2950}
+TrafficCap {from=	MaxCars = 1600, -- MX SOUTH: was 900; CITY2: was 700;, now=2000, to=	MaxCars = 2000, -- MX MAIN: was 1600; MX SOUTH: was 900; CITY2: was 700;, was=1600}
+PaintOut {{a=(6914.500, 0.000, 577.600), b=(6914.500, 0.000, 607.800), what=the Midway's old stop line, width=1.2000}}
+Old {{x0=-2800, x1=4000, z0=-2400, z1=3600}, {x0=4000, x1=11424, z0=-2400, z1=3744}}
+Seam {{a=(-2800.000, 0.000, -2400.000), b=(-2800.000, 0.000, 2290.000), inward=(1.000, 0.000, 0.000)}, {a=(-2800.000, 0.000, -2400.000), b=(11424.000, 0.000, -2400.000), inward=(0.000, 0.000, 1.000)}, {a=(11424.000, 0.000, -2400.000), b=(11424.000, 0.000, 2290.000), inward=(-1.000, 0.000, 0.000)}}
+Map {check={at={{Downtown, 0, 0, true}, {Halo City, 10948, -4544, false}, {Jackpot City's middle, 500, -5800, false}, {the west town's middle, -6800, 600, false}}, highway=Eastway, need={{Halo City's new centre, 10948, -4544}, {Jackpot City's middle, 500, -5800}, {the west town's middle, -6800, 600}, {the east town's middle, 7900, 1200}, {the north town's middle, 1300, -3100}, {Eastway's far end, 11900, 576}, {HaloBridgeNorth's far end, 8900, 2050}, {HaloSpur's far end, 10948, -3070}, {MesaRoad's far end, 1300, -5480}, {NorthSpur's far end, 300, -9100}, {Westway's far end, -7950, 0}}, street=TWSt0_0}, desert={holes={{x0=-7480, x1=-6120, z0=120, z1=1080}, {x0=7220, x1=8580, z0=720, z1=1680}, {x0=620, x1=1980, z0=-3580, z1=-2620}, {x0=-900, x1=1500, z0=-9500, z1=-8600}}, poly={{-2600, -3300}, {-3300, -6300}, {-1500, -8000}, {2000, -8000}, {3900, -6500}, {3600, -3500}, {1500, -3100}}}, marks=MXM, name={id=JackpotCity, label=JACKPOT CITY, x=500, z=-5800}, over={{x0=-9050, x1=-2300, z0=-10312, z1=10712}, {x0=-2300, x1=15412, z0=-10312, z1=-2900}, {x0=-2300, x1=14760, z0=-2900, z1=-2440}, {x0=-2300, x1=13350, z0=-2440, z1=-1550}, {x0=11150, x1=13350, z0=-1550, z1=2950}}, overBounds=true, roads={{EastwayStub0, Eastway}, {Eastway, Eastway}, {EastwayStub1, Eastway}, {HaloBridgeNorth, Halo Bridge}, {HaloSpurStub0, Halo Spur}, {HaloSpur, Halo Spur}, {HaloSpurStub1, Halo Spur}, {MesaRoadStub0, Mesa Road}, {MesaRoad, Mesa Road}, {MesaRoadStub1, Mesa Road}, {NorthSpurStub0, North Spur}, {NorthSpur, North Spur}, {NorthSpurStub1, North Spur}, {WestwayStub0, Westway}, {Westway, Westway}, {WestwayStub1, Westway}, {JStrip, The Strip}}, row=MX MAIN, shore={corners={{-7600, 2290}, {-8300, 300}, {-7700, -2200}, {-6500, -4200}, {-4200, -6900}, {-1600, -8400}, {-900, -9500}, {1500, -9500}, {2200, -8400}, {6500, -8200}, {12300, -7800}, {14600, -5800}, {14600, -3300}, {13000, -2600}, {12300, -200}, {12000, 2290}}, round=600}}
+Reshape clearTo=72 tiles=534 -9216,-8960,-2816,-2560;-9216,-8960,-2560,-2400;-8960,-8704,-2816,-2560;-8960,-8704,-2560,-2400;-8704,-8448,-3072,-2816;-8704,-8448,-2816,-2560;-8704,-8448,-2560,-2400;-8448,-8192,-3328,-3072;-8448,-8192,-3072,-2816;-8448,-8192,-2816,-2560;-8448,-8192,-2560,-2400;-8192,-7936,-3584,-3328;-8192,-7936,-3328,-3072;-8192,-7936,-3072,-2816;-8192,-7936,-2816,-2560;-8192,-7936,-2560,-2400;-7936,-7680,-3584,-3328;-7936,-7680,-3328,-3072;-7936,-7680,-3072,-2816;-7936,-7680,-2816,-2560;-7936,-7680,-2560,-2400;-7680,-7424,-3840,-3584;-7680,-7424,-3584,-3328;-7680,-7424,-3328,-3072;-7680,-7424,-3072,-2816;-7680,-7424,-2816,-2560;-7680,-7424,-2560,-2400;-7424,-7168,-4096,-3840;-7424,-7168,-3840,-3584;-7424,-7168,-3584,-3328;-7424,-7168,-3328,-3072;-7424,-7168,-3072,-2816;-7424,-7168,-2816,-2560;-7424,-7168,-2560,-2400;-7168,-6912,-4352,-4096;-7168,-6912,-4096,-3840;-7168,-6912,-3840,-3584;-7168,-6912,-3584,-3328;-7168,-6912,-3328,-3072;-7168,-6912,-3072,-2816;-7168,-6912,-2816,-2560;-7168,-6912,-2560,-2400;-6912,-6656,-4352,-4096;-6912,-6656,-4096,-3840;-6912,-6656,-3840,-3584;-6912,-6656,-3584,-3328;-6912,-6656,-3328,-3072;-6912,-6656,-3072,-2816;-6912,-6656,-2816,-2560;-6912,-6656,-2560,-2400;-6656,-6400,-4352,-4096;-6656,-6400,-4096,-3840;-6656,-6400,-3840,-3584;-6656,-6400,-3584,-3328;-6656,-6400,-3328,-3072;-6656,-6400,-3072,-2816;-6400,-6144,-4352,-4096;-6400,-6144,-4096,-3840;-6400,-6144,-3840,-3584;-6400,-6144,-3584,-3328;-6400,-6144,-3328,-3072;-6144,-5888,-4096,-3840;-6144,-5888,-3840,-3584;12288,12544,-3072,-2816;12288,12544,-2816,-2560;12288,12544,-2560,-2400;12544,12800,-3328,-3072;12544,12800,-3072,-2816;12544,12800,-2816,-2560;12544,12800,-2560,-2400;12800,13056,-3328,-3072;12800,13056,-3072,-2816;12800,13056,-2816,-2560;12800,13056,-2560,-2400;13056,13312,-3584,-3328;13056,13312,-3328,-3072;13056,13312,-3072,-2816;13056,13312,-2816,-2560;13056,13312,-2560,-2400;13312,13568,-3584,-3328;13312,13568,-3328,-3072;13312,13568,-3072,-2816;13312,13568,-2816,-2560;13312,13568,-2560,-2400;13568,13824,-3584,-3328;13568,13824,-3328,-3072;13568,13824,-3072,-2816;13568,13824,-2816,-2560;13568,13824,-2560,-2400;13824,14080,-3840,-3584;13824,14080,-3584,-3328;13824,14080,-3328,-3072;13824,14080,-3072,-2816;13824,14080,-2816,-2560;13824,14080,-2560,-2400;14080,14336,-3840,-3584;14080,14336,-3584,-3328;14080,14336,-3328,-3072;14080,14336,-3072,-2816;14080,14336,-2816,-2560;14080,14336,-2560,-2400;14336,14592,-3840,-3584;14336,14592,-3584,-3328;14336,14592,-3328,-3072;14336,14592,-3072,-2816;14336,14592,-2816,-2560;14336,14592,-2560,-2400;14592,14848,-3840,-3584;14592,14848,-3584,-3328;14592,14848,-3328,-3072;14592,14848,-3072,-2816;14592,14848,-2816,-2560;14592,14848,-2560,-2400;-9984,-9728,-864,-608;-9984,-9728,-608,-352;-9984,-9728,-352,-96;-9984,-9728,-96,160;-9984,-9728,160,416;-9984,-9728,416,672;-9984,-9728,672,928;-9984,-9728,928,1184;-9728,-9472,-1888,-1632;-9728,-9472,-1632,-1376;-9728,-9472,-1376,-1120;-9728,-9472,-1120,-864;-9728,-9472,-864,-608;-9728,-9472,-608,-352;-9728,-9472,-352,-96;-9728,-9472,-96,160;-9728,-9472,160,416;-9728,-9472,416,672;-9728,-9472,672,928;-9728,-9472,928,1184;-9728,-9472,1184,1440;-9728,-9472,1440,1696;-9472,-9216,-2400,-2144;-9472,-9216,-2144,-1888;-9472,-9216,-1888,-1632;-9472,-9216,-1632,-1376;-9472,-9216,-1376,-1120;-9472,-9216,-1120,-864;-9472,-9216,-864,-608;-9472,-9216,-608,-352;-9472,-9216,-352,-96;-9472,-9216,-96,160;-9472,-9216,160,416;-9472,-9216,416,672;-9472,-9216,672,928;-9472,-9216,928,1184;-9472,-9216,1184,1440;-9472,-9216,1440,1696;-9472,-9216,1696,1952;-9472,-9216,1952,2208;-9216,-8960,-2400,-2144;-9216,-8960,-2144,-1888;-9216,-8960,-1888,-1632;-9216,-8960,-1632,-1376;-9216,-8960,-1376,-1120;-9216,-8960,-1120,-864;-9216,-8960,-864,-608;-9216,-8960,-608,-352;-9216,-8960,-352,-96;-9216,-8960,-96,160;-9216,-8960,160,416;-9216,-8960,416,672;-9216,-8960,672,928;-9216,-8960,928,1184;-9216,-8960,1184,1440;-9216,-8960,1440,1696;-9216,-8960,1696,1952;-9216,-8960,1952,2208;-9216,-8960,2208,2464;-8960,-8704,-2400,-2144;-8960,-8704,-2144,-1888;-8960,-8704,-1888,-1632;-8960,-8704,-1632,-1376;-8960,-8704,-1376,-1120;-8960,-8704,-1120,-864;-8960,-8704,-864,-608;-8960,-8704,-608,-352;-8960,-8704,-352,-96;-8960,-8704,-96,160;-8960,-8704,160,416;-8960,-8704,416,672;-8960,-8704,672,928;-8960,-8704,928,1184;-8960,-8704,1184,1440;-8960,-8704,1440,1696;-8960,-8704,1696,1952;-8960,-8704,1952,2208;-8960,-8704,2208,2464;-8704,-8448,-2400,-2144;-8704,-8448,-2144,-1888;-8704,-8448,-1888,-1632;-8704,-8448,-1632,-1376;-8704,-8448,-1376,-1120;-8704,-8448,-1120,-864;-8704,-8448,-864,-608;-8704,-8448,-608,-352;-8704,-8448,-352,-96;-8704,-8448,-96,160;-8704,-8448,160,416;-8704,-8448,416,672;-8704,-8448,672,928;-8704,-8448,928,1184;-8704,-8448,1184,1440;-8704,-8448,1440,1696;-8704,-8448,1696,1952;-8704,-8448,1952,2208;-8704,-8448,2208,2464;-8448,-8192,-2400,-2144;-8448,-8192,-2144,-1888;-8448,-8192,-1888,-1632;-8448,-8192,-1632,-1376;-8448,-8192,-1376,-1120;-8448,-8192,-1120,-864;-8448,-8192,-864,-608;-8448,-8192,-608,-352;-8448,-8192,-352,-96;-8448,-8192,-96,160;-8448,-8192,160,416;-8448,-8192,416,672;-8448,-8192,672,928;-8448,-8192,928,1184;-8448,-8192,1184,1440;-8448,-8192,1440,1696;-8448,-8192,1696,1952;-8448,-8192,1952,2208;-8448,-8192,2208,2464;-8192,-7936,-2400,-2144;-8192,-7936,-2144,-1888;-8192,-7936,-1888,-1632;-8192,-7936,-1632,-1376;-8192,-7936,-1376,-1120;-8192,-7936,-1120,-864;-8192,-7936,-864,-608;-8192,-7936,-608,-352;-8192,-7936,-352,-96;-8192,-7936,-96,160;-8192,-7936,160,416;-8192,-7936,416,672;-8192,-7936,672,928;-8192,-7936,928,1184;-8192,-7936,1184,1440;-8192,-7936,1440,1696;-8192,-7936,1696,1952;-8192,-7936,1952,2208;-8192,-7936,2208,2464;-7936,-7680,-2400,-2144;-7936,-7680,-2144,-1888;-7936,-7680,-1888,-1632;-7936,-7680,-1632,-1376;-7936,-7680,-1376,-1120;-7936,-7680,-1120,-864;-7936,-7680,-864,-608;-7936,-7680,-608,-352;-7936,-7680,-352,-96;-7936,-7680,-96,160;-7936,-7680,160,416;-7936,-7680,416,672;-7936,-7680,672,928;-7936,-7680,928,1184;-7936,-7680,1184,1440;-7936,-7680,1440,1696;-7936,-7680,1696,1952;-7936,-7680,1952,2208;-7936,-7680,2208,2464;-7680,-7424,-2400,-2144;-7680,-7424,-2144,-1888;-7680,-7424,-1888,-1632;-7680,-7424,-1632,-1376;-7680,-7424,-1376,-1120;-7680,-7424,-1120,-864;-7680,-7424,-864,-608;-7680,-7424,-608,-352;-7680,-7424,-352,-96;-7680,-7424,-96,160;-7680,-7424,160,416;-7680,-7424,416,672;-7680,-7424,672,928;-7680,-7424,928,1184;-7680,-7424,1184,1440;-7680,-7424,1440,1696;-7680,-7424,1696,1952;-7680,-7424,1952,2208;-7680,-7424,2208,2464;-7424,-7168,-2400,-2144;-7424,-7168,-2144,-1888;-7424,-7168,-1888,-1632;-7424,-7168,-1632,-1376;-7424,-7168,-1376,-1120;-7424,-7168,-1120,-864;-7424,-7168,928,1184;-7424,-7168,1184,1440;-7424,-7168,1440,1696;-7424,-7168,1696,1952;-7424,-7168,1952,2208;-7424,-7168,2208,2464;-7168,-6912,-2400,-2144;-7168,-6912,-2144,-1888;11424,11680,-96,160;11424,11680,160,416;11424,11680,416,672;11424,11680,672,928;11424,11680,928,1184;11424,11680,1184,1440;11424,11680,1440,1696;11424,11680,1696,1952;11424,11680,1952,2208;11424,11680,2208,2464;11680,11936,-1120,-864;11680,11936,-864,-608;11680,11936,-608,-352;11680,11936,-352,-96;11680,11936,-96,160;11680,11936,160,416;11680,11936,416,672;11680,11936,672,928;11680,11936,928,1184;11680,11936,1184,1440;11680,11936,1440,1696;11680,11936,1696,1952;11680,11936,1952,2208;11680,11936,2208,2464;11936,12192,-1888,-1632;11936,12192,-1632,-1376;11936,12192,-1376,-1120;11936,12192,-1120,-864;11936,12192,-864,-608;11936,12192,-608,-352;11936,12192,-352,-96;11936,12192,-96,160;11936,12192,160,416;11936,12192,416,672;11936,12192,672,928;11936,12192,928,1184;11936,12192,1184,1440;11936,12192,1440,1696;11936,12192,1696,1952;11936,12192,1952,2208;11936,12192,2208,2464;12192,12448,-2400,-2144;12192,12448,-2144,-1888;12192,12448,-1888,-1632;12192,12448,-1632,-1376;12192,12448,-1376,-1120;12192,12448,-1120,-864;12192,12448,-864,-608;12192,12448,-608,-352;12192,12448,-352,-96;12192,12448,-96,160;12192,12448,160,416;12192,12448,416,672;12192,12448,672,928;12192,12448,928,1184;12192,12448,1184,1440;12192,12448,1440,1696;12192,12448,1696,1952;12192,12448,1952,2208;12192,12448,2208,2464;12448,12704,-2400,-2144;12448,12704,-2144,-1888;12448,12704,-1888,-1632;12448,12704,-1632,-1376;12448,12704,-1376,-1120;12448,12704,-1120,-864;12448,12704,-864,-608;12448,12704,-608,-352;12448,12704,-352,-96;12448,12704,-96,160;12448,12704,160,416;12448,12704,416,672;12448,12704,672,928;12448,12704,928,1184;12448,12704,1184,1440;12448,12704,1440,1696;12448,12704,1696,1952;12448,12704,1952,2208;12448,12704,2208,2464;12704,12960,-2400,-2144;12704,12960,-2144,-1888;12704,12960,-1888,-1632;12704,12960,-1632,-1376;12704,12960,-1376,-1120;12704,12960,-1120,-864;12704,12960,-864,-608;12704,12960,-608,-352;12704,12960,-352,-96;12704,12960,-96,160;12704,12960,160,416;12704,12960,416,672;12704,12960,672,928;12704,12960,928,1184;12704,12960,1184,1440;12704,12960,1440,1696;12704,12960,1696,1952;12704,12960,1952,2208;12704,12960,2208,2464;12960,13216,-2400,-2144;12960,13216,-2144,-1888;12960,13216,-1888,-1632;12960,13216,-1632,-1376;12960,13216,-1376,-1120;12960,13216,-1120,-864;12960,13216,-864,-608;12960,13216,-608,-352;12960,13216,-352,-96;12960,13216,-96,160;12960,13216,160,416;12960,13216,416,672;12960,13216,672,928;12960,13216,928,1184;12960,13216,1184,1440;12960,13216,1440,1696;12960,13216,1696,1952;12960,13216,1952,2208;12960,13216,2208,2464;13216,13472,-2400,-2144;13216,13472,-2144,-1888;13216,13472,-1888,-1632;13216,13472,-1632,-1376;13216,13472,-1376,-1120;13216,13472,-1120,-864;13216,13472,-864,-608;13216,13472,-608,-352;13216,13472,-352,-96;13216,13472,-96,160;13216,13472,160,416;13216,13472,416,672;13216,13472,672,928;13216,13472,928,1184;13216,13472,1184,1440;13216,13472,1440,1696;13216,13472,1696,1952;13216,13472,1952,2208;13216,13472,2208,2464;13472,13728,-2400,-2144;13472,13728,-2144,-1888;13472,13728,-1888,-1632;13472,13728,-1632,-1376;13472,13728,-1376,-1120;13472,13728,-1120,-864;13472,13728,-864,-608;13472,13728,-608,-352;13472,13728,-352,-96;13472,13728,-96,160;13472,13728,160,416;13472,13728,416,672;13472,13728,672,928;13472,13728,928,1184;13472,13728,1184,1440;13472,13728,1440,1696;13472,13728,1696,1952;13472,13728,1952,2208;13472,13728,2208,2464;13728,13984,-2400,-2144;13728,13984,-2144,-1888;13728,13984,-1888,-1632;13728,13984,-1632,-1376;13728,13984,-1376,-1120;13728,13984,-1120,-864;13728,13984,-864,-608;13728,13984,-608,-352;13728,13984,-352,-96;13728,13984,-96,160;13728,13984,160,416;13728,13984,416,672;13728,13984,672,928;13728,13984,928,1184;13728,13984,1184,1440;13728,13984,1440,1696;13728,13984,1696,1952;13728,13984,1952,2208;13728,13984,2208,2464;13984,14240,-2400,-2144;13984,14240,-2144,-1888;13984,14240,-1888,-1632;13984,14240,-1632,-1376;13984,14240,-1376,-1120;13984,14240,-1120,-864;13984,14240,-864,-608;13984,14240,-608,-352;13984,14240,-352,-96;13984,14240,-96,160;13984,14240,160,416;13984,14240,416,672;13984,14240,672,928;13984,14240,928,1184;13984,14240,1184,1440;13984,14240,1440,1696;13984,14240,1696,1952;13984,14240,1952,2208;13984,14240,2208,2464;14240,14496,-2400,-2144;14240,14496,-2144,-1888;14240,14496,-1888,-1632;14240,14496,-1632,-1376;14240,14496,-1376,-1120;14240,14496,-1120,-864;14240,14496,-864,-608;14240,14496,-608,-352;14240,14496,-352,-96;14240,14496,-96,160;14240,14496,160,416;14240,14496,416,672;14240,14496,672,928;14240,14496,928,1184;14240,14496,1184,1440;14240,14496,1440,1696;14240,14496,1696,1952;14240,14496,1952,2208;14496,14752,-2400,-2144;14496,14752,-2144,-1888;14496,14752,-1888,-1632;14496,14752,-1632,-1376;14496,14752,-1376,-1120;14496,14752,-1120,-864;14496,14752,-864,-608;14496,14752,-608,-352;14496,14752,-352,-96;14496,14752,-96,160;14496,14752,160,416;14496,14752,416,672;14496,14752,672,928;14752,15008,-2400,-2144;10912,11168,160,416;10912,11168,416,672;10912,11168,672,928;10912,11168,928,1184;11168,11424,-96,160;11168,11424,160,416;11168,11424,416,672;11168,11424,672,928;11168,11424,928,1184
+ReshapeHalo clearTo=72 tiles=299 6560,6816,-1120,-864;6560,6816,-864,-608;6560,6816,-608,-352;6560,6816,-352,-96;6560,6816,-96,160;6560,6816,160,416;6560,6816,416,672;6560,6816,672,928;6560,6816,928,1184;6560,6816,1184,1440;6560,6816,1440,1696;6560,6816,1696,1952;6560,6816,1952,2208;6816,7072,-1120,-864;6816,7072,-864,-608;6816,7072,-608,-352;6816,7072,-352,-96;6816,7072,-96,160;6816,7072,160,416;6816,7072,416,672;6816,7072,672,928;6816,7072,928,1184;6816,7072,1184,1440;6816,7072,1440,1696;6816,7072,1696,1952;6816,7072,1952,2208;6816,7072,2208,2464;7072,7328,-1376,-1120;7072,7328,-1120,-864;7072,7328,-864,-608;7072,7328,-608,-352;7072,7328,-352,-96;7072,7328,-96,160;7072,7328,160,416;7072,7328,416,672;7072,7328,672,928;7072,7328,928,1184;7072,7328,1184,1440;7072,7328,1440,1696;7072,7328,1696,1952;7072,7328,1952,2208;7072,7328,2208,2464;7328,7584,-1632,-1376;7328,7584,-1376,-1120;7328,7584,-1120,-864;7328,7584,-864,-608;7328,7584,-608,-352;7328,7584,-352,-96;7328,7584,-96,160;7328,7584,160,416;7328,7584,416,672;7328,7584,672,928;7328,7584,928,1184;7328,7584,1184,1440;7328,7584,1440,1696;7328,7584,1696,1952;7328,7584,1952,2208;7328,7584,2208,2464;7328,7584,2464,2720;7584,7840,-1632,-1376;7584,7840,-1376,-1120;7584,7840,-1120,-864;7584,7840,-864,-608;7584,7840,-608,-352;7584,7840,-352,-96;7584,7840,-96,160;7584,7840,160,416;7584,7840,416,672;7584,7840,672,928;7584,7840,928,1184;7584,7840,1184,1440;7584,7840,1440,1696;7584,7840,1696,1952;7584,7840,1952,2208;7584,7840,2208,2464;7584,7840,2464,2720;7840,8096,-1632,-1376;7840,8096,-1376,-1120;7840,8096,-1120,-864;7840,8096,-864,-608;7840,8096,-608,-352;7840,8096,-352,-96;7840,8096,-96,160;7840,8096,160,416;7840,8096,416,672;7840,8096,672,928;7840,8096,928,1184;7840,8096,1184,1440;7840,8096,1440,1696;7840,8096,1696,1952;7840,8096,1952,2208;7840,8096,2208,2464;7840,8096,2464,2720;8096,8352,-1632,-1376;8096,8352,-1376,-1120;8096,8352,-1120,-864;8096,8352,-864,-608;8096,8352,-608,-352;8096,8352,-352,-96;8096,8352,-96,160;8096,8352,160,416;8096,8352,416,672;8096,8352,672,928;8096,8352,928,1184;8096,8352,1184,1440;8096,8352,1440,1696;8096,8352,1696,1952;8096,8352,1952,2208;8096,8352,2208,2464;8096,8352,2464,2720;8352,8608,-1632,-1376;8352,8608,-1376,-1120;8352,8608,-1120,-864;8352,8608,-864,-608;8352,8608,-608,-352;8352,8608,-352,-96;8352,8608,-96,160;8352,8608,160,416;8352,8608,416,672;8352,8608,672,928;8352,8608,928,1184;8352,8608,1184,1440;8352,8608,1440,1696;8352,8608,1696,1952;8352,8608,1952,2208;8352,8608,2208,2464;8352,8608,2464,2720;8608,8864,-1632,-1376;8608,8864,-1376,-1120;8608,8864,-1120,-864;8608,8864,-864,-608;8608,8864,-608,-352;8608,8864,-352,-96;8608,8864,-96,160;8608,8864,160,416;8608,8864,416,672;8608,8864,672,928;8608,8864,928,1184;8608,8864,1184,1440;8608,8864,1440,1696;8608,8864,1696,1952;8608,8864,1952,2208;8608,8864,2208,2464;8608,8864,2464,2720;8864,9120,-1632,-1376;8864,9120,-1376,-1120;8864,9120,-1120,-864;8864,9120,-864,-608;8864,9120,-608,-352;8864,9120,-352,-96;8864,9120,-96,160;8864,9120,160,416;8864,9120,416,672;8864,9120,672,928;8864,9120,928,1184;8864,9120,1184,1440;8864,9120,1440,1696;8864,9120,1696,1952;8864,9120,1952,2208;8864,9120,2208,2464;8864,9120,2464,2720;9120,9376,-1632,-1376;9120,9376,-1376,-1120;9120,9376,-1120,-864;9120,9376,-864,-608;9120,9376,-608,-352;9120,9376,-352,-96;9120,9376,-96,160;9120,9376,160,416;9120,9376,416,672;9120,9376,672,928;9120,9376,928,1184;9120,9376,1184,1440;9120,9376,1440,1696;9120,9376,1696,1952;9120,9376,1952,2208;9120,9376,2208,2464;9120,9376,2464,2720;9376,9632,-1632,-1376;9376,9632,-1376,-1120;9376,9632,-1120,-864;9376,9632,-864,-608;9376,9632,-608,-352;9376,9632,-352,-96;9376,9632,-96,160;9376,9632,160,416;9376,9632,416,672;9376,9632,672,928;9376,9632,928,1184;9376,9632,1184,1440;9376,9632,1440,1696;9376,9632,1696,1952;9376,9632,1952,2208;9376,9632,2208,2464;9376,9632,2464,2720;9632,9888,-1632,-1376;9632,9888,-1376,-1120;9632,9888,-1120,-864;9632,9888,-864,-608;9632,9888,-608,-352;9632,9888,-352,-96;9632,9888,-96,160;9632,9888,160,416;9632,9888,416,672;9632,9888,672,928;9632,9888,928,1184;9632,9888,1184,1440;9632,9888,1440,1696;9632,9888,1696,1952;9632,9888,1952,2208;9632,9888,2208,2464;9632,9888,2464,2720;9888,10144,-1632,-1376;9888,10144,-1376,-1120;9888,10144,-1120,-864;9888,10144,-864,-608;9888,10144,-608,-352;9888,10144,-352,-96;9888,10144,-96,160;9888,10144,160,416;9888,10144,416,672;9888,10144,672,928;9888,10144,928,1184;9888,10144,1184,1440;9888,10144,1440,1696;9888,10144,1696,1952;9888,10144,1952,2208;9888,10144,2208,2464;9888,10144,2464,2720;10144,10400,-1632,-1376;10144,10400,-1376,-1120;10144,10400,-1120,-864;10144,10400,-864,-608;10144,10400,-608,-352;10144,10400,-352,-96;10144,10400,-96,160;10144,10400,160,416;10144,10400,416,672;10144,10400,672,928;10144,10400,928,1184;10144,10400,1184,1440;10144,10400,1440,1696;10144,10400,1696,1952;10144,10400,1952,2208;10144,10400,2208,2464;10400,10656,-1632,-1376;10400,10656,-1376,-1120;10400,10656,-1120,-864;10400,10656,-864,-608;10400,10656,-608,-352;10400,10656,-352,-96;10400,10656,-96,160;10400,10656,160,416;10400,10656,416,672;10400,10656,672,928;10400,10656,928,1184;10400,10656,1184,1440;10400,10656,1440,1696;10400,10656,1696,1952;10400,10656,1952,2208;10400,10656,2208,2464;10656,10912,-1632,-1376;10656,10912,-1376,-1120;10656,10912,-1120,-864;10656,10912,-864,-608;10656,10912,-608,-352;10656,10912,-352,-96;10656,10912,-96,160;10656,10912,160,416;10656,10912,416,672;10656,10912,672,928;10656,10912,928,1184;10656,10912,1184,1440;10656,10912,1440,1696;10656,10912,1696,1952;10656,10912,1952,2208;10912,11168,-1120,-864;10912,11168,-864,-608;10912,11168,-608,-352;10912,11168,-352,-96;10912,11168,-96,160;10912,11168,160,416;10912,11168,416,672;10912,11168,672,928;10912,11168,928,1184;10912,11168,1184,1440;10912,11168,1440,1696;10912,11168,1696,1952;10912,11168,1952,2208;11168,11424,-608,-352;11168,11424,-352,-96;11168,11424,-96,160;11168,11424,160,416;11168,11424,416,672;11168,11424,672,928;11168,11424,928,1184;11168,11424,1184,1440;11168,11424,1440,1696;11168,11424,1696,1952
+ReshapeTrim clearTo=72 tiles=534 -9216,-8960,-2816,-2560;-9216,-8960,-2560,-2400;-8960,-8704,-2816,-2560;-8960,-8704,-2560,-2400;-8704,-8448,-3072,-2816;-8704,-8448,-2816,-2560;-8704,-8448,-2560,-2400;-8448,-8192,-3328,-3072;-8448,-8192,-3072,-2816;-8448,-8192,-2816,-2560;-8448,-8192,-2560,-2400;-8192,-7936,-3584,-3328;-8192,-7936,-3328,-3072;-8192,-7936,-3072,-2816;-8192,-7936,-2816,-2560;-8192,-7936,-2560,-2400;-7936,-7680,-3584,-3328;-7936,-7680,-3328,-3072;-7936,-7680,-3072,-2816;-7936,-7680,-2816,-2560;-7936,-7680,-2560,-2400;-7680,-7424,-3840,-3584;-7680,-7424,-3584,-3328;-7680,-7424,-3328,-3072;-7680,-7424,-3072,-2816;-7680,-7424,-2816,-2560;-7680,-7424,-2560,-2400;-7424,-7168,-4096,-3840;-7424,-7168,-3840,-3584;-7424,-7168,-3584,-3328;-7424,-7168,-3328,-3072;-7424,-7168,-3072,-2816;-7424,-7168,-2816,-2560;-7424,-7168,-2560,-2400;-7168,-6912,-4352,-4096;-7168,-6912,-4096,-3840;-7168,-6912,-3840,-3584;-7168,-6912,-3584,-3328;-7168,-6912,-3328,-3072;-7168,-6912,-3072,-2816;-7168,-6912,-2816,-2560;-7168,-6912,-2560,-2400;-6912,-6656,-4352,-4096;-6912,-6656,-4096,-3840;-6912,-6656,-3840,-3584;-6912,-6656,-3584,-3328;-6912,-6656,-3328,-3072;-6912,-6656,-3072,-2816;-6912,-6656,-2816,-2560;-6912,-6656,-2560,-2400;-6656,-6400,-4352,-4096;-6656,-6400,-4096,-3840;-6656,-6400,-3840,-3584;-6656,-6400,-3584,-3328;-6656,-6400,-3328,-3072;-6656,-6400,-3072,-2816;-6400,-6144,-4352,-4096;-6400,-6144,-4096,-3840;-6400,-6144,-3840,-3584;-6400,-6144,-3584,-3328;-6400,-6144,-3328,-3072;-6144,-5888,-4096,-3840;-6144,-5888,-3840,-3584;12288,12544,-3072,-2816;12288,12544,-2816,-2560;12288,12544,-2560,-2400;12544,12800,-3328,-3072;12544,12800,-3072,-2816;12544,12800,-2816,-2560;12544,12800,-2560,-2400;12800,13056,-3328,-3072;12800,13056,-3072,-2816;12800,13056,-2816,-2560;12800,13056,-2560,-2400;13056,13312,-3584,-3328;13056,13312,-3328,-3072;13056,13312,-3072,-2816;13056,13312,-2816,-2560;13056,13312,-2560,-2400;13312,13568,-3584,-3328;13312,13568,-3328,-3072;13312,13568,-3072,-2816;13312,13568,-2816,-2560;13312,13568,-2560,-2400;13568,13824,-3584,-3328;13568,13824,-3328,-3072;13568,13824,-3072,-2816;13568,13824,-2816,-2560;13568,13824,-2560,-2400;13824,14080,-3840,-3584;13824,14080,-3584,-3328;13824,14080,-3328,-3072;13824,14080,-3072,-2816;13824,14080,-2816,-2560;13824,14080,-2560,-2400;14080,14336,-3840,-3584;14080,14336,-3584,-3328;14080,14336,-3328,-3072;14080,14336,-3072,-2816;14080,14336,-2816,-2560;14080,14336,-2560,-2400;14336,14592,-3840,-3584;14336,14592,-3584,-3328;14336,14592,-3328,-3072;14336,14592,-3072,-2816;14336,14592,-2816,-2560;14336,14592,-2560,-2400;14592,14848,-3840,-3584;14592,14848,-3584,-3328;14592,14848,-3328,-3072;14592,14848,-3072,-2816;14592,14848,-2816,-2560;14592,14848,-2560,-2400;-9984,-9728,-864,-608;-9984,-9728,-608,-352;-9984,-9728,-352,-96;-9984,-9728,-96,160;-9984,-9728,160,416;-9984,-9728,416,672;-9984,-9728,672,928;-9984,-9728,928,1184;-9728,-9472,-1888,-1632;-9728,-9472,-1632,-1376;-9728,-9472,-1376,-1120;-9728,-9472,-1120,-864;-9728,-9472,-864,-608;-9728,-9472,-608,-352;-9728,-9472,-352,-96;-9728,-9472,-96,160;-9728,-9472,160,416;-9728,-9472,416,672;-9728,-9472,672,928;-9728,-9472,928,1184;-9728,-9472,1184,1440;-9728,-9472,1440,1696;-9472,-9216,-2400,-2144;-9472,-9216,-2144,-1888;-9472,-9216,-1888,-1632;-9472,-9216,-1632,-1376;-9472,-9216,-1376,-1120;-9472,-9216,-1120,-864;-9472,-9216,-864,-608;-9472,-9216,-608,-352;-9472,-9216,-352,-96;-9472,-9216,-96,160;-9472,-9216,160,416;-9472,-9216,416,672;-9472,-9216,672,928;-9472,-9216,928,1184;-9472,-9216,1184,1440;-9472,-9216,1440,1696;-9472,-9216,1696,1952;-9472,-9216,1952,2208;-9216,-8960,-2400,-2144;-9216,-8960,-2144,-1888;-9216,-8960,-1888,-1632;-9216,-8960,-1632,-1376;-9216,-8960,-1376,-1120;-9216,-8960,-1120,-864;-9216,-8960,-864,-608;-9216,-8960,-608,-352;-9216,-8960,-352,-96;-9216,-8960,-96,160;-9216,-8960,160,416;-9216,-8960,416,672;-9216,-8960,672,928;-9216,-8960,928,1184;-9216,-8960,1184,1440;-9216,-8960,1440,1696;-9216,-8960,1696,1952;-9216,-8960,1952,2208;-9216,-8960,2208,2464;-8960,-8704,-2400,-2144;-8960,-8704,-2144,-1888;-8960,-8704,-1888,-1632;-8960,-8704,-1632,-1376;-8960,-8704,-1376,-1120;-8960,-8704,-1120,-864;-8960,-8704,-864,-608;-8960,-8704,-608,-352;-8960,-8704,-352,-96;-8960,-8704,-96,160;-8960,-8704,160,416;-8960,-8704,416,672;-8960,-8704,672,928;-8960,-8704,928,1184;-8960,-8704,1184,1440;-8960,-8704,1440,1696;-8960,-8704,1696,1952;-8960,-8704,1952,2208;-8960,-8704,2208,2464;-8704,-8448,-2400,-2144;-8704,-8448,-2144,-1888;-8704,-8448,-1888,-1632;-8704,-8448,-1632,-1376;-8704,-8448,-1376,-1120;-8704,-8448,-1120,-864;-8704,-8448,-864,-608;-8704,-8448,-608,-352;-8704,-8448,-352,-96;-8704,-8448,-96,160;-8704,-8448,160,416;-8704,-8448,416,672;-8704,-8448,672,928;-8704,-8448,928,1184;-8704,-8448,1184,1440;-8704,-8448,1440,1696;-8704,-8448,1696,1952;-8704,-8448,1952,2208;-8704,-8448,2208,2464;-8448,-8192,-2400,-2144;-8448,-8192,-2144,-1888;-8448,-8192,-1888,-1632;-8448,-8192,-1632,-1376;-8448,-8192,-1376,-1120;-8448,-8192,-1120,-864;-8448,-8192,-864,-608;-8448,-8192,-608,-352;-8448,-8192,-352,-96;-8448,-8192,-96,160;-8448,-8192,160,416;-8448,-8192,416,672;-8448,-8192,672,928;-8448,-8192,928,1184;-8448,-8192,1184,1440;-8448,-8192,1440,1696;-8448,-8192,1696,1952;-8448,-8192,1952,2208;-8448,-8192,2208,2464;-8192,-7936,-2400,-2144;-8192,-7936,-2144,-1888;-8192,-7936,-1888,-1632;-8192,-7936,-1632,-1376;-8192,-7936,-1376,-1120;-8192,-7936,-1120,-864;-8192,-7936,-864,-608;-8192,-7936,-608,-352;-8192,-7936,-352,-96;-8192,-7936,-96,160;-8192,-7936,160,416;-8192,-7936,416,672;-8192,-7936,672,928;-8192,-7936,928,1184;-8192,-7936,1184,1440;-8192,-7936,1440,1696;-8192,-7936,1696,1952;-8192,-7936,1952,2208;-8192,-7936,2208,2464;-7936,-7680,-2400,-2144;-7936,-7680,-2144,-1888;-7936,-7680,-1888,-1632;-7936,-7680,-1632,-1376;-7936,-7680,-1376,-1120;-7936,-7680,-1120,-864;-7936,-7680,-864,-608;-7936,-7680,-608,-352;-7936,-7680,-352,-96;-7936,-7680,-96,160;-7936,-7680,160,416;-7936,-7680,416,672;-7936,-7680,672,928;-7936,-7680,928,1184;-7936,-7680,1184,1440;-7936,-7680,1440,1696;-7936,-7680,1696,1952;-7936,-7680,1952,2208;-7936,-7680,2208,2464;-7680,-7424,-2400,-2144;-7680,-7424,-2144,-1888;-7680,-7424,-1888,-1632;-7680,-7424,-1632,-1376;-7680,-7424,-1376,-1120;-7680,-7424,-1120,-864;-7680,-7424,-864,-608;-7680,-7424,-608,-352;-7680,-7424,-352,-96;-7680,-7424,-96,160;-7680,-7424,160,416;-7680,-7424,416,672;-7680,-7424,672,928;-7680,-7424,928,1184;-7680,-7424,1184,1440;-7680,-7424,1440,1696;-7680,-7424,1696,1952;-7680,-7424,1952,2208;-7680,-7424,2208,2464;-7424,-7168,-2400,-2144;-7424,-7168,-2144,-1888;-7424,-7168,-1888,-1632;-7424,-7168,-1632,-1376;-7424,-7168,-1376,-1120;-7424,-7168,-1120,-864;-7424,-7168,928,1184;-7424,-7168,1184,1440;-7424,-7168,1440,1696;-7424,-7168,1696,1952;-7424,-7168,1952,2208;-7424,-7168,2208,2464;-7168,-6912,-2400,-2144;-7168,-6912,-2144,-1888;11424,11680,-96,160;11424,11680,160,416;11424,11680,416,672;11424,11680,672,928;11424,11680,928,1184;11424,11680,1184,1440;11424,11680,1440,1696;11424,11680,1696,1952;11424,11680,1952,2208;11424,11680,2208,2464;11680,11936,-1120,-864;11680,11936,-864,-608;11680,11936,-608,-352;11680,11936,-352,-96;11680,11936,-96,160;11680,11936,160,416;11680,11936,416,672;11680,11936,672,928;11680,11936,928,1184;11680,11936,1184,1440;11680,11936,1440,1696;11680,11936,1696,1952;11680,11936,1952,2208;11680,11936,2208,2464;11936,12192,-1888,-1632;11936,12192,-1632,-1376;11936,12192,-1376,-1120;11936,12192,-1120,-864;11936,12192,-864,-608;11936,12192,-608,-352;11936,12192,-352,-96;11936,12192,-96,160;11936,12192,160,416;11936,12192,416,672;11936,12192,672,928;11936,12192,928,1184;11936,12192,1184,1440;11936,12192,1440,1696;11936,12192,1696,1952;11936,12192,1952,2208;11936,12192,2208,2464;12192,12448,-2400,-2144;12192,12448,-2144,-1888;12192,12448,-1888,-1632;12192,12448,-1632,-1376;12192,12448,-1376,-1120;12192,12448,-1120,-864;12192,12448,-864,-608;12192,12448,-608,-352;12192,12448,-352,-96;12192,12448,-96,160;12192,12448,160,416;12192,12448,416,672;12192,12448,672,928;12192,12448,928,1184;12192,12448,1184,1440;12192,12448,1440,1696;12192,12448,1696,1952;12192,12448,1952,2208;12192,12448,2208,2464;12448,12704,-2400,-2144;12448,12704,-2144,-1888;12448,12704,-1888,-1632;12448,12704,-1632,-1376;12448,12704,-1376,-1120;12448,12704,-1120,-864;12448,12704,-864,-608;12448,12704,-608,-352;12448,12704,-352,-96;12448,12704,-96,160;12448,12704,160,416;12448,12704,416,672;12448,12704,672,928;12448,12704,928,1184;12448,12704,1184,1440;12448,12704,1440,1696;12448,12704,1696,1952;12448,12704,1952,2208;12448,12704,2208,2464;12704,12960,-2400,-2144;12704,12960,-2144,-1888;12704,12960,-1888,-1632;12704,12960,-1632,-1376;12704,12960,-1376,-1120;12704,12960,-1120,-864;12704,12960,-864,-608;12704,12960,-608,-352;12704,12960,-352,-96;12704,12960,-96,160;12704,12960,160,416;12704,12960,416,672;12704,12960,672,928;12704,12960,928,1184;12704,12960,1184,1440;12704,12960,1440,1696;12704,12960,1696,1952;12704,12960,1952,2208;12704,12960,2208,2464;12960,13216,-2400,-2144;12960,13216,-2144,-1888;12960,13216,-1888,-1632;12960,13216,-1632,-1376;12960,13216,-1376,-1120;12960,13216,-1120,-864;12960,13216,-864,-608;12960,13216,-608,-352;12960,13216,-352,-96;12960,13216,-96,160;12960,13216,160,416;12960,13216,416,672;12960,13216,672,928;12960,13216,928,1184;12960,13216,1184,1440;12960,13216,1440,1696;12960,13216,1696,1952;12960,13216,1952,2208;12960,13216,2208,2464;13216,13472,-2400,-2144;13216,13472,-2144,-1888;13216,13472,-1888,-1632;13216,13472,-1632,-1376;13216,13472,-1376,-1120;13216,13472,-1120,-864;13216,13472,-864,-608;13216,13472,-608,-352;13216,13472,-352,-96;13216,13472,-96,160;13216,13472,160,416;13216,13472,416,672;13216,13472,672,928;13216,13472,928,1184;13216,13472,1184,1440;13216,13472,1440,1696;13216,13472,1696,1952;13216,13472,1952,2208;13216,13472,2208,2464;13472,13728,-2400,-2144;13472,13728,-2144,-1888;13472,13728,-1888,-1632;13472,13728,-1632,-1376;13472,13728,-1376,-1120;13472,13728,-1120,-864;13472,13728,-864,-608;13472,13728,-608,-352;13472,13728,-352,-96;13472,13728,-96,160;13472,13728,160,416;13472,13728,416,672;13472,13728,672,928;13472,13728,928,1184;13472,13728,1184,1440;13472,13728,1440,1696;13472,13728,1696,1952;13472,13728,1952,2208;13472,13728,2208,2464;13728,13984,-2400,-2144;13728,13984,-2144,-1888;13728,13984,-1888,-1632;13728,13984,-1632,-1376;13728,13984,-1376,-1120;13728,13984,-1120,-864;13728,13984,-864,-608;13728,13984,-608,-352;13728,13984,-352,-96;13728,13984,-96,160;13728,13984,160,416;13728,13984,416,672;13728,13984,672,928;13728,13984,928,1184;13728,13984,1184,1440;13728,13984,1440,1696;13728,13984,1696,1952;13728,13984,1952,2208;13728,13984,2208,2464;13984,14240,-2400,-2144;13984,14240,-2144,-1888;13984,14240,-1888,-1632;13984,14240,-1632,-1376;13984,14240,-1376,-1120;13984,14240,-1120,-864;13984,14240,-864,-608;13984,14240,-608,-352;13984,14240,-352,-96;13984,14240,-96,160;13984,14240,160,416;13984,14240,416,672;13984,14240,672,928;13984,14240,928,1184;13984,14240,1184,1440;13984,14240,1440,1696;13984,14240,1696,1952;13984,14240,1952,2208;13984,14240,2208,2464;14240,14496,-2400,-2144;14240,14496,-2144,-1888;14240,14496,-1888,-1632;14240,14496,-1632,-1376;14240,14496,-1376,-1120;14240,14496,-1120,-864;14240,14496,-864,-608;14240,14496,-608,-352;14240,14496,-352,-96;14240,14496,-96,160;14240,14496,160,416;14240,14496,416,672;14240,14496,672,928;14240,14496,928,1184;14240,14496,1184,1440;14240,14496,1440,1696;14240,14496,1696,1952;14240,14496,1952,2208;14496,14752,-2400,-2144;14496,14752,-2144,-1888;14496,14752,-1888,-1632;14496,14752,-1632,-1376;14496,14752,-1376,-1120;14496,14752,-1120,-864;14496,14752,-864,-608;14496,14752,-608,-352;14496,14752,-352,-96;14496,14752,-96,160;14496,14752,160,416;14496,14752,416,672;14496,14752,672,928;14752,15008,-2400,-2144;10912,11168,160,416;10912,11168,416,672;10912,11168,672,928;10912,11168,928,1184;11168,11424,-96,160;11168,11424,160,416;11168,11424,416,672;11168,11424,672,928;11168,11424,928,1184

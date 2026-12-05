@@ -1,0 +1,24 @@
+file seed 0: 2492 cars, 79 tours (0 empty), 0 dropped, 0 forced, attempt 1, 39.4 s | CZSpine 5.1, CZBeach 4.0
+    density: Sea Fan's spine 5.1 cars / 1561 studs = 3.28 per 1,000; Beach Drive 4.0 cars / 2596 studs = 1.55 per 1,000; Coral Key's grid streets 33.5 cars / 17010 studs = 1.97 per 1,000; Coral Key's avenues 29.2 cars / 14880 studs = 1.97 per 1,000; Coral Key's links 11.1 cars / 5120 studs = 2.16 per 1,000
+file seed 1: 2487 cars, 76 tours (2 empty), 0 dropped, 0 forced, attempt 1, 40.2 s | CZSpine 5.4, CZBeach 4.0
+    density: Sea Fan's spine 5.4 cars / 1561 studs = 3.46 per 1,000; Beach Drive 4.0 cars / 2596 studs = 1.55 per 1,000; Coral Key's grid streets 34.0 cars / 17010 studs = 2.00 per 1,000; Coral Key's avenues 33.2 cars / 14880 studs = 2.23 per 1,000; Coral Key's links 12.4 cars / 5120 studs = 2.42 per 1,000
+file seed 2: 2514 cars, 81 tours (0 empty), 0 dropped, 0 forced, attempt 8, 304.2 s | CZSpine 5.7, CZBeach 4.0
+    density: Sea Fan's spine 5.7 cars / 1561 studs = 3.65 per 1,000; Beach Drive 4.0 cars / 2596 studs = 1.55 per 1,000; Coral Key's grid streets 37.4 cars / 17010 studs = 2.20 per 1,000; Coral Key's avenues 33.7 cars / 14880 studs = 2.27 per 1,000; Coral Key's links 12.1 cars / 5120 studs = 2.37 per 1,000
+file seed 3: 2492 cars, 80 tours (1 empty), 1 dropped, 0 forced, attempt 4, 301.3 s | CZSpine 5.8, CZBeach 4.0
+    density: Sea Fan's spine 5.8 cars / 1561 studs = 3.70 per 1,000; Beach Drive 4.0 cars / 2596 studs = 1.55 per 1,000; Coral Key's grid streets 36.1 cars / 17010 studs = 2.12 per 1,000; Coral Key's avenues 33.0 cars / 14880 studs = 2.22 per 1,000; Coral Key's links 12.1 cars / 5120 studs = 2.37 per 1,000
+    DROP tour 68 len 5276 express false blockers 16: turn at MXWX_S5 x48
+file seed 4: 2506 cars, 81 tours (2 empty), 0 dropped, 0 forced, attempt 3, 122.4 s | CZSpine 5.6, CZBeach 4.0
+    density: Sea Fan's spine 5.6 cars / 1561 studs = 3.61 per 1,000; Beach Drive 4.0 cars / 2596 studs = 1.55 per 1,000; Coral Key's grid streets 37.4 cars / 17010 studs = 2.20 per 1,000; Coral Key's avenues 34.0 cars / 14880 studs = 2.28 per 1,000; Coral Key's links 12.0 cars / 5120 studs = 2.34 per 1,000
+file seed 5: 2488 cars, 81 tours (7 empty), 0 dropped, 0 forced, attempt 2, 61.9 s | CZSpine 5.9, CZBeach 4.6
+    density: Sea Fan's spine 5.9 cars / 1561 studs = 3.78 per 1,000; Beach Drive 4.6 cars / 2596 studs = 1.77 per 1,000; Coral Key's grid streets 33.4 cars / 17010 studs = 1.96 per 1,000; Coral Key's avenues 32.6 cars / 14880 studs = 2.19 per 1,000; Coral Key's links 12.5 cars / 5120 studs = 2.44 per 1,000
+file seed 6: 2495 cars, 81 tours (3 empty), 0 dropped, 0 forced, attempt 6, 237.4 s | CZSpine 6.0, CZBeach 3.4
+    density: Sea Fan's spine 6.0 cars / 1561 studs = 3.86 per 1,000; Beach Drive 3.4 cars / 2596 studs = 1.33 per 1,000; Coral Key's grid streets 36.8 cars / 17010 studs = 2.16 per 1,000; Coral Key's avenues 33.0 cars / 14880 studs = 2.22 per 1,000; Coral Key's links 11.7 cars / 5120 studs = 2.28 per 1,000
+file seed 7: 2512 cars, 82 tours (3 empty), 0 dropped, 0 forced, attempt 2, 67.1 s | CZSpine 5.7, CZBeach 3.4
+    density: Sea Fan's spine 5.7 cars / 1561 studs = 3.67 per 1,000; Beach Drive 3.4 cars / 2596 studs = 1.33 per 1,000; Coral Key's grid streets 35.2 cars / 17010 studs = 2.07 per 1,000; Coral Key's avenues 33.4 cars / 14880 studs = 2.24 per 1,000; Coral Key's links 12.3 cars / 5120 studs = 2.40 per 1,000
+file seed 8: 2484 cars, 80 tours (3 empty), 1 dropped, 0 forced, attempt 5, 267.3 s | CZSpine 5.2, CZBeach 3.4
+    density: Sea Fan's spine 5.2 cars / 1561 studs = 3.32 per 1,000; Beach Drive 3.4 cars / 2596 studs = 1.33 per 1,000; Coral Key's grid streets 34.7 cars / 17010 studs = 2.04 per 1,000; Coral Key's avenues 34.5 cars / 14880 studs = 2.32 per 1,000; Coral Key's links 12.1 cars / 5120 studs = 2.37 per 1,000
+    DROP tour 64 len 9277 express false blockers 39: turn at MXW_m14980_m1208 x48
+file seed 9: 2484 cars, 78 tours (2 empty), 2 dropped, 0 forced, attempt 1, 264.7 s | CZSpine 4.8, CZBeach 2.9
+    density: Sea Fan's spine 4.8 cars / 1561 studs = 3.06 per 1,000; Beach Drive 2.9 cars / 2596 studs = 1.11 per 1,000; Coral Key's grid streets 31.2 cars / 17010 studs = 1.84 per 1,000; Coral Key's avenues 29.0 cars / 14880 studs = 1.95 per 1,000; Coral Key's links 10.1 cars / 5120 studs = 1.98 per 1,000
+    DROP tour 76 len 7536 express false blockers 22: turn at MXE_R_18370_200 x48
+    DROP tour 77 len 7516 express false blockers 22: turn at MXE_R_18370_200 x48

@@ -1,0 +1,54 @@
+== 0. files
+  src 53219 B, staged 56507 B
+
+== 1. pots 0 .. 50 x the fine, every row (maxed car: every row unlocked), cash held 0 and 1,000,000
+  Normal   fine    125   pot:switch/caught  0:0/-125  1:0/-124  62:0/-63  124:0/-1  125:0/0  126:1/1  188:63/63  250:125/125  375:250/250  625:500/500  1250:1125/1125  2500:2375/2375  4375:4250/4250  6250:6125/6125
+  Hard     fine   1000   pot:switch/caught  0:0/-1000  1:0/-999  500:0/-500  999:0/-1  1000:0/0  1001:1/1  1500:500/500  2000:1000/1000  3000:2000/2000  5000:4000/4000  10000:9000/9000  20000:19000/19000  35000:34000/34000  50000:49000/49000
+  Extreme  fine   2500   pot:switch/caught  0:0/-2500  1:0/-2499  1250:0/-1250  2499:0/-1  2500:0/0  2501:1/1  3750:1250/1250  5000:2500/2500  7500:5000/5000  12500:10000/10000  25000:22500/22500  50000:47500/47500  87500:85000/85000  125000:122500/122500
+  Insane   fine  10000   pot:switch/caught  0:0/-10000  1:0/-9999  5000:0/-5000  9999:0/-1  10000:0/0  10001:1/1  15000:5000/5000  20000:10000/10000  30000:20000/20000  50000:40000/40000  100000:90000/90000  200000:190000/190000  350000:340000/340000  500000:490000/490000
+  112 cases (72 paid, 40 at or under the fine = today's)
+
+== 2. an hour of farming (real ChaseService, cops always in range from the first second = the most a farmer can get)
+  multiplier x1
+    Normal   long 30471 | switch/caught an hour: T30 6384/4872 (115/87)  T60 13933/11975 (59/51)  T120 18115/16726 (30/28)  T300 21330/20636 (12/12)  T600 23490/23148 (6/6)  T1200 26594/26428 (3/3)  T1800 28532/28451 (2/2)
+    Normal   best switch 28532 (93.6 % of the long chase), best caught 28451
+    Hard     long 113735 | switch/caught an hour: T30 0/-29688 (115/91)  T60 21286/18510 (59/52)  T120 51980/48959 (30/28)  T300 73635/71433 (12/12)  T600 84904/83844 (6/6)  T1200 98138/97633 (3/3)  T1800 105937/105684 (2/2)
+    Hard     best switch 105937 (93.1 % of the long chase), best caught 105684
+    Extreme  long 284339 | switch/caught an hour: T30 0/-75608 (115/93)  T60 53186/46144 (59/53)  T120 129994/123702 (30/28)  T300 184099/179204 (12/12)  T600 212270/209899 (6/6)  T1200 245350/244214 (3/3)  T1800 264845/264296 (2/2)
+    Extreme  best switch 264845 (93.1 % of the long chase), best caught 264296
+    Insane   long 594275 | switch/caught an hour: T30 0/-612694 (115/95)  T60 0/-149241 (59/53)  T120 132704/119315 (30/29)  T300 331041/321759 (12/12)  T600 418781/414225 (6/6)  T1200 502670/500454 (3/3)  T1800 548473/547406 (2/2)
+    Insane   best switch 548473 (92.3 % of the long chase), best caught 547406
+  multiplier x6 (2x Cash + VIP + the Robux 2x boost: the most a player can buy)
+    Normal   long 183452 | switch/caught an hour: T30 109735/83607 (115/87)  T60 120649/103879 (59/51)  T120 127441/117857 (30/28)  T300 135525/131362 (12/12)  T600 144702/142653 (6/6)  T1200 161448/160453 (3/3)  T1800 172450/171964 (2/2)
+    Normal   best switch 172450 (94.0 % of the long chase), best caught 171964
+    Hard     long 687415 | switch/caught an hour: T30 350699/276968 (115/91)  T60 421133/371061 (59/52)  T120 461997/433864 (30/28)  T300 501846/488636 (12/12)  T600 539450/533094 (6/6)  T1200 603840/600811 (3/3)  T1800 645627/644109 (2/2)
+    Hard     best switch 645627 (93.9 % of the long chase), best caught 644109
+    Extreme  long 1718539 | switch/caught an hour: T30 876920/708948 (115/93)  T60 1052834/939521 (59/53)  T120 1155022/1092271 (30/28)  T300 1254621/1225251 (12/12)  T600 1348627/1334402 (6/6)  T1200 1509605/1502789 (3/3)  T1800 1614071/1610781 (2/2)
+    Extreme  best switch 1614071 (93.9 % of the long chase), best caught 1610781
+    Insane   long 3615655 | switch/caught an hour: T30 1307010/1074121 (115/95)  T60 1938692/1754710 (59/53)  T120 2291266/2166033 (30/29)  T300 2586280/2530588 (12/12)  T600 2812713/2785380 (6/6)  T1200 3166033/3152737 (3/3)  T1800 3390843/3384444 (2/2)
+    Insane   best switch 3390843 (93.8 % of the long chase), best caught 3384444
+  multiplier x300 (passes 3 x a timed boost at its cap 10 x Admin Abuse at its cap 10)
+    Normal   long 9178750 | switch/caught an hour: T30 6196055/4716966 (115/87)  T60 6394465/5506914 (59/51)  T120 6556468/6064948 (30/28)  T300 6849852/6641714 (12/12)  T600 7271945/7169505 (6/6)  T1200 8090853/8041077 (3/3)  T1800 8634800/8610500 (2/2)
+    Normal   best switch 8634800 (94.1 % of the long chase), best caught 8610500
+    Hard     long 34419781 | switch/caught an hour: T30 23174086/18310640 (115/91)  T60 23947915/21101301 (59/52)  T120 24570861/23066123 (30/28)  T300 25680577/25020065 (12/12)  T600 27266611/26948845 (6/6)  T1200 30339107/30187685 (3/3)  T1800 32379436/32303499 (2/2)
+    Hard     best switch 32379436 (94.1 % of the long chase), best caught 32303499
+    Extreme  long 86049453 | switch/caught an hour: T30 57935330/46841399 (115/93)  T60 59869846/53469145 (59/53)  T120 61427154/58044521 (30/28)  T300 64201448/62732927 (12/12)  T600 68166535/67455264 (6/6)  T1200 75847770/75507001 (3/3)  T1800 80948593/80784062 (2/2)
+    Extreme  best switch 80948593 (94.1 % of the long chase), best caught 80784062
+    Insane   long 181272781 | switch/caught an hour: T30 121506205/100258527 (115/95)  T60 125846590/113707289 (59/53)  T120 129264585/122512909 (30/29)  T300 135194260/132409654 (12/12)  T600 143575771/142209177 (6/6)  T1200 159771770/159106966 (3/3)  T1800 170522236/170202286 (2/2)
+    Insane   best switch 170522236 (94.1 % of the long chase), best caught 170202286
+  252 hour runs; switcher above the better of caught / long: 0; switcher above the caught farmer at the same T: 84 of 84
+
+== 3. untouched paths (pot 5 x the fine first, so a wrong payout would show)
+  chase quest: quit (NO POLICE)                same (events 203, service calls 2, attribute writes 518)
+  chase quest: another level picked            same (events 208, service calls 1, attribute writes 521)
+  Admin Abuse's run (AdminRun) switched        same (events 208, service calls 1, attribute writes 522)
+  Admin Abuse's event chase (AdminEvent) switched same (events 208, service calls 1, attribute writes 522)
+  the tutorial's chase switched                same (events 203, service calls 4, attribute writes 520)
+  safeEnd (StopsPolice on, into the Home lot)  same (events 204, service calls 4, attribute writes 524)
+  a switch during an arrest                    same (events 250, service calls 2, attribute writes 631)
+  a switch with no chase running               same (events 0, service calls 3, attribute writes 8)
+  a pick from the profile (SkydiveService's net) same (events 150, service calls 3, attribute writes 390)
+  caught (ArrestService's path)                same (events 153, service calls 9, attribute writes 394)
+  a free chase raised by a hit-and-run (escalate) same (events 209, service calls 3, attribute writes 528)
+
+switch_check: 2440 passed, 0 failed

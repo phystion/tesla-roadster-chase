@@ -1,0 +1,48 @@
+the fake world: 116 parts; the ground the city's paved level -0.2; RoadNetwork 502202 bytes
+
+=== 79_tunnels.lua "dry" (4.5 s) ===
+  STOP: 1 things stand in the footprints that no rule takes (nothing written; "clear" refuses):
+    STOP Workspace.Map.MXBuildings.FillJ.J_999.Body at (1110, 20, -5800) in THE SPIRAL's shaft
+  DRY RUN (THE LOOP's VAULT LINE, contract T1b): nothing written
+    footprint the mouth on JAvEast: 0 things
+    footprint the open cutting LoopWestGate: 0 things
+    footprint the tube LoopWestTube (underground): 0 things
+    footprint the mouth on JAvWest: 3 things
+    footprint the east gate road: 3 things
+    footprint the tube LoopEastTube (underground): 0 things
+    footprint THE SPIRAL's shaft: 5 things
+    footprint THE VAULT (underground): 0 things
+  to take by name: 1 (2 parts)
+    TAKE Workspace.Map.MXBuildings.FillJ.J_030: the West Gate's cutting runs through its lot
+  to move (a movable kind where it stands): 8 (8 parts)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Bench (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Palm (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Bench (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Palm (the open cutting LoopWestGate)
+    MOVE Workspace.Map.Roads.MXMain.JAvEast.StreetLamp.Pole (the east gate road)
+    MOVE Workspace.Map.MXLand.PalmsJ.Palm (the east gate road)
+    MOVE Workspace.Map.MXLand.PalmsJ.Palm (the mouth on JAvWest)
+    MOVE Workspace.Map.Roads.MXMain.JAvWest.StreetLamp.Pole (the mouth on JAvWest)
+  to cut (the part outside the footprint laid again): 12
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (77, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (115, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (39, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (-37, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (1, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (-75, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5812) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5852) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5772) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5732) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.SidewalksJ.Sidewalk at (1276, -5800) 12 x 600, axis-aligned true (the east gate road)
+    CUT Workspace.Map.MXLand.SidewalksJ.Sidewalk at (-276, -5800) 12 x 600, axis-aligned true (the mouth on JAvWest)
+  the ground over the covered columns as it stands: 3829 columns, the cell over the cleared top not full: 0; the least ground over the cleared top 7.80
+  THE BUILDER'S OWN COUNT: 374 parts (Cutting 44, Portal 1, Shaft 172, Tubes 87, Vault 70), 4 lights, 52 SurfaceGuis; the road layer will lay about 228 deck pieces (and paint) on 6 chains
+  within 1,024 of Starburst's densest (412, -5248) now: 113 parts, 6 lights (after: about 713 parts, 10 lights: + the pilot's, less what it takes)
+  within 1,024 of THE VAULT (T1b) now: 116 parts, 6 lights (after: about 716 parts, 10 lights: + the pilot's, less what it takes)
+  within 1,024 of THE SPIRAL (T1b) now: 78 parts, 4 lights (after: about 678 parts, 8 lights: + the pilot's, less what it takes)
+  the piece's chains laid already: 0 of 6; Map.MXLand.Tunnels stands: false
+
+=== 79_tunnels.lua "clear" (0.0 s) ===
+  STOP: 1 things stand in the footprints that no rule takes: run "dry" (nothing moved)
+RESULT (stop test): 0 failed

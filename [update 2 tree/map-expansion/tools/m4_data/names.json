@@ -1,0 +1,2719 @@
+{
+ "roads": [
+  {
+   "region": "halo",
+   "chain": "Bayline",
+   "name": "Bayline",
+   "src": "chain name"
+  },
+  {
+   "region": "halo",
+   "chain": "Spoke0",
+   "name": "Vega Way",
+   "src": "mine (the six spokes from the Spire: stars)"
+  },
+  {
+   "region": "halo",
+   "chain": "Spoke1",
+   "name": "Rigel Way",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Spoke2",
+   "name": "Altair Way",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Spoke3",
+   "name": "Deneb Way",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Spoke4",
+   "name": "Lyra Way",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Spoke5",
+   "name": "Orion Way",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "SpireRing0",
+   "name": "Spire Ring",
+   "src": "data: city2/layout.lua 217 (the Spire ring)"
+  },
+  {
+   "region": "halo",
+   "chain": "SpireRing1",
+   "name": "Spire Ring",
+   "src": "data: city2/layout.lua 217 (the Spire ring)"
+  },
+  {
+   "region": "halo",
+   "chain": "SpireRing2",
+   "name": "Spire Ring",
+   "src": "data: city2/layout.lua 217 (the Spire ring)"
+  },
+  {
+   "region": "halo",
+   "chain": "SpireRing3",
+   "name": "Spire Ring",
+   "src": "data: city2/layout.lua 217 (the Spire ring)"
+  },
+  {
+   "region": "halo",
+   "chain": "SpireRing4",
+   "name": "Spire Ring",
+   "src": "data: city2/layout.lua 217 (the Spire ring)"
+  },
+  {
+   "region": "halo",
+   "chain": "SpireRing5",
+   "name": "Spire Ring",
+   "src": "data: city2/layout.lua 217 (the Spire ring)"
+  },
+  {
+   "region": "halo",
+   "chain": "Orbit0",
+   "name": "The Orbit",
+   "src": "data: city2/layout.lua 217 (Orbit)"
+  },
+  {
+   "region": "halo",
+   "chain": "Orbit1",
+   "name": "The Orbit",
+   "src": "data: city2/layout.lua 217 (Orbit)"
+  },
+  {
+   "region": "halo",
+   "chain": "Orbit2",
+   "name": "The Orbit",
+   "src": "data: city2/layout.lua 217 (Orbit)"
+  },
+  {
+   "region": "halo",
+   "chain": "Orbit3",
+   "name": "The Orbit",
+   "src": "data: city2/layout.lua 217 (Orbit)"
+  },
+  {
+   "region": "halo",
+   "chain": "Orbit4",
+   "name": "The Orbit",
+   "src": "data: city2/layout.lua 217 (Orbit)"
+  },
+  {
+   "region": "halo",
+   "chain": "Orbit5",
+   "name": "The Orbit",
+   "src": "data: city2/layout.lua 217 (Orbit)"
+  },
+  {
+   "region": "halo",
+   "chain": "ShoreDrive0",
+   "name": "Shore Drive",
+   "src": "data: city2/layout.lua 217 (Shore Drive)"
+  },
+  {
+   "region": "halo",
+   "chain": "ShoreDrive1",
+   "name": "Shore Drive",
+   "src": "data: city2/layout.lua 217 (Shore Drive)"
+  },
+  {
+   "region": "halo",
+   "chain": "ShoreDrive2",
+   "name": "Shore Drive",
+   "src": "data: city2/layout.lua 217 (Shore Drive)"
+  },
+  {
+   "region": "halo",
+   "chain": "ShoreDrive3",
+   "name": "Shore Drive",
+   "src": "data: city2/layout.lua 217 (Shore Drive)"
+  },
+  {
+   "region": "halo",
+   "chain": "ShoreDrive4",
+   "name": "Shore Drive",
+   "src": "data: city2/layout.lua 217 (Shore Drive)"
+  },
+  {
+   "region": "halo",
+   "chain": "ShoreDrive5",
+   "name": "Shore Drive",
+   "src": "data: city2/layout.lua 217 (Shore Drive)"
+  },
+  {
+   "region": "halo",
+   "chain": "Halo0",
+   "name": "The Halo",
+   "src": "data: city2/layout.lua 309 (the raised HALO)"
+  },
+  {
+   "region": "halo",
+   "chain": "Halo1",
+   "name": "The Halo",
+   "src": "data: city2/layout.lua 309 (the raised HALO)"
+  },
+  {
+   "region": "halo",
+   "chain": "Halo2",
+   "name": "The Halo",
+   "src": "data: city2/layout.lua 309 (the raised HALO)"
+  },
+  {
+   "region": "halo",
+   "chain": "Halo3",
+   "name": "The Halo",
+   "src": "data: city2/layout.lua 309 (the raised HALO)"
+  },
+  {
+   "region": "halo",
+   "chain": "Halo4",
+   "name": "The Halo",
+   "src": "data: city2/layout.lua 309 (the raised HALO)"
+  },
+  {
+   "region": "halo",
+   "chain": "Halo5",
+   "name": "The Halo",
+   "src": "data: city2/layout.lua 309 (the raised HALO)"
+  },
+  {
+   "region": "halo",
+   "chain": "Skyway0",
+   "name": "Halo Skyway",
+   "src": "data + mine: city2/layout.lua 311 (Skyway j); 'Halo' added so it is not Downtown's Skyway"
+  },
+  {
+   "region": "halo",
+   "chain": "Skyway2",
+   "name": "Halo Skyway",
+   "src": "data + mine: city2/layout.lua 311 (Skyway j); 'Halo' added so it is not Downtown's Skyway"
+  },
+  {
+   "region": "halo",
+   "chain": "Skyway4",
+   "name": "Halo Skyway",
+   "src": "data + mine: city2/layout.lua 311 (Skyway j); 'Halo' added so it is not Downtown's Skyway"
+  },
+  {
+   "region": "halo",
+   "chain": "SummitRoad",
+   "name": "Summit Road",
+   "src": "chain name"
+  },
+  {
+   "region": "halo",
+   "chain": "Midway",
+   "name": "Midway",
+   "src": "chain name"
+  },
+  {
+   "region": "halo",
+   "chain": "BeltN",
+   "name": "Halo Beltway",
+   "src": "data: reports/Z5_design.md 63 (the beltway)"
+  },
+  {
+   "region": "halo",
+   "chain": "BeltS",
+   "name": "Halo Beltway",
+   "src": "data: reports/Z5_design.md 63 (the beltway)"
+  },
+  {
+   "region": "halo",
+   "chain": "AeroWest",
+   "name": "Aero Boulevard",
+   "src": "chain name"
+  },
+  {
+   "region": "halo",
+   "chain": "AeroEast",
+   "name": "Aero Boulevard",
+   "src": "chain name (AeroEast / AeroWest: one boulevard through the core)"
+  },
+  {
+   "region": "halo",
+   "chain": "OuterN",
+   "name": "Outer Avenue",
+   "src": "data: reports/Z5_design.md 45 (the Outer Avenue)"
+  },
+  {
+   "region": "halo",
+   "chain": "OuterS",
+   "name": "Outer Avenue",
+   "src": "data: reports/Z5_design.md 45 (the Outer Avenue)"
+  },
+  {
+   "region": "halo",
+   "chain": "Av8000N",
+   "name": "Lumen Avenue",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Av8000S",
+   "name": "Lumen Avenue",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "St0W",
+   "name": "Arc Street",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "St1152W",
+   "name": "Beam Street",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Radial1",
+   "name": "Comet Boulevard",
+   "src": "mine (the four radial boulevards, reports/Z5_design.md 28)"
+  },
+  {
+   "region": "halo",
+   "chain": "Link1",
+   "name": "Halo Link",
+   "src": "mine (the four links to the beltway)"
+  },
+  {
+   "region": "halo",
+   "chain": "Radial2",
+   "name": "Meteor Boulevard",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Link2",
+   "name": "Halo Link",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Radial4",
+   "name": "Quasar Boulevard",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Link4",
+   "name": "Halo Link",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Radial5",
+   "name": "Pulsar Boulevard",
+   "src": "mine"
+  },
+  {
+   "region": "halo",
+   "chain": "Link5",
+   "name": "Halo Link",
+   "src": "mine"
+  },
+  {
+   "region": "south",
+   "chain": "CAv3",
+   "name": "Nautilus Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv4",
+   "name": "Whelk Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv5",
+   "name": "Abalone Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv6",
+   "name": "Limpet Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv7",
+   "name": "Murex Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv8",
+   "name": "Coquina Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv9",
+   "name": "Triton Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CAv10",
+   "name": "Volute Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_3",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_4",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_5",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_6",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_7",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_8",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt0_9",
+   "name": "Surf Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_3",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_4",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_5",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_6",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_7",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_8",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt1_9",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_3",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_4",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_5",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_6",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_7",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_8",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt2_9",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_3",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_4",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_5",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_6",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_7",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_8",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt3_9",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_3",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_4",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_5",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_6",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_7",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_8",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CSt4_9",
+   "name": "Driftwood Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink0",
+   "name": "Cowrie Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink1",
+   "name": "Cowrie Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink2",
+   "name": "Nautilus Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink3",
+   "name": "Nautilus Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink4",
+   "name": "Abalone Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink5",
+   "name": "Abalone Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink6",
+   "name": "Murex Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink7",
+   "name": "Murex Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink8",
+   "name": "Triton Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink9",
+   "name": "Triton Avenue",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink10",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink11",
+   "name": "Shoal Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink12",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink13",
+   "name": "Tide Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink14",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "south",
+   "chain": "CLink15",
+   "name": "Breaker Street",
+   "src": "mine (shells for avenues, the shore for streets); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JAvWest",
+   "name": "Roulette Avenue",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JAvEast",
+   "name": "Blackjack Avenue",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt0_0",
+   "name": "Fortune Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt0_1",
+   "name": "Fortune Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt2_0",
+   "name": "Silver Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt2_1",
+   "name": "Silver Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt3_0",
+   "name": "Bonus Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt3_1",
+   "name": "Bonus Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt4_0",
+   "name": "Penny Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt4_1",
+   "name": "Penny Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt5_0",
+   "name": "Dollar Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JSt5_1",
+   "name": "Dollar Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JLink0",
+   "name": "Lucky Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JLink1",
+   "name": "Silver Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JLink2",
+   "name": "Bonus Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "JLink3",
+   "name": "Penny Street",
+   "src": "mine (the tables and the till: the Starburst's cards are data); by its grid line"
+  },
+  {
+   "region": "main",
+   "chain": "TWMain",
+   "name": "High Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt0_0",
+   "name": "Alder Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt0_1",
+   "name": "Alder Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt1_0",
+   "name": "Hazel Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt1_1",
+   "name": "Hazel Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt2_0",
+   "name": "Rowan Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt2_1",
+   "name": "Rowan Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt3_0",
+   "name": "Juniper Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt3_1",
+   "name": "Juniper Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt4_0",
+   "name": "Holly Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TWSt4_1",
+   "name": "Holly Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TEMain",
+   "name": "Market Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt0_0",
+   "name": "Barley Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt0_1",
+   "name": "Barley Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt1_0",
+   "name": "Clover Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt1_1",
+   "name": "Clover Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt2_0",
+   "name": "Meadow Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt2_1",
+   "name": "Meadow Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt3_0",
+   "name": "Harvest Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt3_1",
+   "name": "Harvest Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt4_0",
+   "name": "Thistle Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TESt4_1",
+   "name": "Thistle Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNMain",
+   "name": "Front Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNEdgeNorth",
+   "name": "North Edge Road",
+   "src": "chain name"
+  },
+  {
+   "region": "main",
+   "chain": "TNEdgeSouth",
+   "name": "South Edge Road",
+   "src": "chain name"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt0_0",
+   "name": "Cactus Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt0_1",
+   "name": "Cactus Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt1_0",
+   "name": "Yucca Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt1_1",
+   "name": "Yucca Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt2_0",
+   "name": "Adobe Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt2_1",
+   "name": "Adobe Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt3_0",
+   "name": "Coyote Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt3_1",
+   "name": "Coyote Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt4_0",
+   "name": "Agave Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt4_1",
+   "name": "Agave Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt5_0",
+   "name": "Canyon Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt5_1",
+   "name": "Canyon Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt6_0",
+   "name": "Mesquite Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "TNSt6_1",
+   "name": "Mesquite Street",
+   "src": "mine (the town's scheme)"
+  },
+  {
+   "region": "main",
+   "chain": "JTowerRing",
+   "name": "Tower Circle",
+   "src": "data: reports/Z2.md 21 (TOWER CIRCLE)"
+  },
+  {
+   "region": "main",
+   "chain": "JTowerSpoke",
+   "name": "The Strip",
+   "src": "data: reports/Z2.md 22 (the Strip run on as each one's spoke)"
+  },
+  {
+   "region": "main",
+   "chain": "JWelcomeRing",
+   "name": "Welcome Circle",
+   "src": "data: reports/Z2.md 21 (WELCOME CIRCLE)"
+  },
+  {
+   "region": "main",
+   "chain": "JWelcomeSpoke",
+   "name": "The Strip",
+   "src": "data: reports/Z2.md 22 (the Strip run on as each one's spoke)"
+  },
+  {
+   "region": "main",
+   "chain": "JSkyLink",
+   "name": "The Skyway",
+   "src": "data: the Skyway's ramp"
+  },
+  {
+   "region": "main",
+   "chain": "JSkyway",
+   "name": "The Skyway",
+   "src": "data: reports/Z2.md / layouts/main.lua Z2.sky (THE SKYWAY)"
+  },
+  {
+   "region": "main",
+   "chain": "JSkyFoot",
+   "name": "The Skyway",
+   "src": "data: the Skyway's ramp (layouts/main.lua Z2.pads JSkyFoot)"
+  },
+  {
+   "region": "main",
+   "chain": "JSkyLeg",
+   "name": "The Skyway",
+   "src": "data: the Skyway's ramp"
+  },
+  {
+   "region": "main",
+   "chain": "JOldMain",
+   "name": "Main Street",
+   "src": "data: reports/Z2.md 19 (Old Town's Main)"
+  },
+  {
+   "region": "main",
+   "chain": "JOldNW1",
+   "name": "Saddle Street",
+   "src": "mine (an Old Town side street)"
+  },
+  {
+   "region": "main",
+   "chain": "JOldSE1",
+   "name": "Spur Street",
+   "src": "mine (an Old Town side street)"
+  },
+  {
+   "region": "main",
+   "chain": "JOldMarket",
+   "name": "Market Lane",
+   "src": "data: reports/Z2.md 20 (MARKET LANE)"
+  },
+  {
+   "region": "main",
+   "chain": "JOldSE2",
+   "name": "Lasso Street",
+   "src": "mine (an Old Town side street)"
+  },
+  {
+   "region": "main",
+   "chain": "JCrescent",
+   "name": "The Crescent",
+   "src": "data: reports/Z2.md 20 (THE CRESCENT)"
+  },
+  {
+   "region": "main",
+   "chain": "JCourtE4",
+   "name": "Motel Court",
+   "src": "mine (the court of the DESERT STAR MOTEL, reports/Z2.md 33)"
+  },
+  {
+   "region": "west",
+   "chain": "WRing",
+   "name": "Neon Ring",
+   "src": "mine (the city's ring highway; as Coral Loop / Summit Loop)"
+  },
+  {
+   "region": "west",
+   "chain": "WAv1",
+   "name": "Avenue A",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv2",
+   "name": "Avenue B",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv3",
+   "name": "Avenue C",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv4",
+   "name": "Avenue D",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv5N",
+   "name": "Avenue E",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv5S",
+   "name": "Avenue E",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv6",
+   "name": "Avenue F",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv7",
+   "name": "Avenue G",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WAv8",
+   "name": "Avenue H",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WDiag6E",
+   "name": "Broadway",
+   "src": "data: reports/Z1.md (Broadway = the diagonal)"
+  },
+  {
+   "region": "west",
+   "chain": "WDiag7W",
+   "name": "Broadway",
+   "src": "data: reports/Z1.md (Broadway = the diagonal)"
+  },
+  {
+   "region": "west",
+   "chain": "WDiag7E",
+   "name": "Broadway",
+   "src": "data: reports/Z1.md (Broadway = the diagonal)"
+  },
+  {
+   "region": "west",
+   "chain": "WDiag8W",
+   "name": "Broadway",
+   "src": "data: reports/Z1.md (Broadway = the diagonal)"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_1",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_2",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_3",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_4",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_5",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_6",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt1_7",
+   "name": "Canal Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_1",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_2",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_3",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_4",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_5",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_6",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt2_7",
+   "name": "Ferry Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_1",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_2",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_3",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_4",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_5",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_6",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt3_7",
+   "name": "Barge Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_1",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_2",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_3",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_4",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_5",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_6",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_7W",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt4_7E",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt5_3",
+   "name": "Ballast Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt5_6W",
+   "name": "Ballast Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt5_6E",
+   "name": "Ballast Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt5_7",
+   "name": "Ballast Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt6_3",
+   "name": "Cargo Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt6_6",
+   "name": "Cargo Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt6_7",
+   "name": "Cargo Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt7_3",
+   "name": "Tug Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt7_6",
+   "name": "Tug Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt7_7",
+   "name": "Tug Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt8_4",
+   "name": "Hull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt8_5",
+   "name": "Hull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt8_6",
+   "name": "Hull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt8_7",
+   "name": "Hull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt9_5",
+   "name": "Cutter Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt9_6",
+   "name": "Cutter Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt9_7",
+   "name": "Cutter Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt10_5",
+   "name": "Buoy Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt10_6",
+   "name": "Buoy Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt10_7",
+   "name": "Buoy Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_1",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_2",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_3",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_4",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_5",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_6",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WSt11_7",
+   "name": "Gull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkN2",
+   "name": "Avenue B",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkS2",
+   "name": "Avenue B",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkN3",
+   "name": "Avenue C",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkS3",
+   "name": "Avenue C",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkN5",
+   "name": "Avenue E",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkS5",
+   "name": "Avenue E",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkN6",
+   "name": "Avenue F",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkS6",
+   "name": "Avenue F",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkW4",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkE4",
+   "name": "Keel Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkW6",
+   "name": "Cargo Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkE6",
+   "name": "Cargo Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkW8",
+   "name": "Hull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WLinkE8",
+   "name": "Hull Street",
+   "src": "mine (lettered avenues; harbour trades for streets); by its grid line"
+  },
+  {
+   "region": "west",
+   "chain": "WDock1",
+   "name": "Dock Road",
+   "src": "data: reports/Z1.md 71 (dock road 1)"
+  },
+  {
+   "region": "west",
+   "chain": "WDock2",
+   "name": "Dock Road",
+   "src": "data: reports/Z1.md (the dock roads)"
+  },
+  {
+   "region": "west",
+   "chain": "WDock3",
+   "name": "Dock Road",
+   "src": "data: reports/Z1.md (the dock roads)"
+  },
+  {
+   "region": "east",
+   "chain": "EWAv1",
+   "name": "Moraine Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWAv2",
+   "name": "Glacier Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt1_1",
+   "name": "Granite Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt1_2",
+   "name": "Granite Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt2_1",
+   "name": "Flint Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt2_2",
+   "name": "Flint Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt3_1",
+   "name": "Slate Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt4_1",
+   "name": "Quartz Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt5_1",
+   "name": "Marble Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt5_2",
+   "name": "Marble Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt6_1",
+   "name": "Basalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt7_1",
+   "name": "Shale Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt8_1",
+   "name": "Garnet Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt8_2",
+   "name": "Garnet Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt9_1",
+   "name": "Cobalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWSt9_2",
+   "name": "Cobalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWLinkN",
+   "name": "Glacier Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWLink3",
+   "name": "Slate Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWLink5",
+   "name": "Marble Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EWLink7",
+   "name": "Shale Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EEAv1",
+   "name": "Cirque Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EEAv2",
+   "name": "Alpine Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EEAv3",
+   "name": "Tundra Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt1_1",
+   "name": "Granite Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt1_2",
+   "name": "Granite Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt2_1",
+   "name": "Flint Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt2_2",
+   "name": "Flint Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt3_1",
+   "name": "Slate Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt3_2",
+   "name": "Slate Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt4_1",
+   "name": "Quartz Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt4_2",
+   "name": "Quartz Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt5_1",
+   "name": "Marble Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt5_2",
+   "name": "Marble Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt6_1",
+   "name": "Basalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt6_2",
+   "name": "Basalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt7_1",
+   "name": "Shale Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt7_2",
+   "name": "Shale Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt8_1",
+   "name": "Garnet Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt8_2",
+   "name": "Garnet Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt9_1",
+   "name": "Cobalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EESt9_2",
+   "name": "Cobalt Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EELinkN",
+   "name": "Alpine Avenue",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EELink3",
+   "name": "Slate Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EELink5",
+   "name": "Marble Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "EELink7",
+   "name": "Shale Street",
+   "src": "mine (ice and stone for avenues, rocks for streets); by its grid line"
+  },
+  {
+   "region": "east",
+   "chain": "ECrestN",
+   "name": "Crest Road",
+   "src": "chain name"
+  },
+  {
+   "region": "east",
+   "chain": "ECrestS",
+   "name": "Crest Road",
+   "src": "chain name"
+  },
+  {
+   "region": "east",
+   "chain": "ESwitchback",
+   "name": "The Switchback",
+   "src": "chain name"
+  },
+  {
+   "region": "sky",
+   "chain": "SKAv1_N",
+   "name": "Cirrus Avenue",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKAv1_S",
+   "name": "Cirrus Avenue",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKAv2_N",
+   "name": "Stratus Avenue",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKAv2_S",
+   "name": "Stratus Avenue",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKAv3_N",
+   "name": "Nimbus Avenue",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKAv3_S",
+   "name": "Nimbus Avenue",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt1_W",
+   "name": "Zephyr Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt1_E",
+   "name": "Zephyr Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt1_1",
+   "name": "Zephyr Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt1_2",
+   "name": "Zephyr Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt2_W",
+   "name": "Breeze Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt2_E",
+   "name": "Breeze Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt2_1",
+   "name": "Breeze Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SKSt2_2",
+   "name": "Breeze Street",
+   "src": "mine (clouds and winds); by its grid line"
+  },
+  {
+   "region": "sky",
+   "chain": "SkyIsletSpur",
+   "name": "Islet Spur",
+   "src": "chain name"
+  },
+  {
+   "region": "sky",
+   "chain": "SkyRing",
+   "name": "Cloud Ring",
+   "src": "mine (Cloud Nine's ring street)"
+  },
+  {
+   "region": "rural",
+   "chain": "MoorRoad",
+   "name": "Moor Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "HeathRoad",
+   "name": "Heath Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "MidRoad",
+   "name": "Mid Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "QuarryLoop",
+   "name": "Quarry Loop",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "SaltLoop",
+   "name": "Salt Loop",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "CoveDrive",
+   "name": "Cove Drive",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "OrchardRoad",
+   "name": "Orchard Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "MillRoad",
+   "name": "Mill Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "NorthCoastRoad",
+   "name": "North Coast Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "NorthPierLane",
+   "name": "North Pier Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "UplandRoad",
+   "name": "Upland Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "CapeRoad",
+   "name": "Cape Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "LighthouseRoad",
+   "name": "Lighthouse Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "BrookLoop",
+   "name": "Brook Loop",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "HarbourLoop",
+   "name": "Harbour Loop",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "WestLink",
+   "name": "West Link",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "NetLane",
+   "name": "Net Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "NorthCoveLane",
+   "name": "North Cove Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "WestCoveLane",
+   "name": "West Cove Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "SouthCoveLane",
+   "name": "South Cove Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "SaltPanLane",
+   "name": "Salt Pan Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "PassRoad",
+   "name": "Pass Road",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "EastLink",
+   "name": "East Link",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "FirLane",
+   "name": "Fir Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "PalmLoop",
+   "name": "Palm Loop",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "ReefLoop",
+   "name": "Reef Loop",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  },
+  {
+   "region": "rural",
+   "chain": "ReefPierLane",
+   "name": "Reef Pier Lane",
+   "src": "data: the chain's name (layouts/rural.lua), title case"
+  }
+ ],
+ "nonames": [
+  {
+   "region": "halo",
+   "chain": "Av9800N",
+   "why": "job Z5 takes it away (reports/Z5_design.md 3)"
+  },
+  {
+   "region": "halo",
+   "chain": "Av9800S",
+   "why": "job Z5 takes it away (reports/Z5_design.md 3)"
+  },
+  {
+   "region": "halo",
+   "chain": "St0E",
+   "why": "job Z5 takes it away (reports/Z5_design.md 3)"
+  },
+  {
+   "region": "halo",
+   "chain": "St1152E",
+   "why": "job Z5 takes it away (reports/Z5_design.md 3)"
+  }
+ ],
+ "districts": [
+  {
+   "id": "NH_Midtown",
+   "label": "MIDTOWN",
+   "rank": "quarter",
+   "x": -12262,
+   "z": -1760,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.districts (Midtown); anchor = the middle of its 5 lots (W.Z1.lots)",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_Village",
+   "label": "VILLAGE",
+   "rank": "quarter",
+   "x": -14294,
+   "z": -1873,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.districts (Village); anchor = the middle of its 26 lots (W.Z1.lots)",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_Uptown",
+   "label": "UPTOWN",
+   "rank": "quarter",
+   "x": -12480,
+   "z": -3289,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.districts (Uptown); anchor = the middle of its 11 lots (W.Z1.lots)",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_Docks",
+   "label": "DOCKS",
+   "rank": "quarter",
+   "x": -11014,
+   "z": -1428,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.districts (Docks); anchor = the middle of its 7 lots (W.Z1.lots)",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_Bowline",
+   "label": "BOWLINE",
+   "rank": "quarter",
+   "x": -14235,
+   "z": -1442,
+   "region": "west",
+   "src": "data: reports/Z1b.md / Z1c.md (BOWLINE); anchor = the middle of W.Z1c.spots",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_ClockTower",
+   "label": "CLOCK TOWER",
+   "rank": "landmark",
+   "x": -12831,
+   "z": -1800,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.landmarks ClockTower",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_MarketArch",
+   "label": "MARKET ARCH",
+   "rank": "landmark",
+   "x": -13415,
+   "z": -1953,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.landmarks MarketArch",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_Mast",
+   "label": "THE MAST",
+   "rank": "landmark",
+   "x": -13492,
+   "z": -3493,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.landmarks Mast",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_HarborLight",
+   "label": "HARBOR LIGHT",
+   "rank": "landmark",
+   "x": -9640,
+   "z": -2760,
+   "region": "west",
+   "src": "data: layouts/west.lua W.Z1.landmarks HarborLight",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_Quarterdeck",
+   "label": "QUARTERDECK",
+   "rank": "landmark",
+   "x": -14014,
+   "z": -1698,
+   "region": "west",
+   "src": "data: reports/Z1c.md 15 (THE QUARTERDECK); anchor W.Z1c.capstan",
+   "city": "Neon Harbor"
+  },
+  {
+   "id": "NH_ChandlerBridge",
+   "label": "CHANDLER BR.",
+   "rank": "landmark",
+   "x": -14187,
+   "z": -1069,
+   "region": "west",
+   "src": "data: reports/Z1c.md 12 (THE CHANDLER BRIDGE); anchor W.Z1c.bridge",
+   "city": "Neon Harbor",
+   "long": "CHANDLER BRIDGE"
+  },
+  {
+   "id": "J_OldTown",
+   "label": "OLD TOWN",
+   "rank": "quarter",
+   "x": -42,
+   "z": -6966,
+   "region": "main",
+   "src": "data: reports/Z2.md 31 (OLD TOWN); anchor = W.Z2.oldTown's corner, J1, J2, E",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_ResortRow",
+   "label": "RESORT ROW",
+   "rank": "quarter",
+   "x": 400,
+   "z": -6300,
+   "region": "main",
+   "src": "data: reports/Z2.md 32 (RESORT ROW, along the Strip's middle blocks); anchor mine",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_DesertEdge",
+   "label": "DESERT EDGE",
+   "rank": "quarter",
+   "x": 1150,
+   "z": -6700,
+   "region": "main",
+   "src": "data: reports/Z2.md 33 (DESERT EDGE, the east blocks behind the Skyway); anchor mine",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_Starburst",
+   "label": "STARBURST",
+   "rank": "quarter",
+   "x": 400,
+   "z": -4510,
+   "region": "main",
+   "src": "data: reports/Z2b.md (Starburst); anchor W.Z2b.centre, 330 south of the circus",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_Needle",
+   "label": "THE NEEDLE",
+   "rank": "landmark",
+   "x": 400,
+   "z": -7545,
+   "region": "main",
+   "src": "data: reports/Z2.md 31 (THE NEEDLE on Tower Circle); anchor W.Z2.circles Tower",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_WelcomeSign",
+   "label": "WELCOME SIGN",
+   "rank": "landmark",
+   "x": 400,
+   "z": -4055,
+   "region": "main",
+   "src": "data: reports/Z2.md 34 (THE WELCOME SIGN on Welcome Circle); anchor W.Z2.circles Welcome",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_LuckyStar",
+   "label": "LUCKY STAR",
+   "rank": "landmark",
+   "x": 400,
+   "z": -4840,
+   "region": "main",
+   "src": "data: reports/Z2b.md 34 (the Lucky Star on THE MOUND); anchor W.Z2b.centre",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "J_Arrow",
+   "label": "THE ARROW",
+   "rank": "landmark",
+   "x": 916,
+   "z": -6408,
+   "region": "main",
+   "src": "data: 71_structure_J.lua 889 (THE ARROW by the motel, round JCourtE4's pad (916, -6408))",
+   "city": "Jackpot City"
+  },
+  {
+   "id": "C_SeaFan",
+   "label": "SEA FAN",
+   "rank": "quarter",
+   "x": 5700,
+   "z": 5600,
+   "region": "south",
+   "src": "data: reports/Z3b.md (the district SEA FAN); anchor mine, inside the fan north of the lagoon",
+   "city": "Coral Key"
+  },
+  {
+   "id": "C_SeaFanSquare",
+   "label": "SEA FAN SQ",
+   "rank": "landmark",
+   "x": 6238,
+   "z": 6050,
+   "region": "south",
+   "src": "data: layouts/south.lua W.Z3b.spots 'Sea Fan Square' (SEA FAN SQUARE, shortened)",
+   "city": "Coral Key"
+  },
+  {
+   "id": "C_Lagoon",
+   "label": "THE LAGOON",
+   "rank": "landmark",
+   "x": 5248,
+   "z": 6050,
+   "region": "south",
+   "src": "data: layouts/south.lua W.Z3b.spots 'the lagoon's middle' (THE LAGOON)",
+   "city": "Coral Key"
+  },
+  {
+   "id": "S_Highstep",
+   "label": "HIGHSTEP",
+   "rank": "quarter",
+   "x": 16560,
+   "z": 200,
+   "region": "east",
+   "src": "data: layouts/east.lua W.Z4b.spots \"Highstep's middle\"",
+   "city": "Summit City"
+  },
+  {
+   "id": "S_BellSquare",
+   "label": "BELL SQUARE",
+   "rank": "landmark",
+   "x": 16520,
+   "z": 790,
+   "region": "east",
+   "src": "data: layouts/east.lua W.Z4b.spots 'Bell Square'",
+   "city": "Summit City"
+  },
+  {
+   "id": "H_Spire",
+   "label": "THE SPIRE",
+   "rank": "landmark",
+   "x": 10948,
+   "z": -4544,
+   "region": "halo",
+   "src": "data: reports/Z5_design.md 72 (the Spire at (10948, -4544))",
+   "city": "Halo City"
+  },
+  {
+   "id": "H_BalloonField",
+   "label": "BALLOON FIELD",
+   "rank": "landmark",
+   "x": 4445,
+   "z": 441,
+   "region": "halo",
+   "src": "data: city2/layout.lua 207 W.Field (the balloon field)",
+   "city": "Halo City (its old site)"
+  },
+  {
+   "id": "H_ChargePlaza",
+   "label": "CHARGE PLAZA",
+   "rank": "landmark",
+   "x": 4445,
+   "z": 715,
+   "region": "halo",
+   "src": "data: city2/layout.lua 206 W.Charge (the charge plaza)",
+   "city": "Halo City (its old site)"
+  },
+  {
+   "id": "TownWillowBend",
+   "label": "WILLOW BEND",
+   "rank": "town",
+   "x": -6800,
+   "z": 600,
+   "region": "main",
+   "src": "mine (name); anchor = the town's grid box middle (layouts/main.lua TOWN)",
+   "city": "town"
+  },
+  {
+   "id": "TownHayfield",
+   "label": "HAYFIELD",
+   "rank": "town",
+   "x": 7900,
+   "z": 1200,
+   "region": "main",
+   "src": "mine (name); anchor = the town's grid box middle (layouts/main.lua TOWN)",
+   "city": "town"
+  },
+  {
+   "id": "TownSageFlats",
+   "label": "SAGE FLATS",
+   "rank": "town",
+   "x": 1300,
+   "z": -3100,
+   "region": "main",
+   "src": "mine (name); anchor = the town's grid box middle (layouts/main.lua TOWN)",
+   "city": "town"
+  },
+  {
+   "id": "R_CapeLight",
+   "label": "CAPE LIGHT",
+   "rank": "place",
+   "x": -587,
+   "z": -9077,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places CapeLight (kind lighthouse), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_OldQuarry",
+   "label": "OLD QUARRY",
+   "rank": "place",
+   "x": -1586,
+   "z": -3330,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places OldQuarry (kind quarry), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_SaltDriveIn",
+   "label": "SALT DRIVE-IN",
+   "rank": "place",
+   "x": -3709,
+   "z": 994,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places SaltDriveIn (kind drivein), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_CoveHarbour",
+   "label": "COVE HARBOUR",
+   "rank": "place",
+   "x": -7837,
+   "z": 1126,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places CoveHarbour (kind harbour), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_JunkYard",
+   "label": "JUNK YARD",
+   "rank": "place",
+   "x": 2355,
+   "z": -2920,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places JunkYard (kind scrapyard), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_MillDriveIn",
+   "label": "MILL DRIVE-IN",
+   "rank": "place",
+   "x": 7642,
+   "z": -876,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places MillDriveIn (kind drivein), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_NorthPier",
+   "label": "NORTH PIER",
+   "rank": "place",
+   "x": 7725,
+   "z": -7959,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places NorthPier (kind harbour), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_EastCapeLight",
+   "label": "E. CAPE LIGHT",
+   "rank": "place",
+   "x": 14004,
+   "z": -5600,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places EastCapeLight (kind lighthouse), the id as words",
+   "city": "rural",
+   "long": "EAST CAPE LIGHT"
+  },
+  {
+   "id": "R_NetHarbour",
+   "label": "NET HARBOUR",
+   "rank": "place",
+   "x": -10813,
+   "z": -4879,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places NetHarbour (kind harbour), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_SaltPans",
+   "label": "SALT PANS",
+   "rank": "place",
+   "x": -10946,
+   "z": 1909,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places SaltPans (kind boatyard), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_NorthCove",
+   "label": "NORTH COVE",
+   "rank": "place",
+   "x": -14373,
+   "z": -6309,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places NorthCove (kind harbour), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_WestLight",
+   "label": "WEST LIGHT",
+   "rank": "place",
+   "x": -17810,
+   "z": -2060,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places WestLight (kind lighthouse), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_WestBoatyard",
+   "label": "WEST BOATYARD",
+   "rank": "place",
+   "x": -16834,
+   "z": -3407,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places WestBoatyard (kind boatyard), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_SouthPier",
+   "label": "SOUTH PIER",
+   "rank": "place",
+   "x": -14474,
+   "z": 2798,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places SouthPier (kind harbour), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_Sawmill",
+   "label": "SAWMILL",
+   "rank": "place",
+   "x": 19961,
+   "z": 3606,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places Sawmill (kind sawmill), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_ReefLight",
+   "label": "REEF LIGHT",
+   "rank": "place",
+   "x": 13100,
+   "z": 5840,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places ReefLight (kind lighthouse), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_ReefPier",
+   "label": "REEF PIER",
+   "rank": "place",
+   "x": 13004,
+   "z": 6659,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places ReefPier (kind harbour), the id as words",
+   "city": "rural"
+  },
+  {
+   "id": "R_ReefYard",
+   "label": "REEF YARD",
+   "rank": "place",
+   "x": 11507,
+   "z": 7449,
+   "region": "rural",
+   "src": "data: layouts/rural.lua W.Places ReefYard (kind boatyard), the id as words",
+   "city": "rural"
+  }
+ ],
+ "z5hook": [
+  {
+   "name": "Cyan Way",
+   "kind": "boulevard"
+  },
+  {
+   "name": "Magenta Way",
+   "kind": "boulevard"
+  },
+  {
+   "name": "North Rung",
+   "kind": "street"
+  },
+  {
+   "name": "South Rung",
+   "kind": "street"
+  },
+  {
+   "name": "Lab Lane",
+   "kind": "lane"
+  },
+  {
+   "name": "Cape Lane",
+   "kind": "lane"
+  },
+  {
+   "name": "Dock Lane",
+   "kind": "lane"
+  },
+  {
+   "name": "Garden Lane",
+   "kind": "lane"
+  }
+ ],
+ "regionRow": {
+  "south": "MX SOUTH",
+  "main": "MX MAIN",
+  "west": "MX WEST",
+  "east": "MX EAST",
+  "sky": "MX SKY",
+  "rural": "MX RURAL",
+  "halo": "CITY2"
+ }
+}

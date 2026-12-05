@@ -1,0 +1,38 @@
+  rounding only: 	node("MXWB_029", -9963.24, 0.00, -1463.24) | 	node("MXWB_029", -9963.23, 0.00, -1463.24)
+block written from the old layout against src's MX WEST block: 328 lines equal, 1 differ only in a node's last digit (offline rounding), 0 differ; the new layout's block: 39757 bytes
+every line of the old block is in the new one, unchanged: true (329 lines; the new block 493)
+slip rows from the old layout = src's, byte for byte: true (18 rows); the new layout's: 20 rows
+standing nodes off by a last printed digit only (the offline rounding above): 1
+nodes: 4404 standing, 4544 with Z1 (+140); every standing node in place
+traffic edges: 2387 standing, 2387 with Z1, in the same order: true; standing edges whose index moved (the blocks after the west's): 2553
+edges: 4714 standing (found by their nodes, unchanged: 0 differ), 150 new, of them with AI traffic: 0
+standing approaches checked: 9428; control changed: 0; light phase changed: 0; highway rules changed: 0
+  joint ZCourtN4 at MXW_m13369_m3280: its own approach stop
+  joint ZCourtN7 at MXW_m11757_m3280: its own approach stop
+  joint ZCourtS4 at MXW_m13369_m320: its own approach stop
+  joint ZCourtS7 at MXW_m11757_m320: its own approach stop
+  joint ZCourtW5 at MXW_m14980_m2096: its own approach stop
+  joint ZCourtW7 at MXW_m14980_m1504: its own approach stop
+  joint ZCrescentNWN at MXW_m14980_m2984: its own approach stop
+  joint ZCrescentNWS at MXW_m14980_m2688: its own approach stop
+  joint ZCrescentSWN at MXW_m14980_m912: its own approach stop
+  joint ZCrescentSWS at MXW_m14980_m616: its own approach stop
+  joint ZHarborLine at MXWR_21: its own approach nil
+  joint ZHarborLine at MXWR_29: its own approach nil
+  joint ZLaneEA at MXW_m11757_m912: its own approach stop
+  joint ZLaneEB at MXW_m11220_m616: its own approach stop
+  joint ZLaneUA at MXW_m13369_m2984: its own approach stop
+  joint ZLaneUB at MXW_m12831_m3280: its own approach stop
+  joint ZLaneVA at MXW_m14980_m1208: its own approach stop
+  joint ZLaneVB at MXW_m14443_m1504: its own approach stop
+  joint ZParkE at MXW_m12294_m1800: its own approach signal
+  joint ZParkNE at MXWX_A6: its own approach stop
+  joint ZParkSW at MXWX_A4: its own approach stop
+  joint ZParkW at MXW_m13369_m1800: its own approach signal
+  joint ZPier1 at MXWD_m10042_m2760: its own approach nil
+  joint ZPier3 at MXWD_m9894_m840: its own approach nil
+slip sides resolved: 76 standing, 78 with Z1
+  new slip side MXWR_21 <- MXWZ_HL_001: exit 110 on MXWR_20|MXWR_21, merge 110 on MXWR_21|MXWR_22, reach 80, lanes 1
+  new slip side MXWR_29 <- MXWZ_HL_066: exit 110 on MXWR_28|MXWR_29, merge 110 on MXWR_29|MXWR_30, reach 80, lanes 1
+new chains: 24; their ends reached from Downtown (D1) and back: all
+RESULT: 0 failed

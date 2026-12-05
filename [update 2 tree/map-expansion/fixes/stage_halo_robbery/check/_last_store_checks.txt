@@ -1,0 +1,81 @@
+patched s1_guard_check.luau: 1 x T.ok(count == 9, "nine floors -> T.ok(count == 11, "eleven floors (11 floors)
+patched s1_banks_check.luau: 1 x #A.Places == 14 and #B.Places == 14, "5 banks, 9 stores, the same order" -> #A.Places == 14 and #B.Places == 17, "5 banks, 9 stores, the same order (+ Halo City's 3 after them)" (17 places)
+patched s1_banks_check.luau: 1 x T.ok(k == "pay", "new in BankHeist: " .. k .. " (only `pay`)") -> T.ok(k == "pay" or k == "RoomLamps", "new in BankHeist: " .. k .. " (only `pay`, and S4b's `RoomLamps`)") (RoomLamps is S4b's one new key)
+patched s1_banks_check.luau: 1 x T.ok(shops == 9, "... its nine stores -> T.ok(shops == 11, "... its eleven stores (11 shops)
+patched s1_banks_check.luau: 1 x T.ok(bare == 9, label -> T.ok(bare == 11, label (11 bare shop rows)
+patched s1_mission_check.luau: 1 x T.ok(runs == 68, "68 getaways -> T.ok(runs == 84, "84 getaways (84 = 68 + 2 x 8)
+patched s1_builder_test.luau: 1 x local BUILDER = "%5Bupdate%202%20tree/map-expansion/fixes/stage_stores2/build/build_stores.lua" -> local BUILDER = "%5Bupdate%202%20tree/map-expansion/fixes/stage_halo_robbery/build/build_stores.lua" (this stage's builder)
+patched s1_builder_test.luau: 1 x lights == #floor.lamps and -> lights == (if SITE[id].row.clientLamps then 0 else #floor.lamps) and (a clientLamps row lays no light (S4b))
+patched s1_builder_test.luau: 1 x #stores.__children == 9, id .. " apply again -> #stores.__children == #FL.stores, id .. " apply again (11 stores)
+patched s1_builder_test.luau: 1 x propModel(intake, "RegisterMesh", { 1.7, 1.4, 1.7 }, 1) -> propModel(intake, "RegisterMesh", { 1.7, 1.4, 1.7 }, 1)
+part(methods.FindFirstChild(intake, "HotAirBalloon"), "Base", CF.new(-300, 2, 400), V3.new(9, 4, 9)) -- (S4b: the balloon's basket union, as stored) (the balloon's Base)
+patched s2_check.luau: 1 x T.ok(holds == 9, "holdFor in all nine shops -> T.ok(holds == 11, "holdFor in all eleven shops (11 shops)
+patched s3_service_check.luau: 1 x H.WORK .. "tools/s2_data/s2_results.json" -> H.DATA .. "s2_results.json" (S2's results: the run's (the nine's rows + the two))
+patched s3_service_check.luau: 1 x H.WORK .. "tools/s3_data/s3_results.json" -> H.DATA .. "s3_results.json" (S3's results: the run's (the nine's rows + the two))
+patched s3_service_check.luau: 1 x 	for key, _ in RES do
+		shopNo += 1
+ -> 	local ORDERNO = { minimart = 1, pawn = 2, chips = 3, surf = 4, fish = 5, electronics = 6, ski = 7, jeweler = 8, aviator = 9, robots = 10, balloons = 11 } -- (S4b)
+	for key, _ in RES do
+		shopNo = ORDERNO[key]
+ (fixed test-player numbers)
+patched s3_service_check.luau: 1 x T.ok(shopsDone == 9, "nine shops ( -> T.ok(shopsDone == 11, "eleven shops ( (11 shops)
+patched s3_service_check.luau: 1 x T.ok(front + tops == 68, "68 items in all ( -> T.ok(front + tops == 84, "84 items in all ( (84 items)
+patched s3_service_check.luau: 1 x T.ok(s2 == 9, "S2: nine shops") -> T.ok(s2 == 11, "S2: eleven shops") (11 shops)
+patched s3_service_check.luau: 1 x T.ok(total == 72 and -> T.ok(total == 88 and (88 careless runs)
+patched s3_service_check.luau: 1 x T.ok(okHit == 9, -> T.ok(okHit == 11, (11 shops)
+patched s3_service_check.luau: 1 x T.ok(okBesideOut == 9, -> T.ok(okBesideOut == 11, (11 shops)
+patched s3_service_check.luau: 1 x T.ok(okBesideIn == 9, -> T.ok(okBesideIn == 11, (11 shops)
+patched s3_service_check.luau: 1 x T.ok(okRound == 36 and -> T.ok(okRound == 44 and (44 misses)
+patched s3_service_check.luau: 1 x T.ok(okSeeRound == 36, -> T.ok(okSeeRound == 44, (44 misses)
+patched s3_service_check.luau: 1 x T.ok(okRest == 9 and okSeeBack == 9, -> T.ok(okRest == 11 and okSeeBack == 11, (11 shops)
+patched s3_service_check.luau: 1 x if dbg.mode == "patrol" and stopAt then -> if dbg.mode == "patrol" and stopAt and out then (walk to the door)
+patched s3_client_check.luau: 1 x T.ok(#C.meshes == 9 and live == 1 -> T.ok(#C.meshes == 11 and live == 1 (11 shops)
+patched s3_client_check.luau: 1 x T.ok(okAll and shopsSeen == 9 and -> T.ok(okAll and shopsSeen == 11 and (11 shops)
+s1_guard_check.luau      exit 0  s1_guard_check: 1851 passed, 0 failed
+s1_banks_check.luau      exit 0  s1_banks_check: 277 passed, 0 failed
+s1_mission_check.luau    exit 0  s1_mission_check: 385 passed, 0 failed
+s1_builder_test.luau     exit 0  s1_builder_test: 4601 passed, 0 failed
+s2_check.luau            exit 1  s2_check: 13 passed, 1 failed
+      FAIL: holdFor in all eleven shops: nothing held = 0.75 x 24 / N, anything held = 0 (0)
+s3_check.luau            exit 0  s3_check: 24 passed, 0 failed
+s3_service_check.luau    exit 1  s3_service_check: 985 passed, 30 failed
+      FAIL: chips careful (new way, 21.2 s): all 10 takes accepted (8; far at a retry; 3 needed the retry)
+      FAIL: chips careful: he holds all N (the attributes say so)
+      FAIL: chips careful: all 10 carried out pay $7,500 (6000)
+      FAIL: electronics careful (new way, 24.6 s): all 9 takes accepted (8; far at a retry; 3 needed the retry)
+      FAIL: electronics careful: he holds all N (the attributes say so)
+      FAIL: electronics careful: all 9 carried out pay $7,500 (6667)
+      FAIL: ski careful (new way, 27.4 s): all 6 takes accepted (5; far at a retry; 1 needed the retry)
+      FAIL: ski careful: he holds all N (the attributes say so)
+      FAIL: ski careful: all 6 carried out pay $7,500 (6250)
+      FAIL: S2: holdFor: the first take 0.75 x 24 / N, any later 0
+      FAIL: balloons: a later take is allowed at once (0.25 s after arriving: one sample)
+      FAIL: balloons: a catch puts both back; the hold is the first one again
+      FAIL: aviator: a later take is allowed at once (0.25 s after arriving: one sample)
+      FAIL: aviator: a catch puts both back; the hold is the first one again
+s3_client_check.luau     exit 1  s3_client_check: 720 passed, 22 failed
+      FAIL: downtown1 (S2): with something held all 8 prompts hold 0 (0) the same frame
+      FAIL: jackpot1 (S2): with something held all 7 prompts hold 0 (0) the same frame
+      FAIL: jackpot2 (S2): with something held all 10 prompts hold 0 (0) the same frame
+      FAIL: coral1 (S2): with something held all 6 prompts hold 0 (0) the same frame
+      FAIL: neon1 (S2): with something held all 8 prompts hold 0 (0) the same frame
+      FAIL: neon2 (S2): with something held all 9 prompts hold 0 (0) the same frame
+      FAIL: summit1 (S2): with something held all 6 prompts hold 0 (0) the same frame
+      FAIL: summit2 (S2): with something held all 6 prompts hold 0 (0) the same frame
+      FAIL: cloud1 (S2): with something held all 8 prompts hold 0 (0) the same frame
+      FAIL: halo1 (S2): with something held all 8 prompts hold 0 (0) the same frame
+      FAIL: halo2 (S2): with something held all 8 prompts hold 0 (0) the same frame
+      FAIL: downtown1 (S2): with something held all 8 prompts hold 0 (0) the same frame
+      FAIL: jackpot1 (S2): with something held all 7 prompts hold 0 (0) the same frame
+      FAIL: jackpot2 (S2): with something held all 10 prompts hold 0 (0) the same frame
+s4b_offline.luau         exit 0  s4b_offline: 172 passed, 0 failed
+checks with a failure: 3 of 9
+baseline s1_guard_check.luau      exit 0, 0 FAIL lines
+baseline s1_banks_check.luau      exit 0, 0 FAIL lines
+baseline s1_mission_check.luau    exit 0, 0 FAIL lines
+baseline s1_builder_test.luau     exit 0, 0 FAIL lines
+baseline s2_check.luau            exit 1, 1 FAIL lines
+baseline s3_check.luau            exit 0, 0 FAIL lines
+baseline s3_service_check.luau    exit 1, 26 FAIL lines
+baseline s3_client_check.luau     exit 1, 18 FAIL lines
+FAIL lines of the stage's run NOT in the baseline (this job's): 0

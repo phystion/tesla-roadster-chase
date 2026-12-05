@@ -1,0 +1,1 @@
+setA seed 20261024: 2476 cars, 77 tours, 1 dropped, 0 forced, attempt 4, 222.3 s | tour 27: turn at MXC_FSP_01 x48 | helix: HelixAeroC1 0.9, HelixAeroC2 0.9, HelixAeroE 1.9, HelixAeroW 2.4, HelixCyanN 4.3, HelixCyanS 4.3, HelixMagentaN 3.3, HelixMagentaS 3.3

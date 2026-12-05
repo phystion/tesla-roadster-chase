@@ -1,0 +1,54 @@
+TOTAL grid worst 20 off the line, 0 gates off-centre, 0 gates with clipping parts, 0 rings narrower than their road, 0 rings clipping, 0 pads off the surface
+CityDowntown (parts 257)
+grid worst 9 off the line | 1:9/road/0deg/+14 2:9/road/0deg/+23 3:9/road/0deg/+32 4:9/road/0deg/+41 5:9/road/0deg/+50 6:9/road/0deg/+59 7:9/road/0deg/+68 8:9/road/0deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 8, centre 9.8 over AlleyFloor(Degraded Concrete)
+  ring r 7, centre 9.6 over AlleyFloor(Degraded Concrete)
+  ring r 20, centre 4.4 over Asphalt(DP Road Wet), road 35 wide: counts 35 of it (2 foot segments in the ground slab / kerb: on purpose)
+  ring r 20, centre 4.4 over Asphalt(DP Road Wet), road 35 wide: counts 35 of it (2 foot segments in the ground slab / kerb: on purpose)
+  ring r 25, centre 5.4 over Terrain:Grass
+CityRing (parts 296)
+grid worst 15 off the line | 1:5/road/4deg/+14 2:15/road/4deg/+23 3:3/road/4deg/+32 4:14/road/4deg/+41 5:2/road/4deg/+50 6:12/road/4deg/+59 7:1/road/4deg/+68 8:11/road/4deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 38, centre 8.3 over Part(DP Road Wet), road 65 wide: counts 65 of it
+  ring r 38, centre 8.3 over Deck(DP Road Wet), road 65 wide: counts 65 of it
+CityCoast (parts 246)
+grid worst 9 off the line | 1:9/road/0deg/+14 2:9/road/0deg/+23 3:9/road/0deg/+32 4:9/road/0deg/+41 5:9/road/0deg/+50 6:9/road/0deg/+59 7:9/road/0deg/+68 8:9/road/0deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 13, centre 14.0 over Terrain:Sand
+  ramp at (1050, 2271) clear
+  ring r 34, centre 7.5 over Part(DP Road Wet), road 66 wide: counts 66 of it (2 foot segments in the ground slab / kerb: on purpose)
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+CityUptown (parts 253)
+grid worst 20 off the line | 1:6/road/0deg/+14 2:20/road/0deg/+23 3:6/road/0deg/+32 4:20/road/0deg/+41 5:6/road/0deg/+50 6:20/road/0deg/+59 7:6/road/0deg/+68 8:20/road/0deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 22, centre 4.9 over Wedge(DP Road Wet), road 36 wide: counts 36 of it
+  ring r 35, centre 7.7 over Part(DP Road Wet), road 52 wide: counts 52 of it
+CityIndustry (parts 246)
+grid worst 7 off the line | 1:7/road/0deg/+14 2:7/road/0deg/+23 3:7/road/0deg/+32 4:7/road/0deg/+41 5:7/road/0deg/+50 6:7/road/0deg/+59 7:7/road/0deg/+68 8:7/road/0deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 19, centre 33.3 over Terrain:Slate
+  ring r 20, centre 21.9 over WallRide(DP Tunnel)
+  ring r 38, centre 8.3 over Part(DP Road Wet), road 65 wide: counts 65 of it
+CityPark (parts 302)
+grid worst 7 off the line | 1:6/Plaza(Degraded Concrete)/0deg/+14 2:6/Plaza(Degraded Concrete)/0deg/+23 3:6/Plaza(Degraded Concrete)/0deg/+32 4:6/Plaza(Degraded Concrete)/0deg/+41 5:6/Plaza(Degraded Concrete)/0deg/+50 6:7/Plaza(Degraded Concrete)/0deg/+59 7:5/Plaza(Degraded Concrete)/0deg/+68 8:7/Plaza(Degraded Concrete)/0deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 27, centre 35.8 over Plaza(Degraded Concrete)
+  ring r 26, centre 29.2 over HalfPipeWall(Concrete 1)
+  ring r 26, centre 29.2 over HalfPipeWall(Concrete 1)
+  ring r 31, centre 34.0 over TunnelPanel(Fine Particles Concrete)
+  ring r 26, centre 5.6 over Plaza(Degraded Concrete) (2 foot segments in the ground slab / kerb: on purpose)
+CityViaduct (parts 266)
+grid worst 9 off the line | 1:9/road/0deg/+14 2:9/road/0deg/+23 3:9/road/0deg/+32 4:9/road/0deg/+41 5:9/road/0deg/+50 6:9/road/0deg/+59 7:9/road/0deg/+68 8:9/road/0deg/+77
+gates: 0 off the road centre by >2, 0 with drawn parts in map parts
+  ring r 20, centre 22.0 over WallRide(DP Tunnel)
+  ring r 20, centre 22.0 over WallRide(DP Tunnel)
+  ring r 38, centre 8.3 over Deck(DP Road Wet), road 65 wide: counts 65 of it
+  ring r 20, centre 4.5 over Part(DP Road Wet), road 36 wide: counts 36 of it

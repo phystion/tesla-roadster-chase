@@ -1,0 +1,155 @@
+{
+ "lapIn 22": {
+  "shoulders": {
+   "least_gap_to_side_inside": -0.431,
+   "at": [
+    "RightUpperArm",
+    [
+     2.49,
+     2.67,
+     -1.47
+    ]
+   ],
+   "most_past_outside": 0.158,
+   "past_at": [
+    "RightUpperArm",
+    [
+     2.49,
+     2.67,
+     -1.47
+    ]
+   ]
+  },
+  "forearms": {
+   "to_shell": 0.0,
+   "shell_at": [
+    2.17,
+    1.75,
+    -1.47
+   ],
+   "to_everything": 0.0,
+   "at": [
+    2.17,
+    1.75,
+    -1.47
+   ]
+  },
+  "hands": {
+   "to_shell": 0.003,
+   "shell_at": [
+    2.13,
+    2.3,
+    -2.35
+   ],
+   "to_everything": 0.003,
+   "at": [
+    2.13,
+    2.3,
+    -2.35
+   ]
+  },
+  "inner_arms_overlap_with_driver": 0.36
+ },
+ "lapIn 32": {
+  "shoulders": {
+   "least_gap_to_side_inside": -0.375,
+   "at": [
+    "RightUpperArm",
+    [
+     2.46,
+     2.59,
+     -1.56
+    ]
+   ],
+   "most_past_outside": 0.045,
+   "past_at": [
+    "RightUpperArm",
+    [
+     2.46,
+     2.59,
+     -1.56
+    ]
+   ]
+  },
+  "forearms": {
+   "to_shell": 0.0,
+   "shell_at": [
+    2.17,
+    2.02,
+    -1.66
+   ],
+   "to_everything": 0.0,
+   "at": [
+    2.17,
+    2.02,
+    -1.66
+   ]
+  },
+  "hands": {
+   "to_shell": 0.114,
+   "shell_at": [
+    2.01,
+    2.3,
+    -2.28
+   ],
+   "to_everything": 0.114,
+   "at": [
+    2.01,
+    2.3,
+    -2.28
+   ]
+  },
+  "inner_arms_overlap_with_driver": 0.327
+ },
+ "lapIn 40": {
+  "shoulders": {
+   "least_gap_to_side_inside": -0.315,
+   "at": [
+    "RightUpperArm",
+    [
+     2.41,
+     2.39,
+     -1.51
+    ]
+   ],
+   "most_past_outside": -0.082,
+   "past_at": [
+    "RightUpperArm",
+    [
+     2.37,
+     2.54,
+     -1.6
+    ]
+   ]
+  },
+  "forearms": {
+   "to_shell": 0.001,
+   "shell_at": [
+    2.13,
+    2.22,
+    -1.56
+   ],
+   "to_everything": 0.001,
+   "at": [
+    2.13,
+    2.22,
+    -1.56
+   ]
+  },
+  "hands": {
+   "to_shell": 0.255,
+   "shell_at": [
+    1.87,
+    2.28,
+    -2.3
+   ],
+   "to_everything": 0.255,
+   "at": [
+    1.87,
+    2.28,
+    -2.3
+   ]
+  },
+  "inner_arms_overlap_with_driver": 0.283
+ }
+}

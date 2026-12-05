@@ -1,0 +1,125 @@
+(the fake Prefab: 176 parts in the kit's modules)
+
+######## A. HIGHSTEP AS THE PLACE HAS IT: the file before H1 (pre/H1/72_district_E.lua)
+== before-H1 dry (0.0 s)
+DRY RUN (Highstep, contract Z4b): nothing written
+road folders to move: 8 (23 instances) of the 8 (the 5 chains that go: EWAv3 EWSt3_2 EWSt4_2 EWSt6_2 EWSt7_2; the 3 streets over the ridge laid again whole: EOver1 EOver2 EOver3)
+fill buildings inside the outline: 1; kerb pines: 1 (and 1 on the seam's kept strips stay); roadside trees: 1; sidewalk pieces: 1 (and 1 on the kept strips stay)
+other things standing inside (never moved: look at each): 1
+  SomethingElse.Thing
+to lay: 26 chains (Map.Roads.MXEast), 101 terrace walls + 115 piers, 605 sidewalk pieces, 15 pavings, 48 bays, 384 buildings (35 catalogue; models missing: none), 311 trees (Pine1 true, Pine2 true), 166 props
+new chains laid already: 0 of 23; AI traffic: ZE.Traffic true, ZE.Streets 3
+== before-H1 clear (0.0 s)
+moved to ServerStorage.MXRemoved.DistrictE: 8 road folders, 1 fill buildings, 1 kerb pines, 1 roadside trees, 1 sidewalk pieces: 12 in all (kept where they stand: 1 pines and 1 sidewalk pieces on the seam's strips)
+still standing inside (never moved): 1: run "dry" to see them
+== before-H1 terrain (121.4 s)
+the ground written: 330000 columns in 98 tiles of 256 (inside the outline only; outside each tile's columns written back as they were); tiles kept before writing: 98 now, 0 by an earlier run (MXRemoved.DistrictE.Ground)
+== before-H1 roads (0.0 s)
+laid: 26 chains (40_roads.lua "apply" each: the 23 new and the 3 streets over the ridge); failed: none
+== before-H1 apply (0.6 s)
+Highstep: terrace walls and piers 216 parts; sidewalks 1594 parts (1 pieces made thicker to reach the ground); pavings 44 parts, 48 bays painted; buildings 384 stood (349 of parts, 35 catalogue; 35 lights taken out); 311 pines; 392 fence panels, 60 props (4 lamps)
+Map.MXBuildings.DistrictE: 3824 parts, 0 lights; Map.MXLand.DistrictE: 3006 parts, 4 lights
+next: add { "MXBuildings", "DistrictE" } to 80_ridewalls.lua's MORE list and run it; then build/map/breakables.lua; then this builder's "check"
+   (Highstep as built before H1: part-built 349 (3740 parts), city-kit 0 (0 parts), catalogue 35, others 1; held in MXRemoved.DistrictE.Chalets 0; the builder's parts in all 6830)
+
+######## B. H1 ON THE STANDING DISTRICT
+== H1 dry (16.9 s)
+DRY RUN (Highstep, contract Z4b): nothing written
+road folders to move: 0 (0 instances) of the 8 (the 5 chains that go: EWAv3 EWSt3_2 EWSt4_2 EWSt6_2 EWSt7_2; the 3 streets over the ridge laid again whole: EOver1 EOver2 EOver3)
+fill buildings inside the outline: 0; kerb pines: 0 (and 1 on the seam's kept strips stay); roadside trees: 0; sidewalk pieces: 0 (and 1 on the kept strips stay)
+other things standing inside (never moved: look at each): 1
+  SomethingElse.Thing
+to lay: 26 chains (Map.Roads.MXEast), 101 terrace walls + 115 piers, 605 sidewalk pieces, 15 pavings, 48 bays, 384 buildings (35 catalogue; models missing: none), 311 trees (Pine1 true, Pine2 true), 166 props
+new chains laid already: 23 of 23; AI traffic: ZE.Traffic true, ZE.Streets 3
+the city kit (contract H1): 349 lots of part-built buildings -> 187 kit buildings (128 two or three lots merged, 1 groups split, 0 lots no kit building fits); 9133 parts (the old 3740); the most added within 1,024 3978 (budget 4300: within; "rebuild" measures the place instead); pass 8; gable 2 st 172, gable 3 st 1, hip 2 st 14
+== H1 rebuild (97.9 s)
+REBUILD (contract H1): 349 lots of part-built buildings -> 187 city-kit buildings (128 of them two lots merged); laid now 187 (13026 parts), there already 0; part-built buildings moved to ServerStorage.MXRemoved.DistrictE.Chalets: 349 (3740 parts)
+the plan's parts: kit 13026, the old ones 3740; at its tightest point (16711, 177) it adds 6854 where the place had room for 7005 (12,500 less its parts within 1,024 now less 300): WITHIN; pass 6 (runs of up to 3 lots, part caps x0.8, storeys at most 2); groups split for want of a fit 1
+next: 80_ridewalls.lua "apply" (DistrictE is in its MORE list); build/map/breakables.lua (no change expected: no prop added); this builder's "check"
+   (after rebuild: part-built 0 (0 parts), city-kit 187 (13026 parts), catalogue 35, others 1; held in MXRemoved.DistrictE.Chalets 349; the builder's parts in all 16116)
+== H1 check (3.7 s)
+chains laid: 26 of 26 (749 instances)
+EOver1 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver2 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver3 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+pieces of this builder on a deck: 0 of 16116
+terrain over a deck: 0 of 1744 samples
+the terrace walls: the ground off their faces between foot and top at 606 of 606 rays
+props and trees: 772 units; parts not crashable: 0; over the ground by more than 0.3: 0 (the most 0.00); into it by more than 0.6 (pines' trunks stand 0.5 in): 0
+BRAM (15784, 400): the nearest piece of this builder about 43.1 away; under him: Game.Workspace.Map.MXLand.SidewalksEW.Sidewalk at 0.80
+buildings standing: 223 (of 384 + the bell tower; lights in them: 0)
+the scale rule and contract H1: 35 catalogue buildings (under their scale 0), 187 city-kit buildings (doors under 6.2: 0), 0 others (want 0)
+kit buildings on their ground: 0 feet over it by more than 0.3 (the most 0.00), 0 under it by more than 1.00 (the most 0.00); boxes overlapping: 0 pairs
+the most within 1,024: 11892 parts at (16600, 200), 4 lights at (15800, 400) (the budget: 12,500 and 165)
+RESULT: 0 things to look at
+== H1 rebuild (0.2 s)
+not done: 187 city-kit buildings stand in Map.MXBuildings.DistrictE and 349 part-built ones are held in ServerStorage.MXRemoved.DistrictE.Chalets: a rebuild has run (or stopped half way), or "apply" laid the kit already. "unrebuild" first (it puts the part-built ones back), then "rebuild"
+== H1 unrebuild (0.2 s)
+unrebuilt: 187 city-kit buildings gone, 349 part-built buildings put back where they stood (from ServerStorage.MXRemoved.DistrictE.Chalets)
+next: 80_ridewalls.lua "apply"; this builder's "check"
+   (after unrebuild: part-built 349 (3740 parts), city-kit 0 (0 parts), catalogue 35, others 1; held in MXRemoved.DistrictE.Chalets 0; the builder's parts in all 6830)
+== H1 unrebuild (0.1 s)
+not done: no part-built building is held in ServerStorage.MXRemoved.DistrictE.Chalets, so there is nothing to put back (0 city-kit buildings stand: laid by "apply", not by "rebuild"; "undo" takes the district away)
+== H1 rebuild (110.9 s)
+REBUILD (contract H1): 349 lots of part-built buildings -> 187 city-kit buildings (128 of them two lots merged); laid now 187 (13026 parts), there already 0; part-built buildings moved to ServerStorage.MXRemoved.DistrictE.Chalets: 349 (3740 parts)
+the plan's parts: kit 13026, the old ones 3740; at its tightest point (16711, 177) it adds 6854 where the place had room for 7005 (12,500 less its parts within 1,024 now less 300): WITHIN; pass 6 (runs of up to 3 lots, part caps x0.8, storeys at most 2); groups split for want of a fit 1
+next: 80_ridewalls.lua "apply" (DistrictE is in its MORE list); build/map/breakables.lua (no change expected: no prop added); this builder's "check"
+   (after the second rebuild: part-built 0 (0 parts), city-kit 187 (13026 parts), catalogue 35, others 1; held in MXRemoved.DistrictE.Chalets 349; the builder's parts in all 16116)
+== H1 check (3.3 s)
+chains laid: 26 of 26 (749 instances)
+EOver1 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver2 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver3 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+pieces of this builder on a deck: 0 of 16116
+terrain over a deck: 0 of 1744 samples
+the terrace walls: the ground off their faces between foot and top at 606 of 606 rays
+props and trees: 772 units; parts not crashable: 0; over the ground by more than 0.3: 0 (the most 0.00); into it by more than 0.6 (pines' trunks stand 0.5 in): 0
+BRAM (15784, 400): the nearest piece of this builder about 43.1 away; under him: Game.Workspace.Map.MXLand.SidewalksEW.Sidewalk at 0.80
+buildings standing: 223 (of 384 + the bell tower; lights in them: 0)
+the scale rule and contract H1: 35 catalogue buildings (under their scale 0), 187 city-kit buildings (doors under 6.2: 0), 0 others (want 0)
+kit buildings on their ground: 0 feet over it by more than 0.3 (the most 0.00), 0 under it by more than 1.00 (the most 0.00); boxes overlapping: 0 pairs
+the most within 1,024: 11892 parts at (16600, 200), 4 lights at (15800, 400) (the budget: 12,500 and 165)
+RESULT: 0 things to look at
+
+######## C. UNDO (the held part-built buildings go with the district)
+== H1 undo (0.2 s)
+undone: 3 folders of this builder gone, 26 road folders gone, 12 things put back where they stood, 98 ground tiles pasted back
+next (reports/Z4b.md, Undo): pre/Z4b/layouts/east.lua back over layouts/east.lua; 60_world "net" / "slip" for the east, the rural's "net" again; 45_signals for the east; 75_map for the east; ride walls; breakables
+
+######## D. H1'S OWN BUILD (kit buildings laid by apply)
+== H1 clear (0.2 s)
+moved to ServerStorage.MXRemoved.DistrictE: 8 road folders, 1 fill buildings, 1 kerb pines, 1 roadside trees, 1 sidewalk pieces: 12 in all (kept where they stand: 1 pines and 1 sidewalk pieces on the seam's strips)
+still standing inside (never moved): 1: run "dry" to see them
+== H1 terrain (111.9 s)
+the ground written: 330000 columns in 98 tiles of 256 (inside the outline only; outside each tile's columns written back as they were); tiles kept before writing: 98 now, 0 by an earlier run (MXRemoved.DistrictE.Ground)
+== H1 roads (0.3 s)
+laid: 26 chains (40_roads.lua "apply" each: the 23 new and the 3 streets over the ridge); failed: none
+== H1 apply (21.7 s)
+Highstep: terrace walls and piers 216 parts; sidewalks 1594 parts (1 pieces made thicker to reach the ground); pavings 44 parts, 48 bays painted; buildings 257 stood (187 city-kit, 35 catalogue; 35 lights taken out); 311 pines; 392 fence panels, 60 props (4 lamps)
+the city kit (contract H1): 349 lots of part-built buildings -> 187 kit buildings (128 of them two or three lots merged), 0 lots kept as they were; their parts 9133 (the old ones 3740); the most added within 1,024 of a point 3978 (budget 4300: within); pass 8
+Map.MXBuildings.DistrictE: 9217 parts, 0 lights; Map.MXLand.DistrictE: 3006 parts, 4 lights
+next: add { "MXBuildings", "DistrictE" } to 80_ridewalls.lua's MORE list and run it; then build/map/breakables.lua; then this builder's "check"
+   (after H1's apply: part-built 0 (0 parts), city-kit 187 (9133 parts), catalogue 35, others 1; held in MXRemoved.DistrictE.Chalets 0; the builder's parts in all 12223)
+== H1 check (3.7 s)
+chains laid: 26 of 26 (749 instances)
+EOver1 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver2 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver3 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+pieces of this builder on a deck: 0 of 12223
+terrain over a deck: 0 of 1744 samples
+the terrace walls: the ground off their faces between foot and top at 606 of 606 rays
+props and trees: 772 units; parts not crashable: 0; over the ground by more than 0.3: 0 (the most 0.00); into it by more than 0.6 (pines' trunks stand 0.5 in): 0
+BRAM (15784, 400): the nearest piece of this builder about 43.1 away; under him: Game.Workspace.Map.MXLand.SidewalksEW.Sidewalk at 0.80
+buildings standing: 223 (of 384 + the bell tower; lights in them: 0)
+the scale rule and contract H1: 35 catalogue buildings (under their scale 0), 187 city-kit buildings (doors under 6.2: 0), 0 others (want 0)
+kit buildings on their ground: 0 feet over it by more than 0.3 (the most 0.00), 0 under it by more than 1.00 (the most 0.00); boxes overlapping: 0 pairs
+the most within 1,024: 9062 parts at (16600, 200), 4 lights at (15800, 400) (the budget: 12,500 and 165)
+RESULT: 0 things to look at
+== H1 unrebuild (0.3 s)
+not done: no part-built building is held in ServerStorage.MXRemoved.DistrictE.Chalets, so there is nothing to put back (187 city-kit buildings stand: laid by "apply", not by "rebuild"; "undo" takes the district away)
+== H1 undo (0.3 s)
+undone: 3 folders of this builder gone, 26 road folders gone, 12 things put back where they stood, 98 ground tiles pasted back
+next (reports/Z4b.md, Undo): pre/Z4b/layouts/east.lua back over layouts/east.lua; 60_world "net" / "slip" for the east, the rural's "net" again; 45_signals for the east; 75_map for the east; ride walls; breakables
+
+the kit loaded 4 times (once a run of the file); parts laid by the fake library in all: 10020; chains laid: 52; terrain pastes 196
+RESULT: 0 modes failed, 0 problems

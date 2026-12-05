@@ -1,0 +1,42 @@
+dumped C:/Users/physt/AppData/Local/Temp/claude/b07dc0221fa454cb/0569820b-77f2-4065-bd17-02c3ef6a28ce/scratchpad/g_dump.json
+  TO SET: SkydiveConfig.Intro.Cuts.full = 23.00 (the staged file has 20.2; this check ran on 23.00)
+  TO SET: SkydiveConfig.Intro.Cuts.event = 28.60 (the staged file has 25.8; this check ran on 28.60)
+  the seated copy's fit for a standard R15 in the Roadster (DriverPose.fitScale): x0.864 (the standing copy is scaled the same)
+  full x0.86: the car slid -0.12 for the vest; the path 14.11 studs (10.16 to the turn-in), cruise 4.70 studs/s, peak 5.96, 1.32 off the car; 12 steps of 1.42 studs (0.94 of the leg 1.51, 3.31 a second), last plant at 3.825
+  full x0.86: plants every 0.32 0.30 0.30 0.30 0.30 0.30 0.30 0.30 0.35 0.38 0.38 s; the heel rolled up to 39 degrees; the pelvis sank 0.16 at most; worst toe 0.010, flat 0.010, on the ground 0.046
+  full x0.86: the biggest turn between two keys 30.7 degrees (RightKnee at 3.225); the head bobs 0.105 studs at the cruise
+  full x0.86: Butterfly door: the body's nearest 0.40 studs (Head (-4.84, 3.89, -0.95) at 3.65 (door 100 %, its point (-4.94, 4.12, -1.27)))
+  full x0.86: GullWing door: the body's nearest 0.90 studs (LeftUpperArm (-2.57, 2.71, 1.05) at 5.30 (door 3 %, its point (-3.37, 3.12, 1.07)))
+  full x0.86: in through the opening: head 3.90..4.28, torso 3.77..4.24, right foot 4.40..4.45, left foot 4.43..4.49; the head's top under the roof by 0.12 at least, 0.10 off the rail (at 4.02); the hand 0.06 from its hold
+  full x0.86: the swap at 5.00 s into G, the worst part 0.0000 studs (RightHand); the fastest part in the last 0.15 s 1.95 studs/s, the fastest of the sit 11.5 studs/s (RightHand at 3.883)
+  full x0.86: G's lens: the walker 36 % of the frame's height at least (at 0.30), at most 0.46 / 0.68 of the half frame; the driver 23 %; the lens 9.5 studs from the walker at the nearest
+  full x0.86: G's cues (s into G): footstep 0.300 0.625 0.925 1.225 1.525 1.825 2.125 2.425 2.725 3.075 3.450 3.825; doorOpen 1.20; seatSettle 4.75; doorClose 5.30; engineStart 5.42
+  event x0.86: the car slid -0.12 for the vest; the path 14.11 studs (10.16 to the turn-in), cruise 4.70 studs/s, peak 5.96, 1.32 off the car; 12 steps of 1.42 studs (0.94 of the leg 1.51, 3.31 a second), last plant at 3.825
+  event x0.86: plants every 0.32 0.30 0.30 0.30 0.30 0.30 0.30 0.30 0.35 0.38 0.38 s; the heel rolled up to 39 degrees; the pelvis sank 0.16 at most; worst toe 0.010, flat 0.010, on the ground 0.046
+  event x0.86: the biggest turn between two keys 30.7 degrees (RightKnee at 3.225); the head bobs 0.105 studs at the cruise
+  event x0.86: Butterfly door: the body's nearest 0.40 studs (Head (-4.84, 3.89, -0.95) at 3.65 (door 100 %, its point (-4.94, 4.12, -1.27)))
+  event x0.86: GullWing door: the body's nearest 0.91 studs (LeftUpperArm (-2.57, 2.70, 1.08) at 5.30 (door 3 %, its point (-3.37, 3.12, 1.07)))
+  event x0.86: in through the opening: head 3.90..4.28, torso 3.77..4.24, right foot 4.40..4.45, left foot 4.43..4.49; the head's top under the roof by 0.13 at least, 0.10 off the rail (at 4.02); the hand 0.06 from its hold
+  event x0.86: the swap at 5.00 s into G, the worst part 0.0000 studs (RightHand); the fastest part in the last 0.15 s 1.76 studs/s, the fastest of the sit 11.5 studs/s (RightHand at 3.883)
+  event x0.86: G's lens: the walker 36 % of the frame's height at least (at 0.30), at most 0.46 / 0.68 of the half frame; the driver 23 %; the lens 9.5 studs from the walker at the nearest
+  event x0.86: G's cues (s into G): footstep 0.300 0.625 0.925 1.225 1.525 1.825 2.125 2.425 2.725 3.075 3.450 3.825; doorOpen 1.20; seatSettle 4.75; doorClose 5.30; engineStart 5.42
+  full x1.00: the car slid -0.58 for the vest; the path 14.08 studs (10.20 to the turn-in), cruise 4.69 studs/s, peak 5.98, 1.13 off the car; 11 steps of 1.60 studs (0.92 of the leg 1.75, 2.93 a second), last plant at 3.825
+  full x1.00: plants every 0.35 0.35 0.35 0.32 0.35 0.33 0.35 0.38 0.38 0.38 s; the heel rolled up to 42 degrees; the pelvis sank 0.11 at most; worst toe 0.015, flat 0.010, on the ground 0.039
+  full x1.00: (not the game's size) a hip out of the checked range: LeftHip (67, 46, -57) at 0.550
+  full x1.00: the biggest turn between two keys 28.8 degrees (RightHip at 0.850); the head bobs 0.105 studs at the cruise
+  full x1.00: the swap at 5.00 s into G, the worst part 0.0000 studs (RightHand); the fastest part in the last 0.15 s 2.26 studs/s, the fastest of the sit 11.8 studs/s (RightHand at 3.883)
+  full x0.70: the car slid 3.00 for the vest; the path 15.74 studs (11.72 to the turn-in), cruise 5.25 studs/s, peak 6.00, 1.45 off the car; 15 steps of 1.19 studs (0.97 of the leg 1.22, 4.40 a second), last plant at 3.825
+  full x0.70: plants every 0.25 0.22 0.22 0.23 0.23 0.22 0.23 0.22 0.23 0.25 0.23 0.25 0.38 0.38 s; the heel rolled up to 42 degrees; the pelvis sank 0.18 at most; worst toe 0.011, flat 0.011, on the ground 0.056
+  full x0.70: the biggest turn between two keys 36.9 degrees (RightKnee at 0.775); the head bobs 0.098 studs at the cruise
+  full x0.70: the swap at 5.00 s into G, the worst part 0.0000 studs (RightHand); the fastest part in the last 0.15 s 1.58 studs/s, the fastest of the sit 11.4 studs/s (RightHand at 3.883)
+  full x0.86 car slid -0.4: the car slid -0.52 for the vest; the path 14.13 studs (10.19 to the turn-in), cruise 4.71 studs/s, peak 5.96, 1.15 off the car; 12 steps of 1.42 studs (0.94 of the leg 1.51, 3.31 a second), last plant at 3.825
+  full x0.86 car slid -0.4: plants every 0.32 0.30 0.30 0.30 0.30 0.30 0.30 0.30 0.35 0.38 0.38 s; the heel rolled up to 39 degrees; the pelvis sank 0.16 at most; worst toe 0.010, flat 0.010, on the ground 0.046
+  full x0.86 car slid -0.4: the biggest turn between two keys 30.5 degrees (RightKnee at 3.225); the head bobs 0.106 studs at the cruise
+  full x0.86 car slid -0.4: in through the opening: head 3.90..4.28, torso 3.77..4.24, right foot 4.40..4.45, left foot 4.43..4.49; the head's top under the roof by 0.12 at least, 0.10 off the rail (at 4.02); the hand 0.06 from its hold
+  full x0.86 car slid -0.4: the swap at 5.00 s into G, the worst part 0.0000 studs (RightHand); the fastest part in the last 0.15 s 1.95 studs/s, the fastest of the sit 11.5 studs/s (RightHand at 3.883)
+  full x0.86 car slid +0.8: the car slid 0.68 for the vest; the path 14.25 studs (10.31 to the turn-in), cruise 4.75 studs/s, peak 5.96, 1.45 off the car; 12 steps of 1.43 studs (0.95 of the leg 1.51, 3.31 a second), last plant at 3.825
+  full x0.86 car slid +0.8: plants every 0.32 0.30 0.30 0.30 0.30 0.30 0.30 0.30 0.35 0.38 0.38 s; the heel rolled up to 40 degrees; the pelvis sank 0.17 at most; worst toe 0.010, flat 0.007, on the ground 0.047
+  full x0.86 car slid +0.8: the biggest turn between two keys 29.6 degrees (RightKnee at 3.225); the head bobs 0.106 studs at the cruise
+  full x0.86 car slid +0.8: in through the opening: head 3.90..4.28, torso 3.77..4.24, right foot 4.40..4.45, left foot 4.43..4.49; the head's top under the roof by 0.12 at least, 0.10 off the rail (at 4.02); the hand 0.06 from its hold
+  full x0.86 car slid +0.8: the swap at 5.00 s into G, the worst part 0.0000 studs (RightHand); the fastest part in the last 0.15 s 1.95 studs/s, the fastest of the sit 11.5 studs/s (RightHand at 3.883)
+v5_g_check: 343 passed, 0 failed

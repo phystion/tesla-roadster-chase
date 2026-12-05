@@ -1,0 +1,16 @@
+src  seeds 30 (0..29): every tour scheduled 27 of 30 (90 %), on attempt 1 9, within 3 attempts 18 (60 %); attempts mean 3.13; forced turns 0; cars 2482 .. 2525 (mean 2508); tours mean 80.9; CPU mean 70 s; seeds with drops: 1 (1), 24 (1), 26 (1)
+       seed 0 (the config's own seed, stand-in Random): 2514 cars, 81 tours, 0 dropped, 0 forced, attempt 2
+       Broadway: 6.4 cars on 1874 studs = 3.39 per 1,000
+       Mill St: 2.3 cars on 1298 studs = 1.77 per 1,000
+       Quay St: 2.1 cars on 1222 studs = 1.73 per 1,000
+       Chandler Av: 3.7 cars on 2153 studs = 1.72 per 1,000
+       grid streets: 52.8 cars on 29004 studs = 1.82 per 1,000
+       grid avenues: 40.7 cars on 18352 studs = 2.22 per 1,000
+z1c  seeds 30 (0..29): every tour scheduled 27 of 30 (90 %), on attempt 1 9, within 3 attempts 22 (73 %); attempts mean 2.47; forced turns 0; cars 2473 .. 2531 (mean 2504); tours mean 80.3; CPU mean 61 s; seeds with drops: 3 (2), 17 (1), 27 (1)
+       seed 0 (the config's own seed, stand-in Random): 2527 cars, 78 tours, 0 dropped, 0 forced, attempt 2
+       Broadway: 6.3 cars on 1874 studs = 3.35 per 1,000
+       Mill St: 2.2 cars on 1299 studs = 1.72 per 1,000
+       Quay St: 2.0 cars on 1222 studs = 1.66 per 1,000
+       Chandler Av: 3.6 cars on 2155 studs = 1.67 per 1,000
+       grid streets: 51.3 cars on 29004 studs = 1.77 per 1,000
+       grid avenues: 40.0 cars on 18352 studs = 2.18 per 1,000

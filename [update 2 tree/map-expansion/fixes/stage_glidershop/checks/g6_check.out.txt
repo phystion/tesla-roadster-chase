@@ -1,0 +1,36 @@
+section A 138615.8203587
+section B 138615.8702876
+section H 138616.01767879998
+section S 138616.16417129998
+section V 138633.2372899
+NOTE Shared/Gliders.lua: 35462 bytes (before 30552)
+NOTE Shared/Config.lua: 56903 bytes (before 56565)
+NOTE Shared/DriverPose.lua: 36082 bytes (before 35828)
+NOTE Shared/Showroom.lua: 37156 bytes (before 31624)
+NOTE Client/UI/ItemVisual.lua: 66624 bytes (before 63194)
+NOTE Client/UI/ItemPreview.lua: 17810 bytes (before 16690)
+NOTE Shared/GliderHold.lua: 18142 bytes (before new)
+NOTE ADMIN GLIDER parts: 28 (was 14): 23 honeycomb cells + 5 of the badge
+NOTE ADMIN box old (-8.94, 5.82, -4.00)..(8.94, 11.28, 4.00) new (-8.82, 6.01, -3.89)..(8.82, 11.28, 3.89)
+NOTE Classic held: R 0.0000 L 0.0000; model 25 parts; y -3.00 .. 11.20
+NOTE Dome held: R 0.0000 L 0.0000; model 25 parts; y -3.00 .. 12.19
+NOTE Para held: R 0.0000 L 0.0000; model 27 parts; y -3.00 .. 12.65
+NOTE Kite held: R 0.0000 L free; model 20 parts; y -3.00 .. 11.67
+NOTE Delta held: R 0.0092 L 0.0092; model 24 parts; y -3.00 .. 6.40
+NOTE Twin held: R 0.0000 L 0.0000; model 28 parts; y -3.00 .. 14.28
+NOTE Checker held: R 0.0000 L 0.0000; model 34 parts; y -3.00 .. 11.20
+NOTE Neon held: R 0.0000 L 0.0000; model 25 parts; y -3.00 .. 11.20
+NOTE Admin held: R 0.0000 L 0.0000; model 44 parts; y -3.00 .. 11.28
+NOTE framing iPhone SE       subject x 0.486..0.812 y 0.238..0.668 | open x 0.322..0.993 y 0.214..0.743 | leaderboard / cash box over 0 % of the subject's box
+NOTE framing iPhone 12-14    subject x 0.510..0.788 y 0.237..0.674 | open x 0.331..0.938 y 0.215..0.679 | leaderboard / cash box over 0 % of the subject's box
+NOTE framing iPhone Pro Max  subject x 0.510..0.788 y 0.237..0.674 | open x 0.342..0.931 y 0.208..0.680 | leaderboard / cash box over 0 % of the subject's box
+NOTE framing Android         subject x 0.486..0.812 y 0.238..0.668 | open x 0.322..0.993 y 0.218..0.743 | leaderboard / cash box over 0 % of the subject's box
+NOTE framing iPad            subject x 0.575..0.985 y 0.342..0.734 | open x 0.564..0.995 y 0.148..0.994 | leaderboard / cash box over 47 % of the subject's box
+NOTE framing iPad Pro        subject x 0.575..0.985 y 0.342..0.734 | open x 0.564..0.995 y 0.130..0.974 | leaderboard / cash box over 30 % of the subject's box
+NOTE framing Laptop          subject x 0.553..0.978 y 0.277..0.810 | open x 0.521..0.996 y 0.165..0.992 | leaderboard / cash box over 28 % of the subject's box
+NOTE framing PC              subject x 0.553..0.978 y 0.277..0.810 | open x 0.534..0.996 y 0.146..0.992 | leaderboard / cash box over 16 % of the subject's box
+NOTE framing TV              subject x 0.617..0.985 y 0.332..0.771 | open x 0.614..0.995 y 0.160..0.991 | leaderboard / cash box over 0 % of the subject's box
+NOTE ItemPreview other kinds: 5 / 5 the same; 4 built a view on the fake
+NOTE ItemVisual other categories: 22 / 22 the same before / after; 21 of the 22 built a view on the fake (a car view needs Visuals' car: the rest fail the same way before and after)
+sections (passed / failed): A 64 / 0, B 127 / 0, H 267 / 0, S 48 / 0, V 14 / 0
+g6_check: 520 passed, 0 failed

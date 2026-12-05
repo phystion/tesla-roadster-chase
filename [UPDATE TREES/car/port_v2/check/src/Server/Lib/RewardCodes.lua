@@ -1,0 +1,12 @@
+--!strict
+-- RewardCodes: the codes players type in SETTINGS > CODES (CodeService). SERVER ONLY: never move this into
+-- ReplicatedStorage (module source there is readable by every player, so the codes would leak before they are
+-- posted in the community).
+-- One row per code, keyed in CAPITALS (what a player types is put in capitals, spaces removed: CodeConfig.normalize):
+--   CODE = { cash = 2500,          -- cash added (not multiplied by the cash passes)
+--            crate = "Street",     -- optional: a crate into the inventory (ProgressConfig.Crates id), `crates` = how many
+--            expires = 1793000000, -- optional: os.time() (UTC seconds) after which it says EXPIRED
+--          }
+-- Each player can use each code once (profile.codes).
+-- 2026-11-06, user: "None yet, I'll send them": no codes yet, so every code says INVALID until rows go in here.
+return {}

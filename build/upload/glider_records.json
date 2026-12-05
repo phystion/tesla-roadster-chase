@@ -1,0 +1,70 @@
+{
+ "_note": "2026-11-28 ~16:5xZ-17:1xZ, North & Co. Games (427251353). One CreateAssetAsync each from the main place's Studio (build/tools/glider_art_upload.lua), result Success, 0 anomalies, 0 retries. Each read back: pixels equal the local 512 file (build/upload/glider_checksums.json), the name whole, type 1 (Image), creator the group. The user said 'Upload the first', then 'Upload the rest' (a reply button: whether they looked at roblox.com is not known).",
+ "icon": {
+  "asset": "NC_TRC_Icon_Glider",
+  "id": 140027575541177,
+  "file": "assets/icons/glider_512.png",
+  "goes": "ProgressConfig.Icons.glider"
+ },
+ "classic": {
+  "asset": "NC_TRC_Card_Glider_Classic",
+  "id": 119758938639213,
+  "file": "assets/icons/cardart/glider_classic.png",
+  "goes": "Config.Cosmetics.Glider Classic card"
+ },
+ "dome": {
+  "asset": "NC_TRC_Card_Glider_Dome",
+  "id": 130129666056976,
+  "file": "assets/icons/cardart/glider_dome.png",
+  "goes": "Config.Cosmetics.Glider Dome card"
+ },
+ "para": {
+  "asset": "NC_TRC_Card_Glider_Para",
+  "id": 130731314071339,
+  "file": "assets/icons/cardart/glider_para.png",
+  "goes": "Config.Cosmetics.Glider Para card"
+ },
+ "kite": {
+  "asset": "NC_TRC_Card_Glider_Kite",
+  "id": 115245256709476,
+  "file": "assets/icons/cardart/glider_kite.png",
+  "goes": "Config.Cosmetics.Glider Kite card"
+ },
+ "delta": {
+  "asset": "NC_TRC_Card_Glider_Delta",
+  "id": 91239380631018,
+  "file": "assets/icons/cardart/glider_delta.png",
+  "goes": "Config.Cosmetics.Glider Delta card"
+ },
+ "twin": {
+  "asset": "NC_TRC_Card_Glider_Twin",
+  "id": 114117691143650,
+  "file": "assets/icons/cardart/glider_twin.png",
+  "goes": "Config.Cosmetics.Glider Twin card"
+ },
+ "checker": {
+  "asset": "NC_TRC_Card_Glider_Checker",
+  "id": 90101529140935,
+  "file": "assets/icons/cardart/glider_checker.png",
+  "goes": "Config.Cosmetics.Glider Checker card"
+ },
+ "neon": {
+  "asset": "NC_TRC_Card_Glider_Neon",
+  "id": 76848429047363,
+  "file": "assets/icons/cardart/glider_neon.png",
+  "goes": "Config.Cosmetics.Glider Neon card"
+ },
+ "admin": {
+  "asset": "NC_TRC_Card_Glider_AdminHex",
+  "id": 135840095724805,
+  "file": "assets/icons/cardart/glider_admin.png",
+  "goes": "Config.Cosmetics.Glider Admin card",
+  "uploaded": "2026-11-28 ~19:0xZ, one send, Success; read back: pixels equal the local file, name whole, Image, the group"
+ },
+ "admin_stripes": {
+  "asset": "NC_TRC_Card_Glider_Admin",
+  "id": 85040798835750,
+  "file": "assets/icons/cardart/glider_admin.png",
+  "goes": "unused since 2026-11-28 (the Admin Glider became a honeycomb)"
+ }
+}

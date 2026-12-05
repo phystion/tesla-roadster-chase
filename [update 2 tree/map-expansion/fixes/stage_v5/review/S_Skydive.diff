@@ -1,0 +1,56 @@
+diff --git a/pre/src/Shared/Skydive.lua b/src/Shared/Skydive.lua
+index 596e149..6cd4bac 100644
+--- a/pre/src/Shared/Skydive.lua
++++ b/src/Shared/Skydive.lua
+@@ -22,2 +22,5 @@
+ -- ring given, the ring the body has just crossed: Skydive.passedRing).
++-- V5 2026-11-28 (GLIDERS; design reports/V5_design.md D10): the glider opens and closes AT ANY HEIGHT (canOpen / canCut: the
++-- Cooldown only); THE AUTO-OPEN is at the dive's floor (d.floor, set by the client from a ray; nil = Canopy.AutoOpenY) and
++-- only while d.noAuto is false; Skydive.markSwitch(d) (every hand switch) sets noAuto when the body is at or under the floor.
+ local SkydiveConfig = require(script.Parent:WaitForChild("SkydiveConfig"))
+@@ -171,2 +174,4 @@ export type Dive = {
+ 	tumble: boolean, -- thrown out of the car at the apex: Skydive.orient turns it over once
++	floor: number?, -- V5 2026-11-28: the world height the glider opens by itself at (the client sets it every frame; nil = AutoOpenY)
++	noAuto: boolean?, -- V5 2026-11-28: the switch was touched by hand at or below the floor: no auto-open any more (Skydive.markSwitch)
+ }
+@@ -182,2 +187,3 @@ function Skydive.newDive(pos: Vector3, vel: Vector3, look: Vector3?, tumble: boo
+ 		heading = h, turn = 0, lean = 0, bank = 0, flare = 0, t = 0, openAt = nil, cutAt = nil, tumble = tumble == true,
++		floor = nil, noAuto = false, -- V5 2026-11-28
+ 	}
+@@ -187,7 +193,22 @@ end
+ -- SKYDIVE 4 2026-11-27: no opening above Canopy.OpenMaxY (the switch is locked up there)
++-- V5 2026-11-28 (design D10): AT ANY HEIGHT, ANY TIME: only the Cooldown (0.35 s) since the last switch counts.
+ function Skydive.canOpen(d: Dive): boolean
+-	return d.phase == "fall" and d.p.Y <= K.Canopy.OpenMaxY and (d.cutAt == nil or d.t - d.cutAt >= K.Canopy.Cooldown)
++	return d.phase == "fall" and (d.cutAt == nil or d.t - d.cutAt >= K.Canopy.Cooldown)
+ end
+ function Skydive.canCut(d: Dive): boolean
+-	return d.phase == "canopy" and d.p.Y >= K.Canopy.CutMinY and (d.openAt == nil or d.t - d.openAt >= K.Canopy.Cooldown)
++	return d.phase == "canopy" and (d.openAt == nil or d.t - d.openAt >= K.Canopy.Cooldown)
++end
++
++-- V5 2026-11-28: the floor the glider opens by itself at (d.floor, else Canopy.AutoOpenY)
++function Skydive.floorOf(d: Dive): number
++	return if type(d.floor) == "number" then d.floor else K.Canopy.AutoOpenY
++end
++
++-- V5 2026-11-28 (design D10): EVERY HAND SWITCH calls this (the client before Skydive.open / Skydive.cut on a press; the server
++-- on an "open" / "cut" it accepts): touched by hand at or below the floor = the glider never opens by itself again this dive
++-- (a diver who closed it low by hand is left alone). A switch above the floor changes nothing: the auto-open still comes.
++function Skydive.markSwitch(d: Dive)
++	if d.p.Y <= Skydive.floorOf(d) then
++		d.noAuto = true
++	end
+ end
+@@ -374,4 +395,9 @@ function Skydive.step(d: Dive, input: Input?, dt: number): Dive
+ 	local left = dt
+-	if d.phase == "fall" then
+-		local floor = K.Canopy.AutoOpenY
++	if d.phase == "fall" and d.noAuto == true then
++		-- V5 2026-11-28: the switch was touched by hand under the floor: no auto-open (the crossing search is skipped)
++		fallStep(d, m, look, dt)
++		d.t += dt
++		left = 0
++	elseif d.phase == "fall" then
++		local floor = Skydive.floorOf(d) -- V5 2026-11-28: d.floor (the client's ray) or AutoOpenY
+ 		local function yAfter(t: number): number

@@ -1,0 +1,21 @@
+[
+ {
+  "eye": [
+   -1.3,
+   3.22,
+   0.85
+  ],
+  "clear_straight_ahead_deg": [
+   [
+    -5.8,
+    3.8
+   ]
+  ],
+  "windscreen_frame_deg": null,
+  "road_share_pitch_-8": 0.091,
+  "bonnet_share_pitch_-8": 0.0,
+  "road_share_rest_-5": 0.135,
+  "bonnet_share_rest_-5": 0.017,
+  "open_sky_upper_half_rest": 0.365
+ }
+]

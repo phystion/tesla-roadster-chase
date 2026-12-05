@@ -1,0 +1,669 @@
+--!strict
+-- CineShots: the film as data (SHOTLIST.md row for row). Every shot places the cars and the camera on the stage by keys, so any frame can
+-- be drawn from its time alone (CineDirector.pose). A shot's start time is worked out from the lengths before it, so a shot can be made
+-- longer, or moved, by changing its row; sound cues, the voices and the flip follow by shot id.
+-- Stage-local coordinates: the main street along Z (cars drive toward -Z, right lane +X, ground y = 0), the crossing at z = 0, its street
+-- along X; the roadblock on the main street at z ~ -715.
+-- THE STORY (user: "It should be in car getting chased -> show that, then car makes a sharp turn with the boosts -> show that via camera
+-- angle form 3rd person perspetive, then the police car crashes trying to chase. Then close up in car looking behind then looking foward
+-- and being shocked, and then we see coops barricading, then we have the car flip over them and then we see inside the 2 plays losing
+-- gravity while the car filps it bumps back and they drive off", "fly off moving left to right with jets past the camera"):
+--   chased: hook (one chase, one take, user: "make the start, only 1 chase befoere the in car close shot. Make the initial hook better"), eyes
+--   the sharp turn: turn, from behind the car as the game's own camera sees it; flames down the street, sideways round the corner, flames out
+--   the crash: copturn (the Roadster at the lens, behind it a cruiser that can't make the corner), impact, wreck (the Roadster away down the street)
+--   the shock: lookback (over his shoulder, a smile; forward; shocked, red and blue on his face), whoa
+--   the barricade: roof (it closes ahead of them), blockfront (three cruisers, officers run out), behind (the Roadster isn't slowing),
+--     set (the long beat inside before the flip, user: "make the scene longer in the car shot")
+--   the flip: jets, over, upside, float (weightless inside), land (it bumps back), slam (slammed into the seats, laughing)
+--   away: flyoff (drives off, the jets fire, it lifts off past the camera, left to right)
+--   the police: officer (longer, user: "needs to be longer too"), leg (longer and slower, user: "he needs to walk in slower to adjust. not too
+--     much longer"), arh, rant, phone, call, point
+--   hero, cops[i], civ[name], people[name]: keys { t, x, z, yaw (deg), y?, pitch?, roll? } (t in the shot), Catmull-Rom. The first key says
+--     how many channels a track has. Yaw 0 faces -Z, -90 faces +X; +pitch is nose up; +roll puts the left side down.
+--   hero = "flip" / "land": the flip's own path (Shots.flipPose, Shots.landPose: one curve across those shots, so the cuts stay continuous)
+--   cam: keys { t, ex, ey, ez, ax, ay, az, fov } in stage space; camIn = true: eye and aim are in the hero's own frame (inside the car);
+--     camHead = "driver" | "friend": and from that person's head, so a close shot frames any avatar's face the same.
+--     camChase = true: the game's chase camera: keys { t, back, up, ahead, lookUp, lag, roll, fov }; it follows the car's heading `lag` s late,
+--     so a car going sideways shows its side. Fov: on the 16:9 master; CineDirector keeps the picture the same on every screen.
+--   Screen direction: seen from the side the Roadster always travels left to right, as in the reference.
+--   rigs: which clip each person plays (CineClips)
+--   fx (all times in the shot): boostAt { { from, to } }: BOOST flames; jets = true, or jetsTo, jetsFrom: FLY jets; smoke, sparks (rates on the
+--     hero), smokeAt, sparksAt { from, len }; cop1Smoke, cop1Sparks { from, to }; crash (s): debris and a burst of smoke there; stage: smoke by
+--     name; strobe (red / blue through the back glass), strobeFront, strobeFrontFrom (through the windscreen), strobeBehind (on the car from
+--     behind), strobeFace (the police lights round the people outside: glowAt where they stand, fillAt the soft light on faces), flash,
+--     jolt / joltAt (the camera), blurAt (a whip-by)
+--   rack { from, to, far }: focus pulls from the far cars to the near leg, then everything past it blurs with distance
+--   mix: loop levels 0-1 for this shot (the reference's mix: exteriors loud, every interior a step down), a number or keys { { u, level }, ... }
+--   pitch: loop speed by keys through the shot (a siren or an engine dropping as it goes by)
+
+local Shots = {}
+
+-- The flip: from the takeoff at z -600 over the roadblock to the landing at z -830. tau 0-1 is time; s is ground covered,
+-- quick at both ends and slow over the top (the film's slow motion).
+local FLIP_LEN = 3.9
+local FLIP_Z0, FLIP_DZ, FLIP_H, FLIP_X0, FLIP_X1 = -600, 230, 26, 8, 7
+Shots.FlipStart, Shots.FlipEnd = 0, FLIP_LEN -- set below, from the shot called "jets"
+
+local function smoother(t: number): number
+	t = math.clamp(t, 0, 1)
+	return t * t * t * (t * (t * 6 - 15) + 10)
+end
+
+-- Ground position, height and nose-up angle at film time t. The car turns about its middle, not its wheels.
+function Shots.flipPose(t: number): CFrame
+	local tau = math.clamp((t - Shots.FlipStart) / (Shots.FlipEnd - Shots.FlipStart), 0, 1)
+	local s = tau + 0.6 * math.sin(2 * math.pi * tau) / (2 * math.pi)
+	local y = FLIP_H * 4 * s * (1 - s)
+	local pitch = 2 * math.pi * smoother((s - 0.02) / 0.96)
+	local x = FLIP_X0 + (FLIP_X1 - FLIP_X0) * s
+	local z = FLIP_Z0 - FLIP_DZ * s
+	return CFrame.new(x, y + 1.8, z) * CFrame.Angles(pitch, 0, 0) * CFrame.new(0, -1.8, 0)
+end
+
+-- A "land" shot: the flip's curve, then down the road, bumping back up off its landing.
+function Shots.landPose(t: number): CFrame
+	if t <= Shots.FlipEnd then
+		return Shots.flipPose(t)
+	end
+	local u = t - Shots.FlipEnd
+	local z = -830 - (86 * u + 12 * u * u)
+	local bounce = 3.4 * math.exp(-5 * u) * math.abs(math.sin(9 * u))
+	local nod = -0.12 * math.exp(-4 * u) * math.sin(13 * u)
+	return CFrame.new(7 + u, bounce, z) * CFrame.Angles(nod, 0, 0.04 * math.exp(-4 * u) * math.sin(11 * u))
+end
+
+local function drive(z0: number, v: number, x0: number, x1: number, yaw0: number, yaw1: number, len: number): { any }
+	return { { 0, x0, z0, yaw0 }, { len, x1, z0 - v * len, yaw1 } }
+end
+
+-- INT cameras in the car's own frame (wheels on y = 0, -Z ahead, driver x -1.3, friend x +1.3, heads about y 3.4, z 1.2)
+local ACROSS_FROM_DRIVER = { -2.55, 3.42, -1.0, 0.7, 3.5, 1.4 } -- the driver near, facing screen left; the friend beyond; the arms under the frame
+
+-- (inside, the sirens are also muffled: CineAudio cuts their highs on an INT shot)
+local MIX_INT = { engine = 0, engineIn = 0.75, siren = 0.6, yelp = 0.5, score = 0.55, road = 0.45, wind = 0.12 }
+local MIX_EXT = { engine = 0.8, engineIn = 0, siren = 0.8, yelp = 0.7, score = 0.6, road = 0.5, wind = 0.35 }
+local MIX_QUIET_INT = { engine = 0, engineIn = 0.5, siren = 0.25, yelp = 0.15, score = 0.45, road = 0.4, wind = 0.1 }
+
+-- The barricade: three cruisers broadside right across the road, so there's no way through. Shots from "roof" to "leg" happen here.
+local COP1_BLOCK = { -19, -714, 97 }
+local COP2_BLOCK = { 0.5, -716, 84 }
+local COP3_BLOCK = { 20, -714, 101 }
+-- Where the chief stands: two more cruisers behind him, their lights round him and in the background of every shot of him
+local COP_BEHIND1 = { -15, -668, 128 }
+local COP_BEHIND2 = { 9, -660, 52 }
+local parked = function(p: { number }, len: number): { any }
+	return { { 0, p[1], p[2], p[3] }, { len, p[1], p[2], p[3] } }
+end
+local function block(len: number): { any }
+	return { parked(COP1_BLOCK, len), parked(COP2_BLOCK, len), parked(COP3_BLOCK, len) }
+end
+
+-- The opening take (tools/hook_paths.py): the Roadster at the lens at 125 studs/s, by it at 2.15 s as BOOST lights; the cruisers go by at 2.56, 2.86.
+local HOOK_HERO = { { 0, 8.45, 699.89, -7.89, 0, 0, 0.51 }, { 0.1, 9.55, 687.39, -7.89, 0, 0, -0.51 }, { 0.2, 10.56, 674.89, -6.69, 0, 0, -1.44 }, { 0.3, 11.33, 662.39, -4.48, 0, 0, -2.15 }, { 0.4, 11.75, 649.89, -1.57, 0, 0, -2.54 }, { 0.5, 11.75, 637.39, 1.57, 0, 0, -2.54 }, { 0.6, 11.33, 624.89, 4.48, 0, 0, -2.15 }, { 0.7, 10.56, 612.39, 6.69, 0, 0, -1.44 }, { 0.8, 9.55, 599.89, 7.89, 0, 0, -0.51 }, { 0.9, 8.45, 587.39, 7.89, 0, 0, 0.51 }, { 1, 7.44, 574.89, 6.69, 0, 0, 1.44 }, { 1.1, 6.67, 562.39, 4.48, 0, 0, 2.15 }, { 1.2, 6.25, 549.89, 1.57, 0, 0, 2.54 }, { 1.3, 6.25, 537.39, -1.64, 0, 0, 3.5 }, { 1.4, 6.82, 524.89, -6.23, 0, 0, 2.51 }, { 1.5, 7.8, 512.39, -7.41, 0, 0, -0.53 }, { 1.6, 8.7, 499.89, -5.32, 0, 0, -2.64 }, { 1.7, 9.18, 487.39, -1.74, 0, 0, -2.88 }, { 1.8, 9.21, 474.89, 0.96, 0, 0, -1.28 }, { 1.9, 9.04, 462.39, 1.04, 0, 0, 1.16 }, { 2, 9, 449.89, 0, 0, 0, 0 }, { 2.1, 9, 437.37, 0, 0, 0.56, 0 }, { 2.2, 9, 424.48, 0, 0, 0.9, 0 }, { 2.3, 9, 410.7, 0, 0, 0.9, 0 }, { 2.4, 9, 395.73, 0, 0, 0.87, 0 }, { 2.5, 9, 379.56, 0, 0, 0.71, 0 }, { 2.6, 9, 362.47, 0, 0, 0.45, 0 }, { 2.7, 9, 344.99, 0, 0, 0.19, 0 }, { 2.8, 9, 327.49, 0, 0, 0.03, 0 }, { 2.9, 9, 309.99, 0, 0, 0, 0 }, { 3, 9, 292.49, 0, 0, 0, 0 }, { 3.1, 9, 274.99, 0, 0, 0, 0 }, { 3.2, 9, 257.49, 0, 0, 0, 0 } }
+local HOOK_COP1 = { { 0, -5.48, 733.89, -2.75 }, { 0.1, -5.13, 721.39, -5.09 }, { 0.2, -4.61, 708.89, -6.65 }, { 0.3, -4, 696.39, -7.19 }, { 0.4, -3.39, 683.89, -6.65 }, { 0.5, -2.87, 671.39, -5.09 }, { 0.6, -2.52, 658.89, -2.75 }, { 0.7, -2.4, 646.39, 0 }, { 0.8, -2.52, 633.89, 2.75 }, { 0.9, -2.87, 621.39, 5.09 }, { 1, -3.39, 608.89, 6.65 }, { 1.1, -4, 596.39, 7.19 }, { 1.2, -4.61, 583.89, 6.65 }, { 1.3, -5.13, 571.39, 5.09 }, { 1.4, -5.48, 558.89, 2.75 }, { 1.5, -5.6, 546.39, 0 }, { 1.6, -5.48, 533.89, -2.75 }, { 1.7, -5.13, 521.39, -5.09 }, { 1.8, -4.61, 508.89, -6.65 }, { 1.9, -4, 496.39, -7.19 }, { 2, -3.39, 483.89, -6.65 }, { 2.1, -2.87, 471.39, -5.09 }, { 2.2, -2.52, 458.89, -2.75 }, { 2.3, -2.4, 446.39, 0 }, { 2.4, -2.52, 433.89, 2.75 }, { 2.5, -2.87, 421.39, 5.09 }, { 2.6, -3.39, 408.89, 6.65 }, { 2.7, -4, 396.39, 7.19 }, { 2.8, -4.61, 383.89, 6.65 }, { 2.9, -5.13, 371.39, 5.09 }, { 3, -5.48, 358.89, 2.75 }, { 3.1, -5.6, 346.39, 0 }, { 3.2, -5.48, 333.89, -2.75 } }
+local HOOK_COP2 = { { 0, 17.61, 761.89, 6.65 }, { 0.1, 17, 749.39, 7.19 }, { 0.2, 16.39, 736.89, 6.65 }, { 0.3, 15.87, 724.39, 5.09 }, { 0.4, 15.52, 711.89, 2.75 }, { 0.5, 15.4, 699.39, 0 }, { 0.6, 15.52, 686.89, -2.75 }, { 0.7, 15.87, 674.39, -5.09 }, { 0.8, 16.39, 661.89, -6.65 }, { 0.9, 17, 649.39, -7.19 }, { 1, 17.61, 636.89, -6.65 }, { 1.1, 18.13, 624.39, -5.09 }, { 1.2, 18.48, 611.89, -2.75 }, { 1.3, 18.6, 599.39, 0 }, { 1.4, 18.48, 586.89, 2.75 }, { 1.5, 18.13, 574.39, 5.09 }, { 1.6, 17.61, 561.89, 6.65 }, { 1.7, 17, 549.39, 7.19 }, { 1.8, 16.39, 536.89, 6.65 }, { 1.9, 15.87, 524.39, 5.09 }, { 2, 15.52, 511.89, 2.75 }, { 2.1, 15.4, 499.39, 0 }, { 2.2, 15.52, 486.89, -2.75 }, { 2.3, 15.87, 474.39, -5.09 }, { 2.4, 16.39, 461.89, -6.65 }, { 2.5, 17, 449.39, -7.19 }, { 2.6, 17.61, 436.89, -6.65 }, { 2.7, 18.13, 424.39, -5.09 }, { 2.8, 18.48, 411.89, -2.75 }, { 2.9, 18.6, 399.39, 0 }, { 3, 18.48, 386.89, 2.75 }, { 3.1, 18.13, 374.39, 5.09 }, { 3.2, 17.61, 361.89, 6.65 } }
+local HOOK_CAM = { { 0, 2.6, 1.35, 611.49, 8.45, 2, 699.89, 13.47 }, { 0.2, 2.6, 1.35, 591.49, 10.56, 2, 674.89, 13.83 }, { 0.4, 2.6, 1.35, 571.49, 11.75, 2, 649.89, 14.19 }, { 0.6, 2.6, 1.35, 551.49, 11.33, 2, 624.89, 14.54 }, { 0.8, 2.6, 1.35, 531.49, 9.55, 2, 599.89, 14.9 }, { 1, 2.6, 1.35, 511.52, 7.44, 2, 574.89, 15.26 }, { 1.2, 2.6, 1.35, 492.34, 6.25, 2, 549.89, 16.05 }, { 1.4, 2.6, 1.35, 475.06, 6.82, 2, 524.89, 17.79 }, { 1.6, 2.6, 1.35, 460.26, 8.7, 2, 499.89, 20.2 }, { 1.7, 2.6, 1.35, 453.84, 9.18, 2, 487.39, 23.44 }, { 1.8, 2.6, 1.35, 448.02, 9.21, 2, 474.89, 27.01 }, { 1.85, 2.6, 1.35, 445.32, 9.13, 2, 468.64, 29.96 }, { 1.9, 2.6, 1.35, 442.73, 9.04, 2, 462.39, 34.23 }, { 1.95, 2.6, 1.35, 440.25, 9, 2, 456.14, 38.63 }, { 2, 2.6, 1.35, 437.86, 9, 2, 449.89, 44.49 }, { 2.03, 2.6, 1.35, 436.45, 9, 2, 446.14, 50.53 }, { 2.06, 2.6, 1.35, 435.07, 9, 2, 442.39, 56.62 }, { 2.09, 2.6, 1.35, 433.71, 9, 2, 438.63, 65.55 }, { 2.12, 2.6, 1.35, 432.35, 9, 2, 434.84, 78.02 }, { 2.15, 2.6, 1.35, 431, 9, 2, 431, 82 }, { 2.18, 2.6, 1.35, 429.65, 9, 2, 427.11, 81.75 }, { 2.21, 2.6, 1.36, 428.32, 9, 2, 423.15, 81.03 }, { 2.24, 2.6, 1.37, 427.01, 9, 2, 419.1, 79.92 }, { 2.27, 2.6, 1.38, 425.74, 9, 2, 414.95, 78.49 }, { 2.3, 2.6, 1.39, 424.52, 9, 2, 410.7, 76.81 }, { 2.35, 2.6, 1.41, 422.57, 9, 2, 403.37, 73.66 }, { 2.4, 2.6, 1.44, 420.74, 9, 2, 395.73, 70.34 }, { 2.5, 2.6, 1.51, 417.22, 9, 2, 379.56, 64.52 }, { 2.6, 2.6, 1.56, 413.72, 9, 2, 362.47, 62 }, { 2.7, 2.6, 1.6, 410.22, 9, 2, 344.99, 61.11 }, { 2.8, 2.6, 1.6, 406.72, 9, 2, 327.49, 58.89 }, { 2.9, 2.6, 1.6, 403.22, 9, 2, 309.99, 56 }, { 3, 2.6, 1.6, 399.72, 9, 2, 292.49, 53.11 }, { 3.1, 2.6, 1.6, 396.22, 9, 2, 274.99, 50.89 }, { 3.2, 2.6, 1.6, 392.72, 9, 2, 257.49, 50 } }
+-- Worked out from speed and heading (tools/film_paths.py), so the motion is smooth. { t, x, z, yaw, y, pitch, roll }
+-- The Roadster's sharp right: lane x -9, 170 studs/s, a flick left, sideways through the crossing, into the lane z 10.
+local TURN_KEYS = {
+	{ 0, -9, 258.91, 0, 0, 0, 0 }, { 0.1, -9, 241.91, 0, 0, 0, 0 }, { 0.2, -9, 224.91, 0, 0, 0, 0 }, { 0.3, -9, 207.91, 0, 0, 0, 0 }, { 0.4, -9, 190.91, 0, 0, 0, 0 },
+	{ 0.5, -9, 173.91, 0, 0, 0, 0 }, { 0.6, -9, 156.91, 0, 0, 0, 0 }, { 0.7, -9, 139.91, 0, 0, 0, 0 }, { 0.8, -9, 122.91, 0, 0, 0, 0 }, { 0.9, -9, 105.91, 2.1, 0, -0.44, 0 },
+	{ 1, -9, 88.91, 6.39, 0, -1.33, 0 }, { 1.1, -9, 72.25, 5.19, 0, -2.08, 0.24 }, { 1.2, -8.69, 56.85, -9.17, 0, -2.04, 1.74 }, { 1.3, -6.83, 43.34, -32.02, 0, -1.1, 3.76 },
+	{ 1.4, -2.84, 32.17, -59.39, 0, -0.16, 5.26 }, { 1.5, 3.25, 23.42, -83.09, 0, 0, 5.41 }, { 1.6, 11.38, 16.89, -99.58, 0, 0, 4.8 }, { 1.7, 21.37, 12.6, -114.04, 0, 0.04, 3.77 },
+	{ 1.8, 32.92, 10.5, -121.82, 0, 0.62, 2.57 }, { 1.9, 45.79, 10, -117.19, 0, 1.46, 1.39 }, { 2, 60, 10, -104.85, 0, 1.98, 0.47 }, { 2.1, 75.6, 10, -91.84, 0, 1.85, -0.51 },
+	{ 2.2, 92.53, 10, -85.09, 0, 1.37, -1.46 },
+}
+-- On from there: down the street at the lens, as the first cruiser reaches the corner.
+local AWAY_KEYS = {
+	{ 0, 92.53, 10, -85.09, 0, 1.37, -1.46 }, { 0.1, 110.63, 10, -85.99, 0, 0.75, -1.2 }, { 0.2, 129.63, 10, -88.54, 0, 0.22, -0.44 }, { 0.3, 149.14, 10, -90, 0, 0, 0 },
+	{ 0.4, 168.74, 10, -90, 0, 0, 0 }, { 0.5, 188.34, 10, -90, 0, 0, 0 }, { 1.4, 364.74, 10, -90, 0, 0, 0 },
+}
+-- The first cruiser: in too fast, sliding out, broadside, trips on the kerb at 1.12 s, over onto its roof against the wall.
+local COP_TURN_KEYS = {
+	{ 0, 8, 121.95, 0, 0, 0, 0 }, { 0.1, 8, 106.15, 0, 0, 0, 0 }, { 0.2, 8, 90.35, 0, 0, 0, 0 }, { 0.3, 8, 74.55, 0, 0, 0, 0 }, { 0.4, 8.04, 58.8, -0.85, 0, -0.23, 0 },
+	{ 0.5, 8.78, 43.38, -8.26, 0, -0.75, 0 }, { 0.6, 11.05, 28.64, -25.3, 0, -1.27, 0.31 }, { 0.7, 15.18, 15.02, -47.55, 0, -1.5, 1.1 }, { 0.8, 21.01, 2.83, -70.37, 0, -1.5, 2.14 },
+	{ 0.9, 28.11, -7.85, -89.14, 0, -1.5, 3.2 }, { 1, 35.91, -17.31, -99.22, 0, -1.5, 4.06 }, { 1.1, 43.85, -26.17, -100, 0, -1.5, 4.49 }, { 1.2, 53.21, -35.32, -101.1, 2.13, 0, 22.75 },
+	{ 1.3, 59.05, -38.46, -104.73, 6.41, 0, 79.13 },
+}
+-- The same from 1.05 s, finer: the roll. (t 0 here = 1.05 s above.)
+local COP_ROLL_KEYS = {
+	{ 0, 39.89, -21.77, -100, 0, -1.5, 4.34 }, { 0.05, 43.85, -26.17, -100, 0, -1.5, 4.49 }, { 0.1, 48.78, -31.51, -100.17, 0.37, 0, 7.31 }, { 0.15, 53.21, -35.32, -101.1, 2.13, 0, 22.75 },
+	{ 0.2, 56.52, -37.25, -102.68, 4.52, 0, 48.06 }, { 0.25, 59.05, -38.46, -104.73, 6.41, 0, 79.13 }, { 0.3, 61.15, -39.8, -107.04, 7.36, 0, 111.85 }, { 0.35, 63.02, -41.4, -109.43, 7.4, 0, 142.09 },
+	{ 0.4, 64.64, -42.84, -111.71, 6.66, 0.07, 165.76 }, { 0.45, 65.88, -43.71, -113.68, 5.79, 0.44, 178.73 }, { 0.5, 66.76, -44.09, -115.15, 5.53, 1, 182.97 }, { 0.55, 67.42, -44.28, -115.93, 5.61, 1.62, 184.63 },
+	{ 0.6, 67.88, -44.31, -116, 5.59, 2.16, 183.51 }, { 0.65, 68.21, -44.28, -116, 5.53, 2.47, 181.49 }, { 0.7, 68.47, -44.24, -116, 5.51, 2.5, 179.86 }, { 0.75, 68.68, -44.23, -116, 5.52, 2.5, 179.11 },
+	{ 0.8, 68.86, -44.24, -116, 5.51, 2.5, 179.11 }, { 0.85, 69, -44.26, -116, 5.5, 2.5, 179.48 }, { 0.9, 69.12, -44.29, -116, 5.5, 2.5, 179.88 },
+}
+local COP_WRECK = { 69.48, -44.3, -116, 5.5, 2.5, 180 }
+-- The second cruiser: right behind, brakes hard, stops short in the crossing.
+local COP2_STOP = { 15, 26 }
+-- The fly-off: on the road, the jets at 0.3 s, level with the camera at 0.85 s, 8-12 up, climbing away.
+local FLY_KEYS = { { 0, -6, -983.35, 0, 0.2, 0, 0 }, { 0.15, -5.8, -1005.85, 0, 0.2, 0, 0 }, { 0.3, -5.61, -1028.31, 0, 0.2, 0, 0 }, { 0.45, -5.42, -1050.71, 0, 1.09, 2.85, -0.07 }, { 0.6, -5.22, -1073.04, 0, 3.15, 7.59, -0.99 }, { 0.75, -5.03, -1095.25, 0, 6.19, 9, -2.5 }, { 0.9, -4.83, -1117.35, 0, 9.33, 9, -4.01 }, { 1.05, -4.63, -1139.32, 0, 11.61, 9, -4.93 }, { 1.2, -4.44, -1161.14, 0, 13.9, 9, -4.94 }, { 1.35, -4.25, -1182.81, 0, 16.56, 9, -4.67 }, { 1.5, -4.05, -1204.34, 0, 19.56, 8.93, -4.22 }, { 1.65, -3.86, -1225.72, 0, 22.87, 8.61, -3.63 }, { 1.8, -3.66, -1246.95, 0, 26.49, 8.09, -2.97 }, { 1.95, -3.47, -1268.05, 0, 30.39, 7.44, -2.27 }, { 2.1, -3.27, -1289.04, 0, 34.55, 6.74, -1.58 }, { 2.25, -3.08, -1309.91, 0, 38.97, 6.07, -0.96 }, { 2.4, -2.88, -1330.71, 0, 43.65, 5.5, -0.46 }, { 2.55, -2.69, -1351.45, 0, 48.56, 5.1, -0.12 }, { 2.7, -2.49, -1372.15, 0, 53.7, 4.95, 0 } }
+-- Its camera: on the far pavement, panning after it, so the car crosses the picture from left to right.
+local FLY_CAM = { { 0, 41, 3, -1110, -43.98, 2.1, -1004.99, 34 }, { 0.15, 41, 3, -1110, -36.42, 2.1, -1026.07, 34 }, { 0.3, 41, 3, -1110, -28.39, 2.1, -1046.51, 34 }, { 0.45, 41, 3, -1110, -20.48, 2.9, -1066.53, 34 }, { 0.6, 41, 3, -1110, -13.25, 4.76, -1086.33, 34 }, { 0.75, 41, 3, -1110, -7.17, 7.49, -1106.06, 34 }, { 0.9, 41, 3, -1110, -2.65, 10.32, -1125.8, 34 }, { 1.05, 41, 3, -1110, 0.02, 12.37, -1145.54, 34 }, { 1.2, 41, 3, -1110, 0.64, 14.43, -1165.24, 34 }, { 1.35, 41, 3, -1110, -0.85, 16.82, -1184.82, 34 }, { 1.5, 41, 3, -1110, -4.38, 19.52, -1204.18, 34 }, { 1.65, 41, 3, -1110, -9.73, 22.51, -1223.26, 34 }, { 1.8, 41, 3, -1110, -16.58, 25.76, -1242.04, 34 }, { 1.95, 41, 3, -1110, -24.48, 29.27, -1260.57, 34 }, { 2.1, 41, 3, -1110, -32.91, 33.02, -1278.97, 34 }, { 2.25, 41, 3, -1110, -41.29, 37, -1297.45, 34 }, { 2.4, 41, 3, -1110, -48.96, 41.2, -1316.27, 34 }, { 2.55, 41, 3, -1110, -55.19, 45.62, -1335.73, 34 }, { 2.7, 41, 3, -1110, -59.74, 50.25, -1355.9, 34 } }
+
+Shots.List = {
+	---------------------------------------------------------------------------------------------
+	-- Chased
+	---------------------------------------------------------------------------------------------
+	-- EXT, one take, the hook: low on the road on a long lens, the Roadster weaving at the lens with two cruisers on its tail, red and blue behind it,
+	-- past a street car; it goes by right beside the lens as BOOST lights, the camera whips round after it, the cruisers tear past either side
+	{
+		id = "hook", len = 3.2, kind = "EXT",
+		hero = HOOK_HERO,
+		cops = { HOOK_COP1, HOOK_COP2 },
+		civ = { red = { { 0, -14, 560, 0 }, { 3.2, -14, 416, 0 } } },
+		cam = HOOK_CAM,
+		rigs = { driver = "driverDrift", friend = "friendIdle" },
+		fx = {
+			boostAt = { { 2.05, 9 } }, heroFlare = 0.5, heroFill = 0.35, strobeBehind = 0.9, sparksAt = { 1.3, 0.5 },
+			blurAt = { { 2.15, 0.2, 12 }, { 2.56, 0.14, 6 }, { 2.86, 0.12, 4 } }, jolt = 0.45, joltAt = 2.12,
+		},
+		mix = {
+			engine = { { 0, 0.45 }, { 1.5, 0.7 }, { 2.1, 1 }, { 2.4, 0.6 }, { 3.2, 0.4 } }, engineIn = 0,
+			siren = { { 0, 0.6 }, { 2.5, 1 }, { 3.2, 0.8 } }, yelp = { { 0, 0.5 }, { 2.8, 1 }, { 3.2, 0.9 } }, score = { { 0, 0.35 }, { 2.05, 0.4 }, { 2.15, 0.75 } },
+			road = { { 0, 0.35 }, { 1.5, 0.6 }, { 2.1, 1 }, { 2.4, 0.7 }, { 3.2, 0.5 } }, wind = { { 0, 0.2 }, { 2.1, 1 }, { 2.35, 0.5 }, { 3.2, 0.3 } },
+		},
+		pitch = {
+			engine = { { 0, 1 }, { 2.1, 1.08 }, { 2.25, 0.86 }, { 3.2, 0.82 } },
+			siren = { { 0, 1.03 }, { 2.5, 1.05 }, { 2.64, 0.93 }, { 3.2, 0.92 } }, yelp = { { 0, 1.03 }, { 2.8, 1.05 }, { 2.92, 0.93 } },
+		},
+	},
+	-- INT close on the driver from the dash: he's seen his way out; brows down, leans into it
+	{
+		id = "eyes", len = 1.25, kind = "INT",
+		hero = drive(446, 150, -9, -9, 0, 0, 1.25),
+		cops = { drive(530, 150, 6, 7, 0, 0, 1.25) },
+		camIn = true,
+		camHead = "driver",
+		cam = {
+			{ 0, 0.42, -0.06, -3.25, 0, 0.02, 0, 40 },
+			{ 1.25, 0.42, -0.06, -3.05, 0, 0.02, 0, 38 },
+		},
+		rigs = { driver = "driverEyes", friend = "friendIdle" },
+		fx = { strobe = 0.5, flash = { { 0.85, 0.3, 0.25 } } },
+		dof = { focus = 3.2, radius = 2.5, far = 0.55 },
+		mix = MIX_INT,
+	},
+	---------------------------------------------------------------------------------------------
+	-- The sharp turn with the boosts, from behind the car as the player sees it in the game
+	---------------------------------------------------------------------------------------------
+	{
+		id = "turn", len = 2.2, kind = "EXT",
+		hero = TURN_KEYS,
+		camChase = true,
+		cam = {
+			{ 0, 21, 7, 18, 0.5, 0.16, 0, 56 },
+			{ 1.0, 20, 7, 18, 0.5, 0.16, 0, 58 },
+			{ 1.5, 17, 7.4, 16, 0.5, 0.22, -5, 60 },
+			{ 1.8, 17.5, 7.4, 16, 0.5, 0.22, -3, 60 },
+			{ 2.2, 23, 7, 18, 0.5, 0.16, 0, 64 },
+		},
+		rigs = { driver = "driverDrift", friend = "friendGrab" },
+		fx = { boostAt = { { 0, 1.02 }, { 1.72, 9 } }, smokeAt = { 1.12, 0.85 }, strobeBehind = 0.9, heroFlare = 0.45 },
+		mix = { engine = 0.95, engineIn = 0, siren = 0.55, yelp = 0.45, score = 0.65, road = 0.85, wind = 0.7 },
+		pitch = { engine = { { 0, 1.05 }, { 1, 1.12 }, { 1.2, 0.9 }, { 1.7, 1 }, { 2.2, 1.15 } } },
+	},
+	---------------------------------------------------------------------------------------------
+	-- The police car crashes trying to chase
+	---------------------------------------------------------------------------------------------
+	-- EXT long lens down the street they've just taken: the Roadster coming at the lens, past it; behind it the first cruiser takes the corner
+	-- too fast and slides across; the second one brakes
+	{
+		id = "copturn", len = 1.2, kind = "EXT",
+		hero = AWAY_KEYS,
+		cops = { COP_TURN_KEYS, { { 0, -2, 196, 0 }, { 0.3, -2, 151, 0 }, { 0.6, -2, 108, 3 }, { 0.9, -2, 72, 9 }, { 1.2, -2, 48, COP2_STOP[1] } } },
+		cam = {
+			{ 0, 200, 3, 2, 0, 3.5, -18, 20 }, { 0.15, 200, 3, 2, 0, 3.5, -18, 20 }, { 0.3, 200, 3, 2, 0, 3.5, -18, 20 }, { 0.45, 200, 3, 2, 6, 3.5, 26, 16 },
+			{ 0.6, 200, 3, 2, 10, 3.5, 26, 12.5 }, { 0.75, 200, 3, 2, 17, 3.5, 10, 11.5 }, { 0.9, 200, 3, 2, 27, 3.5, -7, 11 }, { 1.05, 200, 3, 2, 39, 3.5, -20, 11 }, { 1.2, 200, 3, 2, 52, 4, -32, 11 },
+		},
+		rigs = { driver = "driverIdle", friend = "friendIdle" },
+		fx = { boostAt = { { 0, 9 } }, cop1Smoke = { 0.45, 9 }, fillAt = { 40, 12, -6 }, fill = 1.3, heroFlare = 0.5 },
+		mix = MIX_EXT,
+		pitch = { engine = { { 0, 1.1 }, { 0.28, 1.1 }, { 0.42, 0.84 }, { 1.2, 0.8 } } },
+	},
+	-- EXT closer on the same line, low: it trips on the kerb and goes over, into the wall
+	{
+		id = "impact", len = 0.9, kind = "EXT",
+		cops = { COP_ROLL_KEYS, { { 0, -2, 48, COP2_STOP[1] }, { 0.9, -2, COP2_STOP[2], COP2_STOP[1] } } },
+		cam = { { 0, 108, 2.2, -33, 52, 4, -36, 36 }, { 0.9, 108, 2.2, -33, 60, 3.5, -38, 34 } },
+		rigs = {},
+		fx = {
+			crash = 0.1, cop1Smoke = { 0, 9 }, cop1Sparks = { 0.05, 0.6 }, stage = { Junction = 7 }, flash = { { 0.08, 0.22, 0.35 }, { 0.42, 0.14, 0.18 } },
+			jolt = 0.8, joltAt = 0.1, fillAt = { 84, 9, -18 }, fill = 0.8, flareScale = 0.45,
+		},
+		-- the first cruiser's siren winds down from the hit on, through the wreck
+		mix = { engine = 0.8, engineIn = 0, siren = { { 0, 0.8 }, { 0.12, 0.9 }, { 0.9, 0.6 } }, yelp = 0.7, score = 0.6, road = 0.2, fire = { { 0, 0 }, { 0.3, 0 }, { 0.6, 0.6 } } },
+		pitch = { siren = { { 0, 1 }, { 0.12, 1 }, { 0.9, 0.82 } } },
+	},
+	-- EXT from the crossing: the wreck on its roof in the smoke, close, its lights still going; beyond it, far off down the street, the Roadster's flames
+	{
+		id = "wreck", len = 1.25, kind = "EXT",
+		hero = drive(10, 0, 300, 520, -90, -90, 1.25),
+		cops = { { { 0, COP_WRECK[1], COP_WRECK[2], COP_WRECK[3], COP_WRECK[4], COP_WRECK[5], COP_WRECK[6] }, { 1.25, COP_WRECK[1], COP_WRECK[2], COP_WRECK[3], COP_WRECK[4], COP_WRECK[5], COP_WRECK[6] } } },
+		cam = { { 0, 30, 4, -16, 200, 4, -24, 56 }, { 1.25, 30, 4.2, -16.6, 200, 4, -24, 55 } },
+		rigs = { driver = "driverIdle", friend = "friendIdle" },
+		fx = { boostAt = { { 0, 9 } }, stage = { Junction = 4 }, cop1Smoke = { 0, 9 }, heroFlare = 3, flareScale = 0.5, fillAt = { 50, 11, -24 }, fill = 1.3 },
+		mix = { engine = 0.15, engineIn = 0, siren = { { 0, 0.35 }, { 1.25, 0.12 } }, yelp = 0.3, score = 0.55, air = 0.25, fire = 1 },
+		pitch = { siren = { { 0, 0.82 }, { 1.25, 0.5 } } },
+	},
+	---------------------------------------------------------------------------------------------
+	-- The shock
+	---------------------------------------------------------------------------------------------
+	-- INT close on the driver: over his shoulder at the wreck, a smile; forward again; shocked, red and blue coming through the windscreen
+	{
+		id = "lookback", len = 2.7, kind = "INT",
+		hero = drive(-20, 104, 8, 8, 0, 0, 2.7),
+		camIn = true,
+		camHead = "driver",
+		cam = {
+			{ 0, 1.7, 0.42, -2.55, 0, 0.05, 0, 42 },
+			{ 1.3, 1.65, 0.42, -2.45, 0, 0.05, 0, 42 },
+			{ 2.0, 1.0, 0.36, -2.5, 0, 0.05, 0, 40 },
+			{ 2.7, 0.85, 0.34, -2.35, 0, 0.05, 0, 38 },
+		},
+		rigs = { driver = "driverLookBack", friend = "friendRelief" },
+		fx = { strobeFront = 0.9, strobeFrontFrom = 1.55 },
+		dof = { focus = 3.2, radius = 2.5, far = 0.55 },
+		mix = { engine = 0, engineIn = 0.5, siren = { { 0, 0.15 }, { 1.6, 0.2 }, { 2, 0.55 } }, yelp = { { 0, 0.1 }, { 1.6, 0.15 }, { 2, 0.45 } }, score = { { 0, 0.45 }, { 1.6, 0.45 }, { 1.85, 0.3 } }, road = 0.4, wind = 0.12 },
+	},
+	-- INT the friend near in profile, the driver beyond, the windscreen: he lurches forward
+	{
+		id = "whoa", len = 0.96, kind = "INT",
+		hero = drive(-200, 104, 9, 8, 0, 0, 0.96),
+		camIn = true,
+		cam = { { 0, 2.62, 3.05, -1.4, -0.6, 3.1, 1.2, 52 }, { 0.96, 2.62, 3.05, -1.48, -0.6, 3.1, 1.2, 52 } },
+		rigs = { driver = "driverShockHold", friend = "friendWhoa" },
+		fx = { strobeFront = 0.9 },
+		mix = { engine = 0, engineIn = 0.6, siren = 0.65, yelp = 0.55, score = 0.35, road = 0.45, wind = 0.12 },
+	},
+	---------------------------------------------------------------------------------------------
+	-- The barricade
+	---------------------------------------------------------------------------------------------
+	-- EXT what they see, on a long lens: ahead, cruisers swing out and stop broadside: the road's shut
+	{
+		id = "roof", len = 1.21, kind = "EXT",
+		hero = drive(-300, 112, 9, 9, 0, 0, 1.21),
+		cops = {
+			{ { 0, -44, -860, 204 }, { 0.5, -34, -790, 190 }, { 1.0, -24, -728, 128 }, { 1.21, COP1_BLOCK[1], COP1_BLOCK[2], COP1_BLOCK[3] } },
+			{ { 0, -8, -900, 184 }, { 0.6, -6, -800, 184 }, { 1.0, -2, -738, 150 }, { 1.21, COP2_BLOCK[1], COP2_BLOCK[2], COP2_BLOCK[3] } },
+			{ { 0, 34, -880, 170 }, { 0.5, 30, -800, 172 }, { 1.0, 24, -732, 132 }, { 1.21, COP3_BLOCK[1], COP3_BLOCK[2], COP3_BLOCK[3] } },
+		},
+		cam = { { 0, 6, 4.5, -340, 1, 4, -760, 9.5 }, { 1.21, 6, 4.5, -476, 1, 4, -760, 9.5 } },
+		rigs = { driver = "driverIdle", friend = "friendWhoa" },
+		fx = { stage = { Block = 2 }, cop1Smoke = { 0.7, 9 }, flareScale = 0.7 },
+		mix = { engine = 0.25, engineIn = 0, siren = 0.7, yelp = 0.6, score = 0.6, road = 0.3, wind = 0.15 },
+	},
+	-- EXT on the road in front of it: three cruisers side by side, lights going; officers run out and throw a hand up
+	{
+		id = "blockfront", len = 1.6, kind = "EXT",
+		cops = block(1.6),
+		people = {
+			off1 = { { 0, 10, -709, 186 }, { 0.7, 8, -697, 182 }, { 1.6, 8, -697, 182 } },
+			off2 = { { 0, -11, -708, 172 }, { 0.75, -10, -696, 176 }, { 1.6, -10, -696, 176 } },
+		},
+		cam = { { 0, 2, 2.2, -668, 0.5, 4.4, -716, 44 }, { 1.6, 2, 2.2, -671, 0.5, 4.6, -716, 42 } },
+		rigs = { off1 = "officerRunBrace", off2 = "officerRunBrace" },
+		fx = { stage = { Block = 6 }, strobeFace = 1, glowAt = { 0, 7, -722 }, fillAt = { 1, 6, -680 }, fill = 1.1, flareScale = 0.8 },
+		mix = { engine = 0.15, engineIn = 0, siren = 1, yelp = 0.9, score = 0.7, wind = 0.1, idle = 0.5 },
+	},
+	-- EXT from behind it, over the cruisers' roofs: the officers with a hand up, the Roadster straight at them, not slowing
+	{
+		id = "behind", len = 1.6, kind = "EXT",
+		hero = drive(-370, 118, 8, 8, 0, 0, 1.6),
+		cops = block(1.6),
+		people = { off1 = { { 0, 8, -697, 182 }, { 1.6, 8, -697, 182 } }, off2 = { { 0, -10, -696, 176 }, { 1.6, -10, -696, 176 } } },
+		cam = { { 0, -12, 8.5, -762, 1, 3.4, -640, 26 }, { 1.6, -12, 8.5, -763, 1, 3.4, -640, 26 } },
+		rigs = { driver = "driverDrift", friend = "friendIdle", off1 = "officerBrace", off2 = "officerBrace" },
+		fx = { smoke = 8, stage = { Block = 6 }, heroFlare = 2.4, strobeFace = 1, glowAt = { 0, 7, -722 }, fillAt = { 0, 6, -700 } },
+		mix = { engine = { { 0, 0.45 }, { 1.6, 0.85 } }, engineIn = 0, siren = 0.9, yelp = 0.8, score = 0.6, road = { { 0, 0.3 }, { 1.6, 0.7 } }, wind = { { 0, 0.15 }, { 1.6, 0.4 } }, idle = 0.4 },
+		pitch = { engine = { { 0, 1 }, { 1.6, 1.12 } } },
+	},
+	-- INT close on the driver from the front, a slow push in, the long beat before the flip: the shock goes, his jaw shuts, he leans in, a look at
+	-- the friend (beyond him, out of focus, a hand out: stop, stop), a smile, the police lights growing on his face; only his heart and the jets winding up
+	{
+		id = "set", len = 2.4, kind = "INT",
+		hero = drive(-322, 118, 8, 8, 0, 0, 2.4),
+		camIn = true,
+		camHead = "driver",
+		cam = { { 0, 0.12, 0.02, -3.45, 0, 0.12, 0, 44 }, { 2.4, 0.12, 0.02, -2.85, 0, 0.12, 0, 42 } },
+		rigs = { driver = "driverSet", friend = "friendPanic" },
+		fx = { strobeFront = 1, flash = { { 2.02, 0.3, 0.3 } } },
+		dof = { focus = 3, radius = 2.5, far = 0.55 },
+		mix = {
+			engine = 0, engineIn = { { 0, 0.35 }, { 2.4, 0.8 } }, siren = { { 0, 0.3 }, { 2.4, 0.7 } }, yelp = { { 0, 0.2 }, { 2.4, 0.6 } },
+			score = { { 0, 0.3 }, { 0.5, 0.1 } }, heart = 1, road = { { 0, 0.35 }, { 2.4, 0.6 } }, wind = 0.15,
+		},
+		pitch = { engineIn = { { 0, 0.95 }, { 2.4, 1.15 } }, heart = { { 0, 1 }, { 2.4, 1.2 } } },
+	},
+	---------------------------------------------------------------------------------------------
+	-- The flip
+	---------------------------------------------------------------------------------------------
+	-- EXT a long lens over a cruiser's roof: the FLY jets fire, the nose lifts
+	{
+		id = "jets", len = 0.75, kind = "EXT",
+		hero = "flip",
+		cops = block(0.75),
+		people = { off1 = { { 0, 8, -697, 182 }, { 0.75, 8, -697, 182 } }, off2 = { { 0, -10, -696, 176 }, { 0.75, -10, -696, 176 } } },
+		cam = { { 0, 24, 7, -745, 8, 3.5, -606, 17 }, { 0.75, 24, 7, -745, 8, 17, -655, 22 } },
+		rigs = { driver = "driverIdle", friend = "friendIdle", off1 = "officerLookUp", off2 = "officerLookUp" },
+		fx = { jets = true, boostAt = { { 0, 9 } }, smoke = 20, stage = { Block = 6 }, heroFill = 1.5 },
+		mix = { engine = 0.8, engineIn = 0, siren = 0.8, yelp = 0.6, score = 0.8, jet = 1, road = 0.6, wind = 0.6, idle = 0.3 },
+	},
+	-- EXT low from behind the three cruisers, looking up: it goes over them turning over backwards
+	{
+		id = "over", len = 0.6, kind = "EXT",
+		hero = "flip",
+		cops = block(0.6),
+		cam = { { 0, -6, 1.4, -734, 7.4, 20, -664, 46 }, { 0.6, -6, 1.4, -734, 7.2, 24, -694, 56 } },
+		rigs = { driver = "driverFloat", friend = "friendFloat" },
+		fx = { jets = true, stage = { Block = 6 }, heroFill = 2.5, flareScale = 0.6, strobeFace = 1, glowAt = { 4, 8, -716 }, fillAt = { -6, 4, -726 } },
+		mix = { engine = 0.6, engineIn = 0, siren = 0.7, yelp = 0.5, score = 0.8, jet = 1, wind = 0.8, idle = 0.25 },
+	},
+	-- EXT wide on the building: upside down crossing the frame, the police lights and the officers looking up under it
+	{
+		id = "upside", len = 0.6, kind = "EXT",
+		hero = "flip",
+		cops = block(0.6),
+		people = { off1 = { { 0, 21, -725, 56 }, { 0.6, 21, -725, 62 } }, off2 = { { 0, 8, -700, 110 }, { 0.6, 8, -700, 116 } } },
+		cam = { { 0, 40, 2, -700, 4, 14, -712, 66 }, { 0.6, 40, 2, -700, 4, 14.5, -718, 66 } },
+		rigs = { off1 = "officerLookUp", off2 = "officerLookUp" },
+		fx = { jets = true, stage = { Block = 6 }, heroFill = 2.5, strobeFace = 1, glowAt = { 4, 8, -716 }, fillAt = { 26, 6, -722 } },
+		mix = { engine = 0.25, engineIn = 0, siren = 0.8, yelp = 0.6, score = 0.6, jet = 0.8, wind = 0.6, idle = 0.25 },
+	},
+	-- INT across the cabin, the street turning over outside: both lose gravity
+	{
+		id = "float", len = 1.1, kind = "INT",
+		hero = "flip",
+		cops = block(1.1),
+		camIn = true,
+		cam = {
+			{ 0, 0, 3.35, -2.85, 0, 3.6, 1.3, 56 },
+			{ 1.1, 0, 3.35, -2.75, 0, 3.72, 1.3, 54 },
+		},
+		rigs = { driver = "driverFloat", friend = "friendFloat" },
+		fx = { strobe = 0.45 },
+		mix = { engine = 0, engineIn = 0.12, siren = 0.12, yelp = 0.08, score = 0.1, jet = 0.12, heart = 0.7, wind = 0.05, weightless = 1 },
+	},
+	-- EXT head on, a long lens: it comes down at the lens, the block behind it, hits, sparks, bumps back up
+	{
+		id = "land", len = 1.25, kind = "EXT",
+		hero = "land",
+		cops = block(1.25),
+		cam = { { 0, 12, 1.3, -905, 7, 14, -770, 15 }, { 0.85, 12, 1.3, -905, 7.5, 3, -830, 20 }, { 1.25, 12, 1.3, -905, 7.7, 2.8, -852, 25 } },
+		rigs = { driver = "driverIdle", friend = "friendIdle" },
+		fx = { jetsTo = 0.82, sparksAt = { 0.85, 0.6 }, smokeAt = { 0.85, 0.5 }, jolt = 0.5, joltAt = 0.85 },
+		mix = {
+			engine = 0.7, engineIn = 0, siren = 0.2, yelp = 0.15, score = 0.8, jet = { { 0, 0.6 }, { 0.8, 0.6 }, { 0.86, 0 } },
+			road = { { 0, 0 }, { 0.84, 0 }, { 0.87, 1 }, { 1.25, 0.7 } }, wind = 0.3, weightless = { { 0, 0.5 }, { 0.5, 0 } },
+		},
+	},
+	-- INT both, close: slammed into the seats, a jolt, then they're laughing
+	{
+		id = "slam", len = 1.38, kind = "INT",
+		hero = drive(-920, 104, 8, 9, 2, 0, 1.38),
+		camIn = true,
+		cam = { { 0, 2.55, 3.06, -0.95, -0.7, 3.1, 1.25, 50 }, { 1.38, 2.55, 3.06, -0.85, -0.7, 3.1, 1.25, 50 } },
+		rigs = { driver = "driverLand", friend = "friendLand" },
+		fx = { jolt = 1, joltAt = 0, strobe = 0.2 },
+		dof = { focus = 3.2, radius = 3.5, far = 0.6 },
+		mix = MIX_QUIET_INT,
+	},
+	---------------------------------------------------------------------------------------------
+	-- Away: it drives off, the jets fire, and it flies off past the camera, left to right
+	---------------------------------------------------------------------------------------------
+	{
+		id = "flyoff", len = 2.35, kind = "EXT",
+		hero = FLY_KEYS,
+		cops = block(2.35),
+		cam = FLY_CAM,
+		rigs = { driver = "driverIdle", friend = "friendIdle" },
+		fx = {
+			jetsFrom = 0.3, boostAt = { { 0.3, 9 } }, sparksAt = { 0, 0.3 }, heroFill = 1.8, flareScale = 1.6, heroFlare = 0.7,
+		},
+		mix = {
+			engine = 0.55, engineIn = 0, siren = 0.12, score = 0.8, air = 0.3, jet = { { 0, 0 }, { 0.28, 0 }, { 0.36, 1 }, { 1.2, 0.9 }, { 2.35, 0.5 } },
+			road = { { 0, 0.6 }, { 0.3, 0.6 }, { 0.6, 0 } }, wind = { { 0, 0.3 }, { 0.85, 1 }, { 2.35, 0.5 } },
+		},
+		pitch = { jet = { { 0.3, 0.9 }, { 0.85, 1.12 }, { 1.1, 0.86 }, { 2.35, 0.76 } } },
+	},
+	---------------------------------------------------------------------------------------------
+	-- The police
+	---------------------------------------------------------------------------------------------
+	-- Close on the police: an officer on his radio, sick about it, a hand out at where it went, the cruisers flashing behind him; the radio answers; at the
+	-- end he hears the first footstep and turns his head
+	{
+		id = "officer", len = 3.2, kind = "EXT",
+		cops = block(3.2),
+		people = { off1 = { { 0, 6, -703, 143 }, { 3.2, 6, -703, 143 } }, off2 = { { 0, -2, -708, 188 }, { 3.2, -2, -708, 182 } } },
+		cam = { { 0, -0.5, 3.9, -694.5, 6, 4.7, -703, 30 }, { 3.2, -0.85, 3.9, -695.5, 6, 4.7, -703, 26 } },
+		rigs = { off1 = "officerWatch", off2 = "officerStand" },
+		fx = { strobeFace = 1, glowAt = { -2, 7, -713 }, fillAt = { 1, 6, -692 }, stage = { Block = 4 }, flareScale = 0.6 },
+		dof = { focus = 11, radius = 6, far = 0.6 },
+		mix = { engine = 0, engineIn = 0, sirenFar = 0.5, score = { { 0, 0.3 }, { 1, 0.14 } }, air = 0.7, idle = 0.5, scene = 0.45, heli = 0.2 }, -- the radio on top, room for a voice
+	},
+	-- On the road: a shoe steps in close to the lens, slowly; focus comes from the cruisers to the leg; what's far away goes soft, what's close stays sharp
+	{
+		id = "leg", len = 3.2, kind = "EXT",
+		cops = block(3.2),
+		people = {
+			off1 = { { 0, 6, -703, 150 }, { 3.2, 6, -703, 158 } },
+			off2 = { { 0, -2, -708, 182 }, { 3.2, -2, -708, 174 } },
+			chief = { { 0, -2.5, -679.2, 0 }, { 3.2, -2.5, -686.2, 0 } },
+		},
+		cam = { { 0, -1.05, 0.7, -679.5, -0.8, 1.6, -716, 44 }, { 3.2, -1.05, 0.7, -679.5, -0.8, 1.6, -716, 44 } },
+		rigs = { off1 = "officerStand", off2 = "officerStand", chief = "chiefWalkSlow" },
+		rack = { from = 1.0, to = 1.8, far = 0.8 },
+		fx = { strobeFace = 0.8, glowAt = { -2, 7, -713 }, fillAt = { 1, 6, -692 }, stage = { Block = 3 }, flareScale = 0.6 },
+		mix = { engine = 0, engineIn = 0, sirenFar = 0.35, score = 0.12, air = 0.7, heart = 0.3, idle = 0.7, scene = 0.8, heli = 0.35 },
+	},
+	-- Close on the chief: "ARH!"
+	{
+		id = "arh", len = 0.76, kind = "EXT",
+		cops = { parked(COP_BEHIND1, 0.76), parked(COP_BEHIND2, 0.76) },
+		people = {
+			chief = { { 0, -4, -696, 0 }, { 0.76, -4, -696, 0 } },
+		},
+		cam = { { 0, -4.25, 4.92, -701.5, -4, 4.92, -696, 26 }, { 0.76, -4.25, 4.92, -701.2, -4, 4.92, -696, 25 } },
+		rigs = { chief = "chiefArh" },
+		fx = { strobeFace = 1, glowAt = { -8, 6, -684 }, fillAt = { -3, 6, -703 }, stage = { Block = 2 } },
+		dof = { focus = 5.5, radius = 2.5, far = 0.7 },
+		mix = { engine = 0, engineIn = 0, sirenFar = 0.2, score = 0.15, air = 0.7, idle = 0.3, scene = 0.3, heli = 0.25 }, -- under his voice
+	},
+	-- Medium, an officer either side: "You idiots still haven't got that car!"
+	{
+		id = "rant", len = 2.56, kind = "EXT",
+		people = {
+			chief = { { 0, -4, -696, 0 }, { 2.56, -4, -696, 0 } },
+			off1 = { { 0, 0.8, -698, 58 }, { 2.56, 0.8, -698, 58 } },
+			off2 = { { 0, -8.8, -698, -58 }, { 2.56, -8.8, -698, -58 } },
+		},
+		cops = { parked(COP_BEHIND1, 2.56), parked(COP_BEHIND2, 2.56) },
+		cam = { { 0, -4.2, 4.1, -707, -4, 3.7, -696, 42 }, { 2.56, -4.2, 4.1, -706.4, -4, 3.8, -696, 42 } },
+		rigs = { chief = "chiefRant", off1 = "officerCower", off2 = "officerCower" },
+		fx = { strobeFace = 0.9, glowAt = { -8, 6, -684 }, fillAt = { -3, 6, -704 }, stage = { Block = 2 } },
+		mix = { engine = 0, engineIn = 0, sirenFar = 0.2, score = 0.15, air = 0.7, idle = 0.3, scene = 0.3, heli = 0.25 }, -- under his voice
+	},
+	-- Medium close: the phone out of the jacket, thumbed, up to the ear
+	{
+		id = "phone", len = 2.20, kind = "EXT",
+		people = {
+			chief = { { 0, -4, -696, 0 }, { 2.2, -4, -696, 0 } },
+			off1 = { { 0, 1.5, -700, 58 }, { 2.2, 1.5, -700, 58 } },
+		},
+		cops = { parked(COP_BEHIND1, 2.2), parked(COP_BEHIND2, 2.2) },
+		cam = { { 0, -2.6, 4.2, -703.4, -3.9, 4, -696, 38 }, { 2.2, -2.6, 4.2, -703.1, -3.9, 4.15, -696, 36 } },
+		rigs = { chief = "chiefPhone", off1 = "officerCower" },
+		phoneFrom = 0.72,
+		fx = { strobeFace = 0.7, glowAt = { -8, 6, -684 }, fillAt = { -3, 6, -704 }, stage = { Block = 2 } },
+		mix = { engine = 0, engineIn = 0, sirenFar = 0.16, score = 0.15, air = 0.7, idle = 0.5, scene = 0.6, heli = 0.5 }, -- no voice in this one
+	},
+	-- Close, the phone at his ear: "Call backup and get the CIA!"
+	{
+		id = "call", len = 2.08, kind = "EXT",
+		people = {
+			chief = { { 0, -4, -696, 0 }, { 2.08, -4, -696, 0 } },
+		},
+		cops = { parked(COP_BEHIND1, 2.08), parked(COP_BEHIND2, 2.08) },
+		cam = { { 0, -3.3, 4.9, -701.6, -3.7, 4.85, -696, 30 }, { 2.08, -3.3, 4.9, -701.3, -3.7, 4.85, -696, 29 } },
+		rigs = { chief = "chiefOnPhone" },
+		phoneFrom = 0,
+		fx = { strobeFace = 0.8, glowAt = { -8, 6, -684 }, fillAt = { -2, 6, -703 }, stage = { Block = 2 } },
+		dof = { focus = 5.5, radius = 2.5, far = 0.7 },
+		mix = { engine = 0, engineIn = 0, sirenFar = 0.14, score = 0.15, air = 0.7, idle = 0.3, scene = 0.3, heli = 0.5 }, -- under his voice
+	},
+	-- Over an officer's shoulder: turns and points: "You guys will get me that car!"
+	{
+		id = "point", len = 3.60, kind = "EXT",
+		people = {
+			chief = { { 0, -4, -696, -14 }, { 3.6, -4, -696, -14 } },
+			off1 = { { 0, 3.1, -703, 132 }, { 3.6, 3.1, -703, 132 } },
+		},
+		cops = { parked(COP_BEHIND1, 3.6), parked(COP_BEHIND2, 3.6) },
+		cam = { { 0, 4.2, 5.6, -709.5, -3.4, 4.5, -696, 26 }, { 3.6, 4.05, 5.6, -709.1, -3.4, 4.7, -696, 19 } },
+		rigs = { chief = "chiefPoint", off1 = "officerCower" },
+		phoneFrom = 0,
+		fx = { strobeFace = 0.8, glowAt = { -8, 6, -684 }, fillAt = { -3, 6, -704 }, stage = { Block = 2 } },
+		-- his last word ends at 2.16 s: only then do the beds come up, the helicopter nearer all through
+		mix = {
+			engine = 0, engineIn = 0, sirenFar = 0.14, score = { { 0, 0.2 }, { 2.8, 0.45 } }, air = 0.7, idle = 0.3,
+			scene = { { 0, 0.3 }, { 2.2, 0.3 }, { 2.6, 0.7 } }, heli = { { 0, 0.5 }, { 2.2, 0.6 }, { 3.6, 1 } },
+		},
+	},
+}
+
+-- Each shot's start, from the lengths before it
+Shots.ById = {} :: { [string]: any }
+do
+	local t = 0
+	for _, shot in Shots.List do
+		shot.t = t
+		t += shot.len
+		Shots.ById[shot.id] = shot
+	end
+	Shots.Length = t
+	Shots.FlipStart = Shots.ById.jets.t
+	Shots.FlipEnd = Shots.FlipStart + FLIP_LEN
+end
+
+-- One-shots, by shot and the time in it; names are rows in Config.CineSounds: { shot, s, name, volume x, pitch x, from }. from: where in the file.
+local function cues(rows: { any }): { any }
+	local out = {}
+	for _, r in rows do
+		table.insert(out, { Shots.ById[r[1]].t + r[2], r[3], r[4], r[5], r[6] })
+	end
+	table.sort(out, function(a, b)
+		return a[1] < b[1]
+	end)
+	return out
+end
+Shots.Cues = cues({
+	-- the hook: a rise from the first frame into the pass at 2.15; the boom, the car's own pass-by peaking on it, BOOST; a cruiser each side
+	{ "hook", 0, "hookRise", 1 },
+	{ "hook", 0.85, "whoosh", 0.4, 1.15 }, -- the street car by the lens
+	{ "hook", 1.02, "passHero", 1 }, { "hook", 2.05, "hit", 0.9 }, { "hook", 2.06, "whoosh", 1.2 }, { "hook", 2.08, "whooshLow", 1, nil, 0.45 },
+	{ "hook", 2.09, "passCop", 1 }, { "hook", 2.47, "whoosh", 0.7, 0.95 },
+	{ "hook", 2.39, "passCop", 0.8, 0.93 }, { "hook", 2.77, "whoosh", 0.5, 0.9 },
+	-- he's seen his way out
+	{ "eyes", 0.85, "metalHit", 0.35 },
+	-- the sharp turn: the boost, the slide, the boost again
+	{ "turn", 0, "whooshLow", 0.9 }, { "turn", 1.0, "skid", 1 }, { "turn", 1.2, "drift", 0.8 }, { "turn", 1.7, "whooshLow", 1 },
+	-- at the lens; the cruiser can't make it
+	{ "copturn", 0, "passHero", 0.9, 1.05, 1.5 }, { "copturn", 0.22, "whoosh", 1.1 }, { "copturn", 0.48, "skidStop", 1 }, { "copturn", 0.8, "tyres", 0.7 },
+	-- over, onto its roof
+	{ "impact", 0.1, "crash", 1 }, { "impact", 0.1, "crashHit", 1 }, { "impact", 0.12, "crashLow", 1 }, { "impact", 0.44, "landingLow", 0.7 }, { "impact", 0.46, "glass", 0.8 }, { "impact", 0.5, "scrape", 0.6 },
+	-- the wreck burning
+	{ "wreck", 0, "burn", 0.8 },
+	-- forward: shocked
+	{ "lookback", 1.8, "metalHit", 0.8 },
+	-- the barricade closing
+	{ "roof", 0.2, "skidStop", 0.7 }, { "roof", 0.7, "brake", 0.6 }, { "roof", 1.05, "whomp", 0.45 },
+	{ "blockfront", 0.05, "door", 1 }, { "blockfront", 0.25, "door", 0.8, 1.08 },
+	-- the jets winding up, over the long beat inside, peaking as they fire
+	{ "behind", 0.4, "jetRise", 1 }, { "set", 2.26, "whooshLow", 0.8 },
+	-- the flip
+	{ "jets", 0, "hit", 1 }, { "jets", 0, "jets", 1 }, { "jets", 0.06, "whooshLow", 1 }, { "over", 0, "whoosh", 1 }, { "upside", 0.08, "whoosh", 0.6 },
+	{ "float", 0.02, "floatAir", 1 },
+	{ "land", 0.85, "crashHit", 1 }, { "land", 0.85, "hit", 0.8 }, { "land", 0.85, "landing", 1 }, { "land", 0.86, "landingLow", 1 }, { "land", 0.89, "scrape", 1 }, { "land", 1.12, "thud", 0.6 },
+	{ "slam", 0.02, "thud", 0.8 }, { "slam", 0.02, "whomp", 0.7 },
+	-- away
+	{ "flyoff", 0.02, "scrape", 0.5 }, { "flyoff", 0.3, "jets", 1 }, { "flyoff", 0.3, "whooshLow", 1 }, { "flyoff", 0.15, "zoom", 1 }, { "flyoff", 0.62, "whoosh", 1.1 },
+	-- the police: the radio clicks on, it answers, it clicks off
+	{ "officer", 0, "squelch", 0.9 }, { "officer", 0.15, "radio", 1 }, { "officer", 2.95, "squelch", 0.7 },
+	-- the shout
+	{ "arh", 0, "metalHit", 0.45 },
+	-- the phone
+	{ "phone", 0.23, "cloth", 1 }, { "phone", 1.0, "beep", 1 }, { "phone", 1.23, "beep", 1, 1.12 }, { "phone", 1.46, "beep", 1, 0.94 }, { "phone", 1.76, "ring", 0.7 },
+	-- the last word
+	{ "point", 2.9, "hit", 0.7 },
+
+	-- MORE LAYERS (user: "add as many sfx from toolbox on your own now"), each on what's on screen. Where a file peaks later than its start, the cue leads by that much.
+	-- the hook: the street car's horn as it goes by the lens at 0.87; sparks at 1.3; the whoof as BOOST lights at 2.05; the Roadster's whine peaking at the pass, 2.15; flames away
+	{ "hook", 0.37, "hornPass", 1 }, { "hook", 1.3, "drag", 0.5 }, { "hook", 1.65, "elecPass", 1 }, { "hook", 1.93, "flame", 0.8 }, { "hook", 2.2, "flameBy", 0.7 },
+	-- leans in, grips the wheel, something winding up, a gear on the cut
+	{ "eyes", 0.1, "whine", 1 }, { "eyes", 0.3, "seat", 0.7 }, { "eyes", 0.55, "leather", 1 }, { "eyes", 1.05, "gear", 0.8 },
+	-- the turn: BOOST lights, lets go at 1.02, the slide, lights again at 1.72 with the tyres biting
+	{ "eyes", 1.13, "flame", 1 }, { "turn", 0, "flameBy", 0.8 }, { "turn", 1.0, "blowoff", 1 }, { "turn", 1.12, "brake", 0.55 },
+	{ "turn", 1.6, "flame", 1 }, { "turn", 1.72, "flameBy", 0.8 }, { "turn", 1.74, "chirp", 1 },
+	-- at the lens, its whine and flames go by at 0.25; the second cruiser on its brakes
+	{ "copturn", 0, "elecPass", 0.8, 1.05, 1.6 }, { "copturn", 0, "flameBy", 0.8, nil, 0.4 }, { "copturn", 0.62, "brake", 0.5 },
+	-- the crash: a deep roll under it, then the bits coming down
+	{ "impact", 0.05, "rolling", 1 }, { "impact", 0.55, "junk", 1 }, { "impact", 0.6, "glassFall", 1 },
+	-- the wreck: a hubcap spinning out, the horn stuck on (its siren winding down and the fire are in the mix)
+	{ "wreck", 0.05, "hubcap", 1 }, { "wreck", 0.15, "hornStuck", 1 },
+	-- he turns back to look, turns forward at 1.2; a swell that stops dead on the shock at 1.8; a low hit under it
+	{ "lookback", 0.02, "seat", 0.6 }, { "lookback", 0.72, "reverse", 1 }, { "lookback", 1.2, "seat", 0.7, 1.1 }, { "lookback", 1.82, "sub", 0.6 },
+	-- the friend lurches
+	{ "whoa", 0.08, "seat", 1 }, { "whoa", 0.12, "cloth", 0.7 },
+	-- the cruisers whoop as they swing out; tyres bite as they stop
+	{ "roof", 0.12, "blat", 1 }, { "roof", 0.62, "blat", 0.8, 0.92 }, { "roof", 1.02, "chirp", 0.8 },
+	-- the officers run out, belts jingling, stop, a hand up; another radio behind them
+	{ "blockfront", 0.02, "boots", 1 }, { "blockfront", 0.1, "keys", 0.8 }, { "blockfront", 0.18, "dogTags", 0.8 }, { "blockfront", 0.85, "cloth", 0.5 }, { "blockfront", 0.9, "radioFar", 1 },
+	-- whistles at the car that isn't slowing
+	{ "behind", 0.1, "whistle", 0.9 }, { "behind", 0.7, "radioFar2", 1 }, { "behind", 1.0, "whistle", 0.7, 1.02 },
+	-- the long beat inside: the seat, the friend's hand out at him, hands tight on the wheel, a look; something winding up, a gear, his foot down, the whoof on the cut to the jets
+	{ "set", 0.15, "seat", 0.6 }, { "set", 0.35, "cloth", 0.5 }, { "set", 0.7, "leather", 1.2 }, { "set", 1.25, "seat", 0.4, 1.1 }, { "set", 1.3, "whine", 0.8 },
+	{ "set", 1.85, "gear", 1 }, { "set", 1.95, "pedal", 1 }, { "set", 2.28, "flame", 1 },
+	-- the flip: the blast, a big whoosh peaking as it goes over (over 0.25), flames; everything slows
+	{ "jets", 0, "thruster", 1 }, { "jets", 0.3, "whooshBig", 1 }, { "over", 0.02, "flameBy", 0.9 }, { "upside", 0.25, "whoosh", 0.8, 0.5 },
+	-- weightless: a low drop on the cut, loose things drifting and ringing slower; a swell that stops dead on the landing (land 0.85)
+	{ "float", 0, "sub", 0.7 }, { "float", 0.18, "keys", 0.6, 0.75 }, { "float", 0.45, "reverseLand", 1 }, { "float", 0.5, "dogTags", 0.8, 0.8 }, { "float", 0.75, "keys", 0.5, 0.7 },
+	-- down: the springs bottom out, sparks, the tyres on the second touch
+	{ "land", 0.95, "springs", 1 }, { "land", 0.98, "drag", 1 }, { "land", 1.12, "chirp", 1 },
+	-- thrown into the seats, the car still bouncing, things rattling
+	{ "slam", 0, "cabinHit", 1 }, { "slam", 0.12, "seat", 1 }, { "slam", 0.15, "keys", 0.5 }, { "slam", 0.2, "springs", 0.4 },
+	-- away: tyres, the whoof and blast at 0.3, whine and big whoosh peaking level with the lens at 0.85, a deep whoomp as it goes, flames
+	{ "flyoff", 0, "chirp", 0.8 }, { "flyoff", 0.15, "whooshBig", 1 }, { "flyoff", 0.18, "flame", 1 }, { "flyoff", 0.3, "thruster", 1 }, { "flyoff", 0.35, "elecPass", 1 },
+	{ "flyoff", 0.62, "rolling", 0.8 }, { "flyoff", 0.9, "flameBy", 1 },
+	-- the officer: his sleeve as the free hand goes out and comes down; his belt as he turns to the footstep
+	{ "officer", 0.92, "cloth", 0.5 }, { "officer", 1.7, "cloth", 0.35 }, { "officer", 2.65, "cloth", 0.4 }, { "officer", 2.72, "keys", 0.35 },
+	-- the chief's walk: keys on each foot-down, a trouser swish between, another radio far behind
+	{ "leg", 0.07, "keys", 0.3 }, { "leg", 0.45, "cloth", 0.3 }, { "leg", 0.87, "keys", 0.45, 0.95 }, { "leg", 1.1, "radioFar", 0.5 }, { "leg", 1.67, "keys", 0.45, 1.05 },
+	{ "leg", 2.05, "cloth", 0.3 }, { "leg", 2.47, "keys", 0.4 }, { "leg", 2.7, "radioFar2", 0.7 },
+	-- the voice is on top from here: sleeves only, low; the arms snap up on "ARH!" at 0.12, jabs at 0.3 and 1.35 in the rant
+	{ "arh", 0.06, "cloth", 0.7 }, { "rant", 0.1, "keys", 0.2 }, { "rant", 0.25, "cloth", 0.3 }, { "rant", 1.3, "cloth", 0.3 },
+	-- the phone (no voice in this shot): radio behind him, the phone out at 0.8, up to the ear at 1.5, a click as it connects
+	{ "phone", 0.25, "radioFar2", 0.5 }, { "phone", 0.8, "cloth", 0.4 }, { "phone", 1.52, "cloth", 0.6 }, { "phone", 1.62, "phoneClick", 1 },
+	{ "call", 0.42, "cloth", 0.3 },
+	-- the last word: turns and points; once it's said (2.16), a cruiser's whoop, then the big one as the picture goes
+	{ "point", 0.18, "cloth", 0.5 }, { "point", 2.35, "blat", 0.45 }, { "point", 2.9, "braam", 1 },
+})
+-- Footsteps: on the chief's foot-downs (chiefWalkSlow: a foot down every 0.8 s). The first is heard before we see him, over the officer. { time, volume x }
+do
+	local at = Shots.ById.leg.t
+	Shots.Steps = { { at - 0.75, 0.45 }, { at + 0.05, 0.7 }, { at + 0.85, 1 }, { at + 1.65, 1 }, { at + 2.45, 0.9 } }
+end
+
+-- Voice lines by film time (Config.Voices rows): the shots' cuts land in their gaps.
+Shots.Voices = { { Shots.ById.arh.t, 1 }, { Shots.ById.call.t, 2 } }
+
+function Shots.shotAt(t: number): (any, number)
+	local list = Shots.List
+	for i = #list, 1, -1 do
+		if t >= list[i].t then
+			return list[i], i
+		end
+	end
+	return list[1], 1
+end
+
+return Shots

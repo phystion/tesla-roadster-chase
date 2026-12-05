@@ -1,0 +1,11 @@
+[
+  {
+    "file": "build/20_roads.lua",
+    "edits": [
+      {
+        "old": "\t\t\t\t\tlocal q = L.secPoint(mid, side * (w / 2 + 7))\n\t\t\t\t\tlocal g = K.groundY(q.X, q.Z)\n\t\t\t\t\tif g == nil or q.Y - g > 3 then\n\t\t\t\t\t\tbarrier(side)\n\t\t\t\t\tend",
+        "new": "\t\t\t\t\tlocal q = L.secPoint(mid, side * (w / 2 + 7))\n\t\t\t\t\tlocal g = K.groundY(q.X, q.Z)\n\t\t\t\t\t-- (the viewpoint's lay-by opens off the top south row: 22_features puts the barrier on its outer edge)\n\t\t\t\t\tlocal vp = W.feature.Viewpoint\n\t\t\t\t\tlocal atView = st.pass and math.abs(mid.c.Z - vp.rowZ) < 1 and mid.c.X > vp.x0 and mid.c.X < vp.x1 and q.Z > mid.c.Z\n\t\t\t\t\tif (g == nil or q.Y - g > 3) and not atView then\n\t\t\t\t\t\tbarrier(side)\n\t\t\t\t\tend"
+      }
+    ]
+  }
+]

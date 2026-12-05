@@ -1,0 +1,17 @@
+{
+ "front3q": {
+  "pixels_changed": 1449,
+  "of": 614400,
+  "share": 0.00236
+ },
+ "side": {
+  "pixels_changed": 27,
+  "of": 614400,
+  "share": 4e-05
+ },
+ "rear3q": {
+  "pixels_changed": 114,
+  "of": 614400,
+  "share": 0.00019
+ }
+}

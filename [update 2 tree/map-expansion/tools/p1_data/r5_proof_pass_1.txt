@@ -1,0 +1,33 @@
+samples 966289; coverage failures 2369, height 1374, on a carriageway 2696; survey tests: {'floor': 846, 'blocker': 48}
+  what: {'along floor:sidewalk': 546, 'kerb floor:sidewalk': 162, 'cross floor:Deck': 138, 'along blocker:Bldg_B_Bot_15_Door_a_trim': 12, 'along blocker:Bldg_B_Bot_15_Window_a_glass': 10, 'along blocker:Bldg_B_Bot_c90o_Window_a_wall': 10, 'along blocker:w': 9, 'along blocker:Trunk': 5, 'along blocker:Bldg_B_Bot_c90o_Window_a_trim': 2}
+along legs sampled 3426, legs failing 29 ({'road': 51, 'cov': 266, 'height': 996, 'floor': 546, 'blocker': 48})
+other pieces (kerb walks, corner turns): samples 192493; failures {('kerb', 'road'): 2609, ('kerb', 'cov'): 2103, ('cross', 'floor'): 138, ('kerb', 'height'): 378, ('kerb', 'floor'): 162, ('turn', 'road'): 36}; corners failing 8, crossings failing 52
+height error (part top - plan - 0.4): n 842196, min -2.08, 1% -0.32, median -0.00, 99% 0.27, max 3.53; |err| <= 0.25: 97.5 %, <= 0.5: 99.1 %
+worst height error (3.528133338631524, ('along', 'TL7|R|48', -14684.7, 6.2, -1033.8))
+worst coverage miss (37.56342308113677, ('kerb', 'MXSK_1760_4346>MXSK_1760_4560', 1736.6, 4380.4))
+wrote C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\tools\p1_data\proof_off.json 263 leg offs, 8 corners, 52 crossings (all passes)
+   CZSandpiper|R|5 {'height': 108, 'floor': 108} of 330
+   CZPlover|R|5 {'height': 102, 'floor': 102} of 330
+   CZSandpiper|L|5 {'height': 102, 'floor': 102} of 330
+   TC2Nc1|L|7 {'height': 78, 'floor': 78} of 129
+   CZAxisb|R|4 {'height': 66, 'floor': 66} of 201
+   CZPlover|R|4 {'height': 108, 'floor': 12} of 183
+   CZSandpiper|L|4 {'height': 108, 'floor': 12} of 183
+   CZSandpiper|R|4 {'height': 108, 'floor': 12} of 183
+   TL7|R|48 {'height': 54, 'floor': 54} of 57
+   TL7|L|42 {'height': 93} of 117
+   CZAxisb|R|5 {'height': 69} of 171
+   CZEgret2|L|6 {'cov': 54} of 177
+   CZIbis2|L|6 {'cov': 54} of 177
+   CZEgret2|L|5 {'cov': 51} of 147
+   CZIbis2|L|5 {'cov': 51} of 147
+   WSt5_7|R|1 {'blocker': 43} of 1469
+   JStarOutEb|R|13 {'road': 4, 'cov': 24} of 117
+   JStarOutWmid|L|2 {'road': 4, 'cov': 24} of 114
+   WAv1|L|10 {'road': 15} of 411
+   JStarOutEa|L|12 {'road': 5} of 123
+   JStarOutEb|R|16 {'road': 5} of 123
+   JStarOutWb|L|12 {'road': 5} of 123
+   JStarOutWa|R|16 {'road': 5} of 123
+   WAv1|L|7 {'cov': 5} of 813
+   TNSt1_0|R|1 {'blocker': 5} of 1489

@@ -1,0 +1,102 @@
+{
+ "AdminGoldTile": {
+  "file": "build/upload/event_AdminGoldTile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_AdminGold",
+  "desc": "Tesla Roadster Chase: Admin Gold paint tile",
+  "sumA": 165636164,
+  "sumRA": 28160795877,
+  "opaque": 689308
+ },
+ "AdminGoldBucket": {
+  "file": "build/upload/event_AdminGoldBucket.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_PaintBucket_GalaxyAdminGold",
+  "desc": "Tesla Roadster Chase: Admin Gold paint bucket layer",
+  "sumA": 11285393,
+  "sumRA": 2196690452,
+  "opaque": 44793
+ },
+ "AdminWingIcon": {
+  "file": "build/upload/event_AdminWingIcon.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_AdminWing",
+  "desc": "Tesla Roadster Chase: Admin Wing reward icon",
+  "sumA": 22034506,
+  "sumRA": 1702107658,
+  "opaque": 86393
+ },
+ "MoneyBagIcon": {
+  "file": "build/upload/event_MoneyBagIcon.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_MoneyBag",
+  "desc": "Tesla Roadster Chase: Money Run money bag icon",
+  "sumA": 34652149,
+  "sumRA": 6312674704,
+  "opaque": 135880
+ },
+ "CrownIcon": {
+  "file": "build/upload/event_CrownIcon.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_Crown",
+  "desc": "Tesla Roadster Chase: crew leader crown icon",
+  "sumA": 24776527,
+  "sumRA": 6318014385,
+  "opaque": 97115
+ },
+ "AdminGreenTile": {
+  "file": "build/upload/event_AdminGreenTile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_AdminGreen",
+  "desc": "Tesla Roadster Chase: Admin Green paint tile",
+  "sumA": 61352652,
+  "sumRA": 2863974012,
+  "opaque": 134735
+ },
+ "AdminGreenBucket": {
+  "file": "build/upload/event_AdminGreenBucket.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_PaintBucket_GalaxyAdminGreen",
+  "desc": "Tesla Roadster Chase: Admin Green paint bucket layer",
+  "sumA": 11285393,
+  "sumRA": 117903197,
+  "opaque": 44793
+ },
+ "AdminGreenBoostIcon": {
+  "file": "build/upload/event_AdminGreenBoostIcon.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_AdminGreenBoost",
+  "desc": "Tesla Roadster Chase: Admin Green boost reward icon",
+  "sumA": 27821114,
+  "sumRA": 2219605964,
+  "opaque": 109071
+ },
+ "AdminGreenPaintIcon": {
+  "file": "build/upload/event_AdminGreenPaintIcon.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_AdminGreenPaint",
+  "desc": "Tesla Roadster Chase: Admin Green paint reward icon",
+  "sumA": 38926682,
+  "sumRA": 3827417400,
+  "opaque": 152634
+ },
+ "Boost2x30Icon": {
+  "file": "build/upload/event_Boost2x30Icon.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Product_2xCash30",
+  "desc": "Tesla Roadster Chase: 2x Cash 30 minutes product icon",
+  "sumA": 37112399,
+  "sumRA": 3211539658,
+  "opaque": 146728
+ }
+}

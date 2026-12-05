@@ -1,0 +1,875 @@
+{
+ "car": "Nightfall",
+ "design": {
+  "from_the_picture": "matte black low wide coupe floating with blue-white thrusters under its corners; long bonnet between raised front fenders; a dark bubble canopy flowing into a fast roofline; a rear wing; cyan light lines on the nose and along the sills",
+  "own": "no grille and no badge: a blunt nose face with one low intake (a dark pill with a single bar) in a square bumper, under a cyan 'blade' that runs across the nose with a shallow V at the centre and turns down into fangs at the corners; slim white headlamps sit above the blade's outer thirds; high rounded front fenders over a bonnet with a raised middle panel; a wasp-waist flank: a concave door under an overhanging shoulder, over a sill blade carrying the cyan line, which drops behind the front fender and rises toward a tall rear haunch; a big raked side intake ahead of the haunch; the thrusters are turbine cans sunk into domed pockets in the underside, a cyan ring wrapping each can's bottom edge round a dark nozzle cone; a tall dark canopy with a fastback running onto the rear deck between the haunches; the tail is a Kamm cut with a full-width lamp bar over two bezelled BOOST outlets and a finned diffuser; the wing stands on two struts with thin raked end plates",
+  "numbers": {
+   "length": 16.0,
+   "width": 7.0,
+   "canopy_apex": 4.3,
+   "body_underside": 0.9,
+   "pods_lowest": 0.6,
+   "shoulder": "3.1 along the door, front fenders 3.45, rear haunches 3.70",
+   "canopy": "z_roblox -3.15 .. 6.3, apex over z_roblox 0.1 .. 1.2",
+   "pods": "x +-2.55, z -4.9 / 4.85, radius 0.92",
+   "wing": "chord 1.05 at y 3.92, end plates to 4.20"
+  }
+ },
+ "notes": {
+  "frame": "Roblox studs, +Y up, nose toward -Z, +X = the car's right; origin at the centre of the footprint; Tyre and Rim at the origin, axle along X, outer face +X (clone at each wheels.<corner>.centre; turn the left ones 180 degrees about Y). Roblox places an imported MeshPart by its box centre: see each box.",
+  "modelling": "built procedurally by tools\\model_cars.py: a half body lofted from tabulated cross-sections (floor, tumble-under, side, shoulder, bonnet / deck) closed by Coons-patch end caps, cut by boolean solids (cabin, intakes, pockets, wheel wells, channels, outlets), mirrored exactly; light lines as thin bars standing 0.03-0.035 proud of the surface with their walls sunk 0.04 into it; glass as its own lofted surface tucked 0.04 under the body at its edge.",
+  "normals": "smooth by angle: edges sharper than 40 degrees are hard, and the designed creases (Nightfall's shoulder and widest lines, the end caps' outlines, the light bars' top edges) are hard whatever their angle; then face-area weighted normals (sharp edges kept).",
+  "tris_as_drawn": "the sum of every mesh, Tyre and Rim counted four times"
+ },
+ "meshes": {
+  "Paint": {
+   "tris": 3208,
+   "box": {
+    "centre": [
+     0.0,
+     2.5143,
+     0.025
+    ],
+    "size": [
+     7.002,
+     2.3686,
+     16.05
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 3208,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.501,
+     1.3301,
+     -8.0
+    ],
+    "vertices_max": [
+     3.501,
+     3.6986,
+     8.05
+    ],
+    "triangles": 3208,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 1852,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Trim": {
+   "tris": 4104,
+   "box": {
+    "centre": [
+     0.0,
+     2.4,
+     0.0323
+    ],
+    "size": [
+     7.0466,
+     3.6,
+     16.0646
+    ]
+   },
+   "vertex_colours": true,
+   "tones_srgb": [
+    [
+     22,
+     22,
+     25
+    ],
+    [
+     36,
+     37,
+     42
+    ],
+    [
+     60,
+     62,
+     68
+    ]
+   ],
+   "quality": {
+    "tris": 4104,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 10,
+    "islands_open": 11,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.5233,
+     0.6,
+     -8.0
+    ],
+    "vertices_max": [
+     3.5233,
+     4.2,
+     8.0646
+    ],
+    "triangles": 4104,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      22,
+      22,
+      25
+     ],
+     [
+      36,
+      37,
+      42
+     ],
+     [
+      60,
+      62,
+      68
+     ]
+    ],
+    "has_normals": true,
+    "readback": {
+     "vertices": 2404,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Accent": {
+   "tris": 1408,
+   "box": {
+    "centre": [
+     0.0,
+     1.3909,
+     -1.1352
+    ],
+    "size": [
+     6.94,
+     1.5818,
+     13.8105
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 1408,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 8,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.47,
+     0.6,
+     -8.0405
+    ],
+    "vertices_max": [
+     3.47,
+     2.1818,
+     5.77
+    ],
+    "triangles": 1408,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 944,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "HeadLamp": {
+   "tris": 140,
+   "box": {
+    "centre": [
+     0.0,
+     2.4175,
+     -7.8501
+    ],
+    "size": [
+     4.2557,
+     0.1268,
+     0.2318
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 140,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 2,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.1279,
+     2.354,
+     -7.9661
+    ],
+    "vertices_max": [
+     2.1279,
+     2.4809,
+     -7.7342
+    ],
+    "triangles": 140,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 96,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "TailLamp": {
+   "tris": 212,
+   "box": {
+    "centre": [
+     0.0,
+     2.5496,
+     7.8538
+    ],
+    "size": [
+     4.8159,
+     0.1553,
+     0.4199
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 212,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 2,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.408,
+     2.4719,
+     7.6438
+    ],
+    "vertices_max": [
+     2.408,
+     2.6272,
+     8.0637
+    ],
+    "triangles": 212,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 144,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Glass": {
+   "tris": 972,
+   "box": {
+    "centre": [
+     0.0,
+     3.6651,
+     1.575
+    ],
+    "size": [
+     5.68,
+     1.3769,
+     9.45
+    ]
+   },
+   "vertex_colours": false,
+   "tones_srgb": [],
+   "quality": {
+    "tris": 972,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 0,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.84,
+     2.9767,
+     -3.15
+    ],
+    "vertices_max": [
+     2.84,
+     4.3536,
+     6.3
+    ],
+    "triangles": 972,
+    "all_triangles": true,
+    "has_normals": true,
+    "readback": {
+     "vertices": 530,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  },
+  "Interior": {
+   "tris": 492,
+   "box": {
+    "centre": [
+     0.0,
+     2.33,
+     0.3
+    ],
+    "size": [
+     4.78,
+     2.06,
+     5.2
+    ]
+   },
+   "vertex_colours": true,
+   "tones_srgb": [
+    [
+     30,
+     31,
+     35
+    ],
+    [
+     48,
+     49,
+     55
+    ],
+    [
+     72,
+     74,
+     80
+    ]
+   ],
+   "quality": {
+    "tris": 492,
+    "degenerate": 0,
+    "doubled": 0,
+    "unused_vertices": 0,
+    "islands_closed": 17,
+    "islands_open": 1,
+    "closed_islands_turned_inward": 0,
+    "mirror_vertex_max_miss": 0.0,
+    "faces_without_mirror": 0
+   },
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.39,
+     1.3,
+     -2.3
+    ],
+    "vertices_max": [
+     2.39,
+     3.36,
+     2.9
+    ],
+    "triangles": 492,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      30,
+      31,
+      35
+     ],
+     [
+      48,
+      49,
+      55
+     ],
+     [
+      72,
+      74,
+      80
+     ]
+    ],
+    "has_normals": true,
+    "readback": {
+     "vertices": 378,
+     "max_vertex_diff": 0.0,
+     "triangles_equal": true
+    }
+   }
+  }
+ },
+ "tris_as_drawn": 10536,
+ "size": [
+  7.047,
+  3.754,
+  16.105
+ ],
+ "lowest_point_y": 0.6,
+ "measurements": {
+  "budget": {
+   "car_max": 12000,
+   "tris_as_drawn": 10536,
+   "mesh_max": 10000,
+   "largest_mesh": 4104,
+   "interior_max": 600,
+   "interior": 492,
+   "all_within": true
+  },
+  "daylight": {
+   "across_tested": 3643,
+   "across_through": 0,
+   "up_tested": 10663,
+   "up_through": 0,
+   "across_through_at": [],
+   "up_through_at": [],
+   "band_tested": 2818,
+   "band_through": 66,
+   "band_through_outside_section": 66,
+   "band_through_at": [
+    [
+     0.0,
+     2.79,
+     8.0146
+    ],
+    [
+     0.0,
+     2.89,
+     8.0146
+    ],
+    [
+     0.0,
+     2.99,
+     8.0146
+    ],
+    [
+     0.0,
+     3.09,
+     8.0146
+    ],
+    [
+     0.0,
+     3.19,
+     8.0146
+    ],
+    [
+     0.0,
+     3.29,
+     8.0146
+    ]
+   ]
+  },
+  "light_separation": {
+   "Accent": {
+    "faces": 1408,
+    "faces_over_a_parallel_surface": 216,
+    "min_separation": 0.0246,
+    "under_0.02": 0,
+    "under_0.02_at": []
+   },
+   "HeadLamp": {
+    "faces": 140,
+    "faces_over_a_parallel_surface": 62,
+    "min_separation": 0.0297,
+    "under_0.02": 0,
+    "under_0.02_at": []
+   },
+   "TailLamp": {
+    "faces": 212,
+    "faces_over_a_parallel_surface": 90,
+    "min_separation": 0.0291,
+    "under_0.02": 0,
+    "under_0.02_at": []
+   }
+  },
+  "coplanar_overlaps": {},
+  "interior": {
+   "Glass": {
+    "min_distance": 0.9301,
+    "closest_at": [
+     -1.95,
+     2.55,
+     -1.85
+    ],
+    "crossing_face_pairs": 0
+   },
+   "Paint": {
+    "min_distance": 0.6253,
+    "closest_at": [
+     -1.31,
+     3.1907,
+     2.2823
+    ],
+    "crossing_face_pairs": 0
+   },
+   "Trim": {
+    "min_distance": 0.4,
+    "closest_at": [
+     -0.42,
+     1.3,
+     1.45
+    ],
+    "crossing_face_pairs": 0
+   },
+   "vertices_with_nothing_above": 0,
+   "tris": 492,
+   "furniture_tris": 228
+  },
+  "eye": {
+   "at": [
+    -1.05,
+    3.414,
+    1.791
+   ],
+   "nearest_surface": 0.283,
+   "glass_above": 0.889,
+   "level_look_ahead_meets_glass": true,
+   "level_look_ahead_first_hit": [
+    -1.05,
+    3.414,
+    -3.0369
+   ],
+   "level_look_ahead_first_role": "Glass"
+  }
+ },
+ "hover": true,
+ "thrusters": {
+  "radius": 0.92,
+  "pods": {
+   "FL": {
+    "centre": [
+     -2.55,
+     0.6,
+     -4.9
+    ]
+   },
+   "FR": {
+    "centre": [
+     2.55,
+     0.6,
+     -4.9
+    ]
+   },
+   "RL": {
+    "centre": [
+     -2.55,
+     0.6,
+     4.85
+    ]
+   },
+   "RR": {
+    "centre": [
+     2.55,
+     0.6,
+     4.85
+    ]
+   }
+  },
+  "note": "pod centres given at the pods' undersides (the lowest point, y 0.6); each pod is a can of that radius from y 0.6 up into the body"
+ },
+ "points": {
+  "fly_jets": {
+   "FL": {
+    "at": [
+     -2.55,
+     0.6,
+     -4.9
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "centre of the pod's nozzle, its exit plane (the pod's underside)"
+   },
+   "FR": {
+    "at": [
+     2.55,
+     0.6,
+     -4.9
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "centre of the pod's nozzle, its exit plane (the pod's underside)"
+   },
+   "RL": {
+    "at": [
+     -2.55,
+     0.6,
+     4.85
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "centre of the pod's nozzle, its exit plane (the pod's underside)"
+   },
+   "RR": {
+    "at": [
+     2.55,
+     0.6,
+     4.85
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "note": "centre of the pod's nozzle, its exit plane (the pod's underside)"
+   }
+  },
+  "boost_outlets": [
+   [
+    -1.05,
+    1.95,
+    8.065
+   ],
+   [
+    1.05,
+    1.95,
+    8.065
+   ]
+  ],
+  "boost_outlet_radius": 0.27,
+  "lamps_right": {
+   "HeadLamp": {
+    "centre": [
+     1.6213,
+     2.4175,
+     -7.8501
+    ],
+    "size": [
+     1.0132,
+     0.1268,
+     0.2318
+    ]
+   },
+   "TailLamp": {
+    "centre": [
+     1.2043,
+     2.5496,
+     7.8538
+    ],
+    "size": [
+     2.4074,
+     0.1553,
+     0.4199
+    ]
+   }
+  },
+  "eye": [
+   -1.05,
+   3.414,
+   1.791
+  ],
+  "eye_passenger": [
+   1.05,
+   3.414,
+   1.791
+  ],
+  "hip": [
+   -1.05,
+   1.75,
+   1.25
+  ],
+  "hip_passenger": [
+   1.05,
+   1.75,
+   1.25
+  ]
+ },
+ "stills": [
+  "shots\\modelled\\Nightfall_ref1.png",
+  "shots\\modelled\\Nightfall_front3q.png",
+  "shots\\modelled\\Nightfall_rear3q.png",
+  "shots\\modelled\\Nightfall_side.png",
+  "shots\\modelled\\Nightfall_top.png",
+  "shots\\modelled\\Nightfall_front_low.png",
+  "shots\\modelled\\Nightfall_wire.png",
+  "shots\\modelled\\Nightfall_red_front3q.png"
+ ]
+}

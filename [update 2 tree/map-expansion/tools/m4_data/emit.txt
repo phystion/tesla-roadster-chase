@@ -1,0 +1,4 @@
+  MapRoadNames: 47801 -> 47801 bytes; MapRoadNames: regions on south, main, west, east, sky, rural, halo
+  MinimapPOI: 44554 -> 44554 bytes; MinimapPOI: 55 words; regions on south, main, west, east, sky, rural, halo
+  MapData: 125063 -> 125063 bytes; MapData: 55 anchors; regions on south, main, west, east, sky, rural, halo
+m4_emit: done -> [update 2 tree/map-expansion/fixes/stage_mapnames/src/Client/UI

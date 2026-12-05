@@ -1,0 +1,15 @@
+src seed 16: 2509 cars, 86 tours (7 empty), 0 dropped, 0 forced, attempt 2, 78.7 s | 
+    density: Coral Key's grid streets 47.2 cars / 24300 studs = 1.94 per 1,000; Coral Key's avenues 39.8 cars / 20460 studs = 1.95 per 1,000; Coral Key's links 11.9 cars / 5120 studs = 2.33 per 1,000
+src seed 17: 2509 cars, 83 tours (5 empty), 0 dropped, 0 forced, attempt 1, 38.4 s | 
+    density: Coral Key's grid streets 51.9 cars / 24300 studs = 2.13 per 1,000; Coral Key's avenues 43.2 cars / 20460 studs = 2.11 per 1,000; Coral Key's links 12.9 cars / 5120 studs = 2.52 per 1,000
+src seed 18: 2498 cars, 82 tours (5 empty), 0 dropped, 0 forced, attempt 3, 118.9 s | 
+    density: Coral Key's grid streets 46.6 cars / 24300 studs = 1.92 per 1,000; Coral Key's avenues 37.9 cars / 20460 studs = 1.85 per 1,000; Coral Key's links 11.5 cars / 5120 studs = 2.25 per 1,000
+src seed 19: 2525 cars, 84 tours (2 empty), 0 dropped, 0 forced, attempt 2, 76.8 s | 
+    density: Coral Key's grid streets 47.2 cars / 24300 studs = 1.94 per 1,000; Coral Key's avenues 38.6 cars / 20460 studs = 1.89 per 1,000; Coral Key's links 12.2 cars / 5120 studs = 2.39 per 1,000
+src seed 20: 2507 cars, 86 tours (4 empty), 1 dropped, 0 forced, attempt 6, 314.7 s | 
+    density: Coral Key's grid streets 43.5 cars / 24300 studs = 1.79 per 1,000; Coral Key's avenues 37.9 cars / 20460 studs = 1.85 per 1,000; Coral Key's links 11.6 cars / 5120 studs = 2.27 per 1,000
+    DROP tour 14 len 2785 express false blockers 9: turn at C2S5_600 x48
+src seed 21: 2485 cars, 79 tours (3 empty), 0 dropped, 0 forced, attempt 3, 116.7 s | 
+    density: Coral Key's grid streets 45.5 cars / 24300 studs = 1.87 per 1,000; Coral Key's avenues 39.9 cars / 20460 studs = 1.95 per 1,000; Coral Key's links 11.6 cars / 5120 studs = 2.27 per 1,000
+src seed 22: 2497 cars, 82 tours (0 empty), 0 dropped, 0 forced, attempt 1, 36.8 s | 
+    density: Coral Key's grid streets 49.8 cars / 24300 studs = 2.05 per 1,000; Coral Key's avenues 41.6 cars / 20460 studs = 2.03 per 1,000; Coral Key's links 12.6 cars / 5120 studs = 2.46 per 1,000

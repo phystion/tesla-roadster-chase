@@ -1,0 +1,30 @@
+today's RoadNetwork written again from the built layouts/main.lua (net, slip, the rural's net): the same text: false
+  ... the same lines in another order: true
+
+=== SET A (C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/layouts/main_z2b.lua): RoadNetwork 473901 bytes
+old nodes: 0 moved; gone inside the district 3 (MXJ_400_m4840 MXJ_CE2 MXJ_DW2); gone outside 0
+new nodes 353, all inside the district
+old edges: 6133 of 6139 the same by their two nodes and options; gone 6: MXJ_400_m4200-MXJ_400_m4840 (JStrip), MXJ_400_m4840-MXJ_400_m5480 (JStrip), MXJ_m300_m4840-MXJ_400_m4840 (JSt1_0), MXJ_400_m4840-MXJ_1300_m4840 (JSt1_1), MXJ_1300_m4840-MXJ_CE2 (JCourtE2), MXJ_m300_m4840-MXJ_DW2 (JDriveW2)
+old approaches whose junction and neighbour both stand: 12266, control changed: 0
+  MXJ_400_m4200: today [E signal phase 1; N signal phase 0; S signal phase 0; W signal phase 1]; Starburst [E signal phase 1; N signal phase 0; S signal phase 0; W signal phase 1] SAME
+  MXJ_400_m5480: today [E signal phase 1; N signal phase 0; S signal phase 0; W signal phase 1]; Starburst [E signal phase 1; N signal phase 0; S signal phase 0; W signal phase 1] SAME
+  MXJ_m300_m4840: today [E nil; N nil; S nil; W nil]; Starburst [E nil; N nil; S nil; W nil] SAME
+  MXJ_1300_m4840: today [N nil; S nil; W stop]; Starburst [N nil; S nil; W stop] SAME
+slip sides: today 79, Starburst 79, the same: true
+lit junctions: today 96, Starburst 95; gone: MXJ_400_m4840; 58 keep their light but move one place in the list (their offset changes: (i x 7.3) mod 33)
+set A: 130 traffic edges on 11 of the district's chains (JStarCircus JStarFeedE JStarFeedW JStarN JStarOutEmid JStarOutWmid JStarRayNEa JStarRayNEb JStarRaySWa JStarRaySWb JStarS); the shortest 10.03; under 6: 0; ends not continued: 0 
+set A: where traffic meets traffic, the worst angle off square or straight: 14.2 degrees (at MXJ_SC00)
+set A: new nodes reached from D1 and back: 353, not: 0 
+the district's own junctions' approaches: 8 stop (a STOP sign each), 0 lit, 60 free
+
+=== SET B (C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/z2b_data/main_z2b_traffic_B.lua): RoadNetwork 473969 bytes
+set B: 88 traffic edges on 7 of the district's chains (JStarCircus JStarFeedE JStarN JStarOutEmid JStarRayNEa JStarRayNEb JStarS); the shortest 10.40; under 6: 0; ends not continued: 0 
+set B: where traffic meets traffic, the worst angle off square or straight: 14.2 degrees (at MXJ_SC00)
+set B: new nodes reached from D1 and back: 353, not: 0 
+
+=== SET C (C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/z2b_data/main_z2b_traffic_C.lua): RoadNetwork 474037 bytes
+set C: 32 traffic edges on 3 of the district's chains (JStarCircus JStarN JStarS); the shortest 29.88; under 6: 0; ends not continued: 0 
+set C: where traffic meets traffic, the worst angle off square or straight: 14.2 degrees (at MXJ_SC00)
+set C: new nodes reached from D1 and back: 353, not: 0 
+
+RESULT: 0 failed

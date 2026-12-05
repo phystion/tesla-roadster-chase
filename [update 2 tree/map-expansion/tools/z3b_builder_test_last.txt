@@ -1,0 +1,53 @@
+== dry (0.0 s)
+DRY RUN (Sea Fan, contract Z3b): nothing written
+road folders to move: 18 (18 instances; 18 of the 18 chains that go found)
+fill buildings inside the district: 1; kerb palms and roadside trees: 2; sidewalk pieces: 1
+other things standing inside (never moved: look at each): 1
+  SomethingElse.Thing
+to lay: 25 chains (Map.Roads.MXSouth, at their heights), 896 sidewalk pieces, 7 paved grounds (terrain), 109 bays, 11 pool decks, 84 buildings (0 catalogue models missing), 574 palms + 246 kerb palms (Palm found), 86 props, the cutting's 47 wall pieces and 4 lamps, 6 run-out bars
+new chains laid already: 0 of 25
+== clear (0.0 s)
+moved to ServerStorage.MXRemoved.DistrictC: 18 road folders, 1 fill buildings, 2 palms and trees, 1 sidewalk pieces: 22 in all
+still standing inside (never moved): 1: run "dry" to see them
+== dry (0.0 s)
+DRY RUN (Sea Fan, contract Z3b): nothing written
+road folders to move: 0 (0 instances; 0 of the 18 chains that go found)
+fill buildings inside the district: 0; kerb palms and roadside trees: 0; sidewalk pieces: 0
+other things standing inside (never moved: look at each): 1
+  SomethingElse.Thing
+to lay: 25 chains (Map.Roads.MXSouth, at their heights), 896 sidewalk pieces, 7 paved grounds (terrain), 109 bays, 11 pool decks, 84 buildings (0 catalogue models missing), 574 palms + 246 kerb palms (Palm found), 86 props, the cutting's 47 wall pieces and 4 lamps, 6 run-out bars
+new chains laid already: 0 of 25
+== terrain (44.6 s)
+the ground before kept: MXRemoved.DistrictC.Ground (x 4752 .. 6488, z 4852 .. 7248, y -16 .. 40)
+ground written: 247172 columns in 69 tiles (inside the district, where it changes; outside each tile's columns written back as they were); 19624 water voxels (the lagoon); 171 columns by a slip lane left alone
+   (terrain: 69 tiles written, 1 kept, 1209998 voxel cells held, 19624 of them with water)
+== roads (0.1 s)
+laid: 25 chains (40_roads.lua "apply" each); failed: none
+== apply (3.0 s)
+Sea Fan: sidewalks 1880 parts (47 pieces thicker than 2: their own retaining walls; 62 parapets), the cutting's walls 47 and its lamps 4, the jump's bars 6 of 6, bays painted 109 of 109, 11 pool decks, 18 piers, the square 50 parts, buildings 84 stood (68 on a foundation; 84 lights taken out)
+palms 574, kerb palms 246 (dropped as reaching over a street's lanes: 0), lamps 30, benches 40, umbrellas 16
+next: add { "MXBuildings", "DistrictC" } to 80_ridewalls.lua's MORE list, run it; then build/map/breakables.lua (palms, lamps, benches, umbrellas)
+   (after apply: 4203 parts and 34 lights of this builder in the fake place; 8 triangles; 68 buildings on a foundation)
+   parts by name: Back 40, BridgePier 18, CuttingWall 47, Deck 478, Foundation 68, FountainRim 16, FountainWater 1, Glow 30, Head 30, Legs 40, Parapet 62, Path 5, Plaza 1, Pole 30, Pool 11, PoolDeck 11, SeaFanBand 8, SeaFanBase 1, SeaFanRib 9, Seat 40, ShellPetal 9, Sidewalk 1880, Stage 1, StageStep 1, Umbrella 16, UmbrellaPole 16, UnderpassLamp 4
+== check (41.0 s)
+new chains laid: 25 of 25 (478 instances)
+pieces of this builder on a new deck: 0
+terrain over a new deck: 0 of 1089 samples (the ground nearest under a deck's top: 1.61)
+the underpass: -1.00 clear at the least (18 at least), the cutting's walls 47 of 47 (0 not solid), its lamps 4 of 4 lit
+the lagoon: 9812 columns hold water (6682 in its middle), 0 too high under a bridge, 0 within 4 of another deck
+props: 906 units, 0 not crashable
+LOOK: sunk: Game.Workspace.Map.MXLand.DistrictC.Palms.Palm 1.40 into the ground at (6177, 5989)
+LOOK: sunk: Game.Workspace.Map.MXLand.DistrictC.Palms.Palm 1.30 into the ground at (6169, 6101)
+LOOK: sunk: Game.Workspace.Map.MXLand.DistrictC.Palms.Palm 2.95 into the ground at (6295, 6124)
+LOOK: sunk: Game.Workspace.Map.MXLand.DistrictC.Props.StreetLamp 1.45 into the ground at (6167, 6117)
+on the ground: 906 props judged, 0 floating (over 0.3), 4 sunk (over 0.6), the most over 0.11, the most into 2.95; buildings: 0 floating, 0 sunk 3+
+doors at their street's level: 0 off by 0.6+ (the most 0.03), 0 with no sidewalk found in front
+buildings standing: 84 of 84 (lights in them: 0); Pack 74, Prefab 10, the least scale x0.620, under the proper scale: 0
+the most within 1,024: 4123 parts at (5600, 6000), 34 lights at (5400, 5800) (the budget: 12,500 and 165)
+RESULT: 4 things to look at
+== undo (0.0 s)
+undone: 2 folders of this builder gone, 25 road folders gone, 22 things put back where they stood, the ground pasted back: true
+next (reports/Z3b.md, Undo): pre/Z3b/layouts/south.lua back over layouts/south.lua; 60_world "net" for the south, then the rural's "net" again; 45_signals for the south; 75_map for the south, then the east's again; ride walls; breakables
+   (undo: every folder the clear took from back as it was: true; terrain pastes 1)
+parts laid by the fake library in all: 2873 (decks 478); lines painted: 115; chains laid: 25; rays 34850
+RESULT: 0 modes failed

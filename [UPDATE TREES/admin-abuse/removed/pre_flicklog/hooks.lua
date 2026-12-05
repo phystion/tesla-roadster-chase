@@ -1,0 +1,180 @@
+-- Admin Abuse: the one-line hooks in existing scripts, applied with a plain find-and-replace that refuses anything unexpected.
+-- PORT.md lists the same lines. Safe to run twice (a hook already in is left alone).
+local SES = game:GetService("ScriptEditorService")
+local CHS = game:GetService("ChangeHistoryService")
+
+local HOOKS = {
+	{
+		path = { "ReplicatedStorage", "Shared", "NetDefs" },
+		find = "\t\tClaimDaily = { rate = 1, args = {} },\n",
+		put = "\t\tClaimDaily = { rate = 1, args = {} },\n\t\tAdminAbuse = { rate = 8, args = { \"string\" } }, -- the admin panel's commands (AdminAbuseService: admins only, the rest logged)\n\t\tAdminCine = { rate = 3, args = { \"string\", \"string\" } }, -- my client about its own Admin Abuse film: \"freeze\" | \"skip\" | \"done\", film id\n",
+		mark = "AdminCine = {",
+	},
+	{
+		path = { "ReplicatedStorage", "Shared", "NetDefs" },
+		find = "\t\t\"PedHitFx\", -- { victim, car?, traffic?, pos, speed } someone on foot was hit: thud there; the car's driver reacts\n",
+		put = "\t\t\"PedHitFx\", -- { victim, car?, traffic?, pos, speed } someone on foot was hit: thud there; the car's driver reacts\n\t\t\"AdminAbuse\", -- (\"message\" | \"rsvp\", data): Admin Abuse one-shots (AdminAbuseController)\n",
+		mark = "\"AdminAbuse\", --",
+	},
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "Controllers", "MenuController" },
+		find = "\t\tif inIntro then\n\t\t\treturn -- the premiere cinematic owns the camera and ClientMode \"Intro\"\n",
+		put = "\t\tif inIntro or player:GetAttribute(\"AdminCine\") then\n\t\t\treturn -- the premiere cinematic (or Admin Abuse's) owns the camera and ClientMode\n",
+		mark = "GetAttribute(\"AdminCine\")",
+	},
+	{
+		path = { "ServerScriptService", "Services", "ChaseService" },
+		find = "\treturn if type(m) == \"number\" and m == m and m >= 1 and m <= 10 then m else 1\n",
+		put = "\treturn (if type(m) == \"number\" and m == m and m >= 1 and m <= 10 then m else 1) * AdminAbuseState.cashMulti() -- (x the Admin Abuse $ multiplier)\n",
+		mark = "AdminAbuseState.cashMulti",
+	},
+	{
+		path = { "ServerScriptService", "Services", "ChaseService" },
+		find = "local SafeZone = require(Shared:WaitForChild(\"SafeZone\"))\n",
+		put = "local SafeZone = require(Shared:WaitForChild(\"SafeZone\"))\nlocal AdminAbuseState = require(Shared:WaitForChild(\"AdminAbuse\"):WaitForChild(\"State\"))\n",
+		mark = "local AdminAbuseState",
+	},
+	-- RUN FOR REWARDS (Lib/AdminRun): the run's cops by its stage and the car, at a chase's start and as the stage moves on
+	{
+		path = { "ServerScriptService", "Services", "ChaseService" },
+		find = "\tst.d = CC.weakened(st.d, share)\n",
+		put = "\tst.d = CC.weakened(st.d, share)\n\tif ChaseService.override then -- (Admin Abuse's run: its cops by its stage and the car, Lib/AdminRun)\n\t\tlocal od, oname = ChaseService.override(player)\n\t\tif od then\n\t\t\tst.d = od\n\t\t\tst.name = oname or st.name\n\t\tend\n\tend\n",
+		mark = "Admin Abuse's run: its cops",
+	},
+	{
+		path = { "ServerScriptService", "Services", "ChaseService" },
+		find = "\t\tlocal level = CC.level(d, seconds - (st.levelBase or 0))\n",
+		put = "\t\tif ChaseService.override then -- (Admin Abuse's run: the stage moves on as the run does, Lib/AdminRun)\n\t\t\tlocal od, oname = ChaseService.override(player)\n\t\t\tif od and od ~= st.d then\n\t\t\t\tst.d, d = od, od\n\t\t\t\tst.name = oname or st.name\n\t\t\tend\n\t\tend\n\t\tlocal level = CC.level(d, seconds - (st.levelBase or 0))\n",
+		mark = "the stage moves on as the run does",
+	},
+	-- the run hides the HUD but what you drive with (AdminAbuseController sets the attribute on this client)
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Hud" },
+		find = "\t\t\tui:_put(g, \"Visible\", not hidden)\n",
+		put = "\t\t\tui:_put(g, \"Visible\", not hidden and not (player and player:GetAttribute(\"AdminRunHud\") == true)) -- (Admin Abuse's run: nothing but driving)\n",
+		mark = "AdminRunHud",
+	},
+	-- the run's prize: the exclusive paint, its rarity, and how the garage shows it (only to those who have it; locked, the event's name)
+	{
+		path = { "ReplicatedStorage", "Shared", "Config" },
+		find = "\t\t{ id = \"Career\", name = \"Career Yellow\", color = { 255, 200, 20 }, accent = { 255, 210, 60 }, rarity = \"Career\", career = true },\n",
+		put = "\t\t{ id = \"Career\", name = \"Career Yellow\", color = { 255, 200, 20 }, accent = { 255, 210, 60 }, rarity = \"Career\", career = true },\n\t\t-- Admin Blue (2026-11-05, Admin Abuse's run: \"30 minutes the player gets an exclusive car paint\"; blue since 11-06: \"blue paint special thats\n\t\t-- in admin abuse and add it to shop only for people that have it\"): no price, no crate, no pass; only the run's last mark gives it (Lib/AdminRun).\n\t\t-- `event` = the garage's words for how you get it; its card shows only to those who have it. (id \"Blaze\": it was an orange Admin Blaze.)\n\t\t{ id = \"Blaze\", name = \"Admin Blue\", color = { 18, 70, 220 }, accent = { 70, 225, 255 }, rarity = \"Event\", event = \"Admin Abuse event\" },\n",
+		mark = "id = \"Blaze\"",
+	},
+	{
+		path = { "ReplicatedStorage", "Shared", "ProgressConfig" },
+		find = "\tCareer = { color = { 255, 196, 40 }, refund = 20000, gradient = { { 255, 226, 96 }, { 255, 170, 20 }, { 255, 238, 140 } } },\n",
+		put = "\tCareer = { color = { 255, 196, 40 }, refund = 20000, gradient = { { 255, 226, 96 }, { 255, 170, 20 }, { 255, 238, 140 } } },\n\t-- Event (2026-11-05): Admin Abuse's run prize (Admin Blue), never in a crate or for sale; blue and cyan like the paint (11-06; was orange).\n\tEvent = { color = { 60, 150, 255 }, refund = 20000, gradient = { { 18, 70, 220 }, { 70, 225, 255 }, { 30, 110, 255 } } },\n",
+		mark = "\tEvent = {",
+	},
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Garage" },
+		find = "\telseif item.career then\n\t\t-- the career's last prize (Career Yellow): not for sale, not in a crate\n",
+		put = "\telseif item.career or item.event then\n\t\t-- the career's last prize (Career Yellow), an event's (Admin Blaze): not for sale, not in a crate\n",
+		mark = "item.career or item.event",
+	},
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Garage" },
+		find = "\t\telseif item.career then \"Finish the career\"\n",
+		put = "\t\telseif item.event then item.event\n\t\telseif item.career then \"Finish the career\"\n",
+		mark = "elseif item.event then item.event",
+	},
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Garage" },
+		find = "\tif item.career then\n\t\t-- unlocked only by the career's last quest",
+		put = "\tif item.event then\n\t\t-- an event's prize (Admin Blaze): only that event gives it\n\t\tself.action = self:actionButton(card, y, {\n\t\t\tname = \"Action\", kind = \"secondary\", text = \"EVENT\", textColor = MP.white,\n\t\t\tdrawIcon = function(parent, size, color)\n\t\t\t\treturn ShopIcons.draw(\"lock\", parent, math.floor(size * 0.9), MP.white)\n\t\t\tend,\n\t\t\tonActivate = function() end,\n\t\t})\n\t\treturn\n\tend\n\tif item.career then\n\t\t-- unlocked only by the career's last quest",
+		mark = "an event's prize (Admin Blaze): only that event",
+	},
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Garage" },
+		find = "\tfor _, item in catalog do\n\t\tlocal btn = self:card(\"Swatch_\" .. item.id, function()\n",
+		put = "\tfor _, item in catalog do\n\t\tif item.event and not isOwned(profile, cat, item) then\n\t\t\tcontinue -- an event's prize shows only to those who have it (11-06: \"add it to shop only for people that have it\")\n\t\tend\n\t\tlocal btn = self:card(\"Swatch_\" .. item.id, function()\n",
+		mark = "an event's prize shows only to those who have it",
+	},
+	-- the run hides the x multiplier in the middle and the $ / x popups too (user: "the x multi make sure it doesnt show up same with the $ text notifications")
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Hud" },
+		find = "\tlocal air = m > 1.001 and driving\n",
+		put = "\tlocal air = m > 1.001 and driving and not (pl and pl:GetAttribute(\"AdminRunHud\") == true) -- (Admin Abuse's run: no x multiplier)\n",
+		mark = "Admin Abuse's run: no x multiplier",
+	},
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "UI", "Hud" },
+		find = "function Hud:popup(name: string?, amount: string?, color: Color3, mult: number?, amountColor: Color3?, bare: boolean?)\n\tlocal P = self.ui.phone\n",
+		put = "function Hud:popup(name: string?, amount: string?, color: Color3, mult: number?, amountColor: Color3?, bare: boolean?)\n\tlocal P = self.ui.phone\n\tif self.ui.player and self.ui.player:GetAttribute(\"AdminRunHud\") == true and ((amount and (string.find(amount, \"$\", 1, true) or string.sub(amount, 1, 1) == \"x\")) or (type(mult) == \"number\" and mult > 1)) then\n\t\treturn -- (Admin Abuse's run: no $ or x popups)\n\tend\n",
+		mark = "Admin Abuse's run: no $ or x popups",
+	},
+	-- THE INTRO'S PEOPLE AS R15 AVATARS (Shared/IntroCast, user 2026-11-05: "change intro animation so its r16 characters like in the animation for the admin abuse animation")
+	{
+		path = { "ReplicatedStorage", "Shared", "Cinematic" },
+		find = "local Cinematic = {}\nCinematic.__index = Cinematic\n",
+		put = "local Cinematic = {}\nCinematic.__index = Cinematic\n-- The premiere's people as dressed R15 avatars (Shared/IntroCast, 2026-11-05); without it the part people below stay.\nlocal IntroCast = nil\ndo\n\tlocal m = script.Parent:FindFirstChild(\"IntroCast\")\n\tif m then\n\t\tlocal ok, cast = pcall(require, m)\n\t\tIntroCast = if ok then cast else nil\n\tend\nend\n",
+		mark = "local IntroCast = nil",
+	},
+	{
+		path = { "ReplicatedStorage", "Shared", "Cinematic" },
+		find = "function Cinematic:prepare()\n\tlocal player = Players.LocalPlayer\n",
+		put = "function Cinematic:prepare()\n\tlocal player = Players.LocalPlayer\n\tif IntroCast and not self.castTried then pcall(IntroCast.warm) end -- (IntroCast: the R15 people start building now, once a premiere; attached at the end of prepare)\n",
+		mark = "pcall(IntroCast.warm)",
+	},
+	{
+		path = { "ReplicatedStorage", "Shared", "Cinematic" },
+		find = "\tself.vmax = path.length/(self.getaway - BURN)\n\tself:_stageReset()\n",
+		put = "\tself.vmax = path.length/(self.getaway - BURN)\n\tif IntroCast and not self.castTried then\n\t\t-- (IntroCast: waits for the R15 people, at most IntroCast.Config.Wait s from the start; then they stand in for the part people)\n\t\tself.castTried = true\n\t\tlocal okCast, castErr = pcall(IntroCast.attach, self.stage)\n\t\tif not okCast then warn(\"[Cinematic] intro cast: \"..tostring(castErr)) end\n\tend\n\tself:_stageReset()\n",
+		mark = "pcall(IntroCast.attach",
+	},
+	{
+		path = { "ReplicatedStorage", "Shared", "Cinematic" },
+		find = "function Cinematic:_posePresenter(p)\n\tlocal st = self.stage\n\tlocal rig = st.presenter\n",
+		put = "function Cinematic:_posePresenter(p)\n\tlocal st = self.stage\n\tlocal rig = st.presenter\n\tif rig.r15 then -- (IntroCast: the R15 presenter)\n\t\tself:_push(rig.r15.root, IntroCast.pose(rig.r15, p.root or st.presenterMark, p.pose or EMPTY))\n\t\tIntroCast.face(rig.r15, p.face or EMPTY)\n\t\treturn\n\tend\n",
+		mark = "if rig.r15 then -- (IntroCast",
+	},
+	{
+		path = { "ReplicatedStorage", "Shared", "Cinematic" },
+		find = "\t\tpose.armL, pose.armR = armL, armR\n\t\tlocal out = rigPose(m.rig, m.base*CF(0, 0, 0.9*recoil), pose, self.poseScratch)\n",
+		put = "\t\tpose.armL, pose.armR = armL, armR\n\t\tif m.r15 then -- (IntroCast: an R15 guest)\n\t\t\tself:_push(m.r15.root, IntroCast.pose(m.r15, m.base*CF(0, 0, 0.9*recoil), pose))\n\t\t\tIntroCast.guestFace(m.r15, t, cheer, recoil)\n\t\t\tcontinue\n\t\telseif m.hidden then\n\t\t\tcontinue\n\t\tend\n\t\tlocal out = rigPose(m.rig, m.base*CF(0, 0, 0.9*recoil), pose, self.poseScratch)\n",
+		mark = "IntroCast.guestFace",
+	},
+	-- the intro's people start downloading on a first visit's title screen (the textures were still blank through the first premiere)
+	{
+		path = { "StarterPlayer", "StarterPlayerScripts", "Controllers", "MenuController" },
+		find = "\tprofile = data\n\tcall(UI, \"setProfile\", data)\n\trefreshShowroomCar()\nend\n",
+		put = "\tprofile = data\n\tcall(UI, \"setProfile\", data)\n\trefreshShowroomCar()\n\t-- (IntroCast: a first visit on the intro arm starts building and downloading the premiere's R15 people on the title screen, long before\n\t-- PLAY: once the loading screen is done, so it never slows that down)\n\tif data.tutorialDone ~= true and not MenuController.introWarm then\n\t\tMenuController.introWarm = true\n\t\ttask.spawn(function()\n\t\t\tif introArm() == \"Direct\" then\n\t\t\t\treturn\n\t\t\tend\n\t\t\tlocal t = os.clock()\n\t\t\twhile player:GetAttribute(\"MenuReady\") ~= true and os.clock() - t < 60 do\n\t\t\t\ttask.wait(0.2)\n\t\t\tend\n\t\t\tif inMenu and not inIntro and profile.tutorialDone ~= true then\n\t\t\t\tlocal ok, IntroCast = pcall(require, Shared:FindFirstChild(\"IntroCast\") :: any)\n\t\t\t\tif ok and type(IntroCast) == \"table\" and IntroCast.warm then\n\t\t\t\t\tpcall(IntroCast.warm)\n\t\t\t\tend\n\t\t\tend\n\t\tend)\n\tend\nend\n",
+		mark = "MenuController.introWarm = true",
+	},
+}
+
+-- only: optional { [script name] = true }, to apply just those scripts' hooks (the rest are left as they are)
+return function(only)
+	CHS:SetWaypoint("Before Admin Abuse hooks")
+	local out = {}
+	for _, h in HOOKS do
+		if only and not only[h.path[#h.path]] then
+			continue
+		end
+		local cur = game:GetService(h.path[1])
+		for i = 2, #h.path do
+			cur = cur and cur:FindFirstChild(h.path[i])
+		end
+		local name = table.concat(h.path, ".")
+		if not cur then
+			table.insert(out, "MISSING " .. name)
+		else
+			SES:UpdateSourceAsync(cur, function(old)
+				if string.find(old, h.mark, 1, true) then
+					table.insert(out, "already " .. name .. " " .. h.mark)
+					return old
+				end
+				local a, b = string.find(old, h.find, 1, true)
+				if not a then
+					table.insert(out, "NOT FOUND " .. name .. ": " .. string.sub(h.find, 1, 50))
+					return old
+				end
+				table.insert(out, "hooked " .. name)
+				return string.sub(old, 1, a - 1) .. h.put .. string.sub(old, b + 1)
+			end)
+		end
+	end
+	CHS:SetWaypoint("Admin Abuse hooks")
+	return table.concat(out, "\n")
+end

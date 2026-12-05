@@ -1,0 +1,18 @@
+[
+ [
+  "MinimapPOI.STEP = 1\nfunction MinimapPOI.sizeOf(p: any, lit: boolean, dM: number, dQ: number): number\n\tlocal d = if lit then dM else dQ\n\tif p.minor and MinimapPOI.STEP ~= 1 then\n\t\td = math.floor(d * MinimapPOI.STEP + 0.5)\n\tend\n\treturn d\nend\n",
+  "MinimapPOI.STEP = 1\n-- QUIET MARKS (2026-11-24; the user, of the things to do: \"Remember the dots are things that people can do ->\n-- interactive like quests , bank roberies etc, maybe we have like a weaker maybe no backdrops for these places to\n-- indicate but show they arent as impoact ful as others\"; asked which to take off the map: \"Keep all, just weaker\").\n-- A row with `quiet = true` (every thing to do; a store is a robbery and keeps its badge) is drawn by MapIcons.mark:\n-- its icon in its colour on a faint dark disc, QUIET_STEP of a badge across (the icon keeps its pixels: a mark's\n-- icon is 0.8 of it, a badge's 0.66).\nMinimapPOI.QUIET_STEP = 0.85\nfunction MinimapPOI.sizeOf(p: any, lit: boolean, dM: number, dQ: number): number\n\tlocal d = if lit then dM else dQ\n\tif p.minor and MinimapPOI.STEP ~= 1 then\n\t\td = math.floor(d * MinimapPOI.STEP + 0.5)\n\tend\n\tif p.quiet then\n\t\td = math.floor(d * MinimapPOI.QUIET_STEP + 0.5)\n\tend\n\treturn d\nend\n-- (a place's marker on either map: a quiet row's mark, else the badge)\nfunction MinimapPOI.draw(p: any, parent: Instance?, d: number, color: Color3, pos: UDim2?, ink: Color3?): any\n\tif p.quiet and MapIcons.mark then\n\t\treturn MapIcons.mark(parent, d, p.icon, color, pos, ink)\n\tend\n\treturn MapIcons.badge(parent, d, p.icon, color, pos, ink)\nend\n"
+ ],
+ [
+  "id = \"Act_\" .. row.id, kind = \"activity\", icon = \"act_\" .. tostring(row.kind), minor = true, at = at,",
+  "id = \"Act_\" .. row.id, kind = \"activity\", icon = \"act_\" .. tostring(row.kind), minor = true, quiet = true, at = at,"
+ ],
+ [
+  "id = \"Act_LABS\", kind = \"activity\", icon = \"act_labs\", minor = true, at = sum / #ids,",
+  "id = \"Act_LABS\", kind = \"activity\", icon = \"act_labs\", minor = true, quiet = true, at = sum / #ids,"
+ ],
+ [
+  "\t\t\titem.badge = MapIcons.badge(mm.marks, d, p.icon, MinimapPOI.placeColor(p, lit), canvasPos(mm, at.X, at.Z), if lit then nil else MinimapPOI.GREY_INK)\n",
+  "\t\t\titem.badge = MinimapPOI.draw(p, mm.marks, d, MinimapPOI.placeColor(p, lit), canvasPos(mm, at.X, at.Z), if lit then nil else MinimapPOI.GREY_INK)\n"
+ ]
+]

@@ -1,0 +1,35 @@
+section D 138138.46654219998
+section B 138138.6524285
+section R 138138.80771999998
+section S 138139.0458078
+section G 138139.2158678
+
+  K Shared/Config.lua                  pre  56565 bytes, staged  58127 bytes
+  K Shared/EventCosmetics.lua          pre  21112 bytes, staged  23468 bytes
+  K Shared/AdminAbuse/Config.lua       pre  64015 bytes, staged  64908 bytes
+  K Client/UI/AdminRunResults.lua      pre  41792 bytes, staged  42552 bytes
+  K Server/Lib/AdminRun.lua            pre  11851 bytes, staged  11920 bytes
+  D Visuals does not load on the fake (bad argument `self` to `Enum.GetEnumItems`: error converting Lua table to userdata (expected userdata of type 'Enum')
+stack traceback:
+	[C]: in ?
+	[string "Visuals"]:2680: in function <[string "Visuals"]:1>
+	C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\v5_u_fake:693: in function <C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\v5_u_fake:679>
+	C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\v5_u_fake:702: in function <C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\v5_u_fake:697>
+	[C]: in function 'pcall'
+	C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\ap1_check:310: in function <C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\ap1_check:197>
+	[C]: in function 'pcall'
+	C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\ap1_check:197: in function <C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_adminpurple\checks\ap1_check:1>
+): its tiles come from the same EventCosmetics.Paints loop as MenuKit's (file unchanged)
+  D colours: row {1=number:78,2=number:8,3=number:128} door {1=number:220,2=number:100,3=number:255} | run deep 0.30588236, 0.03137255, 0.5019608 shine 0.5882353, 0.1764706, 0.9411765 label 0.8627451, 0.39215687, 1 plate 0.3372549, 0.101960786, 0.5803922
+  B bar dump 16259 bytes compared; word keypoint 1 = 0.8367886, 0.43493298, 0.99072194, ring 0.30588236, 0.03137255, 0.5019608 .. 0.8627451, 0.39215687, 1, edge 0.122352935, 0.012549019, 0.20078431
+  R other popups: 89860 bytes of dump compared
+  R the paint card's EXCLUSIVE: no outline (as before: unchanged code), TextStrokeTransparency 1
+  R paint card: plate 0.3372549, 0.101960786, 0.5803922, outline 0.1854902, 0.056078434, 0.31921571, word 0.8627451, 0.39215687, 1
+  G card words: 
+  section B: 15 passed, 0 failed
+  section D: 38 passed, 0 failed
+  section G: 6 passed, 0 failed
+  section K: 13 passed, 0 failed
+  section R: 10 passed, 0 failed
+  section S: 15 passed, 0 failed
+ap1_check: 97 passed, 0 failed

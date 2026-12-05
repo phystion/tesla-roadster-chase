@@ -1,0 +1,148 @@
+# Solara, round 6: a modern streamliner (design; written before modelling; rounds 3 / 4 below for the record)
+
+## (a) Five things in the round-4 car that read OLD
+1. Humped front fenders either side of a sunken bonnet, a valley crease and black shut lines between them (a 1990s
+   roadster's front).
+2. The side's top line dips behind the front wheel (fender crown 3.08 down to a beltline of 2.70) and then climbs a
+   separate, upright windscreen: a step at the cowl, not one line.
+3. A body-colour B-pillar, body-colour rails and body-colour sails: the glass reads as panes in a frame (a three-box cabin),
+   not as one canopy.
+4. A separate rear deck: a raised lid with gutters and paint steps beside it (a boot lid), haunches standing above it.
+5. Black-stroke shut lines (bonnet sides, bonnet rear, door slots) and an open mouth with a vane: drawn-on panel work and a
+   grille-like intake.
+
+## (b) The side silhouette, in one sentence
+One rising-then-falling sweep: the low nose climbs over the front wheel and on, without a dip, into a long raked visor
+whose highest point sits over the windscreen's top, then falls in one fastback curve onto a convex teardrop tail that
+ends in a low Kamm edge with the light blade on it.
+
+## (c) The modern cues used, and where
+- One-line silhouette: the fender crowns run on at 3.05 .. 3.12 to the windscreen's feet (z -2.80), which stand on them;
+  the bonnet's centre rises to 2.96 at the cowl so the bonnet and the windscreen meet within about 12 degrees.
+- One dark canopy: windscreen, side glass and fastback glass are one skin from z -2.80 to 6.20; rails and header dark
+  (Trim); no B-pillar, no sails; from above a teardrop.
+- Taut skin: the top is one smooth surface (no creases but the sill line W and the shoulder line H, both running the whole
+  length); no bonnet or boot outlines; the door's only lines are two hairlines (0.05) between the sill and shoulder lines.
+- Closed EV nose: the intake is one thin dark slot low down (0.12 tall); the light is the decoration: the two swept amber
+  brows outline the nose, two slim white blades under them wrap the corners.
+- Light signatures: the brows, the lit floor of the flank coves (Solara's own, after ref2), the tail blade following the
+  Kamm edge's arc into the corners.
+- Aero in dark trim: the dark lower body (floor, chamfer, splitter blade, the tail's valance with the four BOOST outlets
+  as jets inside the diffuser, fins between them); the cove as the side air path; a slim dark vent ahead of the rear arch.
+- Stance and rear: the game's wheels (radius 1.35) in tight arches; the tail a dome whose shoulders roll off under the
+  wing's endplates; the wing's pad is the dome's top (no lid).
+
+## Round 6 finishing pass (renders\rounds\*_r7.png, *_r8.png; r8 = the exported car)
+- The bonnet is a low valley between the two fender crests (one smooth surface, no line): centre line 2.22 at the front
+  axle, 2.56 at the cowl (z -2.80; was 2.65 / 2.96 in r6); the beltline under the side glass back to 2.76 .. 2.86.
+- Each fender crest is a sharp ridge (a hard crease, its flanks 0.10 .. 0.16 lower) from the head lamp's outer end up into
+  the windscreen pillar's foot (3.24 over the front wheel, 3.40 at the pillar's foot); the shoulder line is smooth now.
+- Head lamp blades 0.14 tall at most (were 0.24); the rear-quarter vent 0.14 deep; the canopy's rails end at the roof's
+  rear, so the fastback is one pane; the dark tray starts at z -2.55 (was -2.75).
+- First person, lower half: fenders 0.031, bonnet 0.038, cabin 0.833, road 0.098 (r6: 0.022 / 0.059 / 0.878 / 0.041;
+  round 4: 0.047 / 0.039 / 0.791 / 0.123); upper half: header 0.000, A-pillars and rails 0.119.
+- Side top line: nose 1.25 -> 3.24 over the front wheel -> 3.39 at the pillar's foot -> the roof's peak 4.26 at z 0.20 ->
+  4.05 (2.45), 3.45 (4.20), 3.00 (5.20) -> the tail 2.72 (6.20), 2.41 (8.20). Triangles 10,958.
+
+## Round 6 result (export\report.json; rounds: renders\rounds\round6_quick_m1..m5_* and *_r6.png)
+- Side top line (max height every 0.25): nose 1.25 -> over the front wheel 3.08 -> rising 3.20 .. 3.37 to the windscreen's
+  feet at z -2.80 -> the A-pillar rolling up to the roof's peak 4.26 at z 0.20 -> the fastback falling 4.13 (2.0), 3.48
+  (4.2), 2.85 (5.7) -> the tail 2.72 (6.2), 2.57 (7.2), 2.39 (8.2) to the Kamm edge.
+- Bonnet / windscreen at the centre line where they meet: about 14 / 22 degrees (8 apart); along the A-pillar's foot the
+  fender line and the pillar meet within about 2 degrees (a 0.03 flat just behind the foot).
+- Canopy: one glass skin z -3.10 (centre) .. 6.45 (centre), feet bowed in plan; dark rails and header; dark tray under all
+  of it. Triangles 10,998 (Paint 4,375, Trim 3,950, Accent 819, HeadLamp 40, TailLamp 146, Glass 204, Interior 1,464).
+- Wing at (0, 2.68, 7.00), width 4.6 (posts' deck 0.105 .. 0.126 under `at`, 0.14 of air under the endplates).
+- First person (lower half): fenders 0.022 (round 4: 0.047), bonnet 0.059, cabin 0.878, road 0.041 (round 4: 0.123: the
+  cowl rose to make one line); upper half: header 0.000, A-pillars and rails 0.140.
+
+# Solara, round 3: a closed grand tourer in the Roadsters' language (design; round 4 = a clean-up pass, below)
+
+## Round 4 (clean-up before upload; no redesign)
+After the user saw the round-3 car in Roblox Studio beside a Roadster ("Yes, clean up and upload"):
+- Bonnet shut lines: the side lines (the loft's notch, 0.11 wide and deep) ease from full depth at z -4.40 to 0.04 at
+  -3.28 and stop by -3.17; the rear line (z -3.22, 0.11 wide, 0.22 deep, its ends at the valleys) cuts the stop away, so
+  the three grooves end in each other with nothing left standing. (The fin was the rear line's front wall where it ran on
+  0.04 .. 0.07 up the fender pod's steep inner facet past the valley.) Over
+  the front wheels the valley sits at x 1.50 (was 1.62 .. 1.64): the steered tyre's sweep reaches in to x 1.61 there and
+  the deeper notch had opened into the wheel well.
+- A-pillars: each runs 0.20 down into the cowl, its lowest segment's cabin face body colour (no dark notch at the foot).
+- Header 0.30 further back (z 0.05): out of the driver's view (8 degrees down, 70-degree field).
+- Sails (C-pillars): closed solids from the B-pillar to the fastback's foot, standing in the body: one clean line where each
+  leaves the haunch's crest, running down into the deck at the foot.
+- Door slots 0.11 wide, floors 0.13 under the side, each closed at the shoulder crease by a dark backer plate (the side
+  leans out under the crease, so a slot opened the overhang through from below).
+- The intake's ends at x +-1.26 (was 1.50): inside the nose's swept tip.
+- Shoulder crease 0.05 further out along the doors and the rear quarter (a harder bend).
+- Rear quarter: a slim dark vent under the shoulder crease, over the cove's roof (z 2.33 .. 3.35, 0.09 tall, 0.10 deep,
+  rising 0.04 toward the rear, its ends raked).
+- Default body colour (176, 148, 104), a deep warm champagne for Roblox's strong sun ((214, 196, 160) came out cream).
+- See-through checks after it: 0 of 7,785 rays straight up pass; 5 of 3,968 straight across pass, all in the tail's last
+  0.05 .. 0.25 (z 8.1 / 8.3), where the tail's own recesses (the plate's patch, the blade's slot, the outlets' band) wrap
+  round its swept, leaning corners: the openings of recesses, not holes into the car.
+
+Frame of every number: the game's car frame, studs. Wheels stand on y = 0 (the road), +Y up, -Z = the nose, +X = the car's right.
+Half-widths are |x|. model.py is the source of truth: every number here is read from it or from export\report.json. The
+round-2 car (the bubble-canopy streamliner) is kept for comparison in renders\rounds\round2\ (with its model, design and
+report).
+
+## The idea
+The light car of the set and the family's elegant GT: a closed two-seat coupe on the game's own six-spoke wheels, drawn
+the way the Roadsters are drawn (straight facets meeting in hard creases, a dark lower body, dark glass in a body-colour
+frame, a full-width light bar on the tail's top edge, round outlets in a black valance), keeping what made Solara Solara:
+two front fenders standing proud of a low bonnet, the orange face of two swept brows, the cove along each flank with its
+lit floor, haunches either side of the wing pad, the full-width tail blade.
+
+## How the body is drawn
+One loft along z (38 stations) of a 24-point half-section of straight facets, every feature line a hard crease all along:
+floor - black chamfer - W (the paint / black line, the door's foot) - the side, leaning out - H (the shoulder, the main crease)
+- the shoulder facet - the crown (a narrow flat top between two creases, B0 outside, B1 inside) - the inner facet - V (the
+valley; over the bonnet a notch 0.11 deep and 0.11 wide = the bonnet's shut line) - the gutter floor - the lid's edge (a
+step at the rear lid) - the lid / bonnet - the centre. Flat CDT end caps with a level line where their colour changes.
+- Front fenders: crowns 3.08 over the front axle with a flat top from x 1.92 to 3.34 (the steered tyre's sweep, 32 degrees +
+  0.12 rise + 0.15 clearance, reaches up to y 2.97 over x 2.28 .. 3.38); the bonnet between them low (2.36 at the axle) and
+  wide (its edge at x 1.34 over the wheels, round 4: the valley at 1.50), so the road shows between the pods from the seat.
+- Beltline 2.72 along the cabin (the crown), shoulder crease 2.38 .. 2.46, paint line 1.05.
+- Rear haunches: crown 3.06 over the rear axle, falling to 2.65 at the wing pad and 2.42 at the tail (the Roadsters' rear
+  fenders fall to the tail); behind the rear wheel the gutter stays inboard of the swept tyre to z 6.2 and swings out to
+  x 2.6 by z 6.5 (round 3 found the arch opening the gutter from above at z 6.0: fixed).
+- Wing pad: the lid flat at y 2.45 from z 6.2 to 7.95, 3.66 wide; the gutters beside it at y 2.20 .. 2.24 (0.13 of air
+  under the wing's endplates).
+
+## Greenhouse (the Roadsters' kind)
+One glass skin lofted along z (14 stations): the windscreen ramps from the cowl (z -2.45) to the header (z 0.05, round 4;
+was -0.25); the roof (edge 4.06, centre 4.18 .. 4.24) to z 2.40; the fastback ramps down to the rear lid at z 5.90. The
+windscreen's and the fastback's feet hug the body's cross-section. Body-colour frame strips (0.14 wide, dark Trim inner
+faces; the A-pillars' lowest segment body colour inside): A-pillars + roof rails + the fastback's edges, the header, the
+B-pillars at z 1.80. The door window ahead of the B-pillar; behind it the sails (C-pillars): closed solids (outer faces
+paint, inner wall and front end dark) rising from just under the haunch's crest to the roof's edge, standing in the body
+and running down into the deck at the fastback's foot. The roof is a dark glass panel between the rails. Glass judged with
+the game's glass: (24, 26, 30), Transparency 0.2.
+- Door: shut lines at z -2.55 and 1.80 (0.11 wide slots, floors 0.13 under the side, each closed at the shoulder crease by
+  a dark backer), the paint line W its foot, the beltline its top, the B-pillar over its rear line.
+
+## Cabin
+The seats are the game's (hips at z 0.60); the tub, footwells and dash cut from the body under the glass: dash top 2.55,
+the yoke's recess on the driver's side, a centre screen, door cards and a console; Interior role = tan / saddle.
+Roof inner over both seats 4.096 (>= 4.0); head 0.27, shoulders 0.26 from the dummy.
+
+## Lights and details
+Nose: two swept orange brows (Accent) from the nose's centre out over the fender fronts, white head lamps under their outer
+halves, a dark intake, a black splitter and lower nose (below y 0.50). Flanks: the cove from behind the front wheel to ahead
+of the rear wheel, its floor a glowing Accent band facing out. Tail: the blade = a full-width lit bar at y 1.98 with red
+lamp ends (TailLamp), the plate under it upright (normal (0, 0, 1), centre (0, 1.50, 8.214)), a black valance below y 1.12
+with a recessed band holding the four round BOOST outlets and fins between them; a dark diffuser.
+
+## Palette (renders and the shop card)
+Body deep warm champagne (176, 148, 104) (round 4; round 3's (214, 196, 160) came out cream in Roblox's sun); accent warm
+amber-orange (255, 128, 24); interior saddle tan (150, 92, 52); trim /
+lower body (30, 31, 35); glass (24, 26, 30) at Transparency 0.2. colours.png shows it also in (196, 26, 32), (26, 50, 132),
+(20, 20, 22). One mesh per role; no painted shading.
+
+## Numbers (export\report.json)
+(Round 4's final run.) Size 6.824 x 4.257 x 16.77. Triangles 11,814 (Paint 4,895, Trim 4,247, Accent 872, HeadLamp 40,
+TailLamp 138, Glass 156, Interior 1,466). Wheels at x +-2.83, z -4.90 / 5.00, radius 1.35 (front steer); arch 1.59;
+clearances front 0.188 / 0.185 steered, rear 0.141. Wing at (0, 2.45, 7.05), normal (0, 1, 0), width 4.6 (0.13 of air
+under its endplates). Eye (-1.30, 3.45, 1.05), passenger (1.30, 3.45, 1.05). Yoke hub (-1.30, 2.60, -0.36), tilt 20.
+First person, share of the lower half of the view: fenders 0.047, bonnet 0.039, cabin (dash, pillars) 0.791, road 0.123;
+of the upper half: header 0.000, A-pillars and rails 0.102, clear 0.898.

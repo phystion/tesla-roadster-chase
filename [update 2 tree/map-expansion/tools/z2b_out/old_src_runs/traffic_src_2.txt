@@ -1,0 +1,20 @@
+src seed 16: 2560 cars, 85 tours (3 empty), 0 dropped, 0 forced, attempt 2, 68.4 s | JStrip 9.9, JSt0_0 1.2, JSt2_0 2.0
+src seed 17: 2547 cars, 84 tours (1 empty), 2 dropped, 0 forced, attempt 2, 262.8 s | JStrip 10.7, JSt0_0 1.3, JSt2_0 2.2
+    DROP tour 81 len 7536 express false: turn at MXE_R_18370_200 x48
+    DROP tour 82 len 7516 express false: turn at MXE_R_18370_200 x48
+src seed 18: 2558 cars, 78 tours (2 empty), 1 dropped, 0 forced, attempt 2, 242.3 s | JStrip 10.5, JSt0_0 1.1, JSt2_0 2.4
+    DROP tour 59 len 5654 express false: turn at MXTN_1100_m2700 x48
+src seed 19: 2572 cars, 82 tours (1 empty), 0 dropped, 0 forced, attempt 7, 159.1 s | JStrip 10.3, JSt0_0 1.0, JSt2_0 2.4
+src seed 20: 2575 cars, 80 tours (1 empty), 0 dropped, 0 forced, attempt 3, 63.8 s | JStrip 9.7, JSt0_0 1.1, JSt2_0 2.1
+src seed 21: 2573 cars, 85 tours (3 empty), 1 dropped, 0 forced, attempt 7, 157.2 s | JStrip 11.6, JSt0_0 1.3, JSt2_0 2.6
+    DROP tour 82 len 7536 express false: turn at MXE_R_18370_200 x48
+src seed 22: 2561 cars, 85 tours (4 empty), 0 dropped, 0 forced, attempt 6, 103.3 s | JStrip 10.5, JSt0_0 1.1, JSt2_0 2.4
+src seed 23: 2576 cars, 73 tours (3 empty), 0 dropped, 0 forced, attempt 4, 71.6 s | JStrip 9.0, JSt0_0 1.0, JSt2_0 1.9
+src seed 24: 2559 cars, 81 tours (4 empty), 0 dropped, 0 forced, attempt 1, 21.5 s | JStrip 10.9, JSt0_0 1.1, JSt2_0 2.6
+src seed 25: 2560 cars, 75 tours (3 empty), 0 dropped, 0 forced, attempt 2, 34.8 s | JStrip 10.9, JSt0_0 1.3, JSt2_0 2.3
+src seed 26: 2597 cars, 87 tours (2 empty), 0 dropped, 0 forced, attempt 1, 16.6 s | JStrip 10.1, JSt0_0 1.1, JSt2_0 2.3
+src seed 27: 2564 cars, 84 tours (3 empty), 0 dropped, 0 forced, attempt 2, 34.3 s | JStrip 9.7, JSt0_0 1.0, JSt2_0 2.2
+src seed 28: 2579 cars, 89 tours (6 empty), 0 dropped, 0 forced, attempt 2, 29.9 s | JStrip 11.4, JSt0_0 1.3, JSt2_0 2.5
+src seed 29: 2576 cars, 86 tours (3 empty), 0 dropped, 0 forced, attempt 6, 123.1 s | JStrip 9.9, JSt0_0 1.0, JSt2_0 2.3
+src seed 30: 2559 cars, 78 tours (3 empty), 0 dropped, 0 forced, attempt 4, 91.8 s | JStrip 9.8, JSt0_0 1.1, JSt2_0 2.1
+SUMMARY src seeds 16 .. 30: every tour scheduled in 12 of 15, within 3 attempts in 7

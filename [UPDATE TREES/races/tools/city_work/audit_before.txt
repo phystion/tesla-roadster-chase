@@ -1,0 +1,111 @@
+TOTAL grid worst 119 off the line, 12 gates off-centre, 45 gates with clipping parts, 10 rings narrower than their road, 23 rings clipping, 4 pads off the surface
+CityDowntown (parts 255)
+grid worst 21 off the line | 1:2/Terrain:Grass/29deg/+110 2:12/Terrain:Grass/29deg/+110 3:10/Terrain:Grass/29deg/+127 4:21/Terrain:Grass/29deg/+127 5:12/Terrain:Grass/90deg/+144 6:12/Terrain:Grass/90deg/+144 7:5/Terrain:Grass/90deg/+161 8:5/Terrain:Grass/90deg/+161
+gates: 4 off the road centre by >2, 5 with drawn parts in map parts
+  cp1 road 35 wide, gate -5.0 off its centre, box 80, arch 80
+  cp2 road 35 wide, gate +9.0 off its centre, box 72, arch 72
+  cp3 hoop-style HITS Ring>Guide@AlleyWestS, Ring>Guide@AlleyWestN
+  cp4 hoop-style HITS Ring>Guide@AlleyWestS, Ring>Guide@AlleyWestN
+  cp5 road 35 wide, gate +8.0 off its centre, box 74, arch 74
+  cp6 road 35 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Bldg_A_Addon_15_Awning_b_frame@Bldg_A_Addon_15_Awning_b, Pylon>Bldg_A_Addon_15_AwningGlass_b@Bldg_A_Addon_15_Awning_b
+  cp7 road 35 wide, gate +5.0 off its centre, box 80, arch 80
+  cp8 hoop-style HITS Ring>Guide@AlleyEastS, Ring>Guide@AlleyEastN
+  cp9 hoop-style HITS Ring>Guide@AlleyEastS, Ring>Guide@AlleyEastN, Ring>Meshes/awning_windows@ground_floor
+  ring r 10, centre 11.0 over AlleyFloor(Degraded Concrete) HITS WallRide@AlleyWestS, Backing@AlleyWestS, Guide@AlleyWestS, WallRide@AlleyWestS, WallRide@AlleyWestN, WallRide@AlleyWestN, Backing@AlleyWestN, Guide@AlleyWestN, WallRide@AlleyWestN, WallRide@AlleyWestN, Backing@AlleyWestN, WallRide@AlleyWestN, WallRide@AlleyWestN, WallRide@AlleyWestN, AlleyFloor@DowntownAlleys, WallRide@AlleyWestN, AlleyFloor@DowntownAlleys, WallRide@AlleyWestS, WallRide@AlleyWestS, WallRide@AlleyWestS, WallRide@AlleyWestS, WallRide@AlleyWestS, WallRide@AlleyWestS, Backing@AlleyWestS
+  ring r 10, centre 11.0 over AlleyFloor(Degraded Concrete) HITS WallRide@AlleyEastS, Backing@AlleyEastS, Guide@AlleyEastS, WallRide@AlleyEastS, WallRide@AlleyEastN, Meshes/divider@ground_floor, Meshes/divider_black@ground_floor, Meshes/divider_low@ground_floor, Meshes/divider_mid@ground_floor, Meshes/interior_roof@ground_floor, Meshes/pillar@ground_floor, WallRide@AlleyEastN, Backing@AlleyEastN, Guide@AlleyEastN, Meshes/pillar@ground_floor, WallRide@AlleyEastN, WallRide@AlleyEastN, Backing@AlleyEastN, Meshes/pillar@ground_floor, WallRide@AlleyEastN, WallRide@AlleyEastN, WallRide@AlleyEastN, Meshes/pillar@ground_floor, AlleyFloor@DowntownAlleys, WallRide@AlleyEastN, AlleyFloor@DowntownAlleys, WallRide@AlleyEastS, WallRide@AlleyEastS, WallRide@AlleyEastS, WallRide@AlleyEastS, WallRide@AlleyEastS, WallRide@AlleyEastS, Backing@AlleyEastS
+  ring r 13, centre 13.0 over Asphalt(DP Road Wet), road 35 wide: counts 21 of it HITS Asphalt@Road_B1_B2, Asphalt@Road_B1_B2
+  ring r 13, centre 13.0 over Asphalt(DP Road Wet), road 35 wide: counts 21 of it HITS Asphalt@Road_V1_C1, Asphalt@Road_V1_C1
+  ring r 12, centre 16.0 over Terrain:Grass
+CityRing (parts 244)
+grid worst 119 off the line | 1:67/Plaza(Degraded Concrete)/86deg/+115 2:68/Plaza(Degraded Concrete)/86deg/+103 3:84/Plaza(Degraded Concrete)/86deg/+115 4:85/Plaza(Degraded Concrete)/86deg/+103 5:101/Plaza(Degraded Concrete)/86deg/+115 6:102/Plaza(Degraded Concrete)/86deg/+103 7:118/Plaza(Degraded Concrete)/86deg/+115 8:119/Plaza(Degraded Concrete)/86deg/+103
+gates: 0 off the road centre by >2, 6 with drawn parts in map parts
+  cp4 road 65 wide, gate -1.0 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp8 road 66 wide, gate -1.2 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp9 road 60 wide, gate +1.5 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp14 road 66 wide, gate -1.2 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp15 road 65 wide, gate -1.0 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp18 road 60 wide, gate +1.5 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 14, centre 15.0 over Part(DP Road Wet), road 65 wide: counts 19 of it HITS Part@Ring, Part@Ring, Part@Ring, Part@Ring
+  ring r 14, centre 15.0 over Deck(DP Road Wet), road 65 wide: counts 19 of it HITS Deck@Deck, Deck@Deck
+  boost at (-700, -1150) off the surface by up to 2.10
+CityCoast (parts 233)
+grid worst 85 off the line | 1:36/Terrain:Sand/85deg/+42 2:33/Terrain:Sand/85deg/+42 3:52/Terrain:Sand/85deg/+59 4:50/Terrain:Sand/85deg/+59 5:68/Terrain:Sand/85deg/+76 6:67/Terrain:Sand/85deg/+76 7:85/Terrain:Sand/85deg/+93 8:83/Terrain:Sand/85deg/+93
+gates: 2 off the road centre by >2, 3 with drawn parts in map parts
+  cp7 road 66 wide, gate +4.2 off its centre, box 76, arch 76 HITS Pylon>Part@Coast
+  cp9 road 36 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Beam>Trunk@Tree1, Beam>Foliage@Tree1, Strip>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1
+  cp11 road 60 wide, gate -1.5 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp21 road 66 wide, gate -8.2 off its centre, box 76, arch 76
+  ring r 10, centre 13.0 over Terrain:Sand
+  ramp at (1050, 2271) clear
+  boost at (1660, 2326) off the surface by up to 0.49 (not all on road)
+  ring r 14, centre 15.0 over Part(DP Road Wet), road 66 wide: counts 19 of it HITS Part@Coast, Part@Coast
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+CityUptown (parts 219)
+grid worst 70 off the line | 1:70/Terrain:Grass/0deg/+40 2:58/Terrain:Grass/0deg/+40 3:70/Terrain:Grass/0deg/+57 4:58/Terrain:Grass/0deg/+57 5:70/Terrain:Grass/0deg/+74 6:58/Terrain:Grass/0deg/+74 7:70/Terrain:Grass/0deg/+91 8:58/Terrain:Grass/0deg/+91
+gates: 2 off the road centre by >2, 5 with drawn parts in map parts
+  cp1 road 35 wide, gate +7.0 off its centre, box 76, arch 76
+  cp2 road 35 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Bldg_A_Addon_15_Stairs_A@Bldg_A_Addon_15_Stairs_A, Pylon>Meshes/flag_pole@ground_floor, Beam>Meshes/flag_pole@ground_floor
+  cp3 road 51 wide, gate +3.0 off its centre, box 84, arch 84
+  cp13 not on a road (Spur(DP Asphalt)) HITS Pylon>Part@Coast
+  cp16 road 65 wide, gate +1.0 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp17 road 66 wide, gate +1.0 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp18 road 52 wide, gate -0.2 off its centre, box 90, arch 90 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Beam>Trunk@Tree1, Beam>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  boost at (1600, -760) off the surface by up to 0.16
+  ring r 14, centre 15.0 over Wedge(DP Road Wet), road 36 wide: counts 19 of it HITS Wedge@Skyway, Wedge@Skyway, Wedge@Skyway, Wedge@Skyway
+  ring r 14, centre 15.0 over Part(DP Road Wet), road 52 wide: counts 19 of it HITS Part@North, Part@North
+CityIndustry (parts 227)
+grid worst 50 off the line | 1:38/Yard(Degraded Concrete)/0deg/+88 2:50/Yard(Degraded Concrete)/0deg/+88 3:38/Yard(Degraded Concrete)/0deg/+105 4:50/Yard(Degraded Concrete)/0deg/+105 5:38/Yard(Degraded Concrete)/0deg/+122 6:50/Yard(Degraded Concrete)/0deg/+122 7:38/Yard(Degraded Concrete)/0deg/+139 8:50/Yard(Degraded Concrete)/0deg/+139
+gates: 3 off the road centre by >2, 13 with drawn parts in map parts
+  cp6 not on a road (Terrain:Grass) HITS Beam>Trunk@Tree1, Beam>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1
+  cp7 road 28 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp8 road 28 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Beam>Trunk@Tree1, Beam>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1
+  cp9 road 28 wide, gate -0.2 off its centre, box 90, arch 90 HITS Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp12 road 60 wide, gate -1.5 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp13 road 66 wide, gate +1.2 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp15 road 36 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Trunk@Tree1, Beam>Foliage@Tree1, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp16 not on a road (JumpRoad(Ground)) HITS Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp19 road 20 wide, gate -4.0 off its centre, box 90, arch 90 HITS Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp20 road 28 wide, gate +6.0 off its centre, box 78, arch 78 HITS Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp21 road 28 wide, gate -0.0 off its centre, box 90, arch 90 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Pylon>Foliage@Tree3, Pylon>Foliage@Tree3, Beam>Trunk@Tree1, Beam>Foliage@Tree1, Beam>Foliage@Tree3, Beam>Foliage@Tree3, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Foliage@Tree3, Strip>Foliage@Tree3, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Foliage@Tree3, Strip>Foliage@Tree3
+  cp22 road 36 wide, gate -0.0 off its centre, box 90, arch 90 HITS Beam>Trunk@Tree1, Beam>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1
+  cp24 road 28 wide, gate -12.5 off its centre, box 65, arch 65
+  StartArch.Pylon HITS Barrier@Industrial
+  ring r 12, centre 37.3 over Terrain:Slate
+  ring r 10, centre 13.0 over WallRide(DP Tunnel) HITS WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall, WallRide@Wall
+  ring r 14, centre 15.0 over Part(DP Road Wet), road 65 wide: counts 19 of it HITS Part@Ring, Part@Ring, Part@Ring, Part@Ring
+CityPark (parts 230)
+grid worst 76 off the line | 1:28/Plaza(Degraded Concrete)/0deg/+45 2:23/Plaza(Degraded Concrete)/0deg/+45 3:43/Plaza(Degraded Concrete)/0deg/+62 4:40/Plaza(Degraded Concrete)/0deg/+62 5:59/Plaza(Degraded Concrete)/0deg/+79 6:57/Plaza(Degraded Concrete)/0deg/+79 7:76/Plaza(Degraded Concrete)/0deg/+96 8:74/Plaza(Degraded Concrete)/0deg/+96
+gates: 0 off the road centre by >2, 3 with drawn parts in map parts
+  cp9 not on a road (TunnelPanel(Fine Particles Concrete)) HITS Pylon>TunnelPanel@WallRideTunnel, Pylon>TunnelPanel@WallRideTunnel, Pylon>TunnelPanel@WallRideTunnel, Pylon>TunnelPanel@WallRideTunnel, Beam>TunnelPanel@WallRideTunnel, Beam>TunnelPanel@WallRideTunnel
+  cp10 not on a road (TunnelPanel(Fine Particles Concrete)) HITS Pylon>TunnelPanel@WallRideTunnel, Pylon>TunnelPanel@WallRideTunnel, Pylon>TunnelPanel@WallRideTunnel, Pylon>TunnelPanel@WallRideTunnel, Beam>TunnelPanel@WallRideTunnel, Beam>TunnelPanel@WallRideTunnel
+  cp16 not on a road (Plaza(Degraded Concrete)) HITS Pylon>HalfPipeWall@HalfPipe, Beam>HalfPipeWall@HalfPipe, Beam>Backing@HalfPipe, Strip>HalfPipeWall@HalfPipe, Strip>Backing@HalfPipe, Strip>HalfPipeWall@HalfPipe, Strip>Backing@HalfPipe
+  ring r 14, centre 35.8 over Plaza(Degraded Concrete)
+  ring r 10, centre 14.0 over HalfPipeWall(Concrete 1)
+  ring r 10, centre 14.0 over HalfPipeWall(Concrete 1)
+  ring r 31, centre 34.0 over TunnelPanel(Fine Particles Concrete)
+  ring r 12, centre 15.0 over Plaza(Degraded Concrete)
+CityViaduct (parts 240)
+grid worst 44 off the line | 1:32/Terrain:Grass/0deg/+40 2:44/Terrain:Grass/0deg/+40 3:32/Terrain:Grass/0deg/+57 4:44/Terrain:Grass/0deg/+57 5:32/Terrain:Grass/0deg/+74 6:44/Terrain:Grass/0deg/+74 7:32/Terrain:Grass/0deg/+91 8:44/Terrain:Grass/0deg/+91
+gates: 1 off the road centre by >2, 10 with drawn parts in map parts
+  cp2 road 65 wide, gate -1.0 off its centre, box 76, arch 76 HITS Pylon>Wedge@Ring
+  cp14 not on a road (Causeway(Degraded Concrete)) HITS Pylon>Kerb@ViaductRun, Pylon>KerbStripe@ViaductRun, Pylon>Kerb@ViaductRun, Pylon>KerbStripe@ViaductRun, Beam>Part@Coast
+  cp19 road 66 wide, gate -0.2 off its centre, box 76, arch 76 HITS Pylon>Pole@HighwayLamp, Beam>Pole@HighwayLamp
+  cp20 road 36 wide, gate -0.0 off its centre, box 68, arch 68 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Beam>Trunk@Tree1, Beam>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1, Strip>Trunk@Tree1, Strip>Foliage@Tree1
+  cp21 road 36 wide, gate -2.5 off its centre, box 55, arch 55 HITS Pylon>Lower@House, Pylon>Upper@House, Pylon>Lit@House, Pylon>GarageDoor@House
+  cp22 road 36 wide, gate -0.0 off its centre, box 68, arch 68 HITS Pylon>Trunk@Tree1, Pylon>Foliage@Tree1, Beam>Trunk@Tree1, Beam>Foliage@Tree1
+  cp23 road 36 wide, gate -0.0 off its centre, box 68, arch 68 HITS Pylon>Upper@House
+  StartArch.Pylon HITS Foliage@Tree3, Foliage@Tree3
+  StartArch.PylonLight HITS Foliage@Tree3
+  StartArch.Beam HITS Foliage@Tree3, Foliage@Tree3
+  ring r 10, centre 12.0 over WallRide(DP Tunnel) HITS WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1, WallRide@SkirtWall1
+  ring r 10, centre 12.0 over WallRide(DP Tunnel) HITS WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2, WallRide@SkirtWall2
+  boost at (-2004, 866) off the surface by up to 7.41 (not all on road)
+  ring r 14, centre 15.0 over Deck(DP Road Wet), road 65 wide: counts 19 of it HITS Deck@Deck, Deck@Deck
+  ring r 13, centre 13.0 over Part(DP Road Wet), road 36 wide: counts 21 of it HITS Part@Pine, Part@Pine

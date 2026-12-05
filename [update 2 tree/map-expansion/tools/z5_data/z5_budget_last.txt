@@ -1,0 +1,25 @@
+DOUBLE HELIX lays 10980 parts and 80 lights in all (roads: 1312 deck parts, 80 street lamps); inside the edge 69 parts / 21 lights stay (the beltway's lamps, its barrier ends, the stop sign at C2JE)
+  building Kit               5126 parts    0 lights
+  sidewalk                   2555 parts    0 lights
+  road deck                  1312 parts    0 lights
+  building Pack              1072 parts    0 lights
+  street lamp                 240 parts   80 lights
+  tree                        236 parts    0 lights
+  retaining wall              161 parts    0 lights
+  bench                        60 parts    0 lights
+  parapet                      56 parts    0 lights
+  light pole                   48 parts    0 lights
+  THE RING                     48 parts    0 lights
+  plaza, paths, fountain       33 parts    0 lights
+  stop sign                    24 parts    0 lights
+  paving                        9 parts    0 lights
+buildings: Pack 1072 parts; kit 5126 at the district's caps (3668 at the kit's own)
+within 1,024 (horizontal) of each circle: today / today without the inside / AFTER (the caps 12,500 parts, 165 lights)
+  THE RING       (12288,  -4544): today  2343 / 104; without the inside   847 /  34; the district's own  9962 /  74 -> AFTER 10809 / 108
+  DOCK BRIDGE    (12026,  -5337): today  2170 / 112; without the inside  1014 /  55; the district's own  5810 /  57 -> AFTER  6824 / 112
+  LAB BRIDGE     (12251,  -4851): today  2282 / 113; without the inside   863 /  40; the district's own  9383 /  74 -> AFTER 10246 / 114
+  CAPE BRIDGE    (12246,  -4217): today  2360 / 115; without the inside   886 /  41; the district's own  8880 /  71 -> AFTER  9766 / 112
+  GARDEN BRIDGE  (12011,  -3730): today  2307 / 109; without the inside  1109 /  55; the district's own  6333 /  55 -> AFTER  7442 / 110
+  the north fork (11674,  -5670): today  2066 /  97; without the inside  1348 /  60; the district's own  4671 /  35 -> AFTER  6019 /  95
+  the south fork (11674,  -3418): today  2123 /  96; without the inside  1331 /  60; the district's own  3749 /  32 -> AFTER  5080 /  92
+the most after: 10809 parts (cap 12,500: 1691 to spare), 114 lights (cap 165: 51 to spare)

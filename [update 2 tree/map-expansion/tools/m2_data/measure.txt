@@ -1,0 +1,66 @@
+PC (1280 x 720)
+  STEP 0.50: a data badge 11 across (a lit bank badge 22); window 1184 x 574 units; kMin 0.02508
+    zoom x1    badges touching  9 pairs,  4 deep, 3 under a standing badge;  names 10 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  7 shown
+    zoom x1.5  badges touching  6 pairs,  2 deep, 1 under a standing badge;  names 15 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 13 shown
+    zoom x2    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x3    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 16 shown
+    zoom x4    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 17 shown
+    zoom x6    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+  STEP 0.82: a data badge 18 across (a lit bank badge 22); window 1184 x 574 units; kMin 0.02508
+    zoom x1    badges touching  9 pairs,  4 deep, 3 under a standing badge;  names 10 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  7 shown
+    zoom x1.5  badges touching  8 pairs,  2 deep, 1 under a standing badge;  names 15 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 13 shown
+    zoom x2    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x3    badges touching  2 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 16 shown
+    zoom x4    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 16 shown
+    zoom x6    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+  STEP 0.90: a data badge 20 across (a lit bank badge 22); window 1184 x 574 units; kMin 0.02508
+    zoom x1    badges touching 10 pairs,  4 deep, 3 under a standing badge;  names 10 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  7 shown
+    zoom x1.5  badges touching  8 pairs,  2 deep, 1 under a standing badge;  names 15 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 13 shown
+    zoom x2    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x3    badges touching  2 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 16 shown
+    zoom x4    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 16 shown
+    zoom x6    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+  STEP 1.00: a data badge 22 across (a lit bank badge 22); window 1184 x 574 units; kMin 0.02508
+    zoom x1    badges touching 10 pairs,  4 deep, 3 under a standing badge;  names 10 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  7 shown
+    zoom x1.5  badges touching  8 pairs,  3 deep, 1 under a standing badge;  names 15 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 12 shown
+    zoom x2    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x3    badges touching  2 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 16 shown
+    zoom x4    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 16 shown
+    zoom x6    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+PHONE (844 x 390)
+  STEP 0.50: a data badge 10 across (a lit bank badge 19); window 820 x 336 units; kMin 0.01470
+    zoom x1    badges touching  9 pairs,  9 deep, 6 under a standing badge;  names  9 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CLOUD NINE, STUNT PARK);  if names gave way to them:  5 shown
+    zoom x1.5  badges touching  9 pairs,  4 deep, 3 under a standing badge;  names 11 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  8 shown
+    zoom x2    badges touching  7 pairs,  3 deep, 2 under a standing badge;  names 13 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 11 shown
+    zoom x3    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x4    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 16 shown
+    zoom x6    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 17 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+  STEP 0.82: a data badge 16 across (a lit bank badge 19); window 820 x 336 units; kMin 0.01470
+    zoom x1    badges touching 12 pairs,  9 deep, 6 under a standing badge;  names  9 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CLOUD NINE, STUNT PARK);  if names gave way to them:  4 shown
+    zoom x1.5  badges touching  9 pairs,  4 deep, 3 under a standing badge;  names 11 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  8 shown
+    zoom x2    badges touching  8 pairs,  3 deep, 2 under a standing badge;  names 13 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 11 shown
+    zoom x3    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x4    badges touching  2 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 2 with a data badge on its letters (JACKPOT CITY, CORAL KEY);  if names gave way to them: 15 shown
+    zoom x6    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 16 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+  STEP 0.90: a data badge 17 across (a lit bank badge 19); window 820 x 336 units; kMin 0.01470
+    zoom x1    badges touching 12 pairs,  9 deep, 6 under a standing badge;  names  9 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CLOUD NINE, STUNT PARK);  if names gave way to them:  4 shown
+    zoom x1.5  badges touching 10 pairs,  4 deep, 3 under a standing badge;  names 11 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  8 shown
+    zoom x2    badges touching  9 pairs,  4 deep, 2 under a standing badge;  names 13 of 19 shown, 2 with a data badge on its letters (NEON HARBOR, JACKPOT CITY);  if names gave way to them: 11 shown
+    zoom x3    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x4    badges touching  4 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY);  if names gave way to them: 15 shown
+    zoom x6    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 16 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown
+  STEP 1.00: a data badge 19 across (a lit bank badge 19); window 820 x 336 units; kMin 0.01470
+    zoom x1    badges touching 12 pairs,  9 deep, 6 under a standing badge;  names  9 of 19 shown, 5 with a data badge on its letters (SUMMIT CITY, NEON HARBOR, JACKPOT CITY, CLOUD NINE, STUNT PARK);  if names gave way to them:  4 shown
+    zoom x1.5  badges touching 10 pairs,  4 deep, 3 under a standing badge;  names 11 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, COAST);  if names gave way to them:  8 shown
+    zoom x2    badges touching  9 pairs,  4 deep, 2 under a standing badge;  names 13 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, STUNT YARD);  if names gave way to them: 11 shown
+    zoom x3    badges touching  4 pairs,  1 deep, 0 under a standing badge;  names 17 of 19 shown, 4 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY, JUMP LANE);  if names gave way to them: 13 shown
+    zoom x4    badges touching  4 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 3 with a data badge on its letters (NEON HARBOR, JACKPOT CITY, CORAL KEY);  if names gave way to them: 15 shown
+    zoom x6    badges touching  1 pairs,  0 deep, 0 under a standing badge;  names 18 of 19 shown, 1 with a data badge on its letters (JACKPOT CITY);  if names gave way to them: 16 shown
+    zoom x8    badges touching  0 pairs,  0 deep, 0 under a standing badge;  names 19 of 19 shown, 0 with a data badge on its letters;  if names gave way to them: 19 shown

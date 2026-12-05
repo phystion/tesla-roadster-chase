@@ -1,0 +1,19 @@
+today's RoadNetwork written again from layouts/main.lua (net, slip, the rural's net): the same text true, the same lines true
+the TUNNELS block put in again replaces itself: true
+RoadNetwork: today 502202 bytes, 6601 nodes, 6955 edges; with the pilot 507868 bytes, 6679 nodes, 7035 edges
+old nodes: 0 moved, 0 gone; new nodes 78, all the pilot's: true
+old edges: 6953 of 6955 the same; not: 2: MXJ_m300_m5480-MXJ_m300_m6120 (JAvWest), MXJ_1300_m5480-MXJ_1300_m6120 (JAvEast)
+  T MXJ_m300_m5720: MXJ_m300_m5480 240.0 JAvWest traffic true; MXJ_m300_m6120 400.0 JAvWest traffic true; MXT_WG11 30.0 LoopWestGate traffic false
+  T MXJ_1300_m5720: MXJ_1300_m5480 240.0 JAvEast traffic true; MXJ_1300_m6120 400.0 JAvEast traffic true; MXT_EG1 160.0 LoopEastGate traffic false
+traffic edges under 6 studs: today 0, with the pilot 0
+old approaches checked: 13910, control changed: 0
+  the T MXJ_m300_m5720's approaches: MXJ_m300_m5480 nil; MXJ_m300_m6120 nil; MXT_WG11 stop
+  the T MXJ_1300_m5720's approaches: MXJ_1300_m5480 nil; MXJ_1300_m6120 nil; MXT_EG1 stop
+slip sides the same: true
+lit junctions: today 95, with the pilot 95, the same list in the same order (every pole's offset as it is): true
+the pilot's edges: LoopEastGate 2, LoopEastTube 7, LoopSpiral 26, LoopVaultRing 24, LoopWestGate 12, LoopWestTube 7; with AI traffic: 0; `under`: 64 (wrong 0); the shortest 1.26 (the spiral's square-ended first and last)
+RoadNetwork.Under: LoopEastTube LoopSpiral LoopVaultRing LoopWestTube
+new nodes reached from D1 and back by road: 78, not: 0 
+the shortest way from the west T to the east T: 5 nodes, through 
+
+RESULT: 0 failed

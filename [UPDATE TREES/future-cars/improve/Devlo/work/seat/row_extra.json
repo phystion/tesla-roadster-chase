@@ -1,0 +1,43 @@
+{
+ "notes": {
+  "eye": "the row eye stands 0.09 over the seated head's face line (head centre + (0, 0.15, -0.35) = (-1.0, 3.259, -1.40)): road share 0.093 against 0.054 at the face; it is inside the drawn head, which first person hides",
+  "elbow": "(-0.4, -1, 0) instead of the start (0, -1, 0): the elbows down and a little in; the driver's outer arm then clears the door trim (0.002, was 0.069 into it) and the hands stay on the grips (0.006)",
+  "yoke": "the start (-1.0, 2.6, -2.7) left the hands 0.10 off the grips (seats1 measured 0.07 with the real rig): at (-1.0, 2.50, -2.50) they are 0.006 off",
+  "hip_z": "-1.5 (start -1.6): with the shells 0.50 lower the driver's back then lies against the shell's backrest (0.009 gap at the closest point; at -1.6 it stood 0.10 off it)",
+  "passenger_arm": "not solved by meshes: the fixed lap pose puts the outer upper arm 0.43 into the door trim and its box corner 0.16 out of the side (seats1 with the real mesh: 0.067 out); the two occupants' inner arms overlap 0.36 (boxes)",
+  "lap_tuck_if_coded": {
+   "lapIn 22": {
+    "outer_arm_past_outside": 0.158,
+    "into_door_trim": -0.431,
+    "inner_arms_overlap_with_driver": 0.36
+   },
+   "lapIn 32": {
+    "outer_arm_past_outside": 0.045,
+    "into_door_trim": -0.375,
+    "inner_arms_overlap_with_driver": 0.327
+   },
+   "lapIn 40": {
+    "outer_arm_past_outside": -0.082,
+    "into_door_trim": -0.315,
+    "inner_arms_overlap_with_driver": 0.283
+   }
+  },
+  "outside_pixels_changed": {
+   "front3q": {
+    "pixels_changed": 1449,
+    "of": 614400,
+    "share": 0.00236
+   },
+   "side": {
+    "pixels_changed": 27,
+    "of": 614400,
+    "share": 4e-05
+   },
+   "rear3q": {
+    "pixels_changed": 114,
+    "of": 614400,
+    "share": 0.00019
+   }
+  }
+ }
+}

@@ -1,0 +1,60 @@
+# Tesla Roadster Chase: what stays out of the GitHub repo.
+# The repo holds the game's scripts, build tools, notes and place files.
+# Heavy media, raw backups and generated data stay on disk only.
+
+# Whole folders
+/backups/
+/video/
+/Adobe Premiere Pro Audio Previews/
+/Adobe Premiere Pro Auto-Save/
+/Music/
+/Music+VC/
+__pycache__/
+# Dumps of other people's Studio plugins (from the backdoor audit): not ours to store
+a1_data/
+
+# Pictures and design files
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.psd
+*.b64
+*.rgba
+*.u8
+
+# Video and sound
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.ogg
+*.cfa
+*.pek
+*.prproj
+*.flp
+
+# 3D sources and exports
+*.obj
+*.mtl
+*.fbx
+*.glb
+*.blend
+*.blend1
+
+# Generated data and caches
+*.npy
+*.npz
+*.f32
+*.pkl
+*.pyc
+*.log
+*.jsonl
+*.lnk
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+*.key

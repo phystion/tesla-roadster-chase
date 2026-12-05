@@ -1,0 +1,39 @@
+diff --git a/pre/src/Client/Controllers/SkydiveSkyController.lua b/src/Client/Controllers/SkydiveSkyController.lua
+index 4696bfc..16febd6 100644
+--- a/pre/src/Client/Controllers/SkydiveSkyController.lua
++++ b/src/Client/Controllers/SkydiveSkyController.lua
+@@ -29,2 +29,5 @@
+ --      SkydiveSkyController.debugState() -> { on, deck, air, puffs, rings, ringCap, parts, white }
++-- V5 2026-11-28 (design D13; job D): THE CLOUD'S SOUND: the diver's own client plays SkydiveConfig.Sfx.cloudBand (Shared/SkySfx;
++-- id 0 = nothing) once each time the white-out goes over BAND_ON during a dive (the deck's band or a cloud the camera is in),
++-- ready again once it is under BAND_OFF. The film's own cue is the film's.
+ local Players = game:GetService("Players")
+@@ -38,2 +41,3 @@ local Skydive = require(Shared:WaitForChild("Skydive"))
+ local SkydiveView = require(Shared:WaitForChild("SkydiveView"))
++local SkySfx = require(Shared:WaitForChild("SkySfx")) -- V5 2026-11-28
+ 
+@@ -83,2 +87,5 @@ local mistW = 0
+ local warned: { [string]: boolean } = {}
++-- V5 2026-11-28: the cloud's sound (once a pass through the white)
++local BAND_ON, BAND_OFF = 0.5, 0.3
++local bandIn = false
+ 
+@@ -504,2 +511,3 @@ local function frame()
+ 		setOn(false)
++		bandIn = false -- V5 2026-11-28
+ 		return
+@@ -623,3 +631,13 @@ local function frame()
+ 	end
+-	setWhite(math.max(SkydiveView.whiteness(p.Y, S), mistW))
++	local wNow = math.max(SkydiveView.whiteness(p.Y, S), mistW)
++	setWhite(wNow)
++	-- V5 2026-11-28: the cloud's sound, once a pass (a dive only: the film plays its own)
++	if wNow > BAND_ON and not bandIn then
++		bandIn = true
++		if diving() then
++			SkySfx.play("cloudBand")
++		end
++	elseif wNow < BAND_OFF then
++		bandIn = false
++	end
+ end

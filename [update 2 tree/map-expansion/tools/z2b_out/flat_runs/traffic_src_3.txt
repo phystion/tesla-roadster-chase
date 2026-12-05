@@ -1,0 +1,12 @@
+src seed 21: 2511 cars, 85 tours (1 empty), 1 dropped, 0 forced, attempt 7, 229.3 s | JStrip 10.5, JSt0_0 1.1, JSt2_0 2.5
+    DROP tour 82 len 7536 express false: turn at MXE_R_18370_200 x48
+src seed 22: 2512 cars, 85 tours (2 empty), 0 dropped, 0 forced, attempt 6, 169.5 s | JStrip 11.0, JSt0_0 1.1, JSt2_0 2.6
+src seed 23: 2507 cars, 73 tours (0 empty), 0 dropped, 0 forced, attempt 4, 120.8 s | JStrip 11.6, JSt0_0 1.2, JSt2_0 2.6
+src seed 24: 2499 cars, 81 tours (1 empty), 0 dropped, 0 forced, attempt 1, 32.7 s | JStrip 10.3, JSt0_0 1.2, JSt2_0 2.2
+src seed 25: 2518 cars, 75 tours (1 empty), 0 dropped, 0 forced, attempt 2, 62.4 s | JStrip 11.1, JSt0_0 1.2, JSt2_0 2.5
+src seed 26: 2506 cars, 87 tours (3 empty), 0 dropped, 0 forced, attempt 1, 29.1 s | JStrip 10.4, JSt0_0 1.2, JSt2_0 2.3
+src seed 27: 2491 cars, 84 tours (6 empty), 0 dropped, 0 forced, attempt 2, 58.5 s | JStrip 10.0, JSt0_0 1.0, JSt2_0 2.4
+src seed 28: 2488 cars, 89 tours (3 empty), 0 dropped, 0 forced, attempt 2, 54.3 s | JStrip 8.8, JSt0_0 0.9, JSt2_0 2.1
+src seed 29: 2515 cars, 86 tours (2 empty), 0 dropped, 0 forced, attempt 6, 167.7 s | JStrip 9.7, JSt0_0 0.9, JSt2_0 2.4
+src seed 30: 2497 cars, 78 tours (4 empty), 0 dropped, 0 forced, attempt 4, 103.2 s | JStrip 10.3, JSt0_0 1.1, JSt2_0 2.3
+SUMMARY src seeds 21 .. 30: every tour scheduled in 9 of 10, within 3 attempts in 5

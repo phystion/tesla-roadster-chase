@@ -1,0 +1,125 @@
+Z2 OFFLINE CHECKS (tools/z2_check.py)
+  layout: 91 chains (17 of this block), 55 near the city; 250 deck pieces near it; plan: 626 items, 339 claims; place dump: 19735 parts, 373 lights
+  (the place dump: C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[ new models/cars2.rbxl)
+
+1. THE NEW DECKS AGAINST EVERY OTHER DECK (plan overlap > 0.5 sq studs)
+  overlapping piece pairs 5: at a shared node (a junction or a joint) 0; the Skyway over a ground deck 5 (the least clearance 18.24); other 0
+  streets the Skyway crosses over: 5: JAvWest, JCourtE4, JSt3_1, JSt4_1, JStrip
+  new ground decks on a sidewalk: 0
+  SidewalksJ: 49 sidewalk parts before, 56 after; identical: False
+  SidewalksTE: 29 sidewalk parts before, 29 after; identical: True
+  SidewalksTN: 55 sidewalk parts before, 55 after; identical: True
+  SidewalksTW: 29 sidewalk parts before, 29 after; identical: True
+  standing chains read back from the new layout the same in every field (points, nodes, width, options): 74 of 74
+
+2. GRADES (each piece's rise over its flat length; the contract: 10 % at most on the elevated road's ramps)
+  JSkyLink     steepest 6.0 %, highest node y 2.4
+  JSkyway      steepest 10.0 %, highest node y 21.0
+  JSkyFoot     steepest 6.0 %, highest node y 2.4
+  every other new chain is level; the steepest piece of the block: 10.0 %
+  the block ramps (71): the podium's 18.0 over 135.5 = 13.3 %%; the parking deck's 11.65 over 96 = 12.1 %% and 12 over 90 = 13.3 %% (garage ramps, level landings at each end; the 10 %% rule is the elevated road's)
+
+3. WHAT PREP MOVES TO ServerStorage.MXRemoved.StructJ (nothing deleted; "undo" puts it back)
+  fill buildings 41 of 133 (3131 parts, 23 lights): J_001 J_002 J_003 J_005 J_006 J_007 J_008 J_015 J_016 J_017 J_018 J_019 J_024 J_029 J_042 J_043 J_044 J_064 J_065 J_066 J_070 J_071 J_078 J_081 J_088 J_089 J_094 J_098 J_102 J_103 J_111 J_112 J_115 J_116 J_117 J_119 J_120 J_125 J_132 J_134 J_135
+  kerb palms 15, roadside trees 1 (32 parts)
+  street / highway lamps 2 (6 parts, 2 lights): JAvWest StreetLamp, JAvEast StreetLamp
+  the North Spur's east barrier pieces opened at the Skyway's mouth: 2 (z -5800, -5957)
+  lamps prep leaves that 40_roads.lua's cull box under the Skyway could reach (they would be destroyed): 0
+
+4. THE PLAN IN 3D (footprints overlapping by > 0.25 sq studs AND heights overlapping by > 0.02)
+  the Skyway's piers 40_roads.lua will stand: 33 (of 37 spots every 71.2 along it; none where a road lies under the spot)
+  plan items against each other: 0 (and 4 intended: a ramp's end in the deck it meets: ResortRow Landing / ResortRow Ramp (4.1 sq studs); the Arrow's head set into its board (6.4 sq studs); a ramp's end in the deck it meets: DesertEdge Ramp1 / DesertEdge Turn1 (3.8 sq studs); a ramp's end in the deck it meets: DesertEdge Ramp2 / DesertEdge Turn2 (4.1 sq studs))
+  plan items against the decks: 0
+  plan items against the sidewalks: 0
+  plan items against the Skyway's barriers: 0
+
+5. WHAT STANDS AND STAYS (15325 parts of the dump: fill buildings not moved, trees, banks, stunt pieces, slip roads ...) against the new
+  standing solid parts in a new deck or plan item: 0
+
+6. UNDER THE SKYWAY (its deck's underside against the top of whatever lies under it in plan)
+  sidewalks                                      least clearance   17.10
+  JAvWest                                        least clearance   18.24
+  JStrip                                         least clearance   19.00
+  JCourtE4                                       least clearance   19.00
+  JSt3_1                                         least clearance   19.00
+  JSt4_1                                         least clearance   19.00
+  trees within 12 of the Skyway's deck edge (in plan) after prep: 0
+  the nearest building lot to the Skyway's deck edge: 372.6 (its barrier's outer face 2 out)
+
+7. WHAT DEPENDS ON TODAY'S STREETS
+  ACE (spot_jackpot_strip)   on a sidewalk after: True; the nearest new deck 107.0 (6 at least); the nearest plan item 113.0
+  DICE (spot_jackpot_east)   on a sidewalk after: True; the nearest new deck 326.6 (6 at least); the nearest plan item 200.1
+  NEON MILE's ten ring gates (radius 18 at y 7.4 over x 400): plan items in a ring 0; the nearest new thing to a ring 7.0
+  the new stop signs / poles 45_signals.lua stands (15): on a deck or plate 7 (71 "signs" moves each along its street, at most 33.5): stop at MXJ_1300_m4840 from MXJ_CE2: 33.5 along; stop at MXJ_1300_m6120 from MXJ_CE4: 33.5 along; stop at MXJ_1300_m6760 from MXJ_KF3: 12.5 along; stop at MXJ_m300_m4840 from MXJ_DW2: 18.5 along; stop at MXJ_m300_m6120 from MXJ_CR15: 18.5 along; stop at MXJ_m300_m6760 from MXJ_CR02: 33.0 along; stop at MXJ_m300_m6760 from MXJ_OT1: 20.0 along
+  the Jackpot bank (TAKEN)                                       the nearest new deck or plan item 128.4; on a claim: False
+  store lot J_100 (TAKEN)                                        the nearest new deck or plan item 118.0; on a claim: False
+  store lot J_069 (TAKEN)                                        the nearest new deck or plan item 47.0; on a claim: False
+  ACE's spot                                                     the nearest new deck or plan item 99.0; on a claim: False
+  DICE's spot                                                    the nearest new deck or plan item 191.4; on a claim: False
+  store jackpot1 PAWN SHOP (v10; front (729.5, -6090), 31.2 x 26.9) the nearest new deck or plan item 151.1; on a claim: False
+  store jackpot2 CHIP EXCHANGE (v10; front (952.5, -6790), 31.2 x 26.9) the nearest new deck or plan item 75.9; on a claim: False
+  Map.Banks.jackpot (324 parts, as it stands)                    the nearest new deck or plan item 128.7; on a claim: False
+  Map.MXLand.Funmain.Boosts pad at (-15, -8469)                  x -32 .. 1, z -8485 .. -8453: the nearest new deck, plan item or claim 911.8
+  Map.MXLand.Funmain.Boosts pad at (-257, -3986)                 x -274 .. -241, z -4002 .. -3971: the nearest new deck, plan item or claim 460.3
+  Map.MXLand.Funmain.Boosts pad at (-277, -3960)                 x -293 .. -261, z -3976 .. -3944: the nearest new deck, plan item or claim 491.8
+  Map.MXLand.Funmain.Boosts pad at (-684, -4900)                 x -694 .. -674, z -4913 .. -4887: the nearest new deck, plan item or claim 388.0
+  Map.MXLand.Funmain.Boosts pad at (-684, -6240)                 x -694 .. -674, z -6253 .. -6227: the nearest new deck, plan item or claim 302.7
+  Map.MXLand.Funmain.Boosts pad at (-684, -7611)                 x -694 .. -673, z -7624 .. -7597: the nearest new deck, plan item or claim 653.7
+  Map.MXLand.Funmain.Boosts pad at (-716, -4900)                 x -726 .. -706, z -4913 .. -4887: the nearest new deck, plan item or claim 421.0
+  Map.MXLand.Funmain.Boosts pad at (-716, -6240)                 x -726 .. -706, z -6253 .. -6227: the nearest new deck, plan item or claim 304.6
+  Map.MXLand.Funmain.Boosts pad at (-716, -7613)                 x -727 .. -706, z -7626 .. -7599: the nearest new deck, plan item or claim 682.0
+  Map.MXLand.Funmain.Boosts pad at (1884, -5464)                 x 1871 .. 1897, z -5474 .. -5454: the nearest new deck, plan item or claim 799.1
+  Map.MXLand.Funmain.Boosts pad at (1884, -5496)                 x 1871 .. 1897, z -5506 .. -5486: the nearest new deck, plan item or claim 812.6
+  Map.MXLand.Funmain.Boosts pad at (344, -3190)                  x 334 .. 354, z -3203 .. -3177: the nearest new deck, plan item or claim 773.4
+  Map.MXLand.Funmain.Boosts pad at (376, -3190)                  x 366 .. 386, z -3203 .. -3177: the nearest new deck, plan item or claim 772.2
+  Map.MXLand.Funmain.Boosts pad at (5, -8443)                    x -11 .. 22, z -8459 .. -8427: the nearest new deck, plan item or claim 880.0
+  Map.MXLand.RoadStuntsmain.gapjump_2                            x 2047 .. 2427, z -5559 .. -5513: the nearest new deck, plan item or claim 955.3
+  Map.MXLand.RoadStuntsmain.longwall_2                           x -324 .. 86, z -3972 .. -3647: the nearest new deck, plan item or claim 245.7
+  Map.MXLand.RoadStuntsmain.wave_1                               x -494 .. -21, z -8492 .. -8118: the nearest new deck, plan item or claim 631.7
+  Map.MXLand.StuntBaysmain.jump_08                               x -791 .. -732, z -5361 .. -4660: the nearest new deck, plan item or claim 446.3
+  Map.MXLand.StuntBaysmain.pipe_03                               x -859 .. -732, z -7123 .. -6141: the nearest new deck, plan item or claim 224.8
+  Map.MXLand.StuntBaysmain.tunnel_05                             x 235 .. 328, z -3051 .. -2920: the nearest new deck, plan item or claim 926.3
+
+8. PARTS AND LIGHTS ADDED; THE DENSEST 1,024 CIRCLE
+  the new roads (40_roads.lua's rules): 552 parts, 2 lights (2 lamps); the Skyway's piers 33; the slip side about 21 parts; signs 15 (40 parts); sidewalks J +7
+  the plan (71): 626 items; catalogue buildings 28 (0 lots where no prototype fits), their parts 1250 .. 5884 (the mean of their fits 3626, 130 a building); every other item 1014 parts (the plan in all 2264 .. 6898); lights 6; props 107
+  (the catalogue's own lights in the prototypes these lots could take: up to 51; 71 takes every Light out of its clones: 0)
+  the building lots against the REAL catalogue (ServerStorage.MapProps.Buildings in the place file; chooseBuilding's classes and scales): lots by the number of prototypes that fit: 2 fit: 3, 6 fit: 4, 7 fit: 5, 8 fit: 6, 9 fit: 4, 10 fit: 1, 11 fit: 1, 12 fit: 4
+    OldTown    small lot  50.6 x  51.8,  80 tall at (  -168,  -6941):  7 fit: building_01 0.35 (51 x 51 x 41), building_02 0.36 (51 x 51 x 29), building_07 0.32 (38 x 52 x 57), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  53.1 x  53.3,  80 tall at (  -204,  -6984):  8 fit: building_01 0.37 (53 x 53 x 43), building_02 0.38 (53 x 53 x 30), building_07 0.33 (39 x 53 x 59), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), E 0.83 (53 x 53 x 71), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  57.1 x  50.5,  80 tall at (  -102,  -6998):  8 fit: building_01 0.35 (50 x 50 x 41), building_02 0.36 (50 x 50 x 29), building_03 0.31 (57 x 34 x 25), building_07 0.31 (37 x 50 x 56), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  51.1 x  53.0,  80 tall at (  -138,  -7044):  7 fit: building_01 0.36 (51 x 51 x 42), building_02 0.37 (51 x 51 x 29), building_07 0.33 (39 x 53 x 59), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  53.6 x  51.9,  80 tall at (   116,  -7015):  8 fit: building_01 0.36 (52 x 52 x 42), building_02 0.37 (52 x 52 x 29), building_07 0.32 (38 x 52 x 57), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), E 0.81 (52 x 52 x 70), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  56.3 x  59.0,  80 tall at (    45,  -6957): 10 fit: building_01 0.39 (56 x 56 x 46), building_02 0.40 (56 x 56 x 32), building_03 0.31 (56 x 33 x 24), building_07 0.36 (43 x 59 x 65), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), C 0.85 (46 x 59 x 58), E 0.88 (56 x 56 x 75), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  52.0 x  52.0,  80 tall at (   186,  -6857):  8 fit: building_01 0.36 (52 x 52 x 42), building_02 0.37 (52 x 52 x 29), building_07 0.32 (38 x 52 x 57), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), E 0.81 (52 x 52 x 69), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  54.1 x  53.2,  80 tall at (   -36,  -7049):  8 fit: building_01 0.37 (53 x 53 x 43), building_02 0.38 (53 x 53 x 30), building_07 0.33 (39 x 53 x 59), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), E 0.83 (54 x 53 x 72), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  55.5 x  55.6,  80 tall at (   -73,  -7093):  9 fit: building_01 0.39 (55 x 55 x 45), building_02 0.40 (55 x 55 x 31), building_03 0.30 (55 x 33 x 24), building_07 0.34 (41 x 56 x 61), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), E 0.86 (55 x 55 x 74), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  50.4 x  54.0,  80 tall at (  -108,  -7138):  7 fit: building_01 0.35 (50 x 50 x 41), building_02 0.36 (50 x 50 x 29), building_07 0.33 (40 x 54 x 60), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  50.1 x  54.3,  80 tall at (    49,  -7115):  7 fit: building_01 0.35 (50 x 50 x 41), building_02 0.36 (50 x 50 x 28), building_07 0.34 (40 x 54 x 60), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  57.9 x  52.8,  80 tall at (    13,  -7159):  9 fit: building_01 0.37 (53 x 53 x 43), building_02 0.38 (53 x 53 x 30), building_03 0.31 (58 x 34 x 25), building_07 0.33 (39 x 53 x 58), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), E 0.83 (53 x 53 x 71), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  52.0 x  55.8,  80 tall at (   -22,  -7205):  9 fit: building_01 0.36 (52 x 52 x 42), building_02 0.37 (52 x 52 x 29), building_07 0.34 (41 x 56 x 62), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), C 0.80 (44 x 56 x 55), E 0.81 (52 x 52 x 69), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  62.0 x  50.3,  80 tall at (  -219,  -6897):  8 fit: building_01 0.35 (50 x 50 x 41), building_02 0.36 (50 x 50 x 28), building_03 0.34 (62 x 37 x 27), building_07 0.31 (37 x 50 x 56), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  51.8 x  56.0,  80 tall at (  -112,  -6835):  9 fit: building_01 0.36 (52 x 52 x 42), building_02 0.37 (52 x 52 x 29), building_07 0.35 (41 x 56 x 62), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), C 0.80 (44 x 56 x 56), E 0.81 (52 x 51 x 69), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  51.1 x  51.9,  80 tall at (   -18,  -6913):  7 fit: building_01 0.35 (51 x 51 x 42), building_02 0.37 (51 x 51 x 29), building_07 0.32 (38 x 52 x 57), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  56.0 x  60.0,  90 tall at (  -216,  -6615): 12 fit: building_01 0.39 (56 x 56 x 46), building_02 0.40 (56 x 56 x 32), building_03 0.30 (56 x 33 x 24), building_07 0.37 (44 x 60 x 66), building_08 0.32 (44 x 52 x 90), A 0.96 (33 x 47 x 90), B 0.96 (33 x 55 x 90), C 0.86 (47 x 60 x 60), E 0.87 (56 x 56 x 75), F 0.96 (48 x 55 x 90), G 0.86 (34 x 38 x 90), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  56.0 x  60.0,  90 tall at (  -164,  -6525): 12 fit: building_01 0.39 (56 x 56 x 46), building_02 0.40 (56 x 56 x 32), building_03 0.30 (56 x 33 x 24), building_07 0.37 (44 x 60 x 66), building_08 0.32 (44 x 52 x 90), A 0.96 (33 x 47 x 90), B 0.96 (33 x 55 x 90), C 0.86 (47 x 60 x 60), E 0.87 (56 x 56 x 75), F 0.96 (48 x 55 x 90), G 0.86 (34 x 38 x 90), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  56.0 x  60.0,  90 tall at (  -148,  -6391): 12 fit: building_01 0.39 (56 x 56 x 46), building_02 0.40 (56 x 56 x 32), building_03 0.30 (56 x 33 x 24), building_07 0.37 (44 x 60 x 66), building_08 0.32 (44 x 52 x 90), A 0.96 (33 x 47 x 90), B 0.96 (33 x 55 x 90), C 0.86 (47 x 60 x 60), E 0.87 (56 x 56 x 75), F 0.96 (48 x 55 x 90), G 0.86 (34 x 38 x 90), M 1.00 (32 x 32 x 78)
+    OldTown    small lot  56.0 x  60.0,  90 tall at (  -174,  -6333): 12 fit: building_01 0.39 (56 x 56 x 46), building_02 0.40 (56 x 56 x 32), building_03 0.30 (56 x 33 x 24), building_07 0.37 (44 x 60 x 66), building_08 0.32 (44 x 52 x 90), A 0.96 (33 x 47 x 90), B 0.96 (33 x 55 x 90), C 0.86 (47 x 60 x 60), E 0.87 (56 x 56 x 75), F 0.96 (48 x 55 x 90), G 0.86 (34 x 38 x 90), M 1.00 (32 x 32 x 78)
+    OldTown    mid   lot 120.0 x  70.0,  90 tall at (    82,  -6538):  6 fit: building_01 0.49 (70 x 70 x 57), building_02 0.50 (70 x 70 x 40), building_03 0.64 (118 x 70 x 51), building_04 0.52 (111 x 70 x 71), building_09 0.46 (120 x 65 x 48), building_12 0.50 (120 x 65 x 52)
+    OldTown    mid   lot 120.0 x  70.0,  90 tall at (    82,  -6342):  6 fit: building_01 0.49 (70 x 70 x 57), building_02 0.50 (70 x 70 x 40), building_03 0.64 (118 x 70 x 51), building_04 0.52 (111 x 70 x 71), building_09 0.46 (120 x 65 x 48), building_12 0.50 (120 x 65 x 52)
+    OldTown    small lot  96.0 x  50.0,  80 tall at (   173,  -6440): 11 fit: building_01 0.35 (50 x 50 x 41), building_02 0.36 (50 x 50 x 28), building_03 0.46 (84 x 50 x 36), building_04 0.37 (79 x 50 x 51), building_07 0.31 (37 x 50 x 55), building_09 0.35 (92 x 50 x 37), building_12 0.38 (92 x 50 x 40), A 0.86 (29 x 42 x 80), B 0.86 (29 x 49 x 80), F 0.86 (43 x 49 x 80), M 1.00 (32 x 32 x 78)
+    ResortRow  tall  lot  74.0 x  70.0, 240 tall at (    60,  -5205):  2 fit: H 0.84 (74 x 51 x 176), K 0.85 (74 x 48 x 209)
+    ResortRow  tall  lot  90.0 x  50.0, 200 tall at (   140,  -5160):  2 fit: H 0.83 (73 x 50 x 173), K 0.81 (71 x 46 x 200)
+    ResortRow  tall  lot 150.0 x  56.0, 210 tall at (  1056,  -5112):  2 fit: H 0.93 (82 x 56 x 194), K 0.85 (74 x 49 x 210)
+    ResortRow  mid   lot 116.0 x  70.0, 150 tall at (   958,  -4985):  6 fit: building_01 0.49 (70 x 70 x 57), building_02 0.50 (70 x 70 x 40), building_03 0.63 (116 x 69 x 50), building_04 0.52 (111 x 70 x 71), building_05 0.52 (110 x 69 x 150), building_12 0.48 (116 x 63 x 50)
+    ResortRow  mid   lot 120.0 x  70.0, 120 tall at (  1056,  -4912):  6 fit: building_01 0.49 (70 x 70 x 57), building_02 0.50 (70 x 70 x 40), building_03 0.64 (118 x 70 x 51), building_04 0.52 (111 x 70 x 71), building_09 0.46 (120 x 65 x 48), building_12 0.50 (120 x 65 x 52)
+  ADDED (the buildings at their largest fit): 7450 parts, 8 lights; MOVED OUT: 3169 parts, 25 lights; NET +4281 parts, -17 lights (the contract: 20,000 / 250 added)
+  the densest 1,024 circle over the city (a 32 grid, x -320 .. 1320, z -7620 .. -3980; every BasePart and Light under Workspace, Terrain aside):
+    as the place file stands (21:02Z):          7818 parts at (512, -6052);  170 lights at (384, -4676)
+    today (+ the v10 stores, J_100 / J_069 out):   7650 parts at (864, -4004);  170 lights at (384, -4676)
+    with Z2 (buildings at their largest fit):   11195 parts at (320, -6244);  166 lights at (320, -5156)   (the limits 12,500 / 165)
+    at 90_check.lua's spot, Jackpot City's middle (512, -5796): today 6669 / 136, with Z2 7985 / 122
+    at the Strip at the Skyway (384, -5796): today 6589 / 138, with Z2 8088 / 124
+    the lights round (320, -5156) as the place file stands, by owner: Map.Roads.MXMain 70, Map.MXBuildings.FillJ.J_127 17, Map.MXBuildings.FillJ.J_121 17, Map.MXBuildings.FillJ.J_053 17, Map.MXBuildings.FillJ.J_039 17, Map.MXBuildings.FillJ.J_034 17, Map.Banks.jackpot 8
+
+CHECKS END

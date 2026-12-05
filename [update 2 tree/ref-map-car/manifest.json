@@ -1,0 +1,483 @@
+{
+ "rows": [
+  {
+   "path": "RoadsterKit",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Shared",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Server",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Server/Services",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Client",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Client/UI",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Materials",
+   "class": "Folder"
+  },
+  {
+   "path": "RoadsterKit/Shared/DriveConfig",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/DriveConfig.lua",
+   "origin": "main src/Shared/DriveConfig.lua",
+   "bytes": 48135,
+   "sha1": "56a2514652045da9f83f5fd0485efb1c880267ec"
+  },
+  {
+   "path": "RoadsterKit/Shared/CarFeelConfig",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/CarFeelConfig.lua",
+   "origin": "main src/Shared/CarFeelConfig.lua",
+   "bytes": 40916,
+   "sha1": "60f0534f352e9dab3c2b5d248c46880eca68ac8b"
+  },
+  {
+   "path": "RoadsterKit/Shared/Net",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/Net.lua",
+   "origin": "main src/Shared/Net.lua",
+   "bytes": 4905,
+   "sha1": "44bc451d66c3a8de21360e035c64f6324cfc7b2f"
+  },
+  {
+   "path": "RoadsterKit/Shared/Config",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/Config.lua",
+   "origin": "main src/Shared/Config.lua",
+   "bytes": 42132,
+   "sha1": "2d3ff741b3d14f3f1d160706399f2ed92aa9fce6"
+  },
+  {
+   "path": "RoadsterKit/Shared/Visuals",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/Visuals.lua",
+   "origin": "main src/Shared/Visuals.lua",
+   "bytes": 163445,
+   "sha1": "6ea4608aea0d7238a93ad2bc8d0b70d17f138128"
+  },
+  {
+   "path": "RoadsterKit/Shared/RoadsterGeometry",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/RoadsterGeometry.lua",
+   "origin": "main src/Shared/RoadsterGeometry.lua",
+   "bytes": 58349,
+   "sha1": "205b48a0bb9dfafefb32b85ff016d0ce18450317"
+  },
+  {
+   "path": "RoadsterKit/Shared/TrafficAtlases",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/TrafficAtlases.lua",
+   "origin": "main src/Shared/TrafficAtlases.lua",
+   "bytes": 1721,
+   "sha1": "537e4f5bad36849fc600441a0ff27a6c92df0e0e"
+  },
+  {
+   "path": "RoadsterKit/Shared/TrafficCars",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/TrafficCars.lua",
+   "origin": "main src/Shared/TrafficCars.lua",
+   "bytes": 16630,
+   "sha1": "05946721592f8bd45c5887982682bab269e7bd51"
+  },
+  {
+   "path": "RoadsterKit/Shared/VfxTextures",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/VfxTextures.lua",
+   "origin": "main src/Shared/VfxTextures.lua",
+   "bytes": 2905,
+   "sha1": "da8587e671ec81d71ce1a039dded61b44e98d500"
+  },
+  {
+   "path": "RoadsterKit/Shared/CosmeticTiers",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/CosmeticTiers.lua",
+   "origin": "main src/Shared/CosmeticTiers.lua",
+   "bytes": 15255,
+   "sha1": "8978f092f1bd6c5b77bb4c2ec98bb18c0d076aa3"
+  },
+  {
+   "path": "RoadsterKit/Shared/EngineVoice",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/EngineVoice.lua",
+   "origin": "main src/Shared/EngineVoice.lua",
+   "bytes": 12142,
+   "sha1": "bdcc62c387f16076648cf2c478ba8d1b40ee8242"
+  },
+  {
+   "path": "RoadsterKit/Shared/CopView",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/CopView.lua",
+   "origin": "main src/Shared/CopView.lua",
+   "bytes": 3076,
+   "sha1": "a83d2cb3293315e1eabaf5f7723bdb16dd2e7223"
+  },
+  {
+   "path": "RoadsterKit/Shared/GalaxyTiles",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/GalaxyTiles.lua",
+   "origin": "main src/Shared/GalaxyTiles.lua",
+   "bytes": 7730,
+   "sha1": "68b336aeec1d4945859463b0c906856c92dad6be"
+  },
+  {
+   "path": "RoadsterKit/Shared/EventCosmetics",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/EventCosmetics.lua",
+   "origin": "main src/Shared/EventCosmetics.lua",
+   "bytes": 17221,
+   "sha1": "6131ea70056df54b39c0ff72ff0df94a4cd6f5da"
+  },
+  {
+   "path": "RoadsterKit/Shared/CrewConfig",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/CrewConfig.lua",
+   "origin": "main src/Shared/CrewConfig.lua",
+   "bytes": 13373,
+   "sha1": "3d5a80476b2eb5b6ec50aeef56fbc5ae5d48460c"
+  },
+  {
+   "path": "RoadsterKit/Shared/Roles",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/Roles.lua",
+   "origin": "main src/Shared/Roles.lua",
+   "bytes": 5253,
+   "sha1": "b9bcbb0fdc05226efe14eea28096636de52d59b0"
+  },
+  {
+   "path": "RoadsterKit/Shared/DriverPose",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/DriverPose.lua",
+   "origin": "main src/Shared/DriverPose.lua",
+   "bytes": 10788,
+   "sha1": "e65cf555794b10519b0a13365238fab4ede5fa5a"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Arcade",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Arcade.lua",
+   "origin": "main src/Shared/AChassis/Arcade.lua",
+   "bytes": 53400,
+   "sha1": "5844e5df6b4660ef64c45dbbf247d81709e971d4"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Assist",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Assist.lua",
+   "origin": "main src/Shared/AChassis/Assist.lua",
+   "bytes": 5728,
+   "sha1": "4ab29739d402af4549d4a3a49359933d1047c7b9"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Build",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Build.lua",
+   "origin": "main src/Shared/AChassis/Build.lua",
+   "bytes": 17369,
+   "sha1": "0adbc252da1b5c2765f147f5f308f5dc2b703357"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Drive",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Drive.lua",
+   "origin": "main src/Shared/AChassis/Drive.lua",
+   "bytes": 38830,
+   "sha1": "d3259714efb5f98b8ea2d0d804d73a719dcc878a"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Ledge",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Ledge.lua",
+   "origin": "main src/Shared/AChassis/Ledge.lua",
+   "bytes": 16518,
+   "sha1": "4a8a5c5dd4129086217de717650bed5b0593d7e9"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Tires",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Tires.lua",
+   "origin": "main src/Shared/AChassis/Tires.lua",
+   "bytes": 22091,
+   "sha1": "336dfc7528423a884b7ee44a5bf99fd2d43dd263"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Tune",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Tune.lua",
+   "origin": "main src/Shared/AChassis/Tune.lua",
+   "bytes": 9787,
+   "sha1": "265e53f066040d6fd6934d76ee78dc8ee894b120"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/Units",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/Units.lua",
+   "origin": "main src/Shared/AChassis/Units.lua",
+   "bytes": 587,
+   "sha1": "30525d07372708dc0f6d2d33150c866da4ea1378"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/WallFaces",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/WallFaces.lua",
+   "origin": "main src/Shared/AChassis/WallFaces.lua",
+   "bytes": 39399,
+   "sha1": "b3ea7b579c92d5d9eb9ac4058398e2a8cba55ba2"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/WallRide",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/WallRide.lua",
+   "origin": "main src/Shared/AChassis/WallRide.lua",
+   "bytes": 38197,
+   "sha1": "dfff9f5e5d7e87d05f0304dbc951b5a33058dff5"
+  },
+  {
+   "path": "RoadsterKit/Shared/AChassis/WheelRay",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/AChassis/WheelRay.lua",
+   "origin": "main src/Shared/AChassis/WheelRay.lua",
+   "bytes": 2268,
+   "sha1": "e18ee383c2d16d217738ae4e38061446f8e2bea5"
+  },
+  {
+   "path": "RoadsterKit/Server/Bootstrap",
+   "class": "Script",
+   "file": "src/RoadsterKit/Server/Bootstrap.lua",
+   "origin": "main src/Server/Bootstrap.lua",
+   "bytes": 1380,
+   "sha1": "ca797bcc7c2a4f8c0ff84638883dc846ae2876c3",
+   "enabled": false
+  },
+  {
+   "path": "RoadsterKit/Server/Services/VehicleService",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Server/Services/VehicleService.lua",
+   "origin": "main src/Server/Services/VehicleService.lua",
+   "bytes": 50684,
+   "sha1": "ae5de49724a703b1407801077dccf7b2831db29d"
+  },
+  {
+   "path": "RoadsterKit/Server/Services/CarFxService",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Server/Services/CarFxService.lua",
+   "origin": "main src/Server/Services/CarFxService.lua",
+   "bytes": 2844,
+   "sha1": "ee547185329d7d7983e98d65fe7eac011390cbc4"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/DriveController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/DriveController.lua",
+   "origin": "main src/Client/Controllers/DriveController.lua",
+   "bytes": 39529,
+   "sha1": "66af3e85bdb4820a87c5818e0907f34008858847"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/CameraController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/CameraController.lua",
+   "origin": "main src/Client/Controllers/CameraController.lua",
+   "bytes": 29321,
+   "sha1": "5bed34f7875d90aa122f2aa1be7db2b498bcbf7a"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/CarVisualController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/CarVisualController.lua",
+   "origin": "main src/Client/Controllers/CarVisualController.lua",
+   "bytes": 43843,
+   "sha1": "c99f26e0d39eafecc78bfd1a3636fe21805b9607"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/EngineSoundController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/EngineSoundController.lua",
+   "origin": "main src/Client/Controllers/EngineSoundController.lua",
+   "bytes": 24529,
+   "sha1": "159e96083de6581c84624eeaa167ae7cab2b278b"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/ExhaustFxController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/ExhaustFxController.lua",
+   "origin": "main src/Client/Controllers/ExhaustFxController.lua",
+   "bytes": 77283,
+   "sha1": "f83459064859335189f53a8e9b0cc578a49112b7"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/TireFxController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/TireFxController.lua",
+   "origin": "main src/Client/Controllers/TireFxController.lua",
+   "bytes": 2612,
+   "sha1": "021655ad9d990e32976fcb22eb4493ca4bdf934d"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/CarShakeController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/CarShakeController.lua",
+   "origin": "main src/Client/Controllers/CarShakeController.lua",
+   "bytes": 3442,
+   "sha1": "75a45ea08a1fec0c55e95d72eab4388f70a85ba3"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/AirFlowFxController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/AirFlowFxController.lua",
+   "origin": "main src/Client/Controllers/AirFlowFxController.lua",
+   "bytes": 10282,
+   "sha1": "28a7b50a7272de0bc5a79f002068637d78b4bfc4"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/PadRumbleController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/PadRumbleController.lua",
+   "origin": "main src/Client/Controllers/PadRumbleController.lua",
+   "bytes": 5061,
+   "sha1": "4e190b3dfd376c20d73d6a9d0d137d43a6cfb005"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/DriverPoseController",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/DriverPoseController.lua",
+   "origin": "main src/Client/Controllers/DriverPoseController.lua",
+   "bytes": 12047,
+   "sha1": "fe11425afe1c96390ade9cf224b10a165bd5d49a"
+  },
+  {
+   "path": "RoadsterKit/Client/UI/UIKit",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/UI/UIKit.lua",
+   "origin": "main src/Client/UI/UIKit.lua",
+   "bytes": 34179,
+   "sha1": "7f0264ed476b3ca82346d2a9d3ad2bc2ef3297c6"
+  },
+  {
+   "path": "RoadsterKit/Client/UI/TouchControls",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/UI/TouchControls.lua",
+   "origin": "main src/Client/UI/TouchControls.lua",
+   "bytes": 18542,
+   "sha1": "5bc660fea8aae84e8d41ad7a0319458a98037276"
+  },
+  {
+   "path": "RoadsterKit/Loader",
+   "class": "Script",
+   "file": "src/RoadsterKit/Loader.lua",
+   "origin": "kit own/RoadsterKit/Loader.lua",
+   "bytes": 4537,
+   "sha1": "b96ca3ec7d07ecef43d1df8615a12ef62bb97cfd"
+  },
+  {
+   "path": "RoadsterKit/Shared/KitSettings",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/KitSettings.lua",
+   "origin": "kit own/RoadsterKit/Shared/KitSettings.lua",
+   "bytes": 2941,
+   "sha1": "dfa07b586b897c68c9bb118ccdf4c4b8d03413e8"
+  },
+  {
+   "path": "RoadsterKit/Shared/NetDefs",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/NetDefs.lua",
+   "origin": "kit own/RoadsterKit/Shared/NetDefs.lua",
+   "bytes": 1488,
+   "sha1": "cfedd6fb8ea604bdf1c46e641d752e0252f92033"
+  },
+  {
+   "path": "RoadsterKit/Shared/Traffic",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/Traffic.lua",
+   "origin": "kit own/RoadsterKit/Shared/Traffic.lua",
+   "bytes": 326,
+   "sha1": "f4b3308dcb892c6cfa4c4a4f0499dadfa823bc1b"
+  },
+  {
+   "path": "RoadsterKit/Shared/CarPhysics",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Shared/CarPhysics.lua",
+   "origin": "kit own/RoadsterKit/Shared/CarPhysics.lua",
+   "bytes": 558,
+   "sha1": "abf2dc078f7e89a9063517d0fee505d05d2bcddc"
+  },
+  {
+   "path": "RoadsterKit/Server/Services/DataService",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Server/Services/DataService.lua",
+   "origin": "kit own/RoadsterKit/Server/Services/DataService.lua",
+   "bytes": 1720,
+   "sha1": "68ac59acf75af0d97115e3dd1149f5833becfbc6"
+  },
+  {
+   "path": "RoadsterKit/Server/Services/CharacterService",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Server/Services/CharacterService.lua",
+   "origin": "kit own/RoadsterKit/Server/Services/CharacterService.lua",
+   "bytes": 9015,
+   "sha1": "b9b638f71c357b64c9650c75ddb060ce503e5761"
+  },
+  {
+   "path": "RoadsterKit/Server/Services/KitService",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Server/Services/KitService.lua",
+   "origin": "kit own/RoadsterKit/Server/Services/KitService.lua",
+   "bytes": 25133,
+   "sha1": "9b53a44ff78a83e9ddf6376d8a7f5c668b75491c"
+  },
+  {
+   "path": "RoadsterKit/Client/Bootstrap",
+   "class": "Script",
+   "file": "src/RoadsterKit/Client/Bootstrap.lua",
+   "origin": "kit own/RoadsterKit/Client/Bootstrap.lua",
+   "bytes": 2287,
+   "sha1": "06b7fc5fdbb59ece6338485981c43576b39a27f7",
+   "enabled": false,
+   "runContext": "Client"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/KitClient",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/KitClient.lua",
+   "origin": "kit own/RoadsterKit/Client/Controllers/KitClient.lua",
+   "bytes": 6446,
+   "sha1": "0cbe796b7c3128e6ec66d74deca85045d0df11dd"
+  },
+  {
+   "path": "RoadsterKit/Client/Controllers/KitSelfTest",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/Controllers/KitSelfTest.lua",
+   "origin": "kit own/RoadsterKit/Client/Controllers/KitSelfTest.lua",
+   "bytes": 11229,
+   "sha1": "ac675330a33b251ade905fb3ac4204913f212d30"
+  },
+  {
+   "path": "RoadsterKit/Client/UI/KitHud",
+   "class": "ModuleScript",
+   "file": "src/RoadsterKit/Client/UI/KitHud.lua",
+   "origin": "kit own/RoadsterKit/Client/UI/KitHud.lua",
+   "bytes": 24226,
+   "sha1": "75ef23268d9c59f93ea41883710dfb90dc7758c8"
+  }
+ ]
+}

@@ -1,0 +1,633 @@
+{
+ "eye": [
+  0.0,
+  3.759,
+  -0.9
+ ],
+ "seat": {
+  "hip": [
+   0.0,
+   1.85,
+   -1.0
+  ],
+  "passenger": false,
+  "headTop": 4.05,
+  "elbow": [
+   -0.4,
+   -1,
+   0
+  ]
+ },
+ "seats_new": {
+  "driver": {
+   "scale": 0.7454,
+   "head_top": 4.05,
+   "head_centre": [
+    0.0,
+    3.609,
+    -0.55
+   ],
+   "eye_at_face": [
+    0.0,
+    3.759,
+    -0.9
+   ],
+   "hip_mid": [
+    0.0,
+    1.703,
+    -1.03
+   ],
+   "seat_of_pants": 1.33,
+   "head_box": {
+    "most_through_outside": -0.123,
+    "at": [
+     0.43,
+     4.05,
+     -0.98
+    ],
+    "most_into_underside": -0.061,
+    "into_at": [
+     0.43,
+     4.05,
+     -0.98
+    ]
+   },
+   "head_ellipsoid": {
+    "most_through_outside": -0.172,
+    "at": [
+     0.0,
+     4.05,
+     -0.55
+    ],
+    "most_into_underside": -0.172,
+    "into_at": [
+     0.0,
+     4.05,
+     -0.55
+    ]
+   },
+   "shoulders": {
+    "least_gap_to_side_inside": -0.033,
+    "at": [
+     "LeftUpperArm",
+     [
+      -1.19,
+      2.85,
+      -0.76
+     ]
+    ],
+    "most_past_outside": -0.552,
+    "past_at": [
+     "LeftUpperArm",
+     [
+      -0.97,
+      3.16,
+      -0.9
+     ]
+    ]
+   },
+   "seat_of_pants_into_what_is_under": {
+    "most": 0.063,
+    "at": [
+     0.01,
+     1.31,
+     -0.95
+    ]
+   },
+   "feet_into_floor": {
+    "most": -0.089,
+    "at": [
+     -0.04,
+     1.27,
+     -2.27
+    ]
+   },
+   "parts_least_distance": {
+    "head": {
+     "to_shell": 0.002,
+     "shell_at": [
+      -0.14,
+      3.17,
+      -0.12
+     ],
+     "to_everything": 0.002,
+     "at": [
+      -0.14,
+      3.17,
+      -0.12
+     ]
+    },
+    "torso": {
+     "to_shell": 0.012,
+     "shell_at": [
+      -0.27,
+      3.06,
+      -0.2
+     ],
+     "to_everything": 0.091,
+     "at": [
+      0.75,
+      1.72,
+      -0.75
+     ]
+    },
+    "upper arms": {
+     "to_shell": 0.0,
+     "shell_at": [
+      -1.07,
+      2.51,
+      -0.74
+     ],
+     "to_everything": 0.0,
+     "at": [
+      -1.07,
+      2.51,
+      -0.74
+     ]
+    },
+    "forearms": {
+     "to_shell": 0.04,
+     "shell_at": [
+      0.97,
+      2.43,
+      -1.12
+     ],
+     "to_everything": 0.04,
+     "at": [
+      0.97,
+      2.43,
+      -1.12
+     ]
+    },
+    "hands": {
+     "to_shell": 0.109,
+     "shell_at": [
+      0.07,
+      2.88,
+      -1.95
+     ],
+     "to_everything": 0.109,
+     "at": [
+      0.07,
+      2.88,
+      -1.95
+     ]
+    },
+    "thighs": {
+     "to_shell": 0.002,
+     "shell_at": [
+      -0.72,
+      1.55,
+      -1.83
+     ],
+     "to_everything": 0.075,
+     "at": [
+      0.72,
+      1.65,
+      -1.75
+     ]
+    },
+    "shins": {
+     "to_shell": 0.0,
+     "shell_at": [
+      0.32,
+      1.4,
+      -1.92
+     ],
+     "to_everything": 0.0,
+     "at": [
+      0.32,
+      1.4,
+      -1.92
+     ]
+    },
+    "feet": {
+     "to_shell": 0.089,
+     "shell_at": [
+      -0.04,
+      1.27,
+      -2.27
+     ],
+     "to_everything": 0.089,
+     "at": [
+      -0.04,
+      1.27,
+      -2.27
+     ]
+    }
+   },
+   "hands": {
+    "Right": {
+     "off_grip": 0.0,
+     "shoulder_slid": 0.0
+    },
+    "Left": {
+     "off_grip": 0.0,
+     "shoulder_slid": 0.0
+    }
+   }
+  }
+ },
+ "seats_today_same_seat": {
+  "driver": {
+   "scale": 0.7454,
+   "head_top": 4.05,
+   "head_centre": [
+    0.0,
+    3.609,
+    -0.55
+   ],
+   "eye_at_face": [
+    0.0,
+    3.759,
+    -0.9
+   ],
+   "hip_mid": [
+    0.0,
+    1.703,
+    -1.03
+   ],
+   "seat_of_pants": 1.33,
+   "head_box": {
+    "most_through_outside": -0.123,
+    "at": [
+     0.43,
+     4.05,
+     -0.98
+    ],
+    "most_into_underside": -0.061,
+    "into_at": [
+     0.43,
+     4.05,
+     -0.98
+    ]
+   },
+   "head_ellipsoid": {
+    "most_through_outside": -0.172,
+    "at": [
+     0.0,
+     4.05,
+     -0.55
+    ],
+    "most_into_underside": -0.172,
+    "into_at": [
+     0.0,
+     4.05,
+     -0.55
+    ]
+   },
+   "shoulders": {
+    "least_gap_to_side_inside": -0.083,
+    "at": [
+     "UpperTorso",
+     [
+      -0.75,
+      3.01,
+      -0.21
+     ]
+    ],
+    "most_past_outside": -0.552,
+    "past_at": [
+     "LeftUpperArm",
+     [
+      -0.97,
+      3.16,
+      -0.9
+     ]
+    ]
+   },
+   "seat_of_pants_into_what_is_under": {
+    "most": 0.859,
+    "at": [
+     0.69,
+     1.31,
+     -0.98
+    ]
+   },
+   "feet_into_floor": {
+    "most": -0.089,
+    "at": [
+     -0.04,
+     1.27,
+     -2.27
+    ]
+   },
+   "parts_least_distance": {
+    "head": {
+     "to_shell": 0.06,
+     "shell_at": [
+      0.43,
+      4.05,
+      -0.98
+     ],
+     "to_everything": 0.06,
+     "at": [
+      0.43,
+      4.05,
+      -0.98
+     ]
+    },
+    "torso": {
+     "to_shell": 0.0,
+     "shell_at": [
+      -0.75,
+      2.28,
+      -0.45
+     ],
+     "to_everything": 0.0,
+     "at": [
+      0.75,
+      2.15,
+      -1.22
+     ]
+    },
+    "upper arms": {
+     "to_shell": 0.0,
+     "shell_at": [
+      -1.07,
+      2.51,
+      -0.74
+     ],
+     "to_everything": 0.0,
+     "at": [
+      -1.07,
+      2.51,
+      -0.74
+     ]
+    },
+    "forearms": {
+     "to_shell": 0.04,
+     "shell_at": [
+      0.97,
+      2.43,
+      -1.12
+     ],
+     "to_everything": 0.04,
+     "at": [
+      0.97,
+      2.43,
+      -1.12
+     ]
+    },
+    "hands": {
+     "to_shell": 0.191,
+     "shell_at": [
+      0.9,
+      2.66,
+      -1.85
+     ],
+     "to_everything": 0.191,
+     "at": [
+      0.9,
+      2.66,
+      -1.85
+     ]
+    },
+    "thighs": {
+     "to_shell": 0.0,
+     "shell_at": [
+      -0.73,
+      1.61,
+      -1.58
+     ],
+     "to_everything": 0.002,
+     "at": [
+      0.73,
+      2.15,
+      -1.34
+     ]
+    },
+    "shins": {
+     "to_shell": 0.0,
+     "shell_at": [
+      0.67,
+      1.45,
+      -1.71
+     ],
+     "to_everything": 0.0,
+     "at": [
+      0.67,
+      1.45,
+      -1.71
+     ]
+    },
+    "feet": {
+     "to_shell": 0.011,
+     "shell_at": [
+      0.63,
+      2.0,
+      -2.57
+     ],
+     "to_everything": 0.011,
+     "at": [
+      0.63,
+      2.0,
+      -2.57
+     ]
+    }
+   },
+   "hands": {
+    "Right": {
+     "off_grip": 0.0,
+     "shoulder_slid": 0.0
+    },
+    "Left": {
+     "off_grip": 0.0,
+     "shoulder_slid": 0.0
+    }
+   }
+  }
+ },
+ "yoke": {
+  "points_tested": 148803,
+  "points_inside_swept_solid": 0,
+  "inside_at": [],
+  "least_gap": 0.394,
+  "swept_radius": 0.538,
+  "swept_depth": 0.13
+ },
+ "yoke_to_driver_body": [
+  0.309,
+  "driver LeftUpperLeg"
+ ],
+ "yoke_points_in_solid": 2234,
+ "screen": {
+  "display_points": 50,
+  "hidden_from_eye": 0,
+  "hidden_at": [],
+  "deg_off_normal": 14.7,
+  "distance": 2.0,
+  "view": {
+   "16x9": {
+    "corners_reach": 0.593,
+    "centre": [
+     0.0,
+     -0.437
+    ],
+    "in_front": 1.0,
+    "corners": {
+     "top left": [
+      -0.163,
+      -0.295
+     ],
+     "top right": [
+      0.163,
+      -0.295
+     ],
+     "bottom left": [
+      -0.18,
+      -0.593
+     ],
+     "bottom right": [
+      0.18,
+      -0.593
+     ]
+    }
+   },
+   "19.5x9": {
+    "corners_reach": 0.723,
+    "centre": [
+     0.0,
+     -0.532
+    ],
+    "in_front": 1.0,
+    "corners": {
+     "top left": [
+      -0.163,
+      -0.36
+     ],
+     "top right": [
+      0.163,
+      -0.36
+     ],
+     "bottom left": [
+      -0.18,
+      -0.723
+     ],
+     "bottom right": [
+      0.18,
+      -0.723
+     ]
+    }
+   }
+  },
+  "rim_rise_deg": -4.8,
+  "roadster_yardstick": {
+   "reach_16x9": 1.2,
+   "rim_rise_deg": -4.2
+  },
+  "yoke_swept_points_inside": 0,
+  "yoke_swept_least_gap": 0.636,
+  "clear_of_seated_bodies": [
+   0.611,
+   "driver LeftHand"
+  ],
+  "stalk_end_rays_meeting_the_car": "5 of 6",
+  "bezel_least_gap_to_car": 0.04
+ },
+ "eye_room": {
+  "in_cabin_box": true,
+  "nearest_surface": 0.441,
+  "straight_up": 0.442
+ },
+ "road_new_pitch8": {
+  "road": 0.132,
+  "road_rays": 343,
+  "rays": 2592
+ },
+ "road_new_pitch5": {
+  "road": 0.182,
+  "road_rays": 471,
+  "rays": 2592
+ },
+ "road_new_pitch8_one_sided": {
+  "road": 0.142,
+  "road_rays": 368,
+  "rays": 2592
+ },
+ "road_old_row_eye_pitch8": {
+  "road": 0.014,
+  "road_rays": 36,
+  "rays": 2592
+ },
+ "road_old_row_eye_pitch5": {
+  "road": 0.062,
+  "road_rays": 160,
+  "rays": 2592
+ },
+ "own_line_new": {
+  "-20": {
+   "line_deg": -10.3,
+   "road_from_studs": 20.7
+  },
+  "+0": {
+   "line_deg": -10.3,
+   "road_from_studs": 20.7
+  },
+  "+20": {
+   "line_deg": -10.4,
+   "road_from_studs": 20.5
+  }
+ },
+ "own_line_old_row_eye": {
+  "-20": {
+   "line_deg": -7.6,
+   "road_from_studs": 25.9
+  },
+  "+0": {
+   "line_deg": -4.8,
+   "road_from_studs": 41.1
+  },
+  "+20": {
+   "line_deg": 7.3,
+   "road_from_studs": null
+  }
+ },
+ "wheels_new_pieces": {
+  "FL": 1.046,
+  "FR": 0.967,
+  "RL": null,
+  "RR": null
+ },
+ "wheels_new_pieces_at_arch_rise": {
+  "FL": 1.046,
+  "FR": 0.967,
+  "RL": null,
+  "RR": null
+ },
+ "wheels_new_all": {
+  "FL": -0.146,
+  "FR": -0.176,
+  "RL": -0.006,
+  "RR": -0.007
+ },
+ "wheels_old_all": {
+  "FL": -0.146,
+  "FR": -0.176,
+  "RL": -0.006,
+  "RR": -0.007
+ },
+ "outline": {
+  "side": {
+   "samples": 322,
+   "moved": 0,
+   "largest": 0.0,
+   "where": [],
+   "examples": []
+  },
+  "front": {
+   "samples": 137,
+   "moved": 0,
+   "largest": 0.0,
+   "where": [],
+   "examples": []
+  },
+  "top": {
+   "samples": 322,
+   "moved": 0,
+   "largest": 0.0,
+   "where": [],
+   "examples": []
+  }
+ }
+}

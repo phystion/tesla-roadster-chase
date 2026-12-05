@@ -1,0 +1,33 @@
+samples 1021848; coverage failures 2514, height 1029, on a carriageway 2511; survey tests: {'body': 4125, 'blocker': 491, 'floor': 564}
+  what: {'along body:Trunk': 3377, 'along floor:sidewalk': 420, 'cross body:Pole': 386, 'cross body:Trunk': 313, 'kerb floor:sidewalk': 144, 'along blocker:Parapet': 111, 'along blocker:Bldg_B_Bot_c90o_Window_a_wall': 74, 'along blocker:w': 68, 'along blocker:Bldg_B_Bot_15_Door_a_trim': 55, 'along blocker:Bldg_B_Bot_15_Window_a_wall': 45, 'kerb body:Pole': 37, 'along blocker:Bldg_B_Bot_c90o_Window_a_trim': 30, 'along blocker:Bldg_B_Bot_15_Window_a_glass': 30, 'along blocker:Bldg_B_Bot_15_Window_a_trim': 29, 'turn blocker:Parapet': 18, 'along blocker:Bldg_B_Bot_c90o_Window_a_glass': 15}
+along legs sampled 3464, legs failing 117 ({'body': 3377, 'cov': 333, 'road': 29, 'blocker': 467, 'height': 777, 'floor': 420})
+other pieces (kerb walks, corner turns): samples 204046; failures {('kerb', 'cov'): 2181, ('kerb', 'road'): 2482, ('cross', 'body'): 699, ('kerb', 'body'): 44, ('kerb', 'blocker'): 6, ('kerb', 'height'): 252, ('kerb', 'floor'): 144, ('turn', 'body'): 5, ('turn', 'blocker'): 18}; corners failing 7, crossings failing 101
+height error (part top - plan - 0.4): n 888232, min -2.08, 1% -0.28, median -0.00, 99% 0.24, max 2.08; |err| <= 0.25: 97.9 %, <= 0.5: 99.2 %
+worst height error (-2.0754665051778165, ('along', 'CZPlover|L|4', 5658.5, 8.2, 6658.0))
+worst coverage miss (37.5712953246331, ('kerb', 'MXSK_1760_4346>MXSK_1760_4560', 1736.6, 4380.4))
+wrote p1_data/pieces_box.json
+   CZSandpiper|R|5 {'body': 1, 'height': 108, 'floor': 108} of 330
+   CZPlover|L|5 {'height': 108, 'floor': 108} of 330
+   CZSandpiper|L|5 {'body': 1, 'height': 102, 'floor': 102} of 330
+   CZAxisb|R|4 {'height': 66, 'floor': 66, 'body': 3} of 201
+   WSt4_6|L|1 {'blocker': 133} of 1445
+   WSt5_7|R|1 {'blocker': 128} of 1469
+   CZPlover|L|4 {'height': 108, 'floor': 12} of 183
+   CZSandpiper|L|4 {'height': 108, 'floor': 12} of 183
+   CZSandpiper|R|4 {'height': 108, 'floor': 12} of 183
+   WSt2_7|L|1 {'blocker': 95} of 1454
+   EEAv2|L|5 {'body': 89} of 1016
+   EWSt9_1|R|1 {'body': 89} of 1156
+   EESt4_1|L|1 {'body': 87} of 1158
+   EEAv2|R|3 {'body': 86} of 1056
+   EESt1_2|L|1 {'body': 81} of 1191
+   EEAv3|R|6 {'body': 81} of 1123
+   EEAv3|R|5 {'body': 80} of 1099
+   EWAv1|R|4 {'body': 80} of 1032
+   EWSt3_1|R|1 {'body': 79} of 1156
+   EWAv2|L|5 {'body': 79} of 1032
+   EWSt3_1|L|1 {'body': 78} of 1191
+   EESt5_2|R|1 {'body': 77} of 1176
+   EEAv3|L|8 {'body': 77} of 1056
+   EEAv3|L|5 {'body': 77} of 1032
+   EESt7_1|L|1 {'body': 76} of 1191

@@ -1,0 +1,290 @@
+{
+ "note": "track-card cameras (shots agent 2026-11-06): CFrame.lookAt(eye, target), vertical FOV 45, 1280x720 from 3x2 stitched captures (tools/shots_stitch.py); hidePads = catch pads hidden in the preview copy",
+ "views": {
+  "SkyLoop": {
+   "eye": [
+    -230,
+    640,
+    -110
+   ],
+   "target": [
+    -101.48,
+    545.12,
+    -363.93
+   ],
+   "subject": [
+    -20,
+    542,
+    -424
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkyHalo": {
+   "eye": [
+    735,
+    515,
+    790
+   ],
+   "target": [
+    873.02,
+    443.09,
+    533.52
+   ],
+   "subject": [
+    842,
+    474,
+    628
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkySpiral": {
+   "eye": [
+    860,
+    650,
+    -70
+   ],
+   "target": [
+    997.39,
+    573.5,
+    -325.49
+   ],
+   "subject": [
+    1075,
+    560,
+    -385
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkyForge": {
+   "eye": [
+    -200,
+    640,
+    -990
+   ],
+   "target": [
+    -427.41,
+    574.77,
+    -1174.47
+   ],
+   "subject": [
+    -380,
+    585,
+    -1160
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkySwitchback": {
+   "eye": [
+    430,
+    745,
+    1520
+   ],
+   "target": [
+    209.13,
+    658.8,
+    1336.19
+   ],
+   "subject": [
+    170,
+    645,
+    1260
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkyCoaster": {
+   "eye": [
+    820,
+    505,
+    2860
+   ],
+   "target": [
+    728.56,
+    449.28,
+    2579.76
+   ],
+   "subject": [
+    766,
+    476,
+    2626
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkyLeap": {
+   "eye": [
+    -1450,
+    745,
+    770
+   ],
+   "target": [
+    -1671.09,
+    685.84,
+    576.04
+   ],
+   "subject": [
+    -1660,
+    690,
+    556
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "SkyStratos": {
+   "eye": [
+    2290,
+    845,
+    -260
+   ],
+   "target": [
+    2040.13,
+    774.13,
+    -410.14
+   ],
+   "subject": [
+    2057,
+    795,
+    -430
+   ],
+   "fov": 45,
+   "hidePads": true
+  },
+  "CityDowntown": {
+   "eye": [
+    700,
+    120,
+    330
+   ],
+   "target": [
+    430.43,
+    8.46,
+    260.06
+   ],
+   "subject": [
+    502,
+    36,
+    258
+   ],
+   "fov": 45,
+   "hidePads": false
+  },
+  "CityRing": {
+   "eye": [
+    -230,
+    125,
+    1135
+   ],
+   "target": [
+    41.74,
+    51.65,
+    1031.2
+   ],
+   "subject": [
+    130,
+    12,
+    1010
+   ],
+   "fov": 45,
+   "hidePads": false
+  },
+  "CityCoast": {
+   "eye": [
+    1500,
+    60,
+    2600
+   ],
+   "target": [
+    1502.74,
+    22.94,
+    2302.31
+   ],
+   "subject": [
+    1510,
+    28,
+    2343
+   ],
+   "fov": 45,
+   "hidePads": false
+  },
+  "CityUptown": {
+   "eye": [
+    2120,
+    95,
+    -10
+   ],
+   "target": [
+    1942.71,
+    20.89,
+    -240.38
+   ],
+   "subject": [
+    1990,
+    36,
+    -202
+   ],
+   "fov": 45,
+   "hidePads": false
+  },
+  "CityIndustry": {
+   "eye": [
+    -290,
+    85,
+    -670
+   ],
+   "target": [
+    -429.2,
+    18.15,
+    -927.2
+   ],
+   "subject": [
+    -382,
+    36,
+    -884
+   ],
+   "fov": 45,
+   "hidePads": false
+  },
+  "CityPark": {
+   "eye": [
+    830,
+    100,
+    1100
+   ],
+   "target": [
+    795.57,
+    43.88,
+    807.31
+   ],
+   "subject": [
+    790,
+    20,
+    760
+   ],
+   "fov": 45,
+   "hidePads": false
+  },
+  "CityViaduct": {
+   "eye": [
+    -1890,
+    105,
+    140
+   ],
+   "target": [
+    -2072.72,
+    41.19,
+    369.22
+   ],
+   "subject": [
+    -2110,
+    36,
+    370
+   ],
+   "fov": 45,
+   "hidePads": false
+  }
+ }
+}

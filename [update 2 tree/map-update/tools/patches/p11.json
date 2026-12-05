@@ -1,0 +1,33 @@
+[
+  {
+    "file": "build/00_clear.lua",
+    "edits": [
+      {
+        "old": "--      track, and its new stretch) -> MapUpdateRemoved.Props. Anything bigger is LEFT and listed.",
+        "new": "--      track, and its new stretch), and in the stunt sites reserved on old land (world.lua W.StuntSites, old = true)\n--      -> MapUpdateRemoved.Props. Anything bigger is LEFT and listed."
+      },
+      {
+        "old": "\t\t\tlocal onRail = math.abs(p.X - RL.OldSpur.x) < 9 and p.Z > RL.OldSpur.z0 and p.Z < RL.OldSpur.z1\n\t\t\tif (d and d < 8) or onRail then\n\t\t\t\tlocal _, s = m:GetBoundingBox()\n\t\t\t\tif math.max(s.X, s.Z) <= 45 and p.Y < 40 then\n\t\t\t\t\ttoMove[m] = string.format(\"Model %s at (%.0f, %.0f, %.0f) [%s]\", m:GetFullName(), p.X, p.Y, p.Z, if onRail then \"railway\" else \"road bed\")",
+        "new": "\t\t\tlocal onRail = math.abs(p.X - RL.OldSpur.x) < 9 and p.Z > RL.OldSpur.z0 and p.Z < RL.OldSpur.z1\n\t\t\tlocal site = W.siteAt(p.X, p.Z, 6)\n\t\t\tlocal inSite = site ~= nil and site.old == true\n\t\t\tif (d and d < 8) or onRail or inSite then\n\t\t\t\tlocal _, s = m:GetBoundingBox()\n\t\t\t\tif math.max(s.X, s.Z) <= 45 and p.Y < 40 then\n\t\t\t\t\ttoMove[m] = string.format(\"Model %s at (%.0f, %.0f, %.0f) [%s]\", m:GetFullName(), p.X, p.Y, p.Z, if onRail then \"railway\" elseif inSite then \"stunt site \" .. site.name else \"road bed\")"
+      }
+    ]
+  },
+  {
+    "file": "build/30_land.lua",
+    "edits": [
+      {
+        "old": "\t\t\ttree(x, z, rng:NextNumber(1.2, 1.9), slopesF, false)",
+        "new": "\t\t\ttree(x, z, rng:NextNumber(1.1, 1.8), slopesF, false) -- (forest.lua's stand sizes)"
+      }
+    ]
+  },
+  {
+    "file": "build/10_terrain.lua",
+    "edits": [
+      {
+        "old": "local outcrops = W.outcrops()\nlocal RB = W.RidgeBox",
+        "new": "local outcrops = W.outcrops()\nW.leaves()\nlocal siteProblems = W.checkSites()\nassert(#siteProblems == 0, \"stunt sites: \" .. table.concat(siteProblems, \"; \"))\nlocal RB = W.RidgeBox"
+      }
+    ]
+  }
+]

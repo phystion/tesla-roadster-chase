@@ -1,0 +1,158 @@
+{
+ "option": "A",
+ "tris": {
+  "Paint": 4495,
+  "Trim": 3612,
+  "Accent": 671,
+  "HeadLamp": 304,
+  "TailLamp": 146,
+  "Glass": 204,
+  "Interior": 1462
+ },
+ "tris_total": 10894,
+ "first_person": {
+  "fenders": 0.029,
+  "bonnet": 0.034,
+  "cabin": 0.833,
+  "road": 0.104,
+  "upper_header": 0.0,
+  "upper_pillars_and_rails": 0.118,
+  "upper_clear": 0.882
+ },
+ "fender_holes": {
+  "rays": 6108,
+  "not_paint": 0,
+  "at": []
+ },
+ "wheel_clearance": {
+  "FL": {
+   "at_rest": 0.188,
+   "least_over_steering": 0.185,
+   "touch_rise": 0.26
+  },
+  "FR": {
+   "at_rest": 0.188,
+   "least_over_steering": 0.185,
+   "touch_rise": 0.26
+  },
+  "RL": {
+   "at_rest": 0.141,
+   "least_over_steering": 0.141,
+   "touch_rise": 0.26
+  },
+  "RR": {
+   "at_rest": 0.141,
+   "least_over_steering": 0.141,
+   "touch_rise": 0.26
+  },
+  "arch": 1.59
+ },
+ "quality": {
+  "Paint": {
+   "tris": 4495,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 1461,
+   "non_manifold_edges": 0
+  },
+  "Trim": {
+   "tris": 3612,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 1300,
+   "non_manifold_edges": 0
+  },
+  "Accent": {
+   "tris": 671,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 499,
+   "non_manifold_edges": 0
+  },
+  "HeadLamp": {
+   "tris": 304,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 180,
+   "non_manifold_edges": 0
+  },
+  "TailLamp": {
+   "tris": 146,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 94,
+   "non_manifold_edges": 0
+  },
+  "Glass": {
+   "tris": 204,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 38,
+   "non_manifold_edges": 0
+  },
+  "Interior": {
+   "tris": 1462,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 258,
+   "non_manifold_edges": 0
+  }
+ },
+ "light_gaps": {
+  "across_tested": 3955,
+  "across_through": 5,
+  "across_at": [
+   [
+    2.8,
+    6.0
+   ],
+   [
+    2.7,
+    6.3
+   ],
+   [
+    0.9,
+    8.1
+   ],
+   [
+    1.0,
+    8.1
+   ],
+   [
+    1.7,
+    8.3
+   ]
+  ],
+  "up_tested": 7527,
+  "up_through": 0,
+  "up_at": []
+ },
+ "lamps": {
+  "HeadLamp": {
+   "longest_upright_run": 0.11,
+   "longest_level_run": 0.955
+  },
+  "Accent": {
+   "longest_upright_run": 0.08,
+   "longest_level_run": 0.89
+  }
+ },
+ "lamp_design": {
+  "HeadLamp": "the line's outer parts, 0.10 tall, round the corners onto the shoulder line",
+  "Accent": "the line's middle, 0.08 tall"
+ },
+ "lowest_y": 0.31,
+ "nose_z": -8.42,
+ "renders": [
+  "renders\\front_options\\A_front3q_colour.png",
+  "renders\\front_options\\A_front.png",
+  "renders\\front_options\\A_side.png"
+ ]
+}

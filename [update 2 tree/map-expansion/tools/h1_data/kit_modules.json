@@ -1,0 +1,7050 @@
+{
+ "modules": {
+  "Bldg_A_Bot_7.5_Wall_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 2,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Bot_7.5_Wall_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Bot_7.5_Wall_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Bot_7.5_Wall_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      7.5
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_7.5_Wall_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      7.5
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Bot_15_Wall_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 22.5,
+   "h": 15.0,
+   "parts": 2,
+   "box": [
+    -1.0,
+    0.0,
+    -22.5,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Bot_15_Wall_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -11.25,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Bot_15_Wall_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Bot_15_Wall_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      22.5
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -11.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Wall_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      22.5
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -11.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Bot_15_Window_a": {
+   "from": "E.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 5,
+   "box": [
+    -1.0,
+    0.0,
+    -15.0,
+    0.8,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Bot_15_Window_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Bot_15_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Bot_15_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      226,
+      220,
+      210
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.66,
+      8.77,
+      12.42
+     ],
+     "cf": [
+      -0.03,
+      7.71,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      60,
+      86,
+      74
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      6.68,
+      10.23
+     ],
+     "cf": [
+      -0.8,
+      7.5,
+      -7.52,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      86,
+      162,
+      133
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      6.44,
+      10.16
+     ],
+     "cf": [
+      -0.86,
+      7.5,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Bot_15_Window_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -15.0,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Bot_15_Window_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Bot_15_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Bot_15_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Bot_15_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.75,
+      9.38,
+      13.13
+     ],
+     "cf": [
+      -0.5,
+      6.56,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Bot_15_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Bot_15_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.05,
+      8.86,
+      12.66
+     ],
+     "cf": [
+      -0.39,
+      6.6,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Bot_15_Window_a": {
+   "from": "I.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    -0.005,
+    -15.0,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Bot_15_Window_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Bot_15_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Bot_15_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      136,
+      138,
+      120
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Bot_15_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.75,
+      11.25,
+      11.25
+     ],
+     "cf": [
+      -0.5,
+      5.62,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Bot_15_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Bot_15_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      11.08,
+      10.88
+     ],
+     "cf": [
+      -0.46,
+      5.62,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Bot_15_Window_a": {
+   "from": "C.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 5,
+   "box": [
+    -1.0,
+    0.0,
+    -15.0,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_D_Bot_15_Window_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_D_Bot_15_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_D_Bot_15_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_D_Bot_15_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.38,
+      6.81,
+      15.0
+     ],
+     "cf": [
+      -0.31,
+      6.72,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Bot_15_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      63,
+      91,
+      77
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Bot_15_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      5.26,
+      11.25
+     ],
+     "cf": [
+      -0.73,
+      6.27,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Bot_15_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.19,
+      5.35,
+      10.21
+     ],
+     "cf": [
+      -0.6,
+      6.19,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Bot_15_Door_a": {
+   "from": "A.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -15.0,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Bot_15_Door_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Bot_15_Door_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Bot_15_Door_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      149,
+      137,
+      136
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Door_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      126,
+      104,
+      63
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Door_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.08,
+      2.72,
+      5.0
+     ],
+     "cf": [
+      -0.59,
+      9.89,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Metal",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_Door_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.75,
+      10.62,
+      5.0
+     ],
+     "cf": [
+      -0.62,
+      5.31,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      90,
+      76,
+      66
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Bot_15_Door_a": {
+   "from": "A.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -15.0,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Bot_15_Door_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Bot_15_Door_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Bot_15_Door_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      149,
+      137,
+      136
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Bot_15_Door_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.75,
+      11.25,
+      13.25
+     ],
+     "cf": [
+      -0.5,
+      5.63,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      90,
+      76,
+      66
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Bot_15_Door_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      126,
+      104,
+      63
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Bot_15_Door_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.06,
+      8.6,
+      12.74
+     ],
+     "cf": [
+      -0.3,
+      6.57,
+      -7.57,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Metal",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Bot_15_Door_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    -0.005,
+    -15.0,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Bot_15_Door_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Bot_15_Door_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Bot_15_Door_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Bot_15_Door_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.75,
+      11.25,
+      13.08
+     ],
+     "cf": [
+      -0.5,
+      5.62,
+      -7.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Bot_15_Door_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Bot_15_Door_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.08,
+      11.07,
+      12.95
+     ],
+     "cf": [
+      -0.5,
+      5.77,
+      -7.65,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Metal",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Bot_15_GarageDoor_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": false,
+   "w": 15.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    -0.005,
+    -15.0,
+    0.75,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Bot_15_GarageDoor_a_wall",
+    "cf": [
+     -0.5,
+     6.25,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Bot_15_GarageDoor_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Bot_15_GarageDoor_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      12.5,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      6.25,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_15_GarageDoor_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.56,
+      12.54,
+      12.53
+     ],
+     "cf": [
+      -0.03,
+      6.27,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      163,
+      162,
+      165
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_GarageDoor_a_rollup",
+     "c": "MeshPart",
+     "s": [
+      0.33,
+      12.39,
+      11.45
+     ],
+     "cf": [
+      -0.42,
+      6.19,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      163,
+      162,
+      165
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_15_GarageDoor_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      1.4,
+      2.5,
+      15.0
+     ],
+     "cf": [
+      -0.3,
+      13.75,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Bot_c90o_Wall_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 2,
+   "box": [
+    -7.5,
+    0.0,
+    -7.9,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Bot_Wall_c90_a",
+    "cf": [
+     -3.75,
+     6.25,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_Bot_Wall_c90_a"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Bot_Wall_c90_a",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      12.5,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      6.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_c90o_Wall_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      7.9,
+      2.5,
+      7.9
+     ],
+     "cf": [
+      -3.55,
+      13.75,
+      -3.95,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Bot_c90o_Window_a": {
+   "from": "A.Bldg_Bottom",
+   "kind": "bot",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 5,
+   "box": [
+    -7.5,
+    0.0,
+    -8.295,
+    0.795,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Bot_c90o_Window_a_wall",
+    "cf": [
+     -3.75,
+     6.25,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Bot_c90o_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Bot_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      12.5,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      6.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      149,
+      137,
+      136
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Bot_c90o_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      7.9,
+      2.5,
+      7.9
+     ],
+     "cf": [
+      -3.55,
+      13.75,
+      -3.95,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      126,
+      104,
+      63
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      6.63,
+      8.77,
+      7.01
+     ],
+     "cf": [
+      -2.52,
+      7.71,
+      -4.79,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      90,
+      76,
+      66
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      3.92,
+      6.76,
+      4.3
+     ],
+     "cf": [
+      -2.83,
+      7.5,
+      -4.49,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Bot_c90o_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      3.94,
+      6.44,
+      4.29
+     ],
+     "cf": [
+      -2.75,
+      7.5,
+      -4.57,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Bot_c90o_Window_a": {
+   "from": "F.Bldg_Bottom",
+   "kind": "bot",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -7.5,
+    0.0,
+    -7.9,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Bot_c90o_Window_a_wall",
+    "cf": [
+     -3.75,
+     6.25,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Bot_c90o_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Bot_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      12.5,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      6.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      111,
+      107,
+      99
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Bot_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      6.44,
+      9.38,
+      6.44
+     ],
+     "cf": [
+      -3.34,
+      6.56,
+      -4.16,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Bot_c90o_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      7.9,
+      2.5,
+      7.9
+     ],
+     "cf": [
+      -3.55,
+      13.75,
+      -3.95,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      92,
+      126,
+      97
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Bot_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      5.98,
+      8.94,
+      5.97
+     ],
+     "cf": [
+      -3.29,
+      6.56,
+      -4.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Bot_c90o_Window_a": {
+   "from": "B.Bldg_Bottom",
+   "kind": "bot",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -7.5,
+    -0.005,
+    -7.9,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Bot_c90o_Window_a_wall",
+    "cf": [
+     -3.75,
+     6.25,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Bot_c90o_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Bot_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      12.5,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      6.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Bot_c90o_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      7.9,
+      2.5,
+      7.9
+     ],
+     "cf": [
+      -3.55,
+      13.75,
+      -3.95,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Bot_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      5.08,
+      11.07,
+      5.04
+     ],
+     "cf": [
+      -3.02,
+      5.62,
+      -4.52,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Bot_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      5.5,
+      11.25,
+      5.5
+     ],
+     "cf": [
+      -2.88,
+      5.62,
+      -4.62,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Bot_c90o_Window_a": {
+   "from": "C.Bldg_Bottom",
+   "kind": "bot",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 5,
+   "box": [
+    -7.5,
+    0.0,
+    -7.9,
+    0.4,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_D_Bot_c90o_Window_a_topTrim",
+    "cf": [
+     -3.55,
+     13.75,
+     -3.95,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_D_Bot_c90o_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_D_Bot_c90o_Window_a_topTrim",
+     "c": "MeshPart",
+     "s": [
+      7.9,
+      2.5,
+      7.9
+     ],
+     "cf": [
+      -3.55,
+      13.75,
+      -3.95,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      63,
+      91,
+      77
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Bot_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      12.5,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      6.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_D_Bot_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      7.88,
+      6.81,
+      7.88
+     ],
+     "cf": [
+      -3.56,
+      6.72,
+      -3.94,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Bot_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      4.8,
+      5.26,
+      4.79
+     ],
+     "cf": [
+      -3.19,
+      6.27,
+      -4.27,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Bot_c90o_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      4.46,
+      5.09,
+      4.42
+     ],
+     "cf": [
+      -2.87,
+      6.32,
+      -4.61,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_7.5_WallShort_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    0.8,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Top_7.5_WallShort_a_wall",
+    "cf": [
+     -0.5,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Top_7.5_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Top_7.5_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -0.5,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Top_7.5_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.66,
+      10.52,
+      6.8
+     ],
+     "cf": [
+      -0.03,
+      8.71,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_7.5_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.06,
+      8.19,
+      4.56
+     ],
+     "cf": [
+      -0.9,
+      8.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_7.5_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      8.19,
+      4.56
+     ],
+     "cf": [
+      -0.84,
+      8.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      27,
+      42,
+      53
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Top_7.5_WallShort_a": {
+   "from": "G.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -0.8,
+    0.0,
+    -7.5,
+    0.0,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Top_7.5_WallShort_a_wall",
+    "cf": [
+     -0.4,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Top_7.5_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Top_7.5_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      0.8,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -0.4,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      226,
+      155,
+      64
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.13,
+      7.19,
+      2.66
+     ],
+     "cf": [
+      -0.62,
+      9.0,
+      -3.8,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.56,
+      8.25,
+      3.63
+     ],
+     "cf": [
+      -0.28,
+      9.0,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      60,
+      86,
+      74
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      7.17,
+      2.56
+     ],
+     "cf": [
+      -0.51,
+      9.01,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      27,
+      42,
+      53
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Top_7.5_WallShort_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 3,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    0.0,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Top_7.5_WallShort_a_wall",
+    "cf": [
+     -0.5,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Top_7.5_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Top_7.5_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -0.5,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Top_7.5_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.13,
+      14.72,
+      6.55
+     ],
+     "cf": [
+      -0.58,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Top_7.5_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.57,
+      14.81,
+      7.2
+     ],
+     "cf": [
+      -0.29,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Top_7.5_WallShort_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.01,
+    0.0,
+    -7.5,
+    0.62,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_D_Top_7.5_WallShort_a_trim",
+    "cf": [
+     -0.19,
+     8.31,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_D_Top_7.5_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_D_Top_7.5_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.62,
+      7.36,
+      7.5
+     ],
+     "cf": [
+      -0.19,
+      8.31,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Top_7.5_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      6.03,
+      4.01
+     ],
+     "cf": [
+      -0.83,
+      8.17,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Top_7.5_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -0.51,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_D_Top_7.5_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      5.09,
+      2.71
+     ],
+     "cf": [
+      -0.51,
+      8.18,
+      -3.72,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_30_WallShort_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -30.0,
+    0.8,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Top_30_WallShort_a_wall",
+    "cf": [
+     -0.5,
+     7.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Top_30_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Top_30_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      15.0,
+      30.0
+     ],
+     "cf": [
+      -0.5,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Top_30_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.66,
+      10.52,
+      29.3
+     ],
+     "cf": [
+      -0.03,
+      8.71,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_30_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.05,
+      8.19,
+      27.06
+     ],
+     "cf": [
+      -0.84,
+      8.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_30_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      8.19,
+      27.06
+     ],
+     "cf": [
+      -0.84,
+      8.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Top_30_WallShort_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 15.0,
+   "parts": 5,
+   "box": [
+    -0.8,
+    0.0,
+    -30.0,
+    0.625,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Top_30_WallShort_a_wall",
+    "cf": [
+     -0.4,
+     7.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Top_30_WallShort_a_wall"
+   ],
+   "accent": [
+    "Bldg_B_Top_30_WallShort_a_deco"
+   ],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Top_30_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      0.8,
+      15.0,
+      30.0
+     ],
+     "cf": [
+      -0.4,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      111,
+      107,
+      99
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Top_30_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.07,
+      7.19,
+      25.06
+     ],
+     "cf": [
+      -0.52,
+      9.0,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_30_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.56,
+      8.25,
+      26.13
+     ],
+     "cf": [
+      -0.28,
+      9.0,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_30_WallShort_a_deco",
+     "c": "MeshPart",
+     "s": [
+      0.63,
+      15.0,
+      30.0
+     ],
+     "cf": [
+      0.31,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      181,
+      173,
+      156
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "accent"
+    },
+    {
+     "n": "Bldg_B_Top_30_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      7.17,
+      25.05
+     ],
+     "cf": [
+      -0.51,
+      9.01,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Top_30_WallShort_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 15.0,
+   "parts": 3,
+   "box": [
+    -1.0,
+    0.0,
+    -30.0,
+    0.0,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Top_30_WallShort_a_wall",
+    "cf": [
+     -0.5,
+     7.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Top_30_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Top_30_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      15.0,
+      30.0
+     ],
+     "cf": [
+      -0.5,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Top_30_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.06,
+      14.72,
+      29.05
+     ],
+     "cf": [
+      -0.54,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Top_30_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.57,
+      14.81,
+      29.7
+     ],
+     "cf": [
+      -0.29,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Top_30_WallShort_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -1.025,
+    0.0,
+    -30.0,
+    0.62,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_D_Top_30_WallShort_a_trim",
+    "cf": [
+     -0.2,
+     8.31,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_D_Top_30_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_D_Top_30_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.64,
+      7.36,
+      30.0
+     ],
+     "cf": [
+      -0.2,
+      8.31,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Top_30_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      6.5,
+      26.51
+     ],
+     "cf": [
+      -0.77,
+      7.91,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Top_30_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.01,
+      15.0,
+      30.0
+     ],
+     "cf": [
+      -0.52,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_D_Top_30_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      5.09,
+      25.26
+     ],
+     "cf": [
+      -0.51,
+      8.18,
+      -14.99,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_c90o_WallShort_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -7.5,
+    0.0,
+    -8.295,
+    0.795,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Top_c90o_WallShort_a_wall",
+    "cf": [
+     -3.75,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Top_c90o_WallShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Top_c90o_WallShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Top_c90o_WallShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      7.95,
+      10.52,
+      7.95
+     ],
+     "cf": [
+      -3.18,
+      8.71,
+      -4.32,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_c90o_WallShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      5.17,
+      8.19,
+      5.17
+     ],
+     "cf": [
+      -3.45,
+      8.5,
+      -4.05,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_c90o_WallShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      5.28,
+      8.19,
+      5.28
+     ],
+     "cf": [
+      -3.39,
+      8.5,
+      -4.11,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Top_c90oShort_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 5,
+   "box": [
+    -7.5,
+    0.0,
+    -8.08,
+    0.58,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Top_c90oShort_a_wall",
+    "cf": [
+     -3.75,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Top_c90oShort_a_wall"
+   ],
+   "accent": [
+    "Bldg_B_Top_c90oShort_a_deco"
+   ],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Top_c90oShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      111,
+      107,
+      99
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Top_c90oShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      4.49,
+      7.19,
+      4.49
+     ],
+     "cf": [
+      -2.8,
+      9.0,
+      -4.71,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_c90oShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      5.58,
+      8.25,
+      5.58
+     ],
+     "cf": [
+      -2.79,
+      9.0,
+      -4.73,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_c90oShort_a_deco",
+     "c": "MeshPart",
+     "s": [
+      8.08,
+      15.0,
+      8.08
+     ],
+     "cf": [
+      -3.46,
+      7.5,
+      -4.04,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      181,
+      173,
+      156
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "accent"
+    },
+    {
+     "n": "Bldg_B_Top_c90oShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      4.59,
+      7.17,
+      4.59
+     ],
+     "cf": [
+      -2.73,
+      9.01,
+      -4.77,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Top_c90oShort_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 3,
+   "box": [
+    -7.5,
+    0.0,
+    -7.505,
+    0.0,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Top_c90oShort_a_wall",
+    "cf": [
+     -3.75,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Top_c90oShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Top_c90oShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Top_c90oShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      6.45,
+      14.72,
+      6.45
+     ],
+     "cf": [
+      -3.8,
+      7.5,
+      -3.7,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Top_c90oShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      7.35,
+      14.81,
+      7.35
+     ],
+     "cf": [
+      -3.68,
+      7.5,
+      -3.83,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Top_c90oShort_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 15.0,
+   "parts": 4,
+   "box": [
+    -7.5,
+    0.0,
+    -8.12,
+    0.62,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_D_Top_c90oShort_a_wall",
+    "cf": [
+     -3.75,
+     7.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_D_Top_c90oShort_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_D_Top_c90oShort_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      15.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      7.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      215,
+      197,
+      154
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_D_Top_c90oShort_a_glass",
+     "c": "MeshPart",
+     "s": [
+      5.0,
+      5.96,
+      5.0
+     ],
+     "cf": [
+      -3.25,
+      8.14,
+      -4.25,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Top_c90oShort_a_trim",
+     "c": "MeshPart",
+     "s": [
+      8.12,
+      7.36,
+      8.12
+     ],
+     "cf": [
+      -3.44,
+      8.31,
+      -4.06,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_D_Top_c90oShort_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      4.71,
+      5.09,
+      4.71
+     ],
+     "cf": [
+      -2.78,
+      8.18,
+      -4.72,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_7.5_Window_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 45.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    0.8,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Top_7.5_Window_a_wall",
+    "cf": [
+     -0.5,
+     22.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Top_7.5_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Top_7.5_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      -0.5,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Top_7.5_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.66,
+      40.51,
+      6.8
+     ],
+     "cf": [
+      -0.03,
+      23.71,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_7.5_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      38.19,
+      4.56
+     ],
+     "cf": [
+      -0.85,
+      23.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_7.5_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      38.16,
+      4.56
+     ],
+     "cf": [
+      -0.84,
+      23.49,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Top_7.5_Window_a": {
+   "from": "J.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 45.0,
+   "parts": 5,
+   "box": [
+    -0.8,
+    0.0,
+    -7.5,
+    0.58,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Top_7.5_Window_a_wall",
+    "cf": [
+     -0.4,
+     22.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Top_7.5_Window_a_wall"
+   ],
+   "accent": [
+    "Bldg_B_Top_7.5_Window_a_deco"
+   ],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Top_7.5_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      0.8,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      -0.4,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      181,
+      173,
+      156
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      37.19,
+      2.56
+     ],
+     "cf": [
+      -0.54,
+      24.0,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.56,
+      38.25,
+      3.63
+     ],
+     "cf": [
+      -0.28,
+      24.0,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_Window_a_deco",
+     "c": "MeshPart",
+     "s": [
+      0.58,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      0.29,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      111,
+      107,
+      99
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "accent"
+    },
+    {
+     "n": "Bldg_B_Top_7.5_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      37.15,
+      2.56
+     ],
+     "cf": [
+      -0.51,
+      24.0,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Top_7.5_Window_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 7.5,
+   "h": 45.0,
+   "parts": 3,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    0.0,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Top_7.5_Window_a_wall",
+    "cf": [
+     -0.5,
+     22.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Top_7.5_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Top_7.5_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      -0.5,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      181,
+      173,
+      156
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Top_7.5_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.03,
+      44.72,
+      6.55
+     ],
+     "cf": [
+      -0.56,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Top_7.5_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.57,
+      44.81,
+      7.2
+     ],
+     "cf": [
+      -0.29,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_30_Wall_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 45.0,
+   "parts": 4,
+   "box": [
+    -1.0,
+    0.0,
+    -30.0,
+    0.8,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Top_30_Wall_a_wall",
+    "cf": [
+     -0.5,
+     22.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Top_30_Wall_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Top_30_Wall_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      45.0,
+      30.0
+     ],
+     "cf": [
+      -0.5,
+      22.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Top_30_Wall_a_trim",
+     "c": "MeshPart",
+     "s": [
+      1.66,
+      40.51,
+      29.3
+     ],
+     "cf": [
+      -0.03,
+      23.71,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_30_Wall_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.05,
+      38.19,
+      27.06
+     ],
+     "cf": [
+      -0.84,
+      23.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_30_Wall_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      38.16,
+      27.06
+     ],
+     "cf": [
+      -0.84,
+      23.49,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Top_30_Wall_a": {
+   "from": "F.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 45.0,
+   "parts": 5,
+   "box": [
+    -0.8,
+    0.0,
+    -30.0,
+    0.58,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Top_30_Wall_a_wall",
+    "cf": [
+     -0.4,
+     22.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Top_30_Wall_a_wall"
+   ],
+   "accent": [
+    "Bldg_B_Top_30_Wall_a_deco"
+   ],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Top_30_Wall_a_wall",
+     "c": "MeshPart",
+     "s": [
+      0.8,
+      45.0,
+      30.0
+     ],
+     "cf": [
+      -0.4,
+      22.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      160,
+      218,
+      169
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Top_30_Wall_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.07,
+      37.19,
+      25.06
+     ],
+     "cf": [
+      -0.52,
+      24.0,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_30_Wall_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.56,
+      38.25,
+      26.13
+     ],
+     "cf": [
+      -0.28,
+      24.0,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      92,
+      126,
+      97
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_30_Wall_a_deco",
+     "c": "MeshPart",
+     "s": [
+      0.58,
+      45.0,
+      30.0
+     ],
+     "cf": [
+      0.29,
+      22.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "accent"
+    },
+    {
+     "n": "Bldg_B_Top_30_Wall_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      0.16,
+      37.15,
+      25.05
+     ],
+     "cf": [
+      -0.51,
+      24.0,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      92,
+      126,
+      97
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Top_30_Wall_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 30.0,
+   "h": 45.0,
+   "parts": 3,
+   "box": [
+    -1.0,
+    0.0,
+    -30.0,
+    0.0,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Top_30_Wall_a_wall",
+    "cf": [
+     -0.5,
+     22.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Top_30_Wall_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Top_30_Wall_a_wall",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      45.0,
+      30.0
+     ],
+     "cf": [
+      -0.5,
+      22.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Top_30_Wall_a_glass",
+     "c": "MeshPart",
+     "s": [
+      0.06,
+      44.72,
+      29.05
+     ],
+     "cf": [
+      -0.54,
+      22.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Top_30_Wall_a_trim",
+     "c": "MeshPart",
+     "s": [
+      0.57,
+      44.81,
+      29.7
+     ],
+     "cf": [
+      -0.29,
+      22.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_c90o_Window_a": {
+   "from": "B.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 45.0,
+   "parts": 4,
+   "box": [
+    -7.5,
+    0.0,
+    -8.295,
+    0.795,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_A_Top_c90o_Window_a_wall",
+    "cf": [
+     -3.75,
+     22.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_A_Top_c90o_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Top_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_A_Top_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      7.95,
+      40.51,
+      7.95
+     ],
+     "cf": [
+      -3.18,
+      23.71,
+      -4.32,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      5.17,
+      38.19,
+      5.17
+     ],
+     "cf": [
+      -3.45,
+      23.5,
+      -4.05,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Top_c90o_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      5.28,
+      38.16,
+      5.28
+     ],
+     "cf": [
+      -3.39,
+      23.49,
+      -4.11,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Top_c90o_Window_a": {
+   "from": "F.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 45.0,
+   "parts": 5,
+   "box": [
+    -7.5,
+    0.0,
+    -8.08,
+    0.58,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_B_Top_c90o_Window_a_wall",
+    "cf": [
+     -3.75,
+     22.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_B_Top_c90o_Window_a_wall"
+   ],
+   "accent": [
+    "Bldg_B_Top_c90o_Window_a_deco"
+   ],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_B_Top_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      160,
+      218,
+      169
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_B_Top_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      4.49,
+      37.19,
+      4.49
+     ],
+     "cf": [
+      -2.8,
+      24.0,
+      -4.71,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      5.58,
+      38.25,
+      5.58
+     ],
+     "cf": [
+      -2.79,
+      24.0,
+      -4.73,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      92,
+      126,
+      97
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_B_Top_c90o_Window_a_deco",
+     "c": "MeshPart",
+     "s": [
+      8.08,
+      45.0,
+      8.08
+     ],
+     "cf": [
+      -3.46,
+      22.5,
+      -4.04,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      17,
+      17,
+      17
+     ],
+     "kids": [
+      "Texture",
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "accent"
+    },
+    {
+     "n": "Bldg_B_Top_c90o_Window_a_windowPanes",
+     "c": "MeshPart",
+     "s": [
+      4.59,
+      37.15,
+      4.59
+     ],
+     "cf": [
+      -2.73,
+      24.0,
+      -4.77,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      92,
+      126,
+      97
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Top_c90o_Window_a": {
+   "from": "I.Bldg_Top",
+   "kind": "top",
+   "corner": true,
+   "w": 7.5,
+   "h": 45.0,
+   "parts": 3,
+   "box": [
+    -7.5,
+    0.0,
+    -7.505,
+    0.0,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_C_Top_c90o_Window_a_wall",
+    "cf": [
+     -3.75,
+     22.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_C_Top_c90o_Window_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_C_Top_c90o_Window_a_wall",
+     "c": "MeshPart",
+     "s": [
+      7.5,
+      45.0,
+      7.5
+     ],
+     "cf": [
+      -3.75,
+      22.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      124,
+      92,
+      70
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    },
+    {
+     "n": "Bldg_C_Top_c90o_Window_a_glass",
+     "c": "MeshPart",
+     "s": [
+      6.45,
+      44.72,
+      6.45
+     ],
+     "cf": [
+      -3.8,
+      22.5,
+      -3.7,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_C_Top_c90o_Window_a_trim",
+     "c": "MeshPart",
+     "s": [
+      7.35,
+      44.81,
+      7.35
+     ],
+     "cf": [
+      -3.68,
+      22.5,
+      -3.83,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Top_7.5_Wall_a": {
+   "from": "C.Bldg_Top",
+   "kind": "top",
+   "corner": false,
+   "w": 15.0,
+   "h": 45.0,
+   "parts": 1,
+   "box": [
+    -1.0,
+    0.0,
+    -15.0,
+    0.0,
+    45.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Top_Wall_7.5",
+    "cf": [
+     -0.5,
+     22.5,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_Top_Wall_7.5"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Top_Wall_7.5",
+     "c": "MeshPart",
+     "s": [
+      1.0,
+      45.0,
+      15.0
+     ],
+     "cf": [
+      -0.5,
+      22.5,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Brick",
+     "col": [
+      56,
+      144,
+      162
+     ],
+     "kids": [
+      "Texture"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    }
+   ]
+  },
+  "Bldg_A_Cap_30_Straight_a": {
+   "from": "B.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 30.0,
+   "h": 2.5,
+   "parts": 1,
+   "box": [
+    -1.005,
+    0.0,
+    -30.0,
+    1.125,
+    2.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_30_a",
+    "cf": [
+     0.06,
+     1.25,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_30_a",
+     "c": "MeshPart",
+     "s": [
+      2.13,
+      2.5,
+      30.0
+     ],
+     "cf": [
+      0.06,
+      1.25,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Cap_7.5_Straight_a": {
+   "from": "B.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 7.58,
+   "h": 2.5,
+   "parts": 1,
+   "box": [
+    -1.005,
+    0.0,
+    -7.58,
+    1.125,
+    2.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_7.5_a",
+    "cf": [
+     0.06,
+     1.25,
+     -3.79,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_7.5_a",
+     "c": "MeshPart",
+     "s": [
+      2.13,
+      2.5,
+      7.58
+     ],
+     "cf": [
+      0.06,
+      1.25,
+      -3.79,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Cap_c90o_a": {
+   "from": "B.Cornices_Caps",
+   "kind": "cap",
+   "corner": true,
+   "w": 7.5,
+   "h": 2.5,
+   "parts": 1,
+   "box": [
+    -7.51,
+    0.0,
+    -8.64,
+    1.13,
+    2.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_c90o_a",
+    "cf": [
+     -3.19,
+     1.25,
+     -4.32,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_c90o_a",
+     "c": "MeshPart",
+     "s": [
+      8.64,
+      2.5,
+      8.64
+     ],
+     "cf": [
+      -3.19,
+      1.25,
+      -4.32,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Cap_30_Straight_a": {
+   "from": "I.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 30.0,
+   "h": 3.0,
+   "parts": 1,
+   "box": [
+    -1.0,
+    0.0,
+    -30.0,
+    1.78,
+    3.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_30_b",
+    "cf": [
+     0.39,
+     1.5,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_30_b",
+     "c": "MeshPart",
+     "s": [
+      2.78,
+      3.0,
+      30.0
+     ],
+     "cf": [
+      0.39,
+      1.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Cap_7.5_Straight_a": {
+   "from": "G.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 7.5,
+   "h": 3.0,
+   "parts": 1,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    1.78,
+    3.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_7.5_b",
+    "cf": [
+     0.39,
+     1.5,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_7.5_b",
+     "c": "MeshPart",
+     "s": [
+      2.78,
+      3.0,
+      7.5
+     ],
+     "cf": [
+      0.39,
+      1.5,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      60,
+      86,
+      74
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_B_Cap_c90o_a": {
+   "from": "I.Cornices_Caps",
+   "kind": "cap",
+   "corner": true,
+   "w": 7.5,
+   "h": 3.0,
+   "parts": 1,
+   "box": [
+    -7.5,
+    0.0,
+    -9.275,
+    1.78,
+    3.0,
+    -0.005
+   ],
+   "ref": {
+    "n": "Bldg_Cap_c90o_b",
+    "cf": [
+     -2.86,
+     1.5,
+     -4.64,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_c90o_b",
+     "c": "MeshPart",
+     "s": [
+      9.28,
+      3.0,
+      9.27
+     ],
+     "cf": [
+      -2.86,
+      1.5,
+      -4.64,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Cap_30_Straight_a": {
+   "from": "I.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 30.0,
+   "h": 2.5,
+   "parts": 1,
+   "box": [
+    -1.0,
+    0.0,
+    -30.0,
+    0.38,
+    2.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_30_c",
+    "cf": [
+     -0.31,
+     1.25,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_30_c",
+     "c": "MeshPart",
+     "s": [
+      1.38,
+      2.5,
+      30.0
+     ],
+     "cf": [
+      -0.31,
+      1.25,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Cap_7.5_Straight_a": {
+   "from": "I.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 7.5,
+   "h": 2.5,
+   "parts": 1,
+   "box": [
+    -1.0,
+    0.0,
+    -7.5,
+    0.38,
+    2.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_7.5_c",
+    "cf": [
+     -0.31,
+     1.25,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_7.5_c",
+     "c": "MeshPart",
+     "s": [
+      1.38,
+      2.5,
+      7.5
+     ],
+     "cf": [
+      -0.31,
+      1.25,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_C_Cap_c90o_a": {
+   "from": "I.Cornices_Caps",
+   "kind": "cap",
+   "corner": true,
+   "w": 7.5,
+   "h": 2.5,
+   "parts": 1,
+   "box": [
+    -7.515,
+    0.0,
+    -7.885,
+    0.375,
+    2.5,
+    0.005
+   ],
+   "ref": {
+    "n": "Bldg_Cap_c90o_c",
+    "cf": [
+     -3.57,
+     1.25,
+     -3.94,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_c90o_c",
+     "c": "MeshPart",
+     "s": [
+      7.89,
+      2.5,
+      7.89
+     ],
+     "cf": [
+      -3.57,
+      1.25,
+      -3.94,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      85,
+      115,
+      89
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Cap_30_Straight_a": {
+   "from": "B.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 30.0,
+   "h": 3.5,
+   "parts": 1,
+   "box": [
+    -1.005,
+    0.0,
+    -30.0,
+    2.125,
+    3.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_30_d",
+    "cf": [
+     0.56,
+     1.75,
+     -15.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_30_d",
+     "c": "MeshPart",
+     "s": [
+      3.13,
+      3.5,
+      30.0
+     ],
+     "cf": [
+      0.56,
+      1.75,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Cap_7.5_Straight_a": {
+   "from": "B.Cornices_Caps",
+   "kind": "cap",
+   "corner": false,
+   "w": 7.5,
+   "h": 3.5,
+   "parts": 1,
+   "box": [
+    -1.005,
+    0.0,
+    -7.5,
+    2.125,
+    3.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_7.5_d",
+    "cf": [
+     0.56,
+     1.75,
+     -3.75,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_7.5_d",
+     "c": "MeshPart",
+     "s": [
+      3.13,
+      3.5,
+      7.5
+     ],
+     "cf": [
+      0.56,
+      1.75,
+      -3.75,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_D_Cap_c90o_a": {
+   "from": "B.Cornices_Caps",
+   "kind": "cap",
+   "corner": true,
+   "w": 7.5,
+   "h": 3.5,
+   "parts": 1,
+   "box": [
+    -7.51,
+    0.0,
+    -9.64,
+    2.13,
+    3.5,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Cap_c90o_d",
+    "cf": [
+     -2.69,
+     1.75,
+     -4.82,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Cap_c90o_d",
+     "c": "MeshPart",
+     "s": [
+      9.64,
+      3.5,
+      9.64
+     ],
+     "cf": [
+      -2.69,
+      1.75,
+      -4.82,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_Door_A": {
+   "from": "B.Bldg_Doors",
+   "kind": "door",
+   "corner": false,
+   "w": 4.0,
+   "h": 7.5,
+   "parts": 2,
+   "box": [
+    -4.0,
+    0.0,
+    -0.21,
+    0.0,
+    7.5,
+    0.21
+   ],
+   "ref": {
+    "n": "Bldg_Door_A_frame",
+    "cf": [
+     -2.0,
+     3.75,
+     0.0,
+     0.0,
+     90.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Door_A_frame",
+     "c": "MeshPart",
+     "s": [
+      0.42,
+      7.5,
+      4.0
+     ],
+     "cf": [
+      -2.0,
+      3.75,
+      0.0,
+      0.0,
+      90.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_Door_A_glass",
+     "c": "MeshPart",
+     "s": [
+      0.07,
+      7.21,
+      3.68
+     ],
+     "cf": [
+      -2.01,
+      3.75,
+      -0.01,
+      0.0,
+      90.0,
+      0.0
+     ],
+     "mat": "Metal",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_Door_B": {
+   "from": "G.Bldg_Doors",
+   "kind": "door",
+   "corner": false,
+   "w": 4.0,
+   "h": 7.5,
+   "parts": 3,
+   "box": [
+    -0.28,
+    0.0,
+    0.0,
+    0.28,
+    7.5,
+    4.0
+   ],
+   "ref": {
+    "n": "Bldg_Door_B_frame",
+    "cf": [
+     0.0,
+     3.75,
+     2.0,
+     0.0,
+     180.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Door_B_frame",
+     "c": "MeshPart",
+     "s": [
+      0.26,
+      7.5,
+      4.0
+     ],
+     "cf": [
+      0.0,
+      3.75,
+      2.0,
+      0.0,
+      180.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      80,
+      109,
+      84
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_Door_B_Panel",
+     "c": "MeshPart",
+     "s": [
+      0.09,
+      4.7,
+      2.12
+     ],
+     "cf": [
+      0.01,
+      4.24,
+      2.0,
+      0.0,
+      180.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      80,
+      109,
+      84
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_Door_B_knob",
+     "c": "MeshPart",
+     "s": [
+      0.56,
+      1.19,
+      0.36
+     ],
+     "cf": [
+      0.0,
+      3.71,
+      3.63,
+      0.0,
+      180.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Addon_15_Awning_A": {
+   "from": "F.Addon",
+   "kind": "addon",
+   "corner": false,
+   "w": 15.1,
+   "h": 3.86,
+   "parts": 2,
+   "box": [
+    -0.005,
+    11.195,
+    -15.05,
+    2.455,
+    15.055,
+    0.05
+   ],
+   "ref": {
+    "n": "Bldg_A_Addon_15_Awning_A_fabric",
+    "cf": [
+     1.23,
+     13.13,
+     -7.5,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [
+    "Bldg_A_Addon_15_Awning_A_fabric"
+   ],
+   "partsList": [
+    {
+     "n": "Bldg_A_Addon_15_Awning_A_fabric",
+     "c": "MeshPart",
+     "s": [
+      2.45,
+      3.85,
+      15.1
+     ],
+     "cf": [
+      1.23,
+      13.13,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Fabric",
+     "col": [
+      160,
+      218,
+      169
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "fabric"
+    },
+    {
+     "n": "Bldg_A_Addon_15_AwningFrame_A",
+     "c": "MeshPart",
+     "s": [
+      2.35,
+      3.75,
+      14.78
+     ],
+     "cf": [
+      1.17,
+      13.07,
+      -7.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_A_Addon_15_Awning_b": {
+   "from": "I.Addon",
+   "kind": "addon",
+   "corner": false,
+   "w": 20.03,
+   "h": 4.53,
+   "parts": 2,
+   "box": [
+    -0.005,
+    15.345,
+    -20.035,
+    7.345,
+    19.875,
+    -0.005
+   ],
+   "ref": {
+    "n": "Bldg_A_Addon_15_Awning_b_frame",
+    "cf": [
+     3.67,
+     17.61,
+     -10.02,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_A_Addon_15_Awning_b_frame",
+     "c": "MeshPart",
+     "s": [
+      7.35,
+      4.53,
+      20.03
+     ],
+     "cf": [
+      3.67,
+      17.61,
+      -10.02,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      69,
+      70,
+      61
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_A_Addon_15_AwningGlass_b",
+     "c": "MeshPart",
+     "s": [
+      6.46,
+      0.11,
+      19.17
+     ],
+     "cf": [
+      3.67,
+      16.42,
+      -10.02,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Metal",
+     "col": [
+      155,
+      239,
+      255
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0.75,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_Addon_Balcony_A": {
+   "from": "H.Addon",
+   "kind": "addon",
+   "corner": false,
+   "w": 30.0,
+   "h": 15.0,
+   "parts": 2,
+   "box": [
+    -0.015,
+    0.0,
+    -30.0,
+    4.075,
+    15.0,
+    0.0
+   ],
+   "ref": {
+    "n": "Bldg_Addon_Balcony_a_rails",
+    "cf": [
+     1.86,
+     5.0,
+     -15.01,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [
+    "Bldg_Addon_Balcony_a_wall"
+   ],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Addon_Balcony_a_rails",
+     "c": "MeshPart",
+     "s": [
+      3.75,
+      1.06,
+      29.34
+     ],
+     "cf": [
+      1.86,
+      5.0,
+      -15.01,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      241,
+      231,
+      199
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Bldg_Addon_Balcony_a_wall",
+     "c": "MeshPart",
+     "s": [
+      4.07,
+      15.0,
+      30.0
+     ],
+     "cf": [
+      2.04,
+      7.5,
+      -15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      202,
+      191,
+      163
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "wall"
+    }
+   ]
+  },
+  "Bldg_Addon_FireEscape_Lower_a": {
+   "from": "C.Addon",
+   "kind": "addon",
+   "corner": false,
+   "w": 15.35,
+   "h": 25.21,
+   "parts": 4,
+   "box": [
+    -3.645,
+    -13.205,
+    -7.665,
+    3.665,
+    12.005,
+    7.685
+   ],
+   "ref": {
+    "n": "Bldg_Addon_FireEscape_Lower_a",
+    "cf": [
+     0.01,
+     -0.6,
+     0.01,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Addon_FireEscape_Lower_a",
+     "c": "MeshPart",
+     "s": [
+      7.31,
+      25.21,
+      15.35
+     ],
+     "cf": [
+      0.01,
+      -0.6,
+      0.01,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      63,
+      91,
+      77
+     ],
+     "kids": [
+      "Model",
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Planter_V2",
+     "c": "MeshPart",
+     "s": [
+      2.26,
+      2.01,
+      2.26
+     ],
+     "cf": [
+      -0.53,
+      -5.97,
+      5.05,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      85,
+      39,
+      39
+     ],
+     "kids": [
+      "SurfaceAppearance",
+      "MeshPart"
+     ],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Planter_V2_Dirt",
+     "c": "MeshPart",
+     "s": [
+      2.06,
+      0.04,
+      2.06
+     ],
+     "cf": [
+      -0.53,
+      -5.2,
+      5.05,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Ground",
+     "col": [
+      78,
+      60,
+      46
+     ],
+     "kids": [],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Chinese_Evergreen",
+     "c": "MeshPart",
+     "s": [
+      3.82,
+      3.21,
+      3.67
+     ],
+     "cf": [
+      -0.62,
+      -3.64,
+      5.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      163,
+      162,
+      165
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_Addon_FireEscape_Upper_a": {
+   "from": "C.Addon",
+   "kind": "addon",
+   "corner": false,
+   "w": 14.13,
+   "h": 21.2,
+   "parts": 1,
+   "box": [
+    -2.795,
+    -12.12,
+    -6.595,
+    2.415,
+    9.08,
+    7.535
+   ],
+   "ref": {
+    "n": "Bldg_Addon_FireEscape_Upper_a",
+    "cf": [
+     -0.19,
+     -1.52,
+     0.47,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Addon_FireEscape_Upper_a",
+     "c": "MeshPart",
+     "s": [
+      5.21,
+      21.2,
+      14.13
+     ],
+     "cf": [
+      -0.19,
+      -1.52,
+      0.47,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      63,
+      91,
+      77
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "WindowPlanter_IvyB": {
+   "from": "F.Set_Dressing",
+   "kind": "dress",
+   "corner": false,
+   "w": 8.32,
+   "h": 14.17,
+   "parts": 4,
+   "box": [
+    -2.675,
+    -12.165,
+    -3.9,
+    0.78,
+    2.005,
+    4.425
+   ],
+   "ref": {
+    "n": "Ivy_E",
+    "cf": [
+     -1.27,
+     -5.15,
+     2.58,
+     0.0,
+     90.0,
+     0.0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Ivy_E",
+     "c": "MeshPart",
+     "s": [
+      3.69,
+      14.03,
+      2.81
+     ],
+     "cf": [
+      -1.27,
+      -5.15,
+      2.58,
+      0.0,
+      90.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      163,
+      162,
+      165
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Ivy_B",
+     "c": "MeshPart",
+     "s": [
+      8.14,
+      13.75,
+      3.1
+     ],
+     "cf": [
+      -1.05,
+      -4.87,
+      0.17,
+      0.0,
+      90.0,
+      0.0
+     ],
+     "mat": "Plastic",
+     "col": [
+      163,
+      162,
+      165
+     ],
+     "kids": [
+      "SurfaceAppearance"
+     ],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Pot",
+     "c": "MeshPart",
+     "s": [
+      1.64,
+      1.39,
+      5.43
+     ],
+     "cf": [
+      -0.04,
+      0.19,
+      0.24,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Concrete",
+     "col": [
+      160,
+      95,
+      53
+     ],
+     "kids": [],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    },
+    {
+     "n": "Dirt",
+     "c": "MeshPart",
+     "s": [
+      1.35,
+      0.0,
+      5.14
+     ],
+     "cf": [
+      -0.04,
+      0.7,
+      0.24,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mat": "Mud",
+     "col": [
+      86,
+      66,
+      54
+     ],
+     "kids": [],
+     "coll": false,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_Addon_RooftopUnit_A": {
+   "from": "C.Addon",
+   "kind": "loose",
+   "corner": false,
+   "w": 13.77,
+   "h": 7.65,
+   "parts": 1,
+   "box": [
+    -4.645,
+    -3.825,
+    -6.885,
+    4.645,
+    3.825,
+    6.885
+   ],
+   "ref": {
+    "n": "Bldg_Addon_RooftopUnit_A",
+    "cf": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Addon_RooftopUnit_A",
+     "c": "MeshPart",
+     "s": [
+      9.29,
+      7.65,
+      13.77
+     ],
+     "cf": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mat": "Plastic",
+     "col": [
+      60,
+      86,
+      74
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  },
+  "Bldg_Addon_WindowUnit_A": {
+   "from": "M.Addon",
+   "kind": "loose",
+   "corner": false,
+   "w": 5.39,
+   "h": 2.81,
+   "parts": 1,
+   "box": [
+    -1.51,
+    -1.405,
+    -2.695,
+    1.51,
+    1.405,
+    2.695
+   ],
+   "ref": {
+    "n": "Bldg_Addon_WindowUnit_A",
+    "cf": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "walls": [],
+   "accent": [],
+   "fabric": [],
+   "partsList": [
+    {
+     "n": "Bldg_Addon_WindowUnit_A",
+     "c": "MeshPart",
+     "s": [
+      3.02,
+      2.81,
+      5.39
+     ],
+     "cf": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "mat": "Plastic",
+     "col": [
+      254,
+      243,
+      187
+     ],
+     "kids": [],
+     "coll": true,
+     "tr": 0,
+     "role": "kit"
+    }
+   ]
+  }
+ },
+ "note": "from fixes/kit_dump.json by tools/h1_modules.py"
+}

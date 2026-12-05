@@ -1,0 +1,22 @@
+Server/Services/PoliceService.lua: 3 lines removed or changed, 29 added (0 before the first mark)
+    - 			if d >= minD and d <= maxD and #(g.adj[name] or {}) > 0 then
+    - 	if not a then
+    - 	if not ahead then
+Client/UI/MapLayers.lua: 7 lines removed or changed, 35 added (0 before the first mark)
+    - -- { x0, z0, x1, z1, kind, width (studs), elevated }
+    - 			local elevated = (A.Y + B.Y) / 2 > 8
+    - 			table.insert(edges, { a = a, b = b, kind = kind, width = width, elevated = elevated, key = kind .. "|" .. width .. "|" .. tostring(elevated) })
+    - 				table.insert(out, { A.X, A.Z, B.X, B.Z, e.kind, e.width, e.elevated })
+    - 	elevCasing = C.casing, stunts = C.stunt,
+    - local ROUND = { forest = true, paths = true, casing = true, dirt = true, road = true, highway = true, elevCasing = true, elevFill = true }
+    - local ROAD_LAYER = { casing = true, elevCasing = true, dirt = true, road = true, highway = true, elevFill = true }
+Client/Controllers/FreeCamController.lua: 2 lines removed or changed, 15 added (0 before the first mark)
+    - 	if pos.Y < Cfg.Range.Floor then
+    - 		pos = Vector3.new(pos.X, Cfg.Range.Floor, pos.Z)
+MapLayers without Map.MXLand.Tunnels: road rows today 3503, staged 3503, the same: true; items per layer the same: true
+MapLayers with the tunnels: 50 road rows under the ground (1635 studs, drawn as 63 dashes), items per layer: casing 2555, dirt 8, elevCasing 899, elevFill 899, highway 477, road 2070, under 63
+  the casing layer: 2604 items today, 2555 with the tunnels (49 casings not drawn for 50 under rows; meetings of an under chain and an open one: 2)
+PoliceService's helpers without the folder: tunnelsStand false; nodes the spawn helper skips 0 (besides the ring's, the spiral's and the tubes' own: ); edges `under` 64
+PoliceService's helpers with the folder: tunnelsStand true; nodes the spawn helper skips 62 (besides the ring's, the spiral's and the tubes' own: MXT_SF); edges `under` 64
+
+RESULT: 0 failed

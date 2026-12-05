@@ -1,0 +1,29 @@
+TOTAL 15 tracks, 9 with every drive clean, skip tests 198/198 ok (step 2 studs)
+SkyLoop        SKY 9 gates x 1 laps | spine OK: 9/9 gates, finish true, skips 0 | skip tests (spine) 8/8
+CityDowntown   GND 17 gates x 1 laps | low FAIL: 16/17 gates, finish true, skips 1 | line FAIL: 16/17 gates, finish true, skips 1 | skip tests (low) 14/14 (+1 not testable: gate N+1 missed by the line)
+SkyHalo        SKY 8 gates x 1 laps | spine OK: 8/8 gates, finish true, skips 0 | skip tests (spine) 7/7
+CityRing       GND 19 gates x 1 laps | low OK: 19/19 gates, finish true, skips 0 | line OK: 19/19 gates, finish true, skips 0 | skip tests (low) 18/18
+SkySpiral      SKY 13 gates x 1 laps | spine OK: 13/13 gates, finish true, skips 0 | skip tests (spine) 12/12
+CityCoast      GND 22 gates x 1 laps | low FAIL: 21/22 gates, finish true, skips 1 | line FAIL: 21/22 gates, finish true, skips 1 | skip tests (low) 19/19 (+1 not testable: gate N+1 missed by the line)
+SkyForge       SKY 8 gates x 1 laps | spine OK: 8/8 gates, finish true, skips 0 | skip tests (spine) 7/7
+CityUptown     GND 20 gates x 1 laps | low FAIL: 19/20 gates, finish true, skips 1 | line FAIL: 19/20 gates, finish true, skips 1 | skip tests (low) 17/17 (+1 not testable: gate N+1 missed by the line)
+SkySwitchback  SKY 10 gates x 1 laps | spine OK: 10/10 gates, finish true, skips 0 | skip tests (spine) 9/9
+CityIndustry   GND 24 gates x 1 laps | low FAIL: 23/24 gates, finish true, skips 1 | line FAIL: 23/24 gates, finish true, skips 1 | skip tests (low) 21/21 (+1 not testable: gate N+1 missed by the line)
+SkyCoaster     SKY 10 gates x 1 laps | spine OK: 10/10 gates, finish true, skips 0 | skip tests (spine) 9/9
+CityPark       GND 18 gates x 1 laps | low FAIL: 17/18 gates, finish true, skips 1 | line FAIL: 17/18 gates, finish true, skips 1 | skip tests (low) 15/15 (+1 not testable: gate N+1 missed by the line)
+SkyLeap        SKY 11 gates x 1 laps | spine OK: 11/11 gates, finish true, skips 0 | skip tests (spine) 10/10
+CityViaduct    GND 24 gates x 1 laps | low FAIL: 23/24 gates, finish true, skips 1 | line FAIL: 23/24 gates, finish true, skips 1 | skip tests (low) 21/21 (+1 not testable: gate N+1 missed by the line)
+SkyStratos     SKY 12 gates x 1 laps | spine OK: 12/12 gates, finish true, skips 0 | skip tests (spine) 11/11
+DETAILS:
+  CityDowntown low: gate 14 MISSED by the route line (Hoop gate at (503, 72.8, 250), upside down: loop top, crosses its plane at local X 923.0 (box +-17), Y 70.1 (box -4..26)); next went through gate 15
+  CityDowntown line: gate 14 MISSED by the route line (Hoop gate at (503, 72.8, 250), upside down: loop top, crosses its plane at local X 923.0 (box +-17), Y 70.1 (box -4..26)); next went through gate 15
+  CityCoast low: gate 15 MISSED by the route line (Hoop gate at (1581, 72.2, 2338), upside down: loop top, crosses its plane at local X 2143.1 (box +-17), Y 68.1 (box -4..26)); next went through gate 16
+  CityCoast line: gate 15 MISSED by the route line (Hoop gate at (1581, 72.2, 2338), upside down: loop top, crosses its plane at local X 2143.1 (box +-17), Y 61.1 (box -4..26)); next went through gate 16
+  CityUptown low: gate 11 MISSED by the route line (Hoop gate at (1990, 72.4, -202), upside down: loop top, crosses its plane at local X 525.3 (box +-17), Y 45.7 (box -4..26)); next went through gate 12
+  CityUptown line: gate 11 MISSED by the route line (Hoop gate at (1990, 72.4, -202), upside down: loop top, crosses its plane at local X 525.3 (box +-17), Y 45.7 (box -4..26)); next went through gate 12
+  CityIndustry low: gate 3 MISSED by the route line (Hoop gate at (-380, 72.4, -884), upside down: loop top, crosses its plane at local X -180.0 (box +-16), Y 70.3 (box -4..26)); next went through gate 4
+  CityIndustry line: gate 3 MISSED by the route line (Hoop gate at (-380, 72.4, -884), upside down: loop top, crosses its plane at local X -180.0 (box +-16), Y 70.1 (box -4..26)); next went through gate 4
+  CityPark low: gate 13 MISSED by the route line (Hoop gate at (1120, 110.4, 250), upside down: loop top, crosses its plane at local X -155.0 (box +-36), Y 107.9 (box -4..26)); next went through gate 14
+  CityPark line: gate 13 MISSED by the route line (Hoop gate at (1120, 110.4, 250), upside down: loop top, crosses its plane at local X -155.0 (box +-36), Y 107.9 (box -4..26)); next went through gate 14
+  CityViaduct low: gate 10 MISSED by the route line (Hoop gate at (-2117, 72.4, 360), upside down: loop top, crosses its plane at local X -867.0 (box +-17), Y 69.7 (box -4..26)); next went through gate 11
+  CityViaduct line: gate 10 MISSED by the route line (Hoop gate at (-2117, 72.4, 360), upside down: loop top, crosses its plane at local X -867.0 (box +-17), Y 69.7 (box -4..26)); next went through gate 11

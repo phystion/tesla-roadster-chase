@@ -1,0 +1,33 @@
+[
+  {
+    "file": "build/20_roads.lua",
+    "edits": [
+      {
+        "old": "\t\t\t\t\tL.part({ Name = \"PierCap\", Size = V3(if highway then 56 else w - 6, 3, 7), CFrame = CFrame.lookAt(capC, capC + sec.t),\n\t\t\t\t\t\tMaterial = MAT.Concrete, Color = C.Concrete, Parent = folder })",
+        "new": "\t\t\t\t\tL.part(K.with(K.CONCRETE, { Name = \"PierCap\", Size = V3(if highway then 56 else w - 6, 3, 7), CFrame = CFrame.lookAt(capC, capC + sec.t), Parent = folder }))"
+      }
+    ]
+  },
+  {
+    "file": "build/22_features.lua",
+    "edits": [
+      {
+        "old": "V3(46, 1.2, 24), { Material = MAT.Metal, Color = C.DarkMetal })",
+        "new": "V3(46, 1.2, 24), K.SHEET)"
+      },
+      {
+        "old": "V3(span, 2, 30), { Material = MAT.Metal, Color = C.DarkMetal })",
+        "new": "V3(span, 2, 30), K.SHEET)"
+      }
+    ]
+  },
+  {
+    "file": "build/kit.lua",
+    "edits": [
+      {
+        "old": "K.SIDEWALK = { Material = MAT.Cobblestone, MaterialVariant = L.MV.Path, Color = L.C.Sidewalk }",
+        "new": "K.SIDEWALK = { Material = MAT.Cobblestone, MaterialVariant = L.MV.Path, Color = L.C.Sidewalk }\nK.SHEET = { Material = MAT.Metal, MaterialVariant = L.MV.MetalSheet, Color = L.C.Metal } -- corrugated roofs, canopies\n-- (2026-11-14, the user on the copy: the wall textures \"are not what they need to be\"; a materials pass re-skins old\n-- and new together by MaterialVariant afterwards. So every wall-like surface built here carries one of the place's\n-- named variants (the tables above), never a bare base material; road decks keep DP Road Wet as the old roads.)"
+      }
+    ]
+  }
+]

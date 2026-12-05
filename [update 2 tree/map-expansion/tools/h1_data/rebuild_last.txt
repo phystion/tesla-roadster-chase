@@ -1,0 +1,10 @@
+rebuildplan in 142.0 s: 349 lots -> 187 kit buildings (128 two lots merged), 0 lots kept, 1 pairs split
+parts: kit 9133 (31 .. 68 each, mean 48.8), the old 3740; the most added within 1,024 3978 at (16710, 177), budget 4300 (over it by 0); pass 8 (runs of up to 3 lots, caps x0.55, storeys at most 2)
+kinds: barn: 3, chalet: 182, hall: 1, inn: 1
+storeys: 2: 186, 3: 1
+roofs: gable: 173, hip: 14
+scales: 0.95: 44, 0.9: 65, 1.05: 26, 1.1: 20, 1: 32
+lean steps: 12: 1, 13: 13, 14: 61, 15: 44, 16: 32, 17: 36
+buildings with: balcony: 132, chimney: 119, clock: 1, inn sign: 1; kit modules laid 3024, part-built pieces 1760
+sizes: 105x30: 8, 105x37.5: 1, 105x52.5: 1, 112.5x22.5: 1, 112.5x30: 10, 112.5x37.5: 3, 120x30: 3, 120x37.5: 8, 22.5x30: 9, 22.5x37.5: 7, 30x30: 2, 30x37.5: 8, 30x45: 3, 37.5x37.5: 10, 37.5x45: 4, 37.5x52.5: 1, 45x37.5: 5, 45x45: 7, 52.5x37.5: 2, 52.5x45: 1, 60x30: 1, 67.5x30: 3, 67.5x37.5: 9, 75x30: 3, 75x37.5: 23, 82.5x30: 2, 82.5x37.5: 29, 90x37.5: 13, 90x45: 5, 97.5x37.5: 1, 97.5x45: 4
+wrote tools/h1_data/rebuild_plan.json

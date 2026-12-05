@@ -1,0 +1,844 @@
+{
+ "car": "Nightfall",
+ "round": "24",
+ "frame": "studs; +Y up from the road (y = 0), nose -Z, +X = the car's right",
+ "wheeled": true,
+ "meshes": {
+  "Paint": {
+   "tris": 2072,
+   "centre": [
+    0.0,
+    2.4829,
+    0.0
+   ],
+   "size": [
+    7.04,
+    2.9457,
+    16.1
+   ],
+   "obj": "export\\Paint.obj",
+   "bounds_min": [
+    -3.52,
+    1.01,
+    -8.05
+   ],
+   "bounds_max": [
+    3.52,
+    3.9557,
+    8.05
+   ]
+  },
+  "Trim": {
+   "tris": 6332,
+   "centre": [
+    0.0,
+    2.273,
+    -0.0738
+   ],
+   "size": [
+    7.1004,
+    3.706,
+    16.2476
+   ],
+   "obj": "export\\Trim.obj",
+   "bounds_min": [
+    -3.5502,
+    0.42,
+    -8.1976
+   ],
+   "bounds_max": [
+    3.5502,
+    4.126,
+    8.05
+   ]
+  },
+  "Accent": {
+   "tris": 264,
+   "centre": [
+    0.0,
+    1.5166,
+    0.1203
+   ],
+   "size": [
+    5.9874,
+    1.9168,
+    15.7594
+   ],
+   "obj": "export\\Accent.obj",
+   "bounds_min": [
+    -2.9937,
+    0.5582,
+    -7.7594
+   ],
+   "bounds_max": [
+    2.9937,
+    2.475,
+    8.0
+   ]
+  },
+  "HeadLamp": {
+   "tris": 24,
+   "centre": [
+    0.0,
+    1.4903,
+    -7.2756
+   ],
+   "size": [
+    6.007,
+    0.3899,
+    0.9879
+   ],
+   "obj": "export\\HeadLamp.obj",
+   "bounds_min": [
+    -3.0035,
+    1.2954,
+    -7.7696
+   ],
+   "bounds_max": [
+    3.0035,
+    1.6853,
+    -6.7817
+   ]
+  },
+  "TailLamp": {
+   "tris": 20,
+   "centre": [
+    0.0,
+    2.53,
+    7.7966
+   ],
+   "size": [
+    6.6162,
+    0.1001,
+    0.4528
+   ],
+   "obj": "export\\TailLamp.obj",
+   "bounds_min": [
+    -3.3081,
+    2.4799,
+    7.5703
+   ],
+   "bounds_max": [
+    3.3081,
+    2.58,
+    8.023
+   ]
+  },
+  "Glass": {
+   "tris": 184,
+   "centre": [
+    0.0,
+    3.5306,
+    0.75
+   ],
+   "size": [
+    5.5,
+    0.9785,
+    9.098
+   ],
+   "obj": "export\\Glass.obj",
+   "bounds_min": [
+    -2.75,
+    3.0414,
+    -3.799
+   ],
+   "bounds_max": [
+    2.75,
+    4.0199,
+    5.299
+   ]
+  },
+  "GlassRoof": {
+   "tris": 368,
+   "centre": [
+    0.0,
+    3.5217,
+    0.75
+   ],
+   "size": [
+    4.9399,
+    1.3381,
+    9.098
+   ],
+   "obj": "export\\GlassRoof.obj",
+   "bounds_min": [
+    -2.47,
+    2.8527,
+    -3.799
+   ],
+   "bounds_max": [
+    2.47,
+    4.1908,
+    5.299
+   ]
+  },
+  "Interior": {
+   "tris": 46,
+   "centre": [
+    0.0,
+    1.8916,
+    0.8458
+   ],
+   "size": [
+    3.4,
+    1.9847,
+    1.8516
+   ],
+   "obj": "export\\Interior.obj",
+   "bounds_min": [
+    -1.7,
+    0.8993,
+    -0.08
+   ],
+   "bounds_max": [
+    1.7,
+    2.884,
+    1.7716
+   ]
+  }
+ },
+ "checks": {
+  "budget": {
+   "tris": {
+    "Paint": 2072,
+    "Trim": 6332,
+    "Accent": 264,
+    "HeadLamp": 24,
+    "TailLamp": 20,
+    "Glass": 184,
+    "GlassRoof": 368,
+    "Interior": 46
+   },
+   "total": 9310,
+   "car_max": 12000,
+   "interior_max": 4000,
+   "mesh_max": 10000
+  },
+  "lowest_point_y": 0.42,
+  "body_manifold": {
+   "edges_not_twice": 0,
+   "edges_same_direction": 0,
+   "volume": 145.993
+  },
+  "quality": {
+   "Paint": {
+    "tris": 2072,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 0
+   },
+   "Trim": {
+    "tris": 6332,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 242
+   },
+   "Accent": {
+    "tris": 264,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 8
+   },
+   "HeadLamp": {
+    "tris": 24,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 0
+   },
+   "TailLamp": {
+    "tris": 20,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 0
+   },
+   "Glass": {
+    "tris": 184,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 0
+   },
+   "GlassRoof": {
+    "tris": 368,
+    "degenerate": 0,
+    "doubled": 0,
+    "faces_without_mirror": 0
+   },
+   "Interior": {
+    "tris": 46,
+    "degenerate": 0,
+    "doubled": 0
+   }
+  },
+  "seats_mirrored": {
+   "tris": 404,
+   "degenerate": 0,
+   "doubled": 0,
+   "faces_without_mirror": 0
+  },
+  "fit": {
+   "driver_head": {
+    "least_clearance": 0.266,
+    "points": 780,
+    "open_above": 0,
+    "open_sideways": 0
+   },
+   "driver_shoulders": {
+    "least_clearance": 0.291,
+    "points": 600,
+    "open_above": 0,
+    "open_sideways": 0
+   },
+   "driver_glass_over_head_top": [
+    4.111,
+    4.09,
+    4.023,
+    4.149,
+    4.134,
+    4.084,
+    4.176,
+    4.16,
+    4.115
+   ],
+   "driver_legs_least_clearance": 0.016,
+   "passenger_head": {
+    "least_clearance": 0.266,
+    "points": 780,
+    "open_above": 0,
+    "open_sideways": 0
+   },
+   "passenger_shoulders": {
+    "least_clearance": 0.291,
+    "points": 600,
+    "open_above": 0,
+    "open_sideways": 0
+   },
+   "passenger_glass_over_head_top": [
+    4.176,
+    4.16,
+    4.115,
+    4.149,
+    4.134,
+    4.084,
+    4.111,
+    4.09,
+    4.023
+   ],
+   "passenger_legs_least_clearance": 0.016,
+   "wall_x_at_shoulders": [
+    2.82,
+    2.629,
+    2.675,
+    2.82,
+    2.63,
+    2.675,
+    2.82,
+    2.621,
+    2.662,
+    2.57,
+    2.57,
+    2.602
+   ]
+  },
+  "dash_top_at_z_minus_1": 2.677,
+  "wing_mount": {
+   "at": [
+    0.0,
+    2.66,
+    7.4
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "width": 6.9,
+   "deck_height_spread_4.4x1.2": 0.0,
+   "least_normal_y": 1.0,
+   "highest_deck_under_stowed_blade_over_at": 0.0,
+   "deck_at_posts_from_at": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deployed_wing_faces_crossing_body": 0,
+   "deployed_wing_least_clearance": 0.297,
+   "deployed_endplate_feet_least_air": 12.555
+  },
+  "yoke": {
+   "hub": [
+    -1.3,
+    2.6,
+    -0.36
+   ],
+   "tilt_deg": 20,
+   "clear_disc": "0.92 across, 0.55 deep",
+   "other_surface_points_in_disc": 0,
+   "interior_points_in_disc_beyond_the_column": 0
+  },
+  "plate": {
+   "centre": [
+    0.0,
+    1.96,
+    8.05
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "size": [
+    1.7,
+    0.55
+   ],
+   "z_spread": 0.0,
+   "least_normal_z": 1.0
+  },
+  "daylight": {
+   "across_tested": 3750,
+   "across_through": 0,
+   "across_at": [],
+   "up_tested": 10639,
+   "up_through": 0,
+   "up_at": []
+  },
+  "interior_seen_only_through_glass": {
+   "rays": 3825,
+   "rays_escaping_without_glass": 0
+  },
+  "first_person": {
+   "eye": [
+    -1.3,
+    3.45,
+    1.05
+   ],
+   "blocked_above_horizon_pct": 9.49,
+   "blocked_0_to_10_deg_over_horizon_pct": 5.59,
+   "header_lower_edge_elevation_deg": null,
+   "a_pillar_width_across_view": {
+    "right": 0.228,
+    "left": 0.229
+   },
+   "road_seen_below_horizon_pct": 13.92,
+   "nose_in_view": false,
+   "farthest_body_point_seen_z": -4.96,
+   "nearest_surface": 0.864,
+   "farthest_bonnet_point_seen_z_by_eye_height": {
+    "eye_y_3.45": -3.8,
+    "eye_y_3.55": -3.8,
+    "eye_y_3.65": -3.8
+   }
+  },
+  "fail": [],
+  "design": {
+   "silhouette": {
+    "crest_y": 4.191,
+    "crest_z": -0.25,
+    "largest_dip_before_the_crest": 0.0,
+    "largest_rise_after_the_crest": 0.0,
+    "profile_every_0.5": [
+     [
+      -8.0,
+      1.256
+     ],
+     [
+      -7.5,
+      1.752
+     ],
+     [
+      -7.0,
+      2.204
+     ],
+     [
+      -6.5,
+      2.54
+     ],
+     [
+      -6.0,
+      2.783
+     ],
+     [
+      -5.5,
+      2.947
+     ],
+     [
+      -5.0,
+      3.049
+     ],
+     [
+      -4.5,
+      3.108
+     ],
+     [
+      -4.0,
+      3.131
+     ],
+     [
+      -3.5,
+      3.204
+     ],
+     [
+      -3.0,
+      3.319
+     ],
+     [
+      -2.5,
+      3.505
+     ],
+     [
+      -2.0,
+      3.703
+     ],
+     [
+      -1.5,
+      3.896
+     ],
+     [
+      -1.0,
+      4.095
+     ],
+     [
+      -0.5,
+      4.19
+     ],
+     [
+      0.0,
+      4.191
+     ],
+     [
+      0.5,
+      4.187
+     ],
+     [
+      1.0,
+      4.177
+     ],
+     [
+      1.5,
+      4.156
+     ],
+     [
+      2.0,
+      4.1
+     ],
+     [
+      2.5,
+      3.973
+     ],
+     [
+      3.0,
+      3.81
+     ],
+     [
+      3.5,
+      3.623
+     ],
+     [
+      4.0,
+      3.441
+     ],
+     [
+      4.5,
+      3.269
+     ],
+     [
+      5.0,
+      3.169
+     ],
+     [
+      5.5,
+      3.04
+     ],
+     [
+      6.0,
+      2.883
+     ],
+     [
+      6.5,
+      2.699
+     ],
+     [
+      7.0,
+      2.66
+     ],
+     [
+      7.5,
+      2.66
+     ],
+     [
+      8.0,
+      2.66
+     ]
+    ]
+   },
+   "cowl": {
+    "bonnet_rise_deg": 15.6,
+    "windscreen_rise_deg": 22.2,
+    "difference_deg": 6.6
+   },
+   "lamps": {
+    "head_lamp_blade_height": 0.11,
+    "tail_blade_height": 0.1,
+    "light_line_width": 0.06
+   },
+   "side_view_share": {
+    "Accent": 0.012,
+    "HeadLamp": 0.001,
+    "Paint": 0.68,
+    "TailLamp": 0.001,
+    "Trim": 0.307,
+    "glass_against_the_body": 0.132
+   },
+   "paint_starts_at_y_mid_doors": 1.082,
+   "fail": []
+  },
+  "wheels": {
+   "FL": {
+    "at_rest": 0.136,
+    "least_over_steering": 0.136,
+    "touch_rise": 0.13,
+    "points_near": 204328
+   },
+   "FR": {
+    "at_rest": 0.136,
+    "least_over_steering": 0.136,
+    "touch_rise": 0.13,
+    "points_near": 210919
+   },
+   "RL": {
+    "at_rest": 0.136,
+    "least_over_steering": 0.136,
+    "touch_rise": 0.13,
+    "points_near": 300305
+   },
+   "RR": {
+    "at_rest": 0.136,
+    "least_over_steering": 0.136,
+    "touch_rise": 0.13,
+    "points_near": 305428
+   },
+   "arch": 1.41
+  }
+ },
+ "size": [
+  7.1,
+  3.771,
+  16.248
+ ],
+ "bounds": [
+  [
+   -3.55,
+   0.42,
+   -8.198
+  ],
+  [
+   3.55,
+   4.191,
+   8.05
+  ]
+ ],
+ "numbers": {
+  "size_W_H_L": [
+   7.1,
+   4.191,
+   16.248
+  ],
+  "size_note": "W = the rear haunches (wider than the game's rear tyres, 6.70); H = the roof's top over the road; L includes the splitter (body z -8.05 .. 8.05)",
+  "wheels": [
+   {
+    "corner": "FL",
+    "at": [
+     -2.8,
+     1.3,
+     -4.85
+    ],
+    "radius": 1.3,
+    "steer": true
+   },
+   {
+    "corner": "FR",
+    "at": [
+     2.8,
+     1.3,
+     -4.85
+    ],
+    "radius": 1.3,
+    "steer": true
+   },
+   {
+    "corner": "RL",
+    "at": [
+     -2.8,
+     1.3,
+     4.95
+    ],
+    "radius": 1.3,
+    "steer": false
+   },
+   {
+    "corner": "RR",
+    "at": [
+     2.8,
+     1.3,
+     4.95
+    ],
+    "radius": 1.3,
+    "steer": false
+   }
+  ],
+  "arch": 1.41,
+  "jets": [
+   [
+    -1.29,
+    0.44,
+    -4.85
+   ],
+   [
+    1.29,
+    0.44,
+    -4.85
+   ],
+   [
+    -1.86,
+    0.46,
+    4.95
+   ],
+   [
+    1.86,
+    0.46,
+    4.95
+   ]
+  ],
+  "hit": [
+   3.25,
+   7.35
+  ],
+  "accent": [
+   108,
+   108,
+   255
+  ],
+  "trim": [
+   24,
+   25,
+   28
+  ],
+  "palette": {
+   "body_default": [
+    34,
+    22,
+    58
+   ],
+   "accent": [
+    108,
+    108,
+    255
+   ],
+   "trim": [
+    24,
+    25,
+    28
+   ],
+   "interior_default": [
+    146,
+    104,
+    232
+   ],
+   "glass_colour": [
+    24,
+    26,
+    30
+   ]
+  },
+  "glass_transparency": {
+   "Glass": 0.28,
+   "GlassRoof": 0.2
+  },
+  "glow": {
+   "halfX": 3.52,
+   "front": -8.2,
+   "back": 8.05,
+   "corner": 2.4,
+   "sillX": 2.7,
+   "sillY": 0.39,
+   "endY": 0.37,
+   "noseW": 4.39,
+   "tailW": 5.95,
+   "tailZ": 7.65,
+   "sideZ0": -3.12,
+   "sideZ1": 3.25,
+   "trailX": 2.8,
+   "trailZ": 5.5,
+   "_corner_by_the_solara_rule": 0.5
+  },
+  "thrusters": [
+   [
+    -1.68,
+    0.9,
+    7.09
+   ],
+   [
+    -0.56,
+    0.9,
+    7.09
+   ],
+   [
+    0.56,
+    0.9,
+    7.09
+   ],
+   [
+    1.68,
+    0.9,
+    7.09
+   ]
+  ],
+  "eye": [
+   -1.3,
+   3.45,
+   1.05
+  ],
+  "eyePassenger": [
+   1.3,
+   3.45,
+   1.05
+  ],
+  "wingMount": {
+   "at": [
+    0.0,
+    2.66,
+    7.4
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "width": 6.9
+  },
+  "yoke": {
+   "hub": [
+    -1.3,
+    2.6,
+    -0.36
+   ],
+   "tilt_deg": 20
+  },
+  "plate": {
+   "centre": [
+    0.0,
+    1.96,
+    8.05
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

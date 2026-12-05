@@ -1,0 +1,376 @@
+--!strict
+-- ItemPreview: live 3D previews of physical car items (user: "for the things like rims, or
+-- other assets -> make it so they typically resemble the actual asset"). A card gets a
+-- ViewportFrame holding a copy of the REAL part from the car model Visuals builds (one
+-- template car, built once): the front-left wheel for Rims, the rear wing for Wing. The item's
+-- look is applied by CosmeticFxController.applyTo, exactly as on the car. Lit and framed the
+-- same way for every card; it turns slowly while the card is hovered or gamepad-selected.
+-- Parts are found by name (procedural car and Creator Store model car):
+--   Rims  Tyre / RimEdge / RimDisc / StarSpoke / HubCap  |  WheelTyre / WheelRim / WheelDisc / WheelHub
+-- Doors and Wing show a whole car of their own: the doors open, or the retracting rear wing up
+-- (2026-10-21: a flat blade on swan-neck uprights), framed on parts named "Wing*" from behind.
+-- Viewport models are not simulated, so their poses (door / wing hinge welds) are baked into the
+-- part CFrames. attrs.Loop (Doors): doors shut, in a WorldModel, plus p.doors (UI/DoorLoop) for
+-- the caller to open / close them in a loop (the Gull-Wing detail view).
+-- API: ItemPreview.attach(card, kind, attrs) -> { viewport, setActive(on), destroy() }
+local RunService = game:GetService("RunService")
+
+local UIKit = require(script.Parent:WaitForChild("UIKit"))
+local Config = require(UIKit.Shared:WaitForChild("Config"))
+
+local ItemPreview = {}
+
+local WHEEL_NAMES = {
+	Tyre = true, RimEdge = true, RimDisc = true, StarSpoke = true, HubCap = true,
+	WheelTyre = true, WheelRim = true, WheelDisc = true, WheelHub = true,
+}
+local VIEW = {
+	-- three-quarter on the wheel's outer face (user 2026-10-24: "wheels icons need to look nicer"):
+	-- the tyre's depth, the lip and the blade spokes' twist show; was nearly face-on (18 degrees)
+	Rims = { dir = Vector3.new(-1, 0.24, 0.62), fill = 0.92 },
+	Wing = { dir = Vector3.new(0.9, 0.55, 1.0), fill = 0.95 }, -- rear three-quarter, a little above the blade
+	Doors = { dir = Vector3.new(-0.9, 0.55, -0.75), fill = 0.62 }, -- front three-quarter, doors open
+}
+local SPIN = 0.9 -- rad/s while hovered
+
+local template: Model? = nil
+local templateFailed = false
+local pieces: { [string]: Model } = {}
+local active: { [any]: boolean } = {}
+local stepping = false
+
+local function getTemplate(): Model?
+	if template or templateFailed then
+		return template
+	end
+	local ok, model = pcall(function()
+		local Visuals = require(UIKit.Shared:WaitForChild("Visuals"))
+		return Visuals.createRoadster(nil, Config.lookAttributes({}), Config)
+	end)
+	if ok and model then
+		template = model
+	else
+		templateFailed = true
+		warn("[ItemPreview] template car failed:", model)
+	end
+	return template
+end
+
+local function strip(p: BasePart)
+	for _, c in p:GetChildren() do
+		if c:IsA("JointInstance") or c:IsA("WeldConstraint") or c:IsA("Attachment") or c:IsA("Light") or c:IsA("ParticleEmitter") then
+			c:Destroy()
+		end
+	end
+	p.Anchored = true
+	p.CanCollide = false
+end
+
+-- The piece for a kind, cut out of the template car once (front-left wheel / rear wing).
+local function piece(kind: string): Model?
+	if pieces[kind] then
+		return pieces[kind]
+	end
+	local tpl = getTemplate()
+	local root = tpl and (tpl.PrimaryPart or tpl:FindFirstChildWhichIsA("BasePart"))
+	if not tpl or not root then
+		return nil
+	end
+	local m = Instance.new("Model")
+	m.Name = "Preview" .. kind
+	for _, d in tpl:GetDescendants() do
+		if d:IsA("BasePart") then
+			local lp = root.CFrame:PointToObjectSpace(d.Position)
+			local take = false
+			if kind == "Rims" then
+				take = WHEEL_NAMES[d.Name] == true and lp.X < 0 and lp.Z < 0
+			elseif kind == "Wing" then
+				take = string.sub(d.Name, 1, 4) == "Wing"
+			end
+			if take then
+				local c = d:Clone()
+				c:ClearAllChildren()
+				for _, k in d:GetChildren() do
+					if k:IsA("SpecialMesh") or k:IsA("SurfaceAppearance") or k:IsA("Decal") then
+						k:Clone().Parent = c
+					end
+				end
+				strip(c)
+				if kind == "Wing" then
+					c.Transparency = 0
+					c.CastShadow = false
+				end
+				c.Parent = m
+			end
+		end
+	end
+	if #m:GetChildren() == 0 then
+		return nil
+	end
+	pieces[kind] = m
+	return m
+end
+
+local function step(dt: number)
+	local any = false
+	for p in active do
+		any = true
+		p.angle += dt * SPIN
+		p.model:PivotTo(p.center * CFrame.Angles(0, p.angle, 0) * p.offset)
+	end
+	if not any then
+		stepping = false
+	end
+end
+
+-- Welds only move parts in the Workspace: put every part where its weld chain puts it (Visuals
+-- poses the doors and the deck wing through hinge weld C0s) and anchor it.
+local function bake(m: Model)
+	local placed: { [BasePart]: CFrame } = {}
+	local function place(p: BasePart): CFrame
+		local cf = placed[p]
+		if cf then
+			return cf
+		end
+		local w = p:FindFirstChildOfClass("Weld")
+		if w and w.Part1 == p and w.Part0 and w.Part0 ~= p then
+			cf = place(w.Part0) * w.C0 * w.C1:Inverse()
+		else
+			cf = p.CFrame
+		end
+		placed[p] = cf
+		return cf
+	end
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			place(d)
+		end
+	end
+	for p, cf in placed do
+		p.CFrame = cf
+		p.Anchored = true
+	end
+end
+
+-- The glass solid on a display car (2026-11-06, user: "make doors not flicker in shop"): at the game's
+-- 0.02 it is drawn as see-through, and Roblox sorts see-through parts by distance, so while the
+-- doors swing, the door glass and its roof glass (double-sided) and the windshield and roof glass
+-- kept swapping order: the flicker. At 0 it looks the same, near black.
+local function solidGlass(m: Model)
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") and string.find(d.Name, "Glass") and d.Transparency > 0 and d.Transparency <= 0.05 then
+			d.Transparency = 0
+		end
+	end
+end
+ItemPreview.solidGlass = solidGlass
+
+-- Doors: a whole car of its own (Visuals keeps door state per built model), doors open; or, with
+-- `loop` (the detail view of the Gull-Wing item), doors shut plus the rig that opens and closes
+-- them over and over (UI/DoorLoop, the motion captured from Visuals' own door code).
+local function doorCar(style: string?, loop: boolean?): (Model?, any)
+	local rig: any = nil
+	local ok, model = pcall(function()
+		local Visuals = require(UIKit.Shared:WaitForChild("Visuals"))
+		local m = Visuals.createRoadster(nil, Config.lookAttributes({ Doors = style }), Config)
+		for _, d in m:GetDescendants() do
+			if d:IsA("BasePart") and string.sub(d.Name, 1, 6) == "Driver" then
+				d:Destroy()
+			end
+		end
+		if loop then
+			local DoorLoop = require(script.Parent:WaitForChild("DoorLoop")) :: any
+			rig = DoorLoop.capture(m, style or "GullWing")
+		else
+			Visuals.setDoors(m, "Both", style)
+			for _ = 1, 12 do
+				Visuals.animate(m, 0.25, { speed = 0, steer = 0, thrust = 0, time = 0, height = 0, doors = "Both", doorStyle = style })
+			end
+		end
+		bake(m)
+		solidGlass(m)
+		return m
+	end)
+	return if ok then model else nil, rig
+end
+
+-- Wing: a whole car with its wing up, built once per paint (no cabin detail or driver, hardly
+-- seen from behind) and cloned per card; each clone gets the item's accent line here and its
+-- blade / endplate finish from CosmeticFxController in attach.
+local wingBase: { [string]: Model } = {}
+local function wingCar(finish: string?, paint: string?): Model?
+	local ok, model = pcall(function()
+		local Visuals = require(UIKit.Shared:WaitForChild("Visuals"))
+		local key = tostring(paint)
+		local base = wingBase[key]
+		if not base then
+			local m = Visuals.createRoadster(nil, Config.lookAttributes({ Wing = "Track", Paint = paint }), Config)
+			if Visuals.setWing then
+				Visuals.setWing(m, true, true)
+			end
+			for _, d in m:GetDescendants() do
+				if d:IsA("BasePart") and (string.sub(d.Name, 1, 6) == "Driver" or d:GetAttribute("Detail") == true) then
+					d:Destroy()
+				end
+			end
+			bake(m)
+			solidGlass(m)
+			wingBase[key] = m
+			base = m
+		end
+		local m = base:Clone()
+		local accent = if Visuals.wingAccent then Visuals.wingAccent(finish) else nil
+		if accent then
+			for _, d in m:GetDescendants() do
+				if d:IsA("BasePart") and d.Name == "WingAccent" then
+					d.Color = accent
+				end
+			end
+		end
+		return m
+	end)
+	return if ok then model else nil
+end
+
+-- The framing box of the parts a kind is about (nil = the whole model).
+local function focusBox(model: Model, kind: string): (CFrame?, Vector3?)
+	if kind ~= "Wing" then
+		return nil, nil
+	end
+	local lo, hi = Vector3.new(math.huge, math.huge, math.huge), Vector3.new(-math.huge, -math.huge, -math.huge)
+	local any = false
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") and (string.sub(d.Name, 1, 8) == "BodyWing" or string.sub(d.Name, 1, 4) == "Wing") then
+			any = true
+			local h = d.Size / 2
+			for _, c in { Vector3.new(-1, -1, -1), Vector3.new(1, -1, -1), Vector3.new(-1, 1, -1), Vector3.new(1, 1, -1),
+				Vector3.new(-1, -1, 1), Vector3.new(1, -1, 1), Vector3.new(-1, 1, 1), Vector3.new(1, 1, 1) } do
+				local p = d.CFrame:PointToWorldSpace(h * c)
+				lo, hi = lo:Min(p), hi:Max(p)
+			end
+		end
+	end
+	if not any then
+		return nil, nil
+	end
+	return CFrame.new((lo + hi) / 2), hi - lo
+end
+
+function ItemPreview.attach(card: GuiObject, kind: string, attrs: { [string]: any }): any
+	-- attrs.Loop: the Doors detail view's looping doors, or (2026-11-06, user: "make it so in shop we can see
+	-- the animation") the Wing view's wing coming out and folding in (p.wing, UI/WingLoop)
+	local loop = (kind == "Doors" or kind == "Wing") and attrs.Loop == true
+	local src, rig
+	if kind == "Doors" then
+		src, rig = doorCar(attrs.DoorStyle, loop)
+	elseif kind == "Wing" then
+		src = wingCar(attrs.WingFinish, attrs.Paint)
+	else
+		src = piece(kind)
+	end
+	if not src then
+		return nil
+	end
+	local vp = Instance.new("ViewportFrame")
+	vp.Name = "Preview"
+	vp.BackgroundTransparency = 1
+	vp.Size = UDim2.fromScale(1, 1)
+	vp.Ambient = Color3.fromRGB(185, 188, 196)
+	vp.LightColor = Color3.fromRGB(255, 252, 246)
+	vp.LightDirection = Vector3.new(-0.6, -1, -0.5)
+	if kind == "Rims" then
+		-- a key light from the camera's upper left onto the OUTER face (the old light came from the
+		-- far side, so the face sat in ambient only and every rim read flat and dark), less ambient
+		-- so the spokes, lip and hub get real shading
+		vp.Ambient = Color3.fromRGB(120, 124, 134)
+		vp.LightColor = Color3.fromRGB(255, 253, 248)
+		vp.LightDirection = Vector3.new(0.85, -0.75, -0.55)
+	end
+	vp.Parent = card
+	local model = if kind == "Doors" or kind == "Wing" then src else src:Clone()
+	if loop then
+		-- the looping doors move parts: under a WorldModel that is cheap (in a bare ViewportFrame
+		-- every re-posed part costs a full re-upload)
+		local wm = Instance.new("WorldModel")
+		wm.Parent = vp
+		model.Parent = wm
+	else
+		model.Parent = vp
+	end
+	local cf, size = model:GetBoundingBox()
+	local fcf, fsize = focusBox(model, kind)
+	if fcf and fsize then
+		cf, size = fcf, fsize
+	end
+	local center = CFrame.new(cf.Position)
+	local offset = center:Inverse() * model:GetPivot()
+	local cam = Instance.new("Camera")
+	cam.FieldOfView = 30
+	local v = VIEW[kind] or VIEW.Rims
+	local radius = size.Magnitude / 2
+	local dist = radius / math.tan(math.rad(cam.FieldOfView / 2)) * v.fill
+	cam.CFrame = CFrame.lookAt(cf.Position + v.dir.Unit * dist, cf.Position)
+	cam.Parent = vp
+	vp.CurrentCamera = cam
+	-- the item's look, exactly as on the car
+	local ok, fx = pcall(function()
+		return require(script.Parent.Parent:WaitForChild("Controllers"):WaitForChild("CosmeticFxController") :: ModuleScript)
+	end)
+	if ok and fx and fx.applyTo then
+		pcall(fx.applyTo, model, attrs)
+	end
+	local p: any = { viewport = vp, model = model, center = center, offset = offset, angle = 0 }
+	if loop and rig then
+		local DoorLoop = require(script.Parent:WaitForChild("DoorLoop")) :: any
+		p.doors = DoorLoop.bind(rig, model) -- the caller steps it: p.doors.pose(DoorLoop.curve(t))
+	end
+	if loop and kind == "Wing" then
+		local okW, WingLoop = pcall(function()
+			return require(script.Parent:WaitForChild("WingLoop")) :: any
+		end)
+		if okW and WingLoop then
+			p.wing = WingLoop.bind(WingLoop.capture(model), model) -- the caller steps it: p.wing.pose(WingLoop.curve(t))
+		end
+	end
+	function p.setActive(on: boolean)
+		if on then
+			active[p] = true
+			if not stepping then
+				stepping = true
+				local conn: RBXScriptConnection
+				conn = RunService.RenderStepped:Connect(function(dt)
+					step(dt)
+					if not stepping then
+						conn:Disconnect()
+					end
+				end)
+			end
+		else
+			active[p] = nil
+		end
+	end
+	function p.destroy()
+		active[p] = nil
+		vp:Destroy()
+	end
+	if card:IsA("GuiButton") then
+		card.MouseEnter:Connect(function()
+			p.setActive(true)
+		end)
+		card.MouseLeave:Connect(function()
+			p.setActive(false)
+		end)
+		card.SelectionGained:Connect(function()
+			p.setActive(true)
+		end)
+		card.SelectionLost:Connect(function()
+			p.setActive(false)
+		end)
+	end
+	vp.Destroying:Connect(function()
+		active[p] = nil
+	end)
+	return p
+end
+
+return ItemPreview

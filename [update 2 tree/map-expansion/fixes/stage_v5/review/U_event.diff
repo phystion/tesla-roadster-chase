@@ -1,0 +1,675 @@
+diff --git a/pre/src/Client/UI/AdminEventBar.lua b/src/Client/UI/AdminEventBar.lua
+index 37d2cad..8aaec75 100644
+--- a/pre/src/Client/UI/AdminEventBar.lua
++++ b/src/Client/UI/AdminEventBar.lua
+@@ -28,4 +28,13 @@
+ -- frames by the count, the 3D SKY RING wheel as its last reward: UI/ItemPreview "Rims", else the garage's RIMS icon). A spec
+ -- with need(i, goal) re-lays its marks when the goal changes (the server's SkyGoal). Bar.spec() -> the spec on screen.
++-- V5 2026-11-28 (reports/V5_design.md R8 / G6 / section 7): what a spec may add (the MONEY RUN's has none of it, so it draws as
++-- before, instance for instance):
++--   * a mark with `glider` (RING RUN's 10th, the landing's): THE ADMIN GLIDER in 3D (UI/ItemPreview "Glider"), else its swatch
++--     disc (UI/CardArt.gliderDisc); checked before `rims` (that mark carries both)
++--   * a mark with `land`: reached only when the player's paid marks (Bar.set's `shared` = SkyPaid) reach it; while the count is
++--     there and it is not paid yet (SkyRings >= goal and SkyPaid < it) it PULSES GOLD with the target's bull's-eye on it
++--   * spec.layout = { maxUnits, phoneShare, safeTop, titleSafe }: the bar at most maxUnits HUD units wide (phoneShare of the
++--     width on a phone), its top under Roblox's top bar (safeTop), inside the TV's title-safe frame (titleSafe a side)
++--   * Bar.toast(text, gliderId?): the line with that glider's swatch disc before it (the event's CLASSIC GLIDER pop)
+ 
+ local Players = game:GetService("Players")
+@@ -36,4 +45,5 @@ local UIKit = require(script.Parent:WaitForChild("UIKit"))
+ local RunBar = require(script.Parent:WaitForChild("AdminRunBar")) :: any
+ local ShopIcons = require(script.Parent:WaitForChild("ShopIcons")) :: any
++local GuiService = game:GetService("GuiService") -- V5 2026-11-28 (spec.layout: the top bar's height, a TV)
+ local Shared = ReplicatedStorage:WaitForChild("Shared")
+ local AA = Shared:WaitForChild("AdminAbuse")
+@@ -52,4 +62,6 @@ Bar.now = function(): number
+ 	return workspace:GetServerTimeNow()
+ end
++Bar.debugInset = nil :: number? -- V5 2026-11-28, tools: Roblox's top bar height in px (spec.layout's safeTop)
++Bar.debugTV = nil :: boolean? -- V5 2026-11-28, tools: a ten-foot (TV) screen
+ 
+ local player = Players.LocalPlayer
+@@ -120,4 +132,40 @@ local function passedOf(total: number): number
+ end
+ 
++-- V5 2026-11-28: THE TARGET's gold (UI/SkydiveHud's LAND IN TARGET pill: fill, its edge, the dark ink)
++local TARGET_GOLD = Color3.fromRGB(255, 196, 40)
++local TARGET_EDGE = Color3.fromRGB(150, 104, 10)
++local TARGET_INK = Color3.fromRGB(40, 26, 0)
++
++-- V5 2026-11-28: a spec's layout (spec.layout): Roblox's top bar in px, a TV, the HUD's own UI scale (UIController._resize's
++-- rule: the safe area under the top bar; a phone = short side under 520, designed at 844 x 390, else 1280 x 720; x1.15 on a TV)
++local function topInset(): number
++	if Bar.debugInset then
++		return Bar.debugInset
++	end
++	local ok, tl = pcall(function()
++		return (GuiService:GetGuiInset())
++	end)
++	return if ok and typeof(tl) == "Vector2" then tl.Y else 0
++end
++local function isTV(): boolean
++	if Bar.debugTV ~= nil then
++		return Bar.debugTV
++	end
++	local ok, tv = pcall(function()
++		return GuiService:IsTenFootInterface()
++	end)
++	return ok and tv == true
++end
++local function hudScale(screen: Vector2): (number, boolean)
++	local h = screen.Y - topInset()
++	local phone = math.min(screen.X, screen.Y) < 520
++	local dx, dy = if phone then 844 else 1280, if phone then 390 else 720
++	local s = math.clamp(math.min(screen.X / dx, h / dy), 0.5, 3.2)
++	if isTV() and not phone then
++		s *= 1.15
++	end
++	return s, phone
++end
++
+ local function screenOf(g: Instance): Vector2
+ 	if Bar.debugScreen then
+@@ -180,5 +228,27 @@ end
+ local function rewardIcon(parent: Instance, m: any, share: number): { any }
+ 	local I = E.Icons
+-	if m.rims then
++	if m.glider then
++		-- V5 2026-11-28: THE ADMIN GLIDER (RING RUN's landing prize) in 3D (UI/ItemPreview "Glider": Shared/Gliders.model), else its
++		-- swatch disc (UI/CardArt.gliderDisc); round, so it fills the round circle
++		local gid = if type(m.glider) == "string" then m.glider else (spec.prizeGlider or "Admin")
++		local holder = frame(parent, { Name = "Glider3D", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(share + 0.12, share + 0.12) })
++		local ok, p = pcall(function(): any
++			local mod = script.Parent:FindFirstChild("ItemPreview")
++			return if mod then (require :: any)(mod).attach(holder, "Glider", { Glider = gid }) else nil
++		end)
++		if ok and type(p) == "table" and p.viewport ~= nil then
++			return { p.viewport }
++		end
++		holder:Destroy()
++		local okD = pcall(function()
++			local CA = (require :: any)(script.Parent:FindFirstChild("CardArt"))
++			local d = math.floor((((parent :: any).Size.X.Offset) or 20) * (share + 0.06))
++			CA.gliderDisc(parent, gid, math.max(6, d))
++		end)
++		if not okD then
++			return { image(parent, spec.prizeImage or "", share + 0.12) }
++		end
++		return {}
++	elseif m.rims then
+ 		-- RING RUN 2026-11-27: the real SKY RING wheel in 3D (UI/ItemPreview "Rims": a ViewportFrame filling its holder; round, so it
+ 		-- fills the round circle), else the spec's stand-in image (the garage's RIMS tab icon)
+@@ -272,4 +342,25 @@ local function build(parent: Instance)
+ 	local D = math.max(12, math.min(K.sizeOf(30, 16, k), math.floor(W * least * 0.94)))
+ 	local cashS = math.max(8, math.min(K.sizeOf(12, 8, k), math.floor(D * 0.62)))
++	local lay = spec.layout -- V5 2026-11-28: a spec's own width cap (the MONEY RUN's has none)
++	local topY = K.sizeOf(2, 1, k)
++	if type(lay) == "table" then
++		local s, phone = hudScale(screen)
++		local cap = if phone then math.floor(screen.X * (lay.phoneShare or 0.92)) else math.floor((lay.maxUnits or 560) * s)
++		if isTV() and lay.titleSafe then
++			cap = math.min(cap, math.floor(screen.X * (1 - 2 * lay.titleSafe)))
++		end
++		if W + D * 2 > cap then
++			W = math.max(120, cap - D * 2)
++			D = math.max(12, math.min(D, math.floor(W * least * 0.94)))
++			W = math.max(120, math.min(W, cap - D * 2))
++			cashS = math.max(8, math.min(K.sizeOf(12, 8, k), math.floor(D * 0.62)))
++		end
++		if lay.safeTop then
++			topY = topInset() + K.sizeOf(4, 2, k)
++		end
++		if isTV() and lay.titleSafe then
++			topY = math.max(topY, math.ceil(screen.Y * lay.titleSafe))
++		end
++	end
+ 	local rootW = W + D * 2
+ 	-- the title is never wider than the bar: a size smaller, a px at a time, until it fits (a long title on a phone)
+@@ -279,5 +370,5 @@ local function build(parent: Instance)
+ 	end
+ 	local root = frame(parent, {
+-		Name = "Event", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, K.sizeOf(2, 1, k)),
++		Name = "Event", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, topY), -- (V5: topY = K.sizeOf(2, 1, k) but for spec.layout)
+ 		Size = UDim2.fromOffset(rootW, 0), AutomaticSize = Enum.AutomaticSize.Y,
+ 	})
+@@ -347,4 +438,5 @@ local function build(parent: Instance)
+ 	local list = {}
+ 	local row = {}
++	local landAt: number? = nil -- V5 2026-11-28: the first mark with `land` (RING RUN's landing), nil for the MONEY RUN
+ 	for i, pl in places do
+ 		local m, x = pl.m, pl.at
+@@ -385,4 +477,22 @@ local function build(parent: Instance)
+ 		end
+ 		local icons = rewardIcon(disc, m, 0.66)
++		local target: Frame? = nil
++		if m.land and not landAt then
++			-- V5 2026-11-28: the target's bull's-eye on the landing's circle (top right), shown while it waits for the landing
++			landAt = i
++			local tS = math.max(8, math.floor(D * 0.5))
++			local tg = frame(disc, { Name = "Target", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.88, 0.12), Size = UDim2.fromOffset(tS, tS), ZIndex = 4, Visible = false })
++			for j, ring in { { 1, TARGET_GOLD }, { 0.66, TARGET_INK }, { 0.34, TARGET_GOLD } } do
++				local c = frame(tg, { Name = "Ring" .. j, BackgroundTransparency = 0, BackgroundColor3 = ring[2], AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(ring[1], ring[1]), ZIndex = 4 + j })
++				corner(c, "full")
++				if j == 1 then
++					local st = K.edgeOn(c, TARGET_EDGE, math.max(1, math.floor(tS * 0.08)))
++					pcall(function()
++						(st :: any).BorderStrokePosition = (Enum :: any).BorderStrokePosition.Center
++					end)
++				end
++			end
++			target = tg
++		end
+ 		local text = rewardText(m)
+ 		local amt = label(slot, text, cashS, F.display, DIM, {
+@@ -394,5 +504,5 @@ local function build(parent: Instance)
+ 		local pop = Instance.new("UIScale")
+ 		pop.Parent = slot
+-		list[i] = { line = line, disc = disc, fillG = fillG, ring = ring, icons = icons, amt = amt, pop = pop, prize = prize, spin = spin, lit = nil }
++		list[i] = { line = line, disc = disc, fillG = fillG, ring = ring, icons = icons, amt = amt, pop = pop, prize = prize, spin = spin, lit = nil, target = target }
+ 	end
+ 	K.fitRow(row, cashS, D, W)
+@@ -426,9 +536,20 @@ local function build(parent: Instance)
+ 	ui = {
+ 		root = root, title = title, tg = tg, timeLeft = timeLeft, count = count, goal = goal, fill = fill, fg = fg, edgeG = edgeG, edgeK = -1,
+-		marks = list, toast = toast, W = W, H = H,
++		marks = list, toast = toast, W = W, H = H, landAt = landAt, toastS = toastS,
+ 	}
+ 	shownK = math.clamp(data.total / math.max(1, data.goal), 0, 1)
+ 	shownTotal = data.total
+-	reachedWas = passedOf(data.total)
++	reachedWas = (Bar.reached(data.total))
++end
++
++-- The marks reached for a count (V5 2026-11-28): the spec's passed(); a `land` mark only once paid (Bar.set's `shared`), and
++-- `waiting` = the count is there but the landing is not paid yet (the MONEY RUN: passed() and false, as before)
++function Bar.reached(total: number): (number, boolean)
++	local n = passedOf(total)
++	local landAt = ui and ui.landAt
++	if landAt and n >= landAt and data.shared < landAt then
++		return landAt - 1, true
++	end
++	return n, false
+ end
+ 
+@@ -491,5 +612,5 @@ end
+ -- A reward's words under the bar: up at once, fading after a moment.
+ local toastId = 0
+-function Bar.toast(text: string)
++function Bar.toast(text: string, glider: string?)
+ 	if not ui or text == "" then
+ 		return
+@@ -501,7 +622,37 @@ function Bar.toast(text: string)
+ 	t.TextTransparency = 0
+ 	t.TextStrokeTransparency = 0.3
++	-- V5 2026-11-28: a glider's line has its swatch disc before the words (a CanvasGroup, so it fades with them)
++	local g: any = ui.toastGlider
++	if type(glider) == "string" and glider ~= "" then
++		if g then
++			g:Destroy()
++		end
++		local s = (ui.toastS or 14) + 4
++		g = Instance.new("CanvasGroup")
++		g.Name = "ToastGlider"
++		g.BackgroundTransparency = 1
++		g.AnchorPoint = Vector2.new(1, 0.5)
++		g.Position = UDim2.new(0, -math.max(4, math.floor(s * 0.3)), 0.5, 0)
++		g.Size = UDim2.fromOffset(s, s)
++		g.Parent = t
++		pcall(function()
++			local CA = (require :: any)(script.Parent:FindFirstChild("CardArt"))
++			CA.gliderDisc(g, glider, s - 2)
++		end)
++		ui.toastGlider = g
++	elseif g then
++		g.Visible = false
++	end
++	local gShown = g ~= nil and type(glider) == "string" and glider ~= ""
++	if gShown then
++		g.Visible = true
++		g.GroupTransparency = 0
++	end
+ 	task.delay(2.4, function()
+ 		if ui and ui.toast == t and toastId == id then
+ 			UIKit.tween(t, 0.6, { TextTransparency = 1, TextStrokeTransparency = 1 })
++			if gShown and g.Parent then
++				UIKit.tween(g, 0.6, { GroupTransparency = 1 })
++			end
+ 		end
+ 	end)
+@@ -561,5 +712,5 @@ function Bar.step(dt: number)
+ 	end
+ 	-- the shared rewards: reached ones gold, the next one's ring pulsing, the rest dim; a mark pops as the count reaches it
+-	local reached = passedOf(data.total)
++	local reached, waiting = Bar.reached(data.total) -- (V5 2026-11-28: a `land` mark only once paid; the MONEY RUN: passedOf as before)
+ 	if reached > reachedWas then
+ 		for i = reachedWas + 1, reached do
+@@ -576,4 +727,30 @@ function Bar.step(dt: number)
+ 	for i, m in ui.marks do
+ 		local state = if i <= reached then "paid" elseif i == reached + 1 then "next" else "dim"
++		if waiting and i == ui.landAt then
++			state = "target" -- V5 2026-11-28: the rings are there, the landing is not: gold, pulsing, the bull's-eye on it
++		end
++		if m.target then
++			m.target.Visible = state == "target"
++		end
++		if state == "target" then
++			m.lit = state
++			m.fillG.Enabled = false
++			m.disc.BackgroundColor3 = TRACK:Lerp(TARGET_GOLD, 0.25 + 0.35 * pulse)
++			m.disc.BackgroundTransparency = 0.1
++			m.ring.Color = TARGET_GOLD:Lerp(TARGET_EDGE, 0.5 * (1 - pulse))
++			m.ring.Transparency = 0
++			if m.spin then
++				m.spin.Enabled = false
++			end
++			for _, im in m.icons do
++				im.ImageTransparency = 0
++			end
++			m.amt.TextColor3 = TARGET_GOLD
++			if m.line then
++				m.line.BackgroundColor3 = TARGET_GOLD
++				m.line.BackgroundTransparency = 0.15
++			end
++			continue
++		end
+ 		if state ~= m.lit or state == "next" then
+ 			m.lit = state
+diff --git a/pre/src/Client/UI/AdminRunResults.lua b/src/Client/UI/AdminRunResults.lua
+index 36cd92a..08a9152 100644
+--- a/pre/src/Client/UI/AdminRunResults.lua
++++ b/src/Client/UI/AdminRunResults.lua
+@@ -20,4 +20,5 @@ local TweenService = game:GetService("TweenService")
+ local GuiService = game:GetService("GuiService")
+ local UserInputService = game:GetService("UserInputService")
++local ContextActionService = game:GetService("ContextActionService") -- V5 2026-11-28 (showSky's pad keys)
+ 
+ local UIKit = require(script.Parent:WaitForChild("UIKit"))
+@@ -194,5 +195,42 @@ local function card(parent: Instance, item: any, w: number, h: number, x: number
+ 	lg.Parent = light
+ 	-- the picture or the icon and its amount
+-	if item.kind == "prizeRims" then
++	if item.kind == "prizeGlider" then
++		-- V5 2026-11-28: THE ADMIN GLIDER (RING RUN's landing): the glider in 3D (UI/ItemPreview "Glider"), else its swatch disc
++		-- (UI/CardArt.gliderDisc); PrizeLabel under it
++		local EC = item.config
++		local box = frame(plate, { Name = "Glider3D", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromScale(0.7, 0.7), ZIndex = 7 })
++		Instance.new("UIAspectRatioConstraint").Parent = box -- (square: the picture is framed for one)
++		local okP, p = pcall(function(): any
++			local m = script.Parent:FindFirstChild("ItemPreview")
++			return if m then (require :: any)(m).attach(box, "Glider", { Glider = item.id }) else nil
++		end)
++		if okP and type(p) == "table" and p.viewport ~= nil then
++			p.viewport.ZIndex = 7
++		else
++			box:Destroy()
++			local CA = cardArt()
++			if CA and CA.gliderDisc then
++				local disc = CA.gliderDisc(plate, item.id, math.floor(S * 0.5))
++				disc.Position = UDim2.fromScale(0.5, 0.4)
++				disc.ZIndex = 7
++				for _, d in disc:GetDescendants() do
++					if d:IsA("GuiObject") then
++						d.ZIndex = 8
++					end
++				end
++			end
++		end
++		local ts = sizeOf(18, 11, k)
++		local w = label(plate, EC.PrizeLabel or "EXCLUSIVE", ts, F.display, style.text or style.glow, {
++			Name = "Amount", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -math.floor(S * 0.06)), Size = UDim2.new(1, -4, 0, ts + 2),
++			TextXAlignment = UIKit.CENTER, ZIndex = 9, TextScaled = true,
++		})
++		local cap = Instance.new("UITextSizeConstraint")
++		cap.MaxTextSize = ts
++		cap.Parent = w
++		if not style.plain then
++			edge(w, darker(style.fill, 0.4), math.max(1, ts * 0.09), Enum.ApplyStrokeMode.Contextual)
++		end
++	elseif item.kind == "prizeRims" then
+ 		-- RING RUN 2026-11-27: the SKY RING rims: the real wheel in 3D (UI/ItemPreview "Rims", as the wing's 3D prize), else the
+ 		-- event's stand-in image (item.config.Icons.rims: the garage's RIMS tab icon); PrizeLabel under it
+@@ -428,6 +466,14 @@ local function card(parent: Instance, item: any, w: number, h: number, x: number
+ end
+ 
++local padBound = false -- V5 2026-11-28: showSky's A / Return / B bound
++local PAD_ACTION = "RoadsterSkyResultsOK"
+ function Results.hide()
+ 	token += 1
++	if padBound then
++		padBound = false
++		pcall(function()
++			ContextActionService:UnbindAction(PAD_ACTION)
++		end)
++	end
+ 	local c = cur
+ 	cur = nil
+@@ -445,5 +491,35 @@ end
+ -- title from the theme's yellow down to its orange with a dark amber edge, OK a gold button (orange to yellow on white, a darker
+ -- lip under it, dark brown words: they read on both ends of it). nil = the game's own, as ever.
+-local function present(titleText: string, hue: Color3, line: string, items: { any }, look: any?): ScreenGui
++-- V5 2026-11-28: opts (RING RUN's showSky only; nil = as before): { pad = true } the OK shows the A glyph on a gamepad and A /
++-- Return / B close it; { safe = true } the panel inside 90 % of the safe area (the device's insets under Roblox's top bar, read
++-- by a probe ScreenGui; Results.debugSafe = { x, y, w, h } in tools)
++Results.debugSafe = nil :: any
++local function safeArea(screen: Vector2): (number, number, number, number)
++	if Results.debugSafe then
++		local s = Results.debugSafe
++		return s.x, s.y, s.w, s.h
++	end
++	local ok, x, y, w, h = pcall(function()
++		local probe = Instance.new("ScreenGui")
++		probe.Name = "AdminRunResultsSafe"
++		probe.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
++		probe.Parent = player:WaitForChild("PlayerGui")
++		local f = Instance.new("Frame")
++		f.BackgroundTransparency = 1
++		f.Size = UDim2.fromScale(1, 1)
++		f.Parent = probe
++		local p, s = f.AbsolutePosition, f.AbsoluteSize
++		-- (the results' ScreenGui ignores the top bar: its 0 is the screen's top)
++		local inset = GuiService:GetGuiInset()
++		probe:Destroy()
++		return p.X, p.Y + inset.Y, s.X, s.Y
++	end)
++	if ok and type(w) == "number" and w > 10 and h > 10 then
++		return x, y, w, h
++	end
++	return 0, 0, screen.X, screen.Y
++end
++
++local function present(titleText: string, hue: Color3, line: string, items: { any }, look: any?, opts: any?): ScreenGui
+ 	Results.hide()
+ 	token += 1
+@@ -480,4 +556,9 @@ local function present(titleText: string, hue: Color3, line: string, items: { an
+ 	end
+ 	local maxW = math.floor(screen.X * 0.94)
++	local sx, sy, sw, sh = 0, 0, screen.X, screen.Y -- (V5 2026-11-28: the safe area, opts.safe only)
++	if opts and opts.safe then
++		sx, sy, sw, sh = safeArea(screen)
++		maxW = math.min(maxW, math.floor(sw * 0.9))
++	end
+ 	local rowW = rowOf(S, gap)
+ 	if rowW + pad * 2 > maxW then
+@@ -498,8 +579,14 @@ local function present(titleText: string, hue: Color3, line: string, items: { an
+ 	-- the panel: its fill, an outline a darker shade of it, a shadow under it; pops up
+ 	local wrap = frame(g, { Name = "Wrap", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(W, H) })
++	local fitK = 1
++	if opts and opts.safe then
++		-- V5 2026-11-28: centred in the safe area, never more than 90 % of it (a phone's short screen: the whole card scaled down)
++		wrap.Position = UDim2.fromOffset(math.floor(sx + sw / 2), math.floor(sy + sh / 2))
++		fitK = math.min(1, (sh * 0.9) / math.max(1, H), (sw * 0.9) / math.max(1, W))
++	end
+ 	local scale = Instance.new("UIScale")
+-	scale.Scale = 0.85
++	scale.Scale = 0.85 * fitK
+ 	scale.Parent = wrap
+-	tween(scale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
++	tween(scale, 0.3, { Scale = fitK }, Enum.EasingStyle.Back)
+ 	local R = sizeOf(18, 10, k)
+ 	local shadow = frame(wrap, {
+@@ -581,4 +668,17 @@ local function present(titleText: string, hue: Color3, line: string, items: { an
+ 		Results.hide()
+ 	end)
++	local padGlyph: any = nil
++	if opts and opts.pad then
++		-- V5 2026-11-28: a gamepad's A glyph before OK (shown while the last input is a gamepad), the words moved right of it
++		local gs = math.floor(bh * 0.62)
++		padGlyph = UIKit.padImage(btn, Enum.KeyCode.ButtonA, gs)
++		if padGlyph then
++			padGlyph.Name = "PadA"
++			padGlyph.AnchorPoint = Vector2.new(0, 0.5)
++			padGlyph.Position = UDim2.new(0, math.floor(bh * 0.3), 0.5, 0)
++			padGlyph.ZIndex = 4
++			padGlyph.Visible = false
++		end
++	end
+ 	cur = { gui = g, dim = dim, scale = scale }
+ 	-- one after another
+@@ -592,4 +692,5 @@ local function present(titleText: string, hue: Color3, line: string, items: { an
+ 			local prize = p[2].kind == "paint" or p[2].kind == "item" or p[2].kind == "prizePaint" or p[2].kind == "prizeWing" or p[2].kind == "prizeBoost"
+ 				or p[2].kind == "prizeRims" -- (RING RUN 2026-11-27)
++			or p[2].kind == "prizeGlider" -- (V5 2026-11-28)
+ 			sound(if prize then "confirm" elseif p[2].kind == "none" then "back" else "reward", 1 + 0.06 * (i - 1))
+ 			task.wait(Results.Every)
+@@ -602,4 +703,30 @@ local function present(titleText: string, hue: Color3, line: string, items: { an
+ 			btnLip.Visible = true
+ 		end
++		if opts and opts.pad then
++			-- V5 2026-11-28: A / Return / B close it (bound only while it shows: Results.hide unbinds)
++			local pad = false
++			pcall(function()
++				local lt = UserInputService:GetLastInputType()
++				pad = GuiService:IsTenFootInterface() or string.find(tostring(lt), "Gamepad") ~= nil
++			end)
++			if padGlyph then
++				padGlyph.Visible = pad
++				btn.TextXAlignment = Enum.TextXAlignment.Center
++				if pad then
++					btn.Text = "   OK" -- (room for the glyph at its left)
++				end
++			end
++			pcall(function()
++				ContextActionService:BindActionAtPriority(PAD_ACTION, function(_, state)
++					if state == Enum.UserInputState.Begin and token == my then
++						sound("click")
++						Results.hide()
++						return Enum.ContextActionResult.Sink
++					end
++					return Enum.ContextActionResult.Pass
++				end, false, 3000, Enum.KeyCode.ButtonA, Enum.KeyCode.Return, Enum.KeyCode.ButtonB)
++				padBound = true
++			end)
++		end
+ 		pcall(function()
+ 			if GuiService:IsTenFootInterface() or UserInputService.GamepadEnabled then
+@@ -670,4 +797,5 @@ local function eventCards(E: any, ranges: { any }, cash: number): { any }
+ 	local paint, wing, boost = false, false, false
+ 	local rims = false -- RING RUN 2026-11-27: a mark's m.rims (SkyConfig's last)
++	local glider: string? = nil -- V5 2026-11-28: a mark's m.glider (SkyConfig's landing: the ADMIN GLIDER)
+ 	local crates, crateOrder = {} :: { [string]: number }, {} :: { string }
+ 	for _, r in ranges do
+@@ -685,4 +813,7 @@ local function eventCards(E: any, ranges: { any }, cash: number): { any }
+ 			boost = boost or m.boost == true
+ 			rims = rims or m.rims == true
++			if m.glider and not glider then
++				glider = if type(m.glider) == "string" then m.glider else "Admin"
++			end
+ 		end
+ 	end
+@@ -705,4 +836,7 @@ local function eventCards(E: any, ranges: { any }, cash: number): { any }
+ 		table.insert(out, { kind = "prizeBoost", config = E, style = TC.prize })
+ 	end
++	if glider then
++		table.insert(out, { kind = "prizeGlider", id = glider, config = E, style = TC.prize }) -- V5 2026-11-28
++	end
+ 	if rims then
+ 		table.insert(out, { kind = "prizeRims", config = E, style = TC.prize }) -- RING RUN 2026-11-27
+@@ -784,5 +918,6 @@ function Results.showSky(data: any): ScreenGui?
+ 	end
+ 	local line = UIKit.commas(whole(data.rings)) .. " RINGS   BEST " .. UIKit.commas(whole(data.best))
+-	return present(K.Title or "RING RUN", GOLD, line, Results.itemsForSky(data), K.Theme)
++	-- (V5 2026-11-28: the OK's A glyph and A / Return / B, the card inside 90 % of the safe area: this popup only)
++	return present(K.Title or "RING RUN", GOLD, line, Results.itemsForSky(data), K.Theme, { pad = true, safe = true })
+ end
+ 
+diff --git a/pre/src/Client/Controllers/AdminAbuseController.lua b/src/Client/Controllers/AdminAbuseController.lua
+index d954d53..9800f69 100644
+--- a/pre/src/Client/Controllers/AdminAbuseController.lua
++++ b/src/Client/Controllers/AdminAbuseController.lua
+@@ -46,4 +46,12 @@
+ --     goal }: the results (UI/AdminRunResults.showSky) once the player is on the ground and free (no Skydive / SkyIntro /
+ --     SkyCar, no busted screen), SkyConfig.ResultsWait s at most.
++-- V5 2026-11-28 (reports/V5_design.md G6 / R8 / section 7):
++--   * the RING RUN's bar spec gets the client's layout (SKY_LAYOUT: at most 560 HUD units wide, 92 % of a phone's width, under
++--     Roblox's top bar, inside a TV's title-safe 5 %) and its prize glider (`prizeGlider`, default "Admin") before it is shown;
++--   * "skyGlider" { id, why = "event" } (SkydiveService:give: RING RUN gave CLASSIC for good): THE POP, once per id: held while a
++--     film owns the screen (SkyIntro, AdminCine, a skydive film; looked at after a short grace, the film's order comes with it),
++--     then the bar's line with the glider's swatch disc and "<NAME>" (e.g. CLASSIC GLIDER), or with no bar a small cyan pill at
++--     the top centre (the notice pill's look), 2.4 s;
++--   * a mark with `glider` (the landing's) says the glider's name in the bar's line, with its swatch disc.
+ 
+ local Players = game:GetService("Players")
+@@ -109,4 +117,10 @@ local function skyConfig(): any
+ end
+ local SKY_RESULTS_WAIT = 150 -- s at most the results wait for the ground (SkyConfig.ResultsWait when it has one)
++-- V5 2026-11-28: the RING RUN bar's layout (UI/AdminEventBar spec.layout; design section 7) and the pop's numbers
++local SKY_LAYOUT = { maxUnits = 560, phoneShare = 0.92, safeTop = true, titleSafe = 0.05 }
++local GIFT_GRACE = 1.5 -- s before the pop looks for a film (the film's order comes right after the gift)
++local GIFT_WAIT = 180 -- s at most it waits for a film to end
++local GIFT_HOLD = 2.4 -- s the pill shows
++local giftShown: { [string]: boolean } = {}
+ 
+ -- The two SocialService calls (tests put a spy here; the real window is on the real account: never click it).
+@@ -526,4 +540,9 @@ local function stepSky()
+ 		if want then
+ 			local ok, spec = pcall(K.barSpec)
++			if ok and type(spec) == "table" then
++				-- V5 2026-11-28: the client's layout and the landing's glider (the MONEY RUN's spec is never touched)
++				spec.layout = spec.layout or SKY_LAYOUT
++				spec.prizeGlider = spec.prizeGlider or "Admin"
++			end
+ 			EventBar.show(if ok and type(spec) == "table" then spec else nil)
+ 			if not ok then
+@@ -581,4 +600,123 @@ end
+ Controller.showSky = showSky
+ 
++-- V5 2026-11-28: a glider's name as said (its Config.Cosmetics.Glider row's: "ADMIN GLIDER"; the word GLIDER added when the name
++-- lacks it: "CLASSIC GLIDER")
++local GameConfig: any = nil
++local function gliderName(id: any): string
++	local gid = if type(id) == "string" then id else "Admin"
++	if GameConfig == nil then
++		local ok, m = pcall(function(): any
++			return require(Shared:WaitForChild("Config") :: ModuleScript)
++		end)
++		GameConfig = if ok and type(m) == "table" then m else false
++	end
++	local row = GameConfig and GameConfig.findCosmetic and GameConfig.findCosmetic("Glider", gid)
++	local name = string.upper(if row and type(row.name) == "string" then row.name else gid)
++	if not string.find(name, "GLIDER", 1, true) then
++		name ..= " GLIDER"
++	end
++	return name
++end
++
++-- the marks from..to's glider (the landing's), for the line's swatch disc
++local function markGlider(marks: { any }, from: number, to: number): string?
++	for i = math.max(1, from), math.min(#marks, to) do
++		local g = marks[i] and marks[i].glider
++		if g then
++			return if type(g) == "string" then g else "Admin"
++		end
++	end
++	return nil
++end
++
++-- V5 2026-11-28: THE POP for a glider given by the event (Net "AdminAbuse" "skyGlider" { id, why }): once per id, after any film
++-- that owns the screen, on the bar's line (with the glider's swatch disc) or, with no bar up, a small cyan pill at the top centre.
++local function giftPill(text: string, id: string)
++	local ok, err = pcall(function()
++		local UI = player.PlayerScripts:WaitForChild("UI")
++		local UIKit = require(UI:WaitForChild("UIKit") :: ModuleScript) :: any
++		local RaceKit = require(UI:WaitForChild("RaceKit") :: ModuleScript) :: any
++		local P = RaceKit.phone()
++		local root = RaceKit.layer("RoadsterSkyGift", 72)
++		local old = root:FindFirstChild("SkyGift")
++		if old then
++			old:Destroy()
++		end
++		local tint = Color3.fromRGB(90, 220, 255) -- cyan (the SKY DIVE family's)
++		local h = if P then 32 else 40
++		local holder = UIKit.frame(root, {
++			Name = "SkyGift", AnchorPoint = Vector2.new(0.5, 0), AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, h), ZIndex = 10,
++		})
++		local hud = RaceKit.hud()
++		local y = if hud and tonumber(hud.centreTop) then tonumber(hud.centreTop) :: number else (if P then 64 else 14)
++		holder.Position = UDim2.new(0.5, 0, 0, y)
++		local pill = UIKit.frame(holder, {
++			Name = "Pill", AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, h), BackgroundTransparency = 0.06,
++			BackgroundColor3 = tint:Lerp(Color3.new(0, 0, 0), 0.78), ZIndex = 10,
++		})
++		UIKit.corner(pill, "full")
++		local stroke = RaceKit.stroke(pill, tint:Lerp(Color3.new(0, 0, 0), 0.88), 1.5)
++		UIKit.pad(pill, if P then 8 else 10, if P then 14 else 18, 0, 0)
++		UIKit.list(pill, "x", if P then 6 else 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
++		local iconS = if P then 20 else 25
++		local box = UIKit.frame(pill, { Name = "Glider", Size = UDim2.fromOffset(iconS, iconS), LayoutOrder = 1, ZIndex = 11 })
++		pcall(function()
++			local CA = require(UI:WaitForChild("CardArt") :: ModuleScript) :: any
++			local disc = CA.gliderDisc(box, id, iconS)
++			disc.ZIndex = 11
++		end)
++		local word = RaceKit.caps(pill, text, if P then 13 else 16, tint, {
++			Name = "Word", AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), LayoutOrder = 2, ZIndex = 11,
++		})
++		local pop = Instance.new("UIScale")
++		pop.Scale = 0.85
++		pop.Parent = holder
++		UIKit.tween(pop, 0.22, { Scale = 1 }, Enum.EasingStyle.Back)
++		task.delay(GIFT_HOLD, function()
++			if not holder.Parent then
++				return
++			end
++			UIKit.tween(pill, 0.3, { BackgroundTransparency = 1 })
++			UIKit.tween(stroke, 0.3, { Transparency = 1 })
++			UIKit.tween(word, 0.3, { TextTransparency = 1 })
++			task.delay(0.32, function()
++				holder:Destroy()
++			end)
++		end)
++		Controller.last.skyGiftPill = { text = text, id = id }
++	end)
++	if not ok then
++		warn("[AdminAbuse] glider pop:", err)
++	end
++end
++
++local function showGift(data: any)
++	local id = data.id
++	if type(id) ~= "string" or id == "" or giftShown[id] then
++		return
++	end
++	giftShown[id] = true
++	Controller.last.skyGift = { id = id, why = data.why }
++	task.spawn(function()
++		task.wait(GIFT_GRACE)
++		local t0 = os.clock()
++		while os.clock() - t0 < GIFT_WAIT do
++			local filmOn = director ~= nil and not director.restored
++			if not filmOn and player:GetAttribute("AdminCine") == nil and not skyFilmOn() then
++				break
++			end
++			task.wait(0.25)
++		end
++		local text = gliderName(id)
++		if skyOn and EventBar and EventBar.shown() then
++			EventBar.toast(text, id)
++			Controller.last.skyGiftToast = { text = text, id = id }
++		else
++			giftPill(text, id)
++		end
++	end)
++end
++Controller.showGift = showGift
++
+ -- What marks from..to of a ladder gave, in a line: "+$1,000", "STREET CRATE", "EXCLUSIVE PAINT" / "EXCLUSIVE WING" / "EXCLUSIVE BOOST".
+ local function markWords(marks: { any }, from: number, to: number): string
+@@ -600,4 +738,7 @@ local function markWords(marks: { any }, from: number, to: number): string
+ 			table.insert(words, EventConfig.PrizeLabel .. " BOOST")
+ 		end
++		if m.glider then
++			table.insert(words, gliderName(m.glider)) -- V5 2026-11-28: the landing's glider (ADMIN GLIDER)
++		end
+ 		if m.rims then
+ 			table.insert(words, EventConfig.PrizeLabel .. " RIMS") -- RING RUN 2026-11-27: the SKY RING rims
+@@ -707,6 +848,9 @@ function Controller:Start()
+ 			Controller.last.skyPaid = { from = data.from, to = data.to, words = words }
+ 			if words ~= "" and skyOn then
+-				EventBar.toast(words)
++				-- (V5 2026-11-28: the landing's glider with its swatch disc)
++				EventBar.toast(words, if K then markGlider(K.Marks, tonumber(data.from) or 1, tonumber(data.to) or 0) else nil)
+ 			end
++		elseif kind == "skyGlider" and type(data) == "table" then
++			showGift(data) -- V5 2026-11-28
+ 		elseif kind == "skyOver" and type(data) == "table" then
+ 			showSky(data) -- RING RUN 2026-11-27

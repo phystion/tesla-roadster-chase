@@ -1,0 +1,31 @@
+section D 138136.99411529998
+section S 138137.14299269998
+section G 138137.2861236
+section B 138137.5298615
+section R 138137.6867136
+section T 138137.964017
+
+  K Shared/Config.lua                            pre  56565 bytes, staged  58127 bytes
+  K Shared/EventCosmetics.lua                    pre  21112 bytes, staged  23468 bytes
+  K Shared/AdminAbuse/Config.lua                 pre  64015 bytes, staged  64908 bytes
+  K Shared/AdminAbuse/EventConfig.lua            pre  33008 bytes, staged  36238 bytes
+  K Shared/CosmeticTiers.lua                     pre  16057 bytes, staged  16715 bytes
+  K Client/UI/AdminRunResults.lua                pre  41792 bytes, staged  42552 bytes
+  K Client/UI/AdminEventBar.lua                  pre  37839 bytes, staged  38265 bytes
+  K Client/UI/CardArt.lua                        pre  21442 bytes, staged  21878 bytes
+  K Client/Controllers/AdminAbuseController.lua  pre  40669 bytes, staged  40843 bytes
+  K Server/Lib/AdminRun.lua                      pre  11851 bytes, staged  11920 bytes
+  K Server/Lib/AdminEvent.lua                    pre  31138 bytes, staged  31277 bytes
+  S A's writes: Paint.AdminPurple own=10 shared=9, Trail.AdminRed own=10 shared=10 | B's: Trail.AdminRed own=6 shared=10 | C's: Trail.AdminRed own=4 shared=10
+  S cash paid after: A $123500, B $93500, C $78500
+  B bar dump 64375 bytes compared
+  R popups: 50134 bytes of dump compared
+  T after: shared 1-10: +$67,500  STREET CRATE  STREET CRATE  PRO CRATE  PRO CRATE  EXCLUSIVE TRAIL || own 1-10: +$56,000  STREET CRATE  STREET CRATE  PRO CRATE  PRO CRATE  EXCLUSIVE PAINT
+  section B: 6 passed, 0 failed
+  section D: 31 passed, 0 failed
+  section G: 9 passed, 0 failed
+  section K: 29 passed, 0 failed
+  section R: 8 passed, 0 failed
+  section S: 13 passed, 0 failed
+  section T: 3 passed, 0 failed
+ap2_check: 99 passed, 0 failed

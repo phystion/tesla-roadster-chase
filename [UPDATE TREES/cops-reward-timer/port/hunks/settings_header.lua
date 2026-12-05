@@ -1,0 +1,8 @@
+-- CODES (ported 2026-11-06 from the cops reward timer local copy; user: "add a section in bottom of settings for "Codes"
+-- make it say Join Community for Reward Codes!"): under the rows, the word CODES with its icon (three dots), the line
+-- "Join Community for Reward Codes!" with the Discord icon before it (just words: no card, nothing to press; user:
+-- "Join community should be a discord icon and no card behind it, also dont make it clickable"), a box for the code and
+-- REDEEM (CodeService decides), and the answer under them: the cash or crate it gave (green) or why not (red). What is
+-- typed stays when the panel redraws (a setting changed). The Discord icon shows only to players Roblox allows a
+-- reference to Discord (PolicyService AllowedExternalLinkReferences: none for under-13 accounts and in some
+-- countries); for everyone else the line is the words alone.

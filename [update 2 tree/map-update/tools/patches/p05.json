@@ -1,0 +1,24 @@
+[
+  {
+    "file": "src/ReplicatedStorage/Shared/RailLine.lua",
+    "edits": [
+      {
+        "old": "RailLine.BallastWidth = 14\n",
+        "new": "RailLine.BallastWidth = 14\nRailLine.PlatformTop = 2.4 -- a station platform's top over the line's ground level (1.2 over the rails' top)\n"
+      },
+      {
+        "old": "\tRailLine.Stations, Tunnels, Crossings, Buffers, Viaduct, OldSpur: see below",
+        "new": "\tRailLine.Stations, Tunnels, Crossings, Buffers, Viaduct, OldSpur: see below\n\tRailLine.PlatformTop            the platforms' top over the line's ground level; their edge is 11.2 from the centre line"
+      }
+    ]
+  },
+  {
+    "file": "build/23_rail.lua",
+    "edits": [
+      {
+        "old": "\tL.sign({ Name = \"BufferLight\", Size = V3(10.2, 0.8, 0.4), CFrame = cf * CFrame.new(0, 4 + TOP, 0.2), Color = L.C.Red, Parent = fNew })",
+        "new": "\tL.neon({ Name = \"BufferStripe\", Size = V3(10.2, 0.8, 0.4), CFrame = cf * CFrame.new(0, 4 + TOP, 0.2), Color = L.C.Red, Parent = fNew })"
+      }
+    ]
+  }
+]

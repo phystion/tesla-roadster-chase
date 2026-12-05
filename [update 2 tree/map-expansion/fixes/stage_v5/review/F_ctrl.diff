@@ -1,0 +1,499 @@
+diff --git a/pre/src/Client/Controllers/SkydiveIntroController.lua b/src/Client/Controllers/SkydiveIntroController.lua
+index de07f00..4dc8ade 100644
+--- a/pre/src/Client/Controllers/SkydiveIntroController.lua
++++ b/src/Client/Controllers/SkydiveIntroController.lua
+@@ -38,2 +38,10 @@
+ --     begins before the server takes the dive (t0 + its cut - Early). The event cut is never skippable (the server's skip).
++--   * V5 2026-11-28 (design reports/V5_design.md F17 / F18 / section 7, report reports/V5_F.md): THE RE-CUT. The call card
++--     (E1) is gone. The event cut's gear-on is shot at a FIXED set at the runway's head (Intro.eventSetCar(): the car at
++--     Car.Runway, the copy at BodyInCar, the vest on the bonnet): the standing copy is made for "event" too; no set = the
++--     run cut (as "full" does). NEW SHOT G: the standing copy walks to the driver's door, the door opens (Visuals.animate's
++--     doors), it sits; at the plan's swap the seated copy is shown and the standing one hidden (the seated copy's scale and
++--     seat are handed to the plan: ctx.seat; the standing copy is scaled to the seated one's, so the two match at the swap);
++--     the seated copy wears no vest in E2 / E4. The film's sound fades over 0.4 s at the hand-over (V5_sounds.md rule 5).
++--     SKY DIVE and SKIP are sized in the HUD's units x its UI scale (section 7; a TV's SKIP inside the 5 % title-safe frame).
+ -- API: SkydiveIntroController.onNet(kind, data)    (the same handler; an "intro" already playing is not started again)
+@@ -78,3 +86,4 @@ local T = {
+ 	SpotEvery = 0.25, -- s between two rounds of the deck's rays
+-	CallPop = 0.15, -- s into E1 the call card pops (0.3 s, an overshoot in)
++	-- (V5 2026-11-28: CallPop went with the call card)
++	HandOverFade = 0.4, -- V5 2026-11-28: s the film's sound fades from the dive's first frame (V5_sounds.md rule 5)
+ }
+@@ -160,2 +169,26 @@ end
+ ---------------------------------------------------------------------------------------------------------------------
++-- V5 2026-11-28 (design section 7): the HUD's own units. UIController's scale (s = clamp(min(w / dx, h / dy), 0.5, 3.2) on
++-- its safe-area gui, design 844 x 390 on phones else 1280 x 720, a TV x 1.15), else the same rule on `gui`'s size; and the
++-- device class: phone, tablet (touch, not a phone), tv (IsTenFootInterface, not a phone)
++local function hudUnits(gui: GuiBase2d?): (number, boolean, boolean, boolean)
++	local UI = lazy("UI", "UIController")
++	local abs = if gui then gui.AbsoluteSize else Vector2.new(1280, 720)
++	local isPhone = if UI and type(UI.phone) == "boolean" and (UI.scale or 0) > 0 and UI.gui then UI.phone else math.min(abs.X, abs.Y) < 520
++	local okTen, ten = pcall(function()
++		return game:GetService("GuiService"):IsTenFootInterface()
++	end)
++	local tv = okTen and ten == true and not isPhone
++	local sc = if UI and UI.gui and tonumber(UI.scale) and UI.scale > 0 then UI.scale else nil
++	if not sc then
++		local design = if isPhone then Vector2.new(844, 390) else Vector2.new(1280, 720)
++		sc = math.clamp(math.min(abs.X / design.X, abs.Y / design.Y), 0.5, 3.2)
++		if tv then
++			sc = math.min(3.2, sc * 1.15)
++		end
++	end
++	local tablet = UserInputService.TouchEnabled and not isPhone
++	return sc :: number, isPhone, tablet, tv
++end
++SkydiveIntroController._hudUnits = hudUnits
++
+ local function buildScreen(s: any)
+@@ -203,2 +236,14 @@ local function buildScreen(s: any)
+ 		end
++		-- V5 2026-11-28: the HUD's units (section 7): the controls x its UI scale, SKIP's corner in units (a TV: title-safe)
++		local sc, isPhone, _, tv = hudUnits(s.ctrlGui or g)
++		s.unitScale = sc
++		if s.skipBtn and s.skipScale then
++			s.skipScale.Scale = sc
++			local inX, inY = (if isPhone then 12 else 18) * sc, (if isPhone then 8 else 12) * sc
++			if tv then
++				local full = g.AbsoluteSize
++				inX, inY = math.max(inX, full.X * 0.05), math.max(inY, full.Y * 0.05)
++			end
++			s.skipBtn.Position = UDim2.new(1, -math.floor(inX + 0.5), 0, math.floor(inY + 0.5))
++		end
+ 	end
+@@ -232,3 +277,4 @@ local function buildScreen(s: any)
+ 		local C, F = UIKit.C, UIKit.F
+-		local P = phone()
++		-- V5 2026-11-28: the phone's sizes on a phone only (a tablet takes the 348 x 78 button: section 7)
++		local _, P = hudUnits(c)
+ 		local function strokeOf(o: Instance, color: Color3, thick: number)
+@@ -241,3 +287,3 @@ local function buildScreen(s: any)
+ 		-- SKIP: a small pill in the top-right corner: two chevrons (fast forward) and the device's key, no word
+-		local sh = if P then 34 else 40
++		local sh = if P then 34 else 40 -- (V5 2026-11-28: units, x the HUD's scale by its UIScale: section 7)
+ 		local skip = Instance.new("TextButton")
+@@ -263,4 +309,6 @@ local function buildScreen(s: any)
+ 		UIKit.list(skipGlyph, "x", 0, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
++		local skipScale = Instance.new("UIScale")
++		skipScale.Parent = skip
+ 		skip.Parent = c
+-		s.skipBtn, s.skipGlyph = skip, skipGlyph
++		s.skipBtn, s.skipGlyph, s.skipScale = skip, skipGlyph, skipScale
+ 		skip.Activated:Connect(function()
+@@ -368,2 +416,3 @@ local function buildScreen(s: any)
+ 	end
++	table.insert(s.conns, c:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)) -- V5 2026-11-28: the units follow the safe area
+ 	fit()
+@@ -389,3 +438,3 @@ local function drawGlyphs(s: any)
+ 	end
+-	local P = phone()
++	local _, P = hudUnits(s.ctrlGui)
+ 	if kind == "Keyboard" then
+@@ -401,2 +450,3 @@ local function drawGlyphs(s: any)
+ end
++-- (V5 2026-11-28: the glyphs' sizes are units now: their buttons carry the HUD's UIScale)
+ 
+@@ -459,2 +509,3 @@ end
+ local SEAT_WAIT = 1.2
++local SEATED_SETTLE = 1.0 -- V5 2026-11-28: s at most for CineCast's late fit of the seated copy (its rig.room set last)
+ local function avatarCopy(s: any): Model?
+@@ -500,3 +551,2 @@ local function makeFK(s: any, rig: any): (string, number) -> CFrame
+ 	local chains = {}
+-	local clip = s.mods.Intro.Clips.vest
+ 	local RAD = math.rad
+@@ -513,2 +563,4 @@ local function makeFK(s: any, rig: any): (string, number) -> CFrame
+ 		end
++		-- V5 2026-11-28: the take at film time t (the vest's from plan.take, G's from G's start)
++		local clip, ct = s.mods.Intro.standClip(s.plan, t)
+ 		local cf = root
+@@ -518,3 +570,3 @@ local function makeFK(s: any, rig: any): (string, number) -> CFrame
+ 			if tr then
+-				local rx, ry, rz = Rig.sample(tr, t)
++				local rx, ry, rz = Rig.sample(tr, ct)
+ 				a = CFrame.Angles(RAD(rx), RAD(ry), RAD(rz))
+@@ -660,2 +712,6 @@ local function placeSet(s: any): any
+ 		n += blocked(car * CF(1.0, 4.6, -6.0), V3(1.2, 1.2, 1.2)) -- (shot A1's lens)
++		-- V5 2026-11-28: shot G: the walk round the nose's left corner to the door, and G's lens beside the left front
++		n += blocked(car * CF(-5.4, 3, -4.6), V3(2.6, 4.6, 10.6)) * 2
++		n += blocked(car * CF(-3.4, 3, -9.4), V3(4.4, 4.6, 1.6)) -- (across the front of the nose)
++		n += blocked(car * CF(-16.5, 4.2, -11.8), V3(1.2, 1.2, 1.2)) -- (Intro.Cam.G's eye)
+ 		if n < bestN then
+@@ -677,3 +733,3 @@ local function solveRest(s: any, carCF: CFrame, body: CFrame, fk: (string, numbe
+ 	local T = Intro.Clips.Times
+-	local hand = fk("RightHand", T.Grab)
++	local hand = fk("RightHand", (s.plan and s.plan.take or 0) + T.Grab) -- (V5 2026-11-28: film time)
+ 	local att = s.stand.model:FindFirstChild("RightGripAttachment", true)
+@@ -725,134 +781,5 @@ end
+ ---------------------------------------------------------------------------------------------------------------------
+--- the call card's colours: a deep navy plate (its edge a darker navy), the head on the game's cyan disc (its edge a darker
+--- cyan), the glyphs a pale cyan
+-local CALL = {
+-	fill = Color3.fromRGB(12, 26, 44), edge = Color3.fromRGB(6, 14, 26),
+-	disc = Color3.fromRGB(95, 227, 255), discEdge = Color3.fromRGB(30, 122, 152),
+-	glyph = Color3.fromRGB(160, 238, 255),
+-}
++-- (V5 2026-11-28: the call card, its colours, callCard / callHead / buildCall, went with shot E1)
+ local CONVOY_PAINTS = { "Red", "Blue", "White", "Orange" } -- (Config Cosmetics.Paint ids: Signature Red, Electric Blue, Pearl White, Sunset Orange)
+ 
+--- the call's card, w x h px in `parent`: the admin's head on a cyan disc, the cloud-ring glyph (the parachute card's own),
+--- a double up chevron; no word. Returns { root, scale, head } (the head an ImageLabel, hidden until its picture is in)
+-local function callCard(s: any, parent: Instance, w: number, h: number, z: number, radius: number): any
+-	local UIKit = s.mods.UIKit
+-	if not UIKit then
+-		return nil
+-	end
+-	local MapIcons = lazy("UI", "MapIcons")
+-	local root = UIKit.frame(parent, {
+-		Name = "Call", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, h),
+-		BackgroundTransparency = 0, BackgroundColor3 = CALL.fill, ZIndex = z,
+-	})
+-	UIKit.corner(root, radius)
+-	local st = UIKit.stroke(root, CALL.edge, math.max(2, math.floor(h * 0.03)))
+-	pcall(function()
+-		(st :: any).BorderStrokePosition = Enum.BorderStrokePosition.Center
+-	end)
+-	local scale = Instance.new("UIScale")
+-	scale.Scale = 0.01
+-	scale.Parent = root
+-	local row = UIKit.frame(root, { Name = "Row", Size = UDim2.fromScale(1, 1), ZIndex = z + 1 })
+-	UIKit.list(row, "x", math.floor(h * 0.1), Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
+-	local d = math.floor(h * 0.62 / 2) * 2
+-	local disc = UIKit.frame(row, { Name = "Disc", Size = UDim2.fromOffset(d, d), BackgroundTransparency = 0, BackgroundColor3 = CALL.disc, LayoutOrder = 1, ZIndex = z + 1 })
+-	UIKit.corner(disc, "full")
+-	local ds = UIKit.stroke(disc, CALL.discEdge, math.max(2, math.floor(d * 0.05)))
+-	pcall(function()
+-		(ds :: any).BorderStrokePosition = Enum.BorderStrokePosition.Center
+-	end)
+-	local head = Instance.new("ImageLabel")
+-	head.Name = "Head"
+-	head.AnchorPoint = Vector2.new(0.5, 0.5)
+-	head.Position = UDim2.fromScale(0.5, 0.5)
+-	head.Size = UDim2.fromScale(0.86, 0.86)
+-	head.BackgroundTransparency = 0
+-	head.BackgroundColor3 = CALL.fill
+-	head.BorderSizePixel = 0
+-	head.Image = ""
+-	head.ScaleType = Enum.ScaleType.Crop
+-	head.ZIndex = z + 2
+-	head.Visible = false
+-	UIKit.corner(head, "full")
+-	head.Parent = disc
+-	local g = math.floor(h * 0.5 / 2) * 2
+-	local glyph = UIKit.frame(row, { Name = "Glyph", Size = UDim2.fromOffset(g, g), LayoutOrder = 2, ZIndex = z + 1 })
+-	if MapIcons and MapIcons.draw then
+-		pcall(MapIcons.draw, "m_cloudring", glyph, g, CALL.glyph, UDim2.fromScale(0.5, 0.5))
+-	end
+-	local cw = math.floor(g * 0.62)
+-	local up = UIKit.frame(row, { Name = "Up", Size = UDim2.fromOffset(cw, g), LayoutOrder = 3, ZIndex = z + 1 })
+-	local thick = math.max(3, math.floor(g * 0.13))
+-	UIKit.chevron(up, "up", cw, thick, CALL.glyph, UDim2.fromScale(0.5, 0.36))
+-	UIKit.chevron(up, "up", cw, thick, CALL.glyph, UDim2.fromScale(0.5, 0.66))
+-	return { root = root, scale = scale, head = head }
+-end
+-
+--- the admin's head (Roblox's own thumbnail, as UI/AdminBanner shows it); none = the glyph and the arrow alone
+-local function callHead(card: any, userId: number?)
+-	if not card or type(userId) ~= "number" or userId <= 0 then
+-		return
+-	end
+-	task.spawn(function()
+-		local ok, img = pcall(function()
+-			return Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+-		end)
+-		if ok and type(img) == "string" and img ~= "" and card.head.Parent then
+-			card.head.Image = img
+-			card.head.Visible = true
+-		end
+-	end)
+-end
+-
+--- the call card on the copy's centre screen (a SurfaceGui in PlayerGui on its display face: Back), or in the film's frame
+-local function buildCall(s: any)
+-	local pg = player:FindFirstChildOfClass("PlayerGui")
+-	if not pg then
+-		return
+-	end
+-	local scr: BasePart? = s.screenPart
+-	if scr then
+-		local sg = Instance.new("SurfaceGui")
+-		sg.Name = "SkyIntroCall"
+-		sg.Face = Enum.NormalId.Back
+-		sg.Adornee = scr
+-		sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+-		local cw = 800
+-		local ch = math.max(200, math.floor(cw * scr.Size.Y / math.max(0.01, scr.Size.X) + 0.5))
+-		sg.CanvasSize = Vector2.new(cw, ch)
+-		sg.LightInfluence = 0
+-		sg.Brightness = 1.6
+-		sg.ZOffset = 2
+-		sg.AlwaysOnTop = false
+-		sg.ResetOnSpawn = false
+-		sg.ClipsDescendants = true
+-		sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+-		sg.Enabled = false
+-		sg.Parent = pg
+-		local card = callCard(s, sg, cw, ch, 1, 18)
+-		if card then
+-			card.root.Size = UDim2.fromScale(1, 1)
+-		end
+-		s.call = { gui = sg, card = card }
+-		callHead(card, s.by)
+-	elseif s.filmGui then
+-		-- no screen in this car: the card in the frame's lower right, over the picture (under the veil)
+-		local size = s.filmGui.AbsoluteSize
+-		local h = math.max(72, math.floor((if size.Y > 0 then size.Y else 720) * 0.17))
+-		local w = math.floor(h * 2.1)
+-		local holder = Instance.new("Frame")
+-		holder.Name = "SkyIntroCall"
+-		holder.BackgroundTransparency = 1
+-		holder.AnchorPoint = Vector2.new(1, 1)
+-		holder.Position = UDim2.new(1, -math.floor(h * 0.3), 1 - (s.barShare or 0.128), -math.floor(h * 0.25))
+-		holder.Size = UDim2.fromOffset(w, h)
+-		holder.ZIndex = 8
+-		holder.Visible = false
+-		holder.Parent = s.filmGui
+-		local card = callCard(s, holder, w, h, 8, math.floor(h * 0.18))
+-		s.call = { holder = holder, card = card }
+-		callHead(card, s.by)
+-	end
+-end
+-
+ -- the convoy's looks: the other cars on this server (their attributes, as AdminAbuseController reads its own), always the
+@@ -994,11 +921,3 @@ local function build(s: any)
+ 		s.boost = if okB then b else nil
+-		-- RING RUN 2026-11-27: the event cut's call is on this copy's centre screen: its display face (Back) in the car's
+-		-- ground frame (the copy stands at HIDDEN now)
+-		if s.cut == "event" then
+-			local scr = car:FindFirstChild("CenterScreen", true)
+-			if scr and scr:IsA("BasePart") then
+-				s.screenPart = scr
+-				s.screenFace = HIDDEN:Inverse() * (scr.CFrame * CF(0, 0, scr.Size.Z / 2))
+-			end
+-		end
++		-- (V5 2026-11-28: the call's centre-screen face is no longer measured: E1 is gone)
+ 	else
+@@ -1049,7 +968,16 @@ local function build(s: any)
+ 	if s.cut == "event" then
+-		ctx.screen = s.screenFace
+-		local okE, eye = pcall(M.BodyKits.eye, look.Body, true)
+-		ctx.seatEye = if okE and typeof(eye) == "Vector3" then eye else nil
+ 		ctx.convoy = if s.convoy then #s.convoy else 0
+ 	end
++	-- V5 2026-11-28: shot G ends in the seated copy's own seat and pose (CineCast fits it a moment after it is made: wait
++	-- for that, at most SEATED_SETTLE s), and the standing copy is scaled as the seated one is, so the two match at the swap
++	local gearOn = s.cut == "full" or s.cut == "event"
++	if gearOn and s.seated then
++		local by = os.clock() + SEATED_SETTLE
++		while s.seated.room == nil and os.clock() < by and not s.done do
++			task.wait(0.05)
++		end
++		if typeof(s.seated.seat) == "CFrame" and type(s.seated.base) == "table" then
++			ctx.seat = { root = s.seated.seat, base = s.seated.base }
++		end
++	end
+ 	-- SKYDIVE 4 2026-11-27: the first sky rings under the apex, for the hold's aim (Shared/SkydiveIntro.holdAim)
+@@ -1068,4 +996,18 @@ local function build(s: any)
+ 	end)
+-	if s.cut == "full" then
++	if gearOn and not s.done then
+ 		local m = avatarCopy(s)
++		if m and s.seated then
++			-- V5 2026-11-28: the seated copy's size (CineCast may have scaled it to fit the cabin)
++			local okK, k = pcall(function()
++				return s.seated.model:GetScale()
++			end)
++			local okM, mk = pcall(function()
++				return m:GetScale()
++			end)
++			if okK and okM and type(k) == "number" and type(mk) == "number" and math.abs(k - mk) > 0.005 then
++				pcall(function()
++					m:ScaleTo(k)
++				end)
++			end
++		end
+ 		if m then
+@@ -1090,6 +1032,9 @@ local function build(s: any)
+ 		end
+-		local carCF = placeSet(s)
++		-- V5 2026-11-28: the event's set is FIXED at the runway's head (the car at Car.Runway, where E4 stops it); "full" finds
++		-- its spot by the player (placeSet)
++		local fixed = s.cut == "event"
++		local carCF = if fixed then Intro.eventSetCar() else placeSet(s)
+ 		if carCF and s.stand and s.car then
+ 			local body = carCF * Intro.BodyInCar
+-			local by = groundAt(body.Position, 2, 6)
++			local by = if fixed then nil else groundAt(body.Position, 2, 6)
+ 			if by then
+@@ -1099,2 +1044,3 @@ local function build(s: any)
+ 			s.plan = Intro.plan(s.cut, ctx) -- (a first plan: the joints need it to stand the copy)
++			local a0 = s.plan.take or 0 -- (V5 2026-11-28: the vest's take starts here in film time)
+ 			local fk = makeFK(s, s.stand)
+@@ -1104,3 +1050,12 @@ local function build(s: any)
+ 			local rest, car2 = solveRest(s, carCF, body, fk, surf, s.standVest)
+-			ctx.set.car = car2
++			if fixed then
++				-- (the car stays where E4 stopped it: the copy and the vest move along its length instead, by the same amount)
++				local back = carCF * car2:Inverse()
++				body = back * body
++				rest = back * rest
++				ctx.set.body = body
++				s.plan = Intro.plan(s.cut, ctx)
++			else
++				ctx.set.car = car2
++			end
+ 			ctx.set.vestRest = rest
+@@ -1110,5 +1065,5 @@ local function build(s: any)
+ 				vest = rest.Position,
+-				chest = fk("UpperTorso", 2.8).Position,
+-				waist = (fk("UpperTorso", T.Click) * CF(0, -0.62 * k.Y, -0.62 * k.Z)).Position,
+-				head = fk("Head", 6.45).Position,
++				chest = fk("UpperTorso", a0 + 2.8).Position,
++				waist = (fk("UpperTorso", a0 + T.Click) * CF(0, -0.62 * k.Y, -0.62 * k.Z)).Position,
++				head = fk("Head", a0 + 6.45).Position,
+ 			}
+@@ -1128,2 +1083,6 @@ local function build(s: any)
+ 		s.lateHold = (K.Intro.Cuts :: any).full - (K.Intro.Cuts :: any).run
++	elseif cut == "event" and not (ctx.set and ctx.set.vestRest) then
++		-- V5 2026-11-28: no gear-on set for the event: the run cut (its hold waits for the server's moment: eventHold)
++		cut = "run"
++		warnOnce(s, "the event's gear-on set could not be made: the run cut plays")
+ 	end
+@@ -1151,5 +1110,2 @@ local function build(s: any)
+ 		end
+-		if s.plan.cut == "event" then
+-			pcall(buildCall, s)
+-		end
+ 	end
+@@ -1378,3 +1334,3 @@ finish = function(why: string, handOver: boolean?)
+ 		if s.audio then
+-			s.audio:stop(if handOver then 0.5 else 0.25)
++			s.audio:stop(if handOver then T.HandOverFade else 0.25) -- (V5 2026-11-28: 0.4 s, the dive's wind in over the same)
+ 		end
+@@ -1455,9 +1411,2 @@ finish = function(why: string, handOver: boolean?)
+ 	end
+-	try("call", function()
+-		-- RING RUN 2026-11-27: the call's SurfaceGui lives in PlayerGui (the convoy is in the folder, below)
+-		if s.call and s.call.gui then
+-			s.call.gui:Destroy()
+-		end
+-		s.call = nil
+-	end)
+ 	try("screen", function()
+@@ -1494,3 +1443,3 @@ local function failSafeDive(s: any)
+ 	-- (RING RUN 2026-11-27: the cut's length by SkydiveIntro.cutLength: "event" too, before S's row lands)
+-	local len = (I.Cuts :: any)[s.cut] or (s.mods and s.mods.Intro and s.mods.Intro.cutLength(s.cut)) or (if s.cut == "event" then 19.2 else 0)
++	local len = (I.Cuts :: any)[s.cut] or (s.mods and s.mods.Intro and s.mods.Intro.cutLength(s.cut)) or (if s.cut == "event" then 25.8 else 0) -- (V5 2026-11-28: 25.8)
+ 	local wantAt = if s.skip then t0 + I.SkipAfter + 0.1 else t0 + len - I.Early + 0.1
+@@ -1522,4 +1471,5 @@ end
+ 
+--- RING RUN 2026-11-27: the convoy and the call card at film time t (the event cut only)
+-local function poseEvent(s: any, t: number, dt: number, speed: number)
++-- RING RUN 2026-11-27: the convoy at film time t (the event cut only). V5 2026-11-28: the call card is gone; the convoy's
++-- BOOST burns with the lead's (up the rock, not while braking down the avenue)
++local function poseEvent(s: any, t: number, dt: number, speed: number, boost: boolean)
+ 	local M = s.mods
+@@ -1534,3 +1484,3 @@ local function poseEvent(s: any, t: number, dt: number, speed: number)
+ 					Visuals.place(c.car, cf)
+-					pcall(Visuals.animate, c.car, dt, { speed = speed, steer = 0, time = t + k * 0.37, height = 0, thrust = 1, wingDeploy = true, brake = false })
++					pcall(Visuals.animate, c.car, dt, { speed = speed, steer = 0, time = t + k * 0.37, height = 0, thrust = 1, wingDeploy = true, brake = not boost })
+ 				end
+@@ -1543,3 +1493,3 @@ local function poseEvent(s: any, t: number, dt: number, speed: number)
+ 			if c.boost then
+-				c.boost:set(cf ~= nil)
++				c.boost:set(cf ~= nil and boost)
+ 			end
+@@ -1547,19 +1497,2 @@ local function poseEvent(s: any, t: number, dt: number, speed: number)
+ 	end
+-	local call = s.call
+-	if call then
+-		local E1 = plan.byId.E1
+-		local on = E1 ~= nil and t >= E1.t and t < E1.t + E1.len
+-		if call.gui and call.gui.Enabled ~= on then
+-			call.gui.Enabled = on
+-		end
+-		if call.holder and call.holder.Visible ~= on then
+-			call.holder.Visible = on
+-		end
+-		if on and call.card then
+-			-- the card pops in on the film's own clock (an overshoot in: Back easing), then holds
+-			local x = math.clamp((t - E1.t - T.CallPop) / 0.3, 0, 1)
+-			local back = 1 + 2.2 * (x - 1) ^ 3 + 1.2 * (x - 1) ^ 2
+-			call.card.scale.Scale = math.max(0.01, if x <= 0 then 0.01 else back)
+-		end
+-	end
+ end
+@@ -1623,3 +1556,5 @@ local function pose(s: any, t: number, dt: number)
+ 	end
+-	local inA = t < plan.length and string.sub(shot.id, 1, 1) == "A"
++	-- V5 2026-11-28: the set's shots (A1 .. A4 and G) and who is shown, from the plan
++	local inSet = t < plan.length and (string.sub(shot.id, 1, 1) == "A" or shot.id == "G")
++	local standOn = Intro.standOn(plan, t)
+ 	-- the car
+@@ -1627,3 +1562,5 @@ local function pose(s: any, t: number, dt: number)
+ 	if s.car then
+-		if st.shown and s.carAt ~= st.cf then
++		-- (V5 2026-11-28: in G the door eases open and shut and the engine starts while it stands: animated every frame)
++		local doorsMove = shot.id == "G" and t < plan.length
++		if st.shown and (s.carAt ~= st.cf or doorsMove) then
+ 			s.carAt = st.cf
+@@ -1631,15 +1568,17 @@ local function pose(s: any, t: number, dt: number)
+ 			pcall(Visuals.animate, s.car, dt, {
+-				speed = st.speed, steer = 0, time = t, height = if st.fly then 6 else 0, thrust = 1, wingDeploy = true, brake = false,
++				speed = st.speed, steer = 0, time = t, height = if st.fly then 6 else 0, thrust = if inSet then (st.thrust or 0) else 1,
++				wingDeploy = true, brake = false, doors = st.doors, doorStyle = if s.look then s.look.DoorStyle else nil,
+ 			})
+ 		end
+-		setJets(s, st.fly and not inA)
++		setJets(s, st.fly and not inSet)
+ 		if s.boost then
+-			s.boost:set(st.boost and not inA)
++			s.boost:set(st.boost and not inSet)
+ 		end
+ 	end
+-	-- the standing copy (the lifejacket)
++	-- the standing copy (the lifejacket; V5 2026-11-28: and GET IN until the swap)
+ 	if s.stand and plan.ctx.set then
+-		showStand(s, inA)
+-		if inA then
+-			s.stand:play(Intro.Clips.vest, t)
++		showStand(s, standOn)
++		if standOn then
++			local clip, ct = Intro.standClip(plan, t)
++			s.stand:play(clip, ct)
+ 			s.stand:blink(t)
+@@ -1672,5 +1611,14 @@ local function pose(s: any, t: number, dt: number)
+ 	end
+-	-- the driver
++	-- the driver (V5 2026-11-28: from the swap in G; in E2 / E4 without the vest)
+ 	if s.seated then
+-		local seated = not inA and st.shown and t >= (plan.ev.seatStart or 0)
++		local seated = st.shown and Intro.driverOn(plan, t)
++		if s.seatVest then
++			local vestOn = seated and Intro.driverVest(plan, t)
++			if s.seatVestOn ~= vestOn then
++				s.seatVestOn = vestOn
++				for _, p in s.seatVest.parts do
++					p.part.LocalTransparencyModifier = if vestOn then 0 else 1
++				end
++			end
++		end
+ 		if seated then
+@@ -1691,4 +1639,4 @@ local function pose(s: any, t: number, dt: number)
+ 	poseCastle(s, t)
+-	if s.convoy or s.call then
+-		poseEvent(s, t, dt, st.speed) -- RING RUN 2026-11-27
++	if s.convoy then
++		poseEvent(s, t, dt, st.speed, st.boost == true) -- RING RUN 2026-11-27
+ 	end
+@@ -1791,3 +1739,3 @@ local function step(s: any, clock: number, dt: number)
+ 		local pulse = if s.diveAt then 0.96 else 1 + 0.035 * math.sin(h * 2 * math.pi / 1.2)
+-		s.diveScale.Scale = math.max(0.01, back) * pulse
++		s.diveScale.Scale = math.max(0.01, back) * pulse * (s.unitScale or 1) -- (V5 2026-11-28: x the HUD's UI scale)
+ 		local dim = s.diveAt ~= nil
+@@ -1993,3 +1941,5 @@ function SkydiveIntroController.debugState(): any
+ 		played = s.plan and s.plan.cut, event = s.event == true, spots = s.spots, startAt = s.startAt, lateHold = s.lateHold,
+-		convoy = if s.convoy then #s.convoy else 0, call = s.call ~= nil }
++		convoy = if s.convoy then #s.convoy else 0,
++		-- V5 2026-11-28: the gear-on set and shot G (the call card is gone)
++		set = s.plan ~= nil and s.plan.ctx.set ~= nil, swap = s.plan and s.plan.swap, stand = s.stand ~= nil }
+ end

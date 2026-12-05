@@ -1,0 +1,9 @@
+traffic wire from C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/wire_515963_89876_111839.json
+Traffic.inflate: 2527 cars, 78 tours, 1.64 s
+EMPTY PedWalks: IDENTICAL; peds 90 / 90, corners 83 / 83, crossings 76 / 76; build 0.213 / 0.193 s
+  identical: 5138 lines
+  open crossings 71 / 71
+FULL PedWalks, group 0 (ids 1..90): IDENTICAL; whole plan 1567 peds in 9 groups
+  identical: 5138 lines
+CITIES BUILT IN THE OPPOSITE ORDER: IDENTICAL (every one of 1567 peds: route, timing, 6 moments)
+  identical: 35246 lines

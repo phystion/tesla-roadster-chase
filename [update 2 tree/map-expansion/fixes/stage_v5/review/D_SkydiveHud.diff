@@ -1,0 +1,1293 @@
+diff --git a/pre/src/Client/UI/SkydiveHud.lua b/src/Client/UI/SkydiveHud.lua
+index b05cc75..3387350 100644
+--- a/pre/src/Client/UI/SkydiveHud.lua
++++ b/src/Client/UI/SkydiveHud.lua
+@@ -1,41 +1,35 @@
+ --!strict
+--- SkydiveHud (SKYDIVE 2026-11-22, contract V; REWORKED: SKYDIVE 2 2026-11-23, contract V2 item 4: "you cant first off tell how
+--- to do it"; SKYDIVE 3 2026-11-26, contract V3 (report reports/V3_C.md): no ascent, the ring count against the quest's
+--- need, nothing on screen during the film or while the car is owed): the skydive in the fewest words and the glyphs of the
+--- device in use. Reads Controllers/SkydiveController.state() and the player attributes SkyArm / SkyIntro / SkyCar each frame.
+---   * ON A LAUNCH PAD (attribute SkyArm = the server time the arming began): a ring of ticks filling over Launch.Arm.Time.
+---     Armed without a parachute (the server's "offer"): THE PAD'S CARD: PARACHUTE, its price, BUY (the key E, gamepad X, a
+---     tap): SkydiveController.buy() -> the server buys it and starts the intro (not enough cash: the game's own notice).
+---   * THE FILM (attribute SkyIntro, Controllers/SkydiveIntroController): nothing of this HUD at all, the pad's ring too.
+---   * THE DIVE: one pill: the height over the sea (the game's metre) and the RINGS against the quest's need ("7 / 10" beside
+---     a ring glyph; the glyph filled and both cyan once the need is reached: SkydiveConfig.Mission.Need, or the server's
+---     `need`); THE CONTROLS as the device's glyphs (keyboard: W over A S D; gamepad: the left stick's image; touch: a stick
+---     glyph, shown on the first dive only), the first dive ever with a word at each side (free fall: DIVE / FLARE / TRACK;
+---     canopy: SPEED / BRAKE / TURN); THE SWITCH: one round button (touch: over Roblox's own jump button, which does nothing
+---     in a dive, at least its size: re-aligned twice a second; keyboard / gamepad: its key or pad button drawn on it)
+---     reading OPEN in free fall and CUT under the canopy, dimmed while it would do nothing (the cooldown, the cut-away's
+---     floor); THE TARGET: on the islet's bull's-eye while it is on screen, an arrow at the screen's edge when it is not,
+---     with its distance (the camera is never turned to it).
+---   * The end readout (the metres from the bull's-eye, the score, a crown on a new best) only after an islet landing that
+---     owes no car: while SkyCar is set (the player has to get into their car) nothing of this HUD is on screen.
+--- SKYDIVE 4 2026-11-27 (contract V4 section 6 "C" 3: [update 2 tree/map-expansion/contracts/V4_skydive_high_varied.md, report
+--- reports/V4_C.md): THE NEXT RING: a marker at the screen's edge toward the next ring not passed yet (SkydiveView.nextRing;
+--- a moving one where Skydive.ringCF has it now), in its kind's colour (a ring glyph and an arrow), only while that ring
+--- is OFF screen: nothing when it is on screen (the camera is never turned to it). THE SWITCH LOCKED above
+--- Canopy.OpenMaxY (SkydiveController's view.locked): dimmed, a padlock drawn from frames in place of its word. The islet's
+--- marker is not shown while the diver is in the sky stage (above Sky.Band.bottom: the islet is under the cloud deck).
+--- The count is the server's need ("23 / 23"); the height the game's metres, as before.
+--- RING RUN 2026-11-27 (contract A2b "C", design reports/A2_design.md 1.4 / 3.2, report reports/A2b_C.md): Admin Abuse's RING
+--- RUN. (1) THE PILL UNDER THE EVENT'S BAR: while the player is in the event (attribute SkyEvent) the pill stands just under
+--- the bar's bottom (the player attribute AdminRunBottom, screen px: converted into this gui's space), never higher than its
+--- own 25 %. (2) DIVE AGAIN: one call to act in the redesigned SKY DIVE button's style (SkydiveIntroController buildScreen: a
+--- top-lit cyan face on a darker lip with a soft shadow, a pressed-in well with a ring drawn from frames, a double up chevron
+--- in dark ink, the device's key: U / gamepad L3; touch: the button), no word; bottom centre (phones: over the speed pill,
+--- inside the safe area, clear of the cash bar and the jump button). Shown while the player is in the event with at least
+--- SkyConfig.Again.MinLeft s of it left and free (no film, no dive, no talk, the tutorial, a race, a chase, an arrest, another
+--- quest; the islet's wait for the car is fine: the server finishes it): its press = Net "Skydive" "again" (the server asks
+--- AdminSky.againOk), then it rests AGAIN_REST s.
+--- Its own ScreenGui (DisplayOrder 48, under MissionHud's 49; inside the safe area: ScreenInsets CoreUISafeInsets); hidden
+--- during a talk. Strokes are a darker shade of their fill and sit on its edge (BorderStrokePosition Center); the card has a
+--- darker lip under it.
++-- SkydiveHud (SKYDIVE 2026-11-22, contract V; REWORKED: SKYDIVE 2 2026-11-23, contract V2 item 4; SKYDIVE 3 2026-11-26, contract
++-- V3; SKYDIVE 4 2026-11-27, contract V4; RING RUN 2026-11-27, contract A2b; V5 2026-11-28, design reports/V5_design.md G5, R9,
++-- D10, D11, D12, section 7, job D): the skydive's HUD in the fewest words. Reads Controllers/SkydiveController.state() and the
++-- player attributes SkyArm / SkyIntro / SkyCar / SkyEvent / SkyRings / SkyPaid each frame.
++-- V5 2026-11-28, what it is now:
++--   * ONE RATIO: everything sits in one root Frame under a UIScale = the HUD's own UI scale (UIController's ui.scale, re-read
++--     on every size change; its own rule when UIController is not there): every size below is in the HUD's units, the
++--     design sizes 844 x 390 (phones) / 1280 x 720. Tablets: the readout x1.5 (ui.tabletK), the round buttons x1.3 (the HUD's
++--     own BOOST rule). A TV (IsTenFootInterface, not a phone): every element inside the title-safe frame (5 % a side).
++--     Screen-space reads (the target, the next ring) are divided by the scale.
++--   * THE READOUT: one pill at the bottom centre: [a down chevron] the height in metres | [a ring glyph] got / need (in RING
++--     RUN the event's SkyRings / SkyConfig.goal(); else this dive's count / its need; a FREE DIVE: the height alone). Reached
++--     = the glyph filled and both cyan. After an islet landing it reads the end (the metres from the bull's-eye, the score, a
++--     crown on a new best), as before.
++--   * THE GLIDER BUTTON (SkydiveController.switch: also Space / gamepad A): one round button, its picture says what a press
++--     does: free fall = OPEN, a cyan face (the SKY DIVE family) with the canopy glyph and two arrows pointing OUT; under the
++--     glider = CLOSE, an amber face, the arrows pointing IN. No words. The device's key under it (keyboard a SPACE cap, gamepad
++--     the A image, touch none). Dimmed for the 0.35 s debounce only. Touch: the BOOST button's size, centred on Roblox's jump
++--     button's x, its bottom 12 units over that button's top (read every 0.5 s; where the button would be when it is hidden);
++--     keyboard / gamepad: 76 units, its centre 200 right of the screen's centre, down on the readout's line.
++--   * LAND IN TARGET (R9): once a dive, when the quest's rings are reached (view.quest, rings >= need) or in RING RUN when
++--     SkyRings >= SkyConfig.goal() and SkyPaid < SkyConfig.landMark(): a gold pill with a bull's-eye and the words, centred at
++--     34 % of the safe height, popping in (0.3 s), held 2.4 s, shrinking toward the target marker (0.35 s); the sting
++--     (SkydiveConfig.Sfx.targetSting). From then on the islet's marker is GOLD and pulses; above the cloud band a gold edge
++--     arrow points at the islet's bearing (under the band as before).
++--   * GONE: the controls' cross and its words, the padlock (the glider opens at any height), the pad's card (no sale outside
++--     the shop: BUY / bindBuy / BUY_ACTION), the pill under the event's bar (the readout is at the bottom).
++--   * Kept: the pad's arming ring; the islet's target marker; the next ring's edge marker (SKYDIVE 4); DIVE AGAIN (RING RUN),
++--     now in the HUD's units. Its own ScreenGui (DisplayOrder 48, under MissionHud's 49; inside the safe area: ScreenInsets
++--     CoreUISafeInsets); hidden during a talk, the film and while the car is owed (SkyCar). Strokes are a darker shade of their
++--     fill, on its edge (BorderStrokePosition Center). The camera is never turned.
++-- API: SkydiveHud.again(); SkydiveHud.metrics(class) / SkydiveHud.layout(class, W, H, input, jump?) (pure: the checks and this
++-- file place everything from them); SkydiveHud.debug.
+ local Players = game:GetService("Players")
+@@ -51,2 +45,6 @@ local Skydive = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("S
+ local SkydiveView = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("SkydiveView"))
++local okSfx, SkySfxMod = pcall(function()
++	return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("SkySfx") :: any)
++end)
++local SkySfx: any = if okSfx and type(SkySfxMod) == "table" then SkySfxMod else { play = function() end }
+ 
+@@ -60,5 +58,2 @@ local SkydiveHud = {}
+ local player = Players.LocalPlayer
+-local PHONE = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+-local TEXT = if PHONE then (HUD.PhoneText or 20) else (HUD.Text or 26)
+-local BUY_ACTION = "RoadsterSkydiveBuy"
+ local ARM_TIME = (KA.Launch and KA.Launch.Arm and KA.Launch.Arm.Time) or 1.0
+@@ -66,6 +61,11 @@ local STUDS_PER_M = HUD.StudsPerM or 2.5
+ local END_HOLD = HUD.EndHold or 4.5
+-local EDGE_PAD = HUD.EdgePad or 46
+ -- colours of this HUD's own frames (UIKit's palette, each stroke a darker shade of the fill it goes round)
+ local PILL_FILL, PILL_STROKE = C.charcoal, Color3.fromRGB(9, 11, 13)
+-local CARD_FILL, CARD_STROKE, CARD_LIP = C.panel, Color3.fromRGB(15, 17, 21), Color3.fromRGB(11, 13, 16)
++-- V5: the glider button's two faces (OPEN = the SKY DIVE button's cyan family; CLOSE = amber) and LAND IN TARGET's gold
++local OPEN_TOP, OPEN_BOTTOM = Color3.fromRGB(168, 242, 255), Color3.fromRGB(58, 196, 240)
++local OPEN_LIP, OPEN_STROKE, OPEN_INK = Color3.fromRGB(20, 112, 150), Color3.fromRGB(14, 88, 120), Color3.fromRGB(8, 40, 58)
++local CLOSE_TOP, CLOSE_BOTTOM = Color3.fromRGB(255, 214, 140), Color3.fromRGB(255, 186, 70)
++local CLOSE_LIP, CLOSE_STROKE, CLOSE_INK = Color3.fromRGB(140, 100, 38), Color3.fromRGB(176, 120, 36), Color3.fromRGB(70, 36, 0)
++local GOLD, GOLD_STROKE, GOLD_INK = Color3.fromRGB(255, 196, 40), Color3.fromRGB(150, 104, 10), Color3.fromRGB(40, 26, 0)
++local FACE_REST = Color3.fromRGB(236, 236, 236) -- (a gradient multiplies the face's colour: white while hovered)
+ 
+@@ -73,6 +73,5 @@ local gui: ScreenGui? = nil
+ local ui: any = {}
+-local shownInput: string? = nil
+-local shownMode: string? = nil
+-local buyBound = false
++local builtClass: string? = nil
+ local alignAt = -math.huge
++local jumpRect: { x: number, top: number }? = nil -- Roblox's jump button in units (touch), read every 0.5 s
+ -- SKYDIVE 4: the next ring (read again NEXT_EVERY s; its place on the screen each frame)
+@@ -82,2 +81,4 @@ local nextRow: any = nil
+ local shownKind: string? = "-"
++local shownMode: string? = nil
++local shownInput: string? = nil
+ -- RING RUN 2026-11-27: DIVE AGAIN
+@@ -94,3 +95,119 @@ local againAt = -math.huge
+ local againKind: string? = nil
+-local pillHome = UDim2.fromScale(0.5, 0.25)
++-- V5: LAND IN TARGET (once a dive)
++local POP, HOLD, SHRINK = 0.3, 2.4, 0.35
++local landAt: number? = nil -- os.clock the prompt began this dive
++local landGold = false -- the marker gold from then on (this dive)
++local wasDiving = false
++
++---------------------------------------------------------------------------------------------------------------------
++-- V5 2026-11-28: THE NUMBERS PER DEVICE CLASS (section 7; units) AND THE LAYOUT (pure)
++---------------------------------------------------------------------------------------------------------------------
++-- class: "phone" | "tablet" | "pc" | "tv"
++function SkydiveHud.metrics(class: string): any
++	local phone, tablet = class == "phone", class == "tablet"
++	local T15 = if tablet then 1.5 else 1 -- (ui.tabletK: the HUD's touch things on tablets)
++	local TB = if tablet then 1.3 else 1 -- (the HUD's round touch buttons on tablets)
++	return {
++		readH = (if phone then 34 else 40) * T15, readT = (if phone then 22 else 26) * T15, readOff = if phone then 6 else 10,
++		-- the touch button = the HUD's BOOST button (Hud.buildBottom: (phone 84, else 92) x 1.3 on tablets); else 76
++		touchBtn = (if phone then 84 else 92) * TB, btn = 76, keyCap = 24, keyPad = 30, jumpGap = 12, btnRight = 200,
++		promptH = if phone then 46 else 56, promptT = if phone then 24 else 30, promptAt = 0.34,
++		mark = 40 * TB, ringBox = 60, ringPad = 46,
++		againW = (if phone then 150 elseif tablet then 150 * 1.3 else 184), againH = (if phone then 54 elseif tablet then 54 * 1.3 else 64),
++		againLip = if phone then 5 else 6, againBottom = if phone then 52 elseif tablet then 18 else 56,
++		arm = if phone then 84 else 104,
++		safe = if class == "tv" then 0.05 else 0, -- (a share of the width / height a side: the TV's title-safe frame)
++	}
++end
++
++-- the jump button where Roblox puts it (TouchGui: small screens 70 px at (W - 95, H - 90), else 120 px at (W - 170, H - 210)),
++-- in px of the screen; used only when the real one cannot be read
++function SkydiveHud.defaultJump(screenW: number, screenH: number): (number, number, number)
++	local small = math.min(screenW, screenH) <= 500
++	local js = if small then 70 else 120
++	local x, y = if small then screenW - 95 else screenW - 170, if small then screenH - 90 else screenH - 210
++	return x + js / 2, y, js -- (centre x, top, size)
++end
++
++-- every element's box in units in the root (W x H units): { x0, y0, x1, y1 }. input = "Touch" | "Keyboard" | "Gamepad";
++-- jump = { x = centre x, top } in units (touch). The readout's width is an estimate (its text sets it at run time).
++function SkydiveHud.layout(class: string, W: number, H: number, input: string, jump: any?): any
++	local M = SkydiveHud.metrics(class)
++	local sx, sy = W * M.safe, H * M.safe
++	local cx = W / 2
++	local out: any = { M = M, safeBox = { sx, sy, W - sx, H - sy } }
++	local rb = H - sy - M.readOff
++	local rw = 10.5 * M.readT + 28
++	out.readout = { cx - rw / 2, rb - M.readH, cx + rw / 2, rb }
++	local d, keyH
++	if input == "Touch" then
++		d, keyH = M.touchBtn, 0
++		local jx = if jump then jump.x else W - 60
++		local jt = if jump then jump.top else H - 90
++		local lip = math.floor(d * 0.06 + 0.5)
++		local bottom = jt - M.jumpGap -- (the lip's bottom)
++		out.button = { jx - d / 2, bottom - lip - d, jx + d / 2, bottom }
++	else
++		d = M.btn
++		keyH = if input == "Gamepad" then M.keyPad else M.keyCap
++		local lip = math.floor(d * 0.06 + 0.5)
++		-- its key's cap rides on the face's bottom edge; the cap's bottom on the readout's line
++		local faceBottom = rb - keyH / 2
++		local bx = cx + M.btnRight
++		out.button = { bx - d / 2, faceBottom - d, bx + d / 2, faceBottom + lip }
++		local kw = if input == "Gamepad" then keyH / 2 else keyH * 1.6 -- (the A image is square; a SPACE cap about 3 x its height)
++		out.key = { bx - kw, faceBottom - keyH / 2, bx + kw, faceBottom + keyH / 2 }
++	end
++	out.btnD, out.keyH = d, keyH
++	local pw = 40 + 14 * 0.66 * M.promptT + 40
++	local pcy = H * M.promptAt
++	out.prompt = { cx - pw / 2, pcy - M.promptH / 2, cx + pw / 2, pcy + M.promptH / 2 }
++	local ab = H - sy - M.againBottom
++	out.again = { cx - M.againW / 2, ab - M.againH - M.againLip, cx + M.againW / 2, ab }
++	out.ringPad = M.ringPad + math.max(sx, sy)
++	return out
++end
++
++local uiMod: any = nil
++local function classNow(): (string, any)
++	if uiMod == nil then
++		pcall(function()
++			local m = script.Parent:FindFirstChild("UIController")
++			uiMod = if m then require(m :: any) else nil
++		end)
++	end
++	local UI: any = uiMod
++	local okTen, ten = pcall(function()
++		return GuiService:IsTenFootInterface()
++	end)
++	local g = gui
++	local cam = workspace.CurrentCamera -- (before the gui exists: the screen as the estimate)
++	local abs = if g then g.AbsoluteSize elseif cam then cam.ViewportSize else Vector2.new(1280, 720)
++	local phone = if UI and type(UI.phone) == "boolean" then UI.phone else math.min(abs.X, abs.Y) < 520
++	local tablet = if UI and type(UI.tablet) == "boolean" then UI.tablet else (UserInputService.TouchEnabled and not phone)
++	local class = if phone then "phone" elseif tablet then "tablet" elseif okTen and ten then "tv" else "pc"
++	return class, UI
++end
++
++-- the HUD's UI scale (UIController's; its own rule when there is none)
++local function scaleNow(UI: any): number
++	if UI and type(UI.scale) == "number" and UI.scale > 0 then
++		return UI.scale
++	end
++	local g = gui
++	local abs = if g then g.AbsoluteSize else Vector2.new(1280, 720)
++	if abs.X < 10 or abs.Y < 10 then
++		return 1
++	end
++	local phone = math.min(abs.X, abs.Y) < 520
++	local dx, dy = if phone then 844 else 1280, if phone then 390 else 720
++	local s = math.clamp(math.min(abs.X / dx, abs.Y / dy), 0.5, 3.2)
++	local okTen, ten = pcall(function()
++		return GuiService:IsTenFootInterface()
++	end)
++	if okTen and ten and not phone then
++		s = math.min(3.2, s * 1.15)
++	end
++	return s
++end
+ 
+@@ -123,3 +240,3 @@ local function inputKind(): string
+ 	end
+-	return if PHONE then "Touch" else "Keyboard"
++	return if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then "Touch" else "Keyboard"
+ end
+@@ -141,2 +258,7 @@ local function color(o: TextLabel, c: Color3)
+ end
++local function pos(o: GuiObject, p: UDim2)
++	if o.Position ~= p then
++		o.Position = p
++	end
++end
+ 
+@@ -152,3 +274,3 @@ end
+ -- a ring glyph (a circle's outline, with a fill that shows when `filled`) / a target glyph (an outline and a dot)
+-local function ringGlyph(parent: Instance, s: number, order: number, c: Color3?): (Frame, Frame)
++local function ringGlyph(parent: Instance, s: number, order: number, c: Color3?): (Frame, Frame, UIStroke)
+ 	local h = frame(parent, { Size = UDim2.fromOffset(s, s), LayoutOrder = order })
+@@ -156,3 +278,3 @@ local function ringGlyph(parent: Instance, s: number, order: number, c: Color3?)
+ 	corner(ring, "full")
+-	UIKit.stroke(ring, c or C.cyan, math.max(2, math.floor(s * 0.12)))
++	local st = UIKit.stroke(ring, c or C.cyan, math.max(2, math.floor(s * 0.12)))
+ 	local d = math.max(4, math.floor(s * 0.42))
+@@ -163,15 +285,58 @@ local function ringGlyph(parent: Instance, s: number, order: number, c: Color3?)
+ 	corner(fill, "full")
+-	return h, fill
++	return h, fill, st
+ end
+-local function targetGlyph(parent: Instance, s: number, order: number): Frame
+-	local h = ringGlyph(parent, s, order, C.white)
+-	local dot = frame(h, { Size = UDim2.fromOffset(math.floor(s * 0.34), math.floor(s * 0.34)), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+-		BackgroundTransparency = 0, BackgroundColor3 = C.red })
++local function targetGlyph(parent: Instance, s: number, order: number, ring: Color3?, dotC: Color3?): (Frame, UIStroke, Frame)
++	local h, _, st = ringGlyph(parent, s, order, ring or C.white)
++	local dot = frame(h, { Name = "Dot", Size = UDim2.fromOffset(math.floor(s * 0.34), math.floor(s * 0.34)), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
++		BackgroundTransparency = 0, BackgroundColor3 = dotC or C.red })
+ 	corner(dot, "full")
+-	return h
++	return h, st, dot
+ end
+ 
+-local function pill(parent: Instance, name: string, pos: UDim2, anchor: Vector2): Frame
++-- the canopy glyph (the SKY DIVE button's drawing: a dome, three lines, the jumper) in `ink`, `gd` units, and two small
++-- arrows beside the dome (OPEN: pointing out; CLOSE: pointing in)
++local function canopyGlyph(parent: Instance, gd: number, ink: Color3, z: number): any
++	local chute = frame(parent, { Name = "Chute", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromOffset(gd, gd), ZIndex = z })
++	local dome = frame(chute, { Name = "Dome", Size = UDim2.fromOffset(gd, gd / 2), ClipsDescendants = true, ZIndex = z })
++	local disc = frame(dome, { Name = "Disc", Size = UDim2.fromOffset(gd, gd), BackgroundColor3 = ink, BackgroundTransparency = 0, ZIndex = z })
++	corner(disc, "full")
++	local thick = math.max(2, math.floor(gd * 0.08 + 0.5))
++	local inked: { GuiObject } = { disc }
++	local function line(cx: number, cy: number, len: number, rot: number)
++		table.insert(inked, frame(chute, {
++			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(cx, cy), Size = UDim2.fromOffset(math.floor(len * gd + 0.5), thick), Rotation = rot,
++			BackgroundColor3 = ink, BackgroundTransparency = 0, ZIndex = z,
++		}))
++	end
++	line(0.29, 0.68, 0.55, 41)
++	line(0.71, 0.68, 0.55, -41)
++	line(0.5, 0.68, 0.36, 90)
++	local jd = math.max(4, math.floor(gd * 0.22 / 2 + 0.5) * 2)
++	local jumper = frame(chute, { Name = "Jumper", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.92), Size = UDim2.fromOffset(jd, jd), BackgroundColor3 = ink, BackgroundTransparency = 0, ZIndex = z })
++	corner(jumper, "full")
++	table.insert(inked, jumper)
++	-- the two arrows (chevrons) at the dome's sides
++	local as = math.max(8, math.floor(gd * 0.42))
++	local at = math.max(2, math.floor(as * 0.2))
++	local arrows = {}
++	for _, side in { -1, 1 } do
++		for _, dir in { "left", "right" } do
++			local ch = UIKit.chevron(chute, dir, as, at, ink, UDim2.new(0.5, side * (gd * 0.5 + as * 0.42), 0.22, 0))
++			ch.Name = "Arrow" .. (if side < 0 then "L" else "R") .. dir
++			ch.ZIndex = z
++			for _, b in ch:GetChildren() do
++				if b:IsA("GuiObject") then
++					b.ZIndex = z
++					table.insert(inked, b)
++				end
++			end
++			arrows[(if side < 0 then "L" else "R") .. dir] = ch
++		end
++	end
++	return { chute = chute, inked = inked, arrows = arrows }
++end
++
++local function pill(parent: Instance, name: string, h: number): Frame
+ 	local p = frame(parent, {
+-		Name = name, AnchorPoint = anchor, Position = pos, AutomaticSize = UIKit.X, Size = UDim2.fromOffset(0, TEXT + 16),
++		Name = name, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), AutomaticSize = UIKit.X, Size = UDim2.fromOffset(0, h),
+ 		BackgroundTransparency = 0.25, BackgroundColor3 = PILL_FILL, Visible = false,
+@@ -180,4 +345,4 @@ local function pill(parent: Instance, name: string, pos: UDim2, anchor: Vector2)
+ 	edgeStroke(p, PILL_STROKE, 1.5)
+-	UIKit.pad(p, 14, 14, 0, 0)
+-	UIKit.list(p, "x", 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
++	UIKit.pad(p, math.floor(h * 0.4), math.floor(h * 0.4), 0, 0)
++	UIKit.list(p, "x", math.floor(h * 0.22), Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
+ 	return p
+@@ -185,6 +350,16 @@ end
+ 
+-local function build()
+-	if gui and gui.Parent then
++local function build(class: string)
++	if gui and gui.Parent and builtClass == class then
+ 		return
+ 	end
++	if gui then
++		gui:Destroy()
++		gui = nil
++		if againBound then
++			ContextActionService:UnbindAction(AGAIN_ACTION)
++			againBound = false
++		end
++	end
++	builtClass = class
++	local M = SkydiveHud.metrics(class)
+ 	local g = Instance.new("ScreenGui")
+@@ -197,5 +372,11 @@ local function build()
+ 	end)
+-	local glyph = TEXT - 4
+-	-- the pill: the height and the rings in the dive; the end readout
+-	local p = pill(g, "Pill", UDim2.fromScale(0.5, 0.25), Vector2.new(0.5, 0))
++	-- THE ROOT: every size below is in the HUD's units (its UIScale = the HUD's UI scale)
++	local root = frame(g, { Name = "Root", Size = UDim2.fromOffset(1280, 720) })
++	local scale = Instance.new("UIScale")
++	scale.Name = "Scale"
++	scale.Parent = root
++	local TEXT = M.readT
++	local glyph = math.floor(TEXT * 0.85)
++	-- THE READOUT: the height and the rings; the end readout
++	local p = pill(root, "Pill", M.readH)
+ 	local down = frame(p, { Name = "Down", Size = UDim2.fromOffset(glyph, glyph), LayoutOrder = 1 })
+@@ -203,3 +384,3 @@ local function build()
+ 	local height = label(p, "", TEXT, F.display, C.silver, { Name = "Height", AutomaticSize = UIKit.X, Size = UDim2.fromScale(0, 1), LayoutOrder = 2 })
+-	local gap = frame(p, { Name = "Gap", Size = UDim2.fromOffset(6, glyph), LayoutOrder = 3 })
++	local gap = frame(p, { Name = "Gap", Size = UDim2.fromOffset(math.floor(TEXT * 0.25), glyph), LayoutOrder = 3 })
+ 	local ring, ringFill = ringGlyph(p, glyph, 4)
+@@ -213,4 +394,4 @@ local function build()
+ 	-- the arming ring (on a pad): ticks lit clockwise
+-	local armD = if PHONE then 84 else 104
+-	local armHolder = frame(g, { Name = "Arm", Size = UDim2.fromOffset(armD, armD), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Visible = false })
++	local armD = M.arm
++	local armHolder = frame(root, { Name = "Arm", Size = UDim2.fromOffset(armD, armD), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Visible = false })
+ 	local _, ticks = UIKit.tickRing(armHolder, armD, 28, 4, math.floor(armD * 0.13))
+@@ -219,88 +400,58 @@ local function build()
+ 
+-	-- THE PAD'S CARD: PARACHUTE, the price, BUY; a fixed size (its rows' heights), a darker lip 3 px under it
+-	local cardW = if PHONE then 230 else 270
+-	local btnH = if PHONE then 44 else 48
+-	local cardH = 12 + TEXT + 8 + (TEXT + 6) + 8 + btnH + 12
+-	local cardBox = frame(g, { Name = "CardBox", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromOffset(cardW, cardH + 3), Visible = false })
+-	local lip = frame(cardBox, { Name = "Lip", Position = UDim2.fromOffset(0, 3), Size = UDim2.fromOffset(cardW, cardH), BackgroundTransparency = 0.12, BackgroundColor3 = CARD_LIP, ZIndex = 1 })
+-	corner(lip, 12)
+-	local card = frame(cardBox, { Name = "Card", Size = UDim2.fromOffset(cardW, cardH), BackgroundTransparency = 0.12, BackgroundColor3 = CARD_FILL, ZIndex = 2 })
+-	corner(card, 12)
+-	edgeStroke(card, CARD_STROKE, 1.5)
+-	UIKit.pad(card, 14, 14, 12, 12)
+-	UIKit.list(card, "y", 8, Enum.HorizontalAlignment.Center)
+-	label(card, K.Shop.Title, math.floor(TEXT * 0.75), F.display, C.silver, { Size = UDim2.new(1, 0, 0, TEXT), TextXAlignment = Enum.TextXAlignment.Center, LayoutOrder = 1, ZIndex = 2 })
+-	local price = label(card, UIKit.cash(K.Shop.Price), TEXT, F.display, Color3.fromRGB(120, 230, 140), {
+-		Name = "Price", Size = UDim2.new(1, 0, 0, TEXT + 6), TextXAlignment = Enum.TextXAlignment.Center, LayoutOrder = 2, ZIndex = 2,
+-	})
+-	local buy = UIKit.button(card, {
+-		name = "Buy", text = "BUY", style = "primary", size = UDim2.new(1, 0, 0, btnH), radius = 10, selectable = false,
+-		onActivate = function()
+-			local SC = controller()
+-			if SC and SC.buy then
+-				SC.buy()
+-			end
+-		end,
+-	})
+-	buy.LayoutOrder = 3
+-	local buyGlyph = frame(buy, { Name = "Glyph", Size = UDim2.fromOffset(30, 30), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0) })
+-	buyGlyph:SetAttribute("AllowKeyChips", true)
+-	UIKit.style(buy)
+-
+-	-- THE CONTROLS: a cross of words round the device's glyph(s), bottom centre
+-	local kh = if PHONE then 24 else 30
+-	local cross = frame(g, { Name = "Controls", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -(if PHONE then 10 else 120)), Size = UDim2.fromOffset(360, kh * 2 + 44), Visible = false })
+-	local keys = frame(cross, { Name = "Keys", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(kh * 3 + 8, kh * 2 + 4) })
+-	keys:SetAttribute("AllowKeyChips", true)
+-	local wSize = math.floor(TEXT * 0.62)
+-	local function word(name: string, anchor: Vector2, pos: UDim2, align: Enum.TextXAlignment): TextLabel
+-		local l = label(cross, "", wSize, F.label, C.silver, { Name = name, AnchorPoint = anchor, Position = pos, Size = UDim2.fromOffset(120, wSize + 4), TextXAlignment = align })
+-		l.TextStrokeTransparency = 0.4
+-		l.TextStrokeColor3 = Color3.fromRGB(20, 23, 27)
+-		return l
+-	end
+-	local top = word("Top", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 0.5, -(kh + 6)), Enum.TextXAlignment.Center)
+-	local bottom = word("Bottom", Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0.5, kh + 6), Enum.TextXAlignment.Center)
+-	local left = word("Left", Vector2.new(1, 0.5), UDim2.new(0.5, -(kh * 1.5 + 14), 0.5, kh * 0.5), Enum.TextXAlignment.Right)
+-	local right = word("Right", Vector2.new(0, 0.5), UDim2.new(0.5, kh * 1.5 + 14, 0.5, kh * 0.5), Enum.TextXAlignment.Left)
+-
+-	-- THE SWITCH: one round button (touch: over Roblox's jump button, aligned in step(); here its fallback spot just above
+-	-- that button's; keyboard / gamepad: bottom centre-right)
+-	local sw = if PHONE then (HUD.PhoneSwitch or 64) else (HUD.Switch or 76)
+-	local switch = UIKit.button(g, {
+-		name = "Switch", text = "OPEN", style = "on", size = UDim2.fromOffset(sw, sw), radius = "full", selectable = false, textSize = math.floor(sw * 0.2),
+-		anchor = Vector2.new(1, 1), pos = if PHONE then UDim2.new(1, -34, 1, -(sw + 30)) else UDim2.new(0.5, 300, 1, -110),
+-		onActivate = function()
+-			local SC = controller()
+-			if SC and SC.switch then
+-				SC.switch()
+-			end
+-		end,
+-	})
+-	switch.Visible = false
+-	local swGlyph = frame(switch, { Name = "Glyph", Size = UDim2.fromOffset(sw, 26), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, -6) })
++	-- THE GLIDER BUTTON: a holder (its size set per input in step), a soft shadow, a darker lip, a round lit face with the
++	-- canopy glyph, a dim disc over it for the debounce, the device's key on its bottom edge
++	local sw = M.btn
++	local swHolder = frame(root, { Name = "Switch", AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromOffset(sw, sw), Visible = false })
++	local swScale = Instance.new("UIScale")
++	swScale.Parent = swHolder
++	local swShadow = frame(swHolder, { Name = "Shadow", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 7), Size = UDim2.fromOffset(sw + 4, sw), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.62, ZIndex = 1 })
++	corner(swShadow, "full")
++	local swLip = frame(swHolder, { Name = "Lip", Position = UDim2.fromOffset(0, 5), Size = UDim2.fromOffset(sw, sw), BackgroundColor3 = OPEN_LIP, BackgroundTransparency = 0, ZIndex = 2 })
++	corner(swLip, "full")
++	local face = Instance.new("TextButton")
++	face.Name = "Face"
++	face.Text = ""
++	face.AutoButtonColor = false
++	face.BorderSizePixel = 0
++	face.Size = UDim2.fromOffset(sw, sw)
++	face.BackgroundColor3 = FACE_REST
++	face.BackgroundTransparency = 0
++	face.Selectable = false
++	face.ZIndex = 3
++	corner(face, "full")
++	local faceStroke = edgeStroke(face, OPEN_STROKE, 2)
++	local faceGrad = Instance.new("UIGradient")
++	faceGrad.Rotation = 90
++	faceGrad.Color = ColorSequence.new(OPEN_TOP, OPEN_BOTTOM)
++	faceGrad.Parent = face
++	face.Parent = swHolder
++	local glyphBox = frame(face, { Name = "GlyphBox", Size = UDim2.fromScale(1, 1), ZIndex = 4 })
++	local cg = canopyGlyph(glyphBox, math.floor(sw * 0.46 / 2) * 2, OPEN_INK, 4)
++	local dim = frame(face, { Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(20, 24, 30), BackgroundTransparency = 0.5, Visible = false, ZIndex = 6 })
++	corner(dim, "full")
++	local swGlyph = frame(swHolder, { Name = "Glyph", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 7 })
+ 	swGlyph:SetAttribute("AllowKeyChips", true)
+-	UIKit.list(swGlyph, "x", 4, Enum.HorizontalAlignment.Center)
+-	-- SKYDIVE 4: THE PADLOCK (frames: a shackle ring half hidden by the body, a keyhole), shown in place of the word while
+-	-- THE SWITCH is locked; its bars carry the Icon attribute, so the button's style colours it (dimmed when disabled)
+-	local lockS = math.floor(sw * 0.4)
+-	local lock = frame(switch, { Name = "Lock", Size = UDim2.fromOffset(lockS, lockS), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Visible = false })
+-	local shackle = frame(lock, {
+-		Name = "Shackle", Size = UDim2.fromOffset(math.floor(lockS * 0.58), math.floor(lockS * 0.62)), AnchorPoint = Vector2.new(0.5, 0),
+-		Position = UDim2.new(0.5, 0, 0, 0), ZIndex = 2,
+-	})
+-	corner(shackle, "full")
+-	local shStroke = UIKit.stroke(shackle, C.silver, math.max(2, math.floor(lockS * 0.13)))
+-	shStroke:SetAttribute("IconStroke", true)
+-	local body = frame(lock, {
+-		Name = "Body", Size = UDim2.fromOffset(math.floor(lockS * 0.86), math.floor(lockS * 0.56)), AnchorPoint = Vector2.new(0.5, 1),
+-		Position = UDim2.fromScale(0.5, 1), BackgroundTransparency = 0, BackgroundColor3 = C.silver, ZIndex = 3,
+-	})
+-	corner(body, math.max(2, math.floor(lockS * 0.12)))
+-	body:SetAttribute("Icon", true)
+-	local holeD = math.max(3, math.floor(lockS * 0.16))
+-	local hole = frame(body, { Name = "Keyhole", Size = UDim2.fromOffset(holeD, holeD), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45),
+-		BackgroundTransparency = 0, BackgroundColor3 = PILL_FILL, ZIndex = 4 })
+-	corner(hole, "full")
+-	UIKit.style(switch)
++	UIKit.list(swGlyph, "x", 0, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
++	local function swPress(down: boolean)
++		face.Position = UDim2.fromOffset(0, if down then 4 else 0)
++	end
++	face.MouseButton1Down:Connect(function()
++		swPress(true)
++	end)
++	face.MouseButton1Up:Connect(function()
++		swPress(false)
++	end)
++	face.MouseEnter:Connect(function()
++		face.BackgroundColor3 = C.white
++	end)
++	face.MouseLeave:Connect(function()
++		face.BackgroundColor3 = FACE_REST
++		swPress(false)
++	end)
++	face.Activated:Connect(function()
++		local SC = controller()
++		if SC and SC.switch then
++			SC.switch()
++		end
++	end)
+ 
+@@ -308,4 +459,5 @@ local function build()
+ 	-- outline) and an arrow beside it pointing at the ring
+-	local rm = frame(g, { Name = "RingMark", Size = UDim2.fromOffset(60, 60), AnchorPoint = Vector2.new(0.5, 0.5), Visible = false })
+-	local rmD = 26
++	local rmB = M.ringBox
++	local rm = frame(root, { Name = "RingMark", Size = UDim2.fromOffset(rmB, rmB), AnchorPoint = Vector2.new(0.5, 0.5), Visible = false })
++	local rmD = math.floor(rmB * 0.44)
+ 	local rmOut = frame(rm, { Name = "Outline", Size = UDim2.fromOffset(rmD + 4, rmD + 4), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
+@@ -316,3 +468,3 @@ local function build()
+ 	local rmStroke = edgeStroke(rmRing, C.cyan, 4)
+-	local rmArrow = UIKit.chevron(rm, "up", 24, 5, C.cyan, UDim2.fromScale(0.5, 0.5))
++	local rmArrow = UIKit.chevron(rm, "up", math.floor(rmB * 0.4), 5, C.cyan, UDim2.fromScale(0.5, 0.5))
+ 	rmArrow.ZIndex = 2
+@@ -326,8 +478,18 @@ local function build()
+ 
+-	-- THE TARGET: a marker on the bull's-eye / an arrow at the screen's edge, with the distance
+-	local mark = frame(g, { Name = "Target", Size = UDim2.fromOffset(40, 40), AnchorPoint = Vector2.new(0.5, 0.5), Visible = false })
+-	local onGlyph = targetGlyph(mark, 30, 1)
++	-- THE TARGET: a marker on the bull's-eye / an arrow at the screen's edge, with the distance (V5: gold and pulsing once
++	-- LAND IN TARGET was told)
++	local mk = M.mark
++	local mark = frame(root, { Name = "Target", Size = UDim2.fromOffset(mk, mk), AnchorPoint = Vector2.new(0.5, 0.5), Visible = false })
++	local markScale = Instance.new("UIScale")
++	markScale.Parent = mark
++	local onGlyph, onStroke, onDot = targetGlyph(mark, math.floor(mk * 0.75), 1)
+ 	onGlyph.AnchorPoint, onGlyph.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+-	local arrow = frame(mark, { Name = "Arrow", Size = UDim2.fromOffset(34, 34), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
+-	UIKit.chevron(arrow, "up", 34, 5, C.white, UDim2.fromScale(0.5, 0.5))
++	local arrow = frame(mark, { Name = "Arrow", Size = UDim2.fromOffset(math.floor(mk * 0.85), math.floor(mk * 0.85)), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
++	local arrowCh = UIKit.chevron(arrow, "up", math.floor(mk * 0.85), math.max(3, math.floor(mk * 0.125)), C.white, UDim2.fromScale(0.5, 0.5))
++	local arrowBars = {}
++	for _, b in arrowCh:GetChildren() do
++		if b:IsA("GuiObject") then
++			table.insert(arrowBars, b)
++		end
++	end
+ 	local markDist = label(mark, "", math.floor(TEXT * 0.62), F.display, C.white, {
+@@ -338,17 +500,23 @@ local function build()
+ 
+-	-- RING RUN 2026-11-27: DIVE AGAIN, in the SKY DIVE button's look (its colours, its lip, its shadow, its well), no word
+-	local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+-	local small = PHONE and math.min(vp.X, vp.Y) < 600 -- (a phone, not a tablet: the HUD's speed pill is at the bottom centre)
+-	local adh = if PHONE then 54 else 64
+-	local alip = if PHONE then 5 else 6
+-	local adw = if PHONE then 150 else 184
+-	local FACE_TOP, FACE_BOTTOM = Color3.fromRGB(168, 242, 255), Color3.fromRGB(58, 196, 240)
+-	local FACE_LIP, FACE_STROKE = Color3.fromRGB(20, 112, 150), Color3.fromRGB(14, 88, 120)
+-	local INK, WELL = Color3.fromRGB(8, 40, 58), Color3.fromRGB(22, 122, 162)
+-	local FACE_REST = Color3.fromRGB(236, 236, 236) -- (the gradient multiplies the face's colour: white while hovered)
+-	local again = frame(g, {
+-		Name = "DiveAgain", AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromOffset(adw, adh + alip), Visible = false,
+-		-- phones: over the HUD's bottom-centre speed pill (6 + 34 px) with a gap; tablets / PC: low in the middle
+-		Position = UDim2.new(0.5, 0, 1, -(if small then 52 elseif PHONE then 18 else 56)),
++	-- V5: LAND IN TARGET: a gold pill, a bull's-eye glyph, the words (the user's), dark ink; its own UIScale pops it
++	local prompt = frame(root, {
++		Name = "LandTarget", AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = UIKit.X, Size = UDim2.fromOffset(0, M.promptH),
++		BackgroundTransparency = 0, BackgroundColor3 = GOLD, Visible = false, ZIndex = 20,
+ 	})
++	corner(prompt, "full")
++	edgeStroke(prompt, GOLD_STROKE, 2.5)
++	UIKit.pad(prompt, math.floor(M.promptH * 0.36), math.floor(M.promptH * 0.5), 0, 0)
++	UIKit.list(prompt, "x", math.floor(M.promptH * 0.2), Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
++	local promptScale = Instance.new("UIScale")
++	promptScale.Parent = prompt
++	local pg = math.floor(M.promptH * 0.62)
++	local bull = targetGlyph(prompt, pg, 1, GOLD_INK, GOLD_INK)
++	bull.ZIndex = 21
++	label(prompt, "LAND IN TARGET", M.promptT, F.display, GOLD_INK, { Name = "Words", AutomaticSize = UIKit.X, Size = UDim2.fromScale(0, 1), LayoutOrder = 2, ZIndex = 21 })
++
++	-- RING RUN 2026-11-27: DIVE AGAIN, in the SKY DIVE button's look (its colours, its lip, its shadow, its well), no word;
++	-- V5: in the HUD's units (section 7)
++	local adh, alip, adw = M.againH, M.againLip, M.againW
++	local INK, WELL = OPEN_INK, Color3.fromRGB(22, 122, 162)
++	local again = frame(root, { Name = "DiveAgain", AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromOffset(adw, adh + alip), Visible = false })
+ 	local againScale = Instance.new("UIScale")
+@@ -360,3 +528,3 @@ local function build()
+ 	corner(ashadow, "full")
+-	local alipF = frame(again, { Name = "Lip", Position = UDim2.fromOffset(0, alip), Size = UDim2.fromOffset(adw, adh), BackgroundColor3 = FACE_LIP, BackgroundTransparency = 0, ZIndex = 2 })
++	local alipF = frame(again, { Name = "Lip", Position = UDim2.fromOffset(0, alip), Size = UDim2.fromOffset(adw, adh), BackgroundColor3 = OPEN_LIP, BackgroundTransparency = 0, ZIndex = 2 })
+ 	corner(alipF, "full")
+@@ -373,6 +541,6 @@ local function build()
+ 	corner(aface, "full")
+-	edgeStroke(aface, FACE_STROKE, 2) -- (a darker shade of the face)
++	edgeStroke(aface, OPEN_STROKE, 2) -- (a darker shade of the face)
+ 	local agrad = Instance.new("UIGradient")
+ 	agrad.Rotation = 90
+-	agrad.Color = ColorSequence.new(FACE_TOP, FACE_BOTTOM)
++	agrad.Color = ColorSequence.new(OPEN_TOP, OPEN_BOTTOM)
+ 	agrad.Parent = aface
+@@ -385,3 +553,3 @@ local function build()
+ 	corner(awell, "full")
+-	edgeStroke(awell, FACE_STROKE, 1.5)
++	edgeStroke(awell, OPEN_STROKE, 1.5)
+ 	local ard = math.floor(awd * 0.58 / 2) * 2
+@@ -430,8 +598,10 @@ local function build()
+ 	ui = {
++		M = M, root = root, scale = scale, W = 1280, H = 720, s = 1,
+ 		pill = p, down = down, height = height, gap = gap, ring = ring, ringFill = ringFill, rings = rings, target = target, dist = dist,
+-		best = crownHolder, score = score, arm = armHolder, ticks = ticks, card = cardBox, price = price, buy = buy, buyGlyph = buyGlyph,
+-		cross = cross, keys = keys, kh = kh, top = top, bottom = bottom, left = left, right = right,
+-		switch = switch, swGlyph = swGlyph, swLabel = switch:FindFirstChild("Label"), sw = sw, swHome = switch.Position,
+-		mark = mark, onGlyph = onGlyph, arrow = arrow, markDist = markDist,
+-		lock = lock, ringMark = rm, rmStroke = rmStroke, rmOutStroke = rmOutStroke, rmArrow = rmArrow, rmBars = rmBars,
++		best = crownHolder, score = score, arm = armHolder, ticks = ticks,
++		switch = swHolder, swScale = swScale, swShadow = swShadow, swLip = swLip, face = face, faceStroke = faceStroke, faceGrad = faceGrad,
++		glyphBox = glyphBox, canopy = cg, dim = dim, swGlyph = swGlyph, swD = -1,
++		mark = mark, markScale = markScale, onGlyph = onGlyph, onStroke = onStroke, onDot = onDot, arrow = arrow, arrowBars = arrowBars, markDist = markDist, gold = false,
++		ringMark = rm, rmStroke = rmStroke, rmOutStroke = rmOutStroke, rmArrow = rmArrow, rmBars = rmBars,
++		prompt = prompt, promptScale = promptScale,
+ 		again = again, againFace = aface, againGlyph = aglyph, againScale = againScale, againUp = aup, againWell = awell, -- RING RUN 2026-11-27
+@@ -444,49 +614,17 @@ end
+ 
+--- the glyphs of the device in use: the controls' cross, the switch's key, the card's key
+-local function drawGlyphs(kind: string)
+-	if shownInput == kind then
++-- the root at the gui's size in units, its scale the HUD's; true when something changed
++local function fit(UI: any)
++	local g = gui
++	if not g then
+ 		return
+ 	end
+-	shownInput = kind
+-	local keys, kh = ui.keys, ui.kh
+-	for _, c in keys:GetChildren() do
+-		c:Destroy()
+-	end
+-	if kind == "Keyboard" then
+-		local function cap(s: string, x: number, y: number)
+-			local k = UIKit.keycap(keys, s, kh)
+-			k.Position = UDim2.fromOffset(x, y)
+-		end
+-		cap("W", kh + 4, 0)
+-		cap("A", 0, kh + 4)
+-		cap("S", kh + 4, kh + 4)
+-		cap("D", (kh + 4) * 2, kh + 4)
+-	elseif kind == "Gamepad" then
+-		local img = UIKit.padImage(keys, Enum.KeyCode.Thumbstick1, kh * 2)
+-		img.AnchorPoint, img.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+-	else
+-		-- touch: a stick glyph (its ring and its knob), the thumbstick being the control
+-		local d = kh * 2
+-		local base = frame(keys, { Name = "Stick", Size = UDim2.fromOffset(d, d), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+-			BackgroundTransparency = 0.55, BackgroundColor3 = C.charcoal })
+-		corner(base, "full")
+-		edgeStroke(base, C.silver, 2)
+-		local knob = frame(base, { Name = "Knob", Size = UDim2.fromOffset(math.floor(d * 0.42), math.floor(d * 0.42)), AnchorPoint = Vector2.new(0.5, 0.5),
+-			Position = UDim2.fromScale(0.5, 0.5), BackgroundTransparency = 0, BackgroundColor3 = C.silver })
+-		corner(knob, "full")
+-	end
+-	for _, c in ui.swGlyph:GetChildren() do
+-		if c:IsA("GuiObject") then
+-			c:Destroy()
+-		end
+-	end
+-	for _, c in ui.buyGlyph:GetChildren() do
+-		c:Destroy()
+-	end
+-	if kind == "Keyboard" then
+-		UIKit.keycap(ui.swGlyph, "SPACE", 24, 1)
+-		UIKit.keycap(ui.buyGlyph, "E", 28, 1)
+-	elseif kind == "Gamepad" then
+-		UIKit.padImage(ui.swGlyph, Enum.KeyCode.ButtonA, 26, 1)
+-		UIKit.padImage(ui.buyGlyph, Enum.KeyCode.ButtonX, 28, 1)
++	local s = scaleNow(UI)
++	local abs = g.AbsoluteSize
++	local W, H = math.max(1, abs.X / s), math.max(1, abs.Y / s)
++	if math.abs(s - ui.s) > 1e-4 or math.abs(W - ui.W) > 0.01 or math.abs(H - ui.H) > 0.01 then
++		ui.s, ui.W, ui.H = s, W, H
++		ui.scale.Scale = s
++		ui.root.Size = UDim2.fromOffset(W, H)
++		alignAt = -math.huge
++		shownInput = nil
+ 	end
+@@ -494,59 +632,95 @@ end
+ 
+--- the card's key (E, gamepad X) is bound only while the card shows
+-local function bindBuy(on: boolean)
+-	if on == buyBound then
+-		return
+-	end
+-	buyBound = on
+-	if on then
+-		ContextActionService:BindActionAtPriority(BUY_ACTION, function(_, state)
+-			if state == Enum.UserInputState.Begin then
+-				local SC = controller()
+-				if SC and SC.buy then
+-					SC.buy()
+-				end
+-			end
+-			return Enum.ContextActionResult.Sink
+-		end, false, Enum.ContextActionPriority.High.Value + 41, Enum.KeyCode.E, Enum.KeyCode.ButtonX)
+-	else
+-		ContextActionService:UnbindAction(BUY_ACTION)
++-- a screen point (WorldToViewportPoint: px from the window's top-left) in this root's units
++local function toUnits(x: number, y: number): (number, number)
++	local g = gui
++	local inset = GuiService:GetGuiInset()
++	local ox, oy = 0, inset.Y
++	if g then
++		ox, oy = g.AbsolutePosition.X, g.AbsolutePosition.Y + inset.Y
+ 	end
++	local s = ui.s
++	return (x - ox) / s, (y - oy) / s
+ end
+ 
+--- touch: THE SWITCH over Roblox's own jump button (the same centre, at least its size); its fallback spot when that
+--- button is not there. Both ScreenGuis' Absolute* are in one screen space (no inset between them).
+-local function alignSwitch(kind: string)
++-- touch: Roblox's own jump button in units (its real Absolute* when shown; where it would be when hidden), every 0.5 s
++local function readJump(): any
+ 	local now = os.clock()
+-	if now - alignAt < 0.5 then
+-		return
++	if now - alignAt < 0.5 and jumpRect then
++		return jumpRect
+ 	end
+ 	alignAt = now
+-	local switch: GuiObject = ui.switch
+ 	local g = gui
+-	local jb: Instance? = nil
+-	if kind == "Touch" then
+-		local pg = player:FindFirstChildOfClass("PlayerGui")
+-		local tg = pg and pg:FindFirstChild("TouchGui")
+-		jb = tg and tg:FindFirstChild("JumpButton", true)
+-	end
+-	if g and jb and jb:IsA("GuiObject") and jb.Visible and jb.AbsoluteSize.X > 8 then
+-		local s = math.max(ui.sw, math.floor(jb.AbsoluteSize.X + 0.5))
++	if not g then
++		return nil
++	end
++	local pg = player:FindFirstChildOfClass("PlayerGui")
++	local tg = pg and pg:FindFirstChild("TouchGui")
++	local jb = tg and tg:FindFirstChild("JumpButton", true)
++	local s = ui.s
++	if jb and jb:IsA("GuiObject") and jb.Visible and jb.AbsoluteSize.X > 8 then
+ 		local cx = jb.AbsolutePosition.X + jb.AbsoluteSize.X / 2 - g.AbsolutePosition.X
+-		local cy = jb.AbsolutePosition.Y + jb.AbsoluteSize.Y / 2 - g.AbsolutePosition.Y
+-		local size = UDim2.fromOffset(s, s)
+-		local pos = UDim2.fromOffset(math.floor(cx + s / 2 + 0.5), math.floor(cy + s / 2 + 0.5)) -- (AnchorPoint (1, 1))
+-		if switch.Size ~= size then
+-			switch.Size = size
+-		end
+-		if switch.Position ~= pos then
+-			switch.Position = pos
+-		end
++		local top = jb.AbsolutePosition.Y - g.AbsolutePosition.Y
++		jumpRect = { x = cx / s, top = top / s }
+ 	else
+-		local size = UDim2.fromOffset(ui.sw, ui.sw)
+-		if switch.Size ~= size then
+-			switch.Size = size
++		-- (hidden: where Roblox puts it; its frame is the screen under the top bar)
++		local cam = workspace.CurrentCamera
++		local vp = if cam then cam.ViewportSize else g.AbsoluteSize
++		local inset = GuiService:GetGuiInset()
++		local cx, top = SkydiveHud.defaultJump(vp.X, vp.Y - inset.Y)
++		jumpRect = { x = (cx - g.AbsolutePosition.X) / s, top = (top - g.AbsolutePosition.Y) / s }
++	end
++	return jumpRect
++end
++
++-- the glider button's face for a mode ("fall" = OPEN, cyan, arrows out; "canopy" = CLOSE, amber, arrows in)
++local function paintButton(mode: string)
++	local open = mode ~= "canopy"
++	ui.faceGrad.Color = ColorSequence.new(if open then OPEN_TOP else CLOSE_TOP, if open then OPEN_BOTTOM else CLOSE_BOTTOM)
++	ui.faceStroke.Color = if open then OPEN_STROKE else CLOSE_STROKE
++	ui.swLip.BackgroundColor3 = if open then OPEN_LIP else CLOSE_LIP
++	local ink = if open then OPEN_INK else CLOSE_INK
++	for _, o in ui.canopy.inked do
++		o.BackgroundColor3 = ink
++	end
++	local A = ui.canopy.arrows
++	-- OPEN: the left arrow points left, the right one right (out); CLOSE: the reverse (in)
++	set(A.Lleft, open)
++	set(A.Rright, open)
++	set(A.Lright, not open)
++	set(A.Rleft, not open)
++end
++
++-- the button's size and place for the input in use, and its key
++local function placeButton(kind: string, L: any)
++	local d = L.btnD
++	if ui.swD ~= d then
++		ui.swD = d
++		local lip = math.floor(d * 0.06 + 0.5)
++		ui.switch.Size = UDim2.fromOffset(d, d + lip)
++		ui.face.Size = UDim2.fromOffset(d, d)
++		ui.swLip.Size = UDim2.fromOffset(d, d)
++		ui.swLip.Position = UDim2.fromOffset(0, lip)
++		ui.swShadow.Size = UDim2.fromOffset(d + 4, d)
++		ui.swShadow.Position = UDim2.new(0.5, 0, 0, lip + 2)
++		local gd = math.floor(d * 0.46 / 2) * 2
++		ui.canopy.chute.Size = UDim2.fromOffset(gd, gd)
++		ui.canopy.chute:FindFirstChild("Dome").Size = UDim2.fromOffset(gd, gd / 2)
++		ui.canopy.chute:FindFirstChild("Dome"):FindFirstChild("Disc").Size = UDim2.fromOffset(gd, gd)
++	end
++	local b = L.button
++	pos(ui.switch, UDim2.fromOffset(math.floor((b[1] + b[3]) / 2 + 0.5), math.floor(b[4] + 0.5)))
++	if shownInput ~= kind then
++		shownInput = kind
++		for _, c in ui.swGlyph:GetChildren() do
++			if c:IsA("GuiObject") then
++				c:Destroy()
++			end
+ 		end
+-		if switch.Position ~= ui.swHome then
+-			switch.Position = ui.swHome
++		if kind == "Keyboard" then
++			UIKit.keycap(ui.swGlyph, "SPACE", L.M.keyCap, 1)
++		elseif kind == "Gamepad" then
++			UIKit.padImage(ui.swGlyph, Enum.KeyCode.ButtonA, L.M.keyPad, 1)
+ 		end
++		set(ui.swGlyph, kind ~= "Touch")
++		ui.swGlyph.Position = UDim2.new(0.5, 0, 0, d)
+ 	end
+@@ -556,3 +730,5 @@ local BULL = Vector3.new(K.Land.Islet.x, K.Land.Islet.top, K.Land.Islet.z)
+ 
+-local function stepTarget(v: any)
++-- the islet's marker: on the bull's-eye while it is on screen, else an arrow at the edge (forceEdge: always the arrow, the
++-- islet's bearing: above the band, where the islet cannot be seen)
++local function stepTarget(v: any, forceEdge: boolean)
+ 	local cam = workspace.CurrentCamera
+@@ -563,6 +739,7 @@ local function stepTarget(v: any)
+ 	end
+-	local vp = cam.ViewportSize
+ 	local sp, onScreen = cam:WorldToViewportPoint(BULL)
+-	local pad = EDGE_PAD
+-	local inside = onScreen and sp.Z > 0 and sp.X > pad and sp.X < vp.X - pad and sp.Y > pad and sp.Y < vp.Y - pad - 40
++	local ux, uy = toUnits(sp.X, sp.Y)
++	local W, H = ui.W, ui.H
++	local pad = ui.M.ringPad + math.max(W, H) * ui.M.safe
++	local inside = not forceEdge and onScreen and sp.Z > 0 and ux > pad and ux < W - pad and uy > pad and uy < H - pad - 40
+ 	local metres = math.floor((BULL - v.pos).Magnitude / STUDS_PER_M + 0.5)
+@@ -572,17 +749,8 @@ local function stepTarget(v: any)
+ 	set(ui.arrow, not inside)
+-	-- SKYDIVE 3: WorldToViewportPoint counts from the window's top-left; Absolute* space starts under the top bar (the
+-	-- window's top-left reads (0, -inset)), and this ScreenGui's own origin sits at its AbsolutePosition (the safe area).
+-	-- Was: the viewport point used as this gui's offset, a top bar (36 .. 58 px) low and a notch's width off on phones.
+-	local g = gui
+-	local inset = GuiService:GetGuiInset()
+-	local ox, oy = 0, inset.Y
+-	if g then
+-		ox, oy = g.AbsolutePosition.X, g.AbsolutePosition.Y + inset.Y
+-	end
+ 	if inside then
+-		mark.Position = UDim2.fromOffset(sp.X - ox, sp.Y - oy)
++		mark.Position = UDim2.fromOffset(ux, uy)
+ 	else
+ 		-- the way to it on the screen (behind the camera: mirrored), put on the screen's inset edge
+-		local cx, cy = vp.X / 2, vp.Y / 2
+-		local dx, dy = sp.X - cx, sp.Y - cy
++		local cx, cy = W / 2, H / 2
++		local dx, dy = ux - cx, uy - cy
+ 		if sp.Z < 0 then
+@@ -594,3 +762,3 @@ local function stepTarget(v: any)
+ 		local k = math.min((cx - pad) / math.max(math.abs(dx), 1e-3), (cy - pad - 20) / math.max(math.abs(dy), 1e-3))
+-		mark.Position = UDim2.fromOffset(cx + dx * k - ox, cy + dy * k - oy)
++		mark.Position = UDim2.fromOffset(cx + dx * k, cy + dy * k)
+ 		ui.arrow.Rotation = math.deg(math.atan2(dx, -dy))
+@@ -599,4 +767,23 @@ end
+ 
++-- V5: the marker's look: white with a red dot, or GOLD (LAND IN TARGET told) and pulsing
++local function goldMarker(on: boolean)
++	if ui.gold ~= on then
++		ui.gold = on
++		ui.onStroke.Color = if on then GOLD else C.white
++		ui.onDot.BackgroundColor3 = if on then GOLD_STROKE else C.red
++		for _, b in ui.arrowBars do
++			b.BackgroundColor3 = if on then GOLD else C.white
++		end
++		color(ui.markDist, if on then GOLD else C.white)
++		if not on then
++			ui.markScale.Scale = 1
++		end
++	end
++	if on then
++		ui.markScale.Scale = 1 + 0.12 * (0.5 + 0.5 * math.sin(os.clock() * 2 * math.pi / 0.9))
++	end
++end
++
+ -- SKYDIVE 4: THE NEXT RING: read again NEXT_EVERY s (the rings not passed, the diver's place); its place on the screen each
+--- frame (a moving ring where Skydive.ringCF has it at the server's time). Nothing while it is on screen.
++-- frame (a moving ring where Skydive.ringCF has it now). Nothing while it is on screen.
+ local function kindTint(kind: string?)
+@@ -634,6 +821,8 @@ local function stepRing(v: any)
+ 	local at = SkydiveView.ringCF(row, workspace:GetServerTimeNow(), Skydive).Position
+-	local vp = cam.ViewportSize
+ 	local sp = cam:WorldToViewportPoint(at)
+ 	local depth = -cam.CFrame:PointToObjectSpace(at).Z
+-	local inside, x, y, rot = SkydiveView.edgeMark(sp.X, sp.Y, depth, vp.X, vp.Y, EDGE_PAD, 40)
++	local ux, uy = toUnits(sp.X, sp.Y)
++	local W, H = ui.W, ui.H
++	local pad = ui.M.ringPad + math.max(W, H) * ui.M.safe
++	local inside, x, y, rot = SkydiveView.edgeMark(ux, uy, depth, W, H, pad, 40)
+ 	if inside then
+@@ -643,13 +832,7 @@ local function stepRing(v: any)
+ 	kindTint(row.kind)
+-	-- (WorldToViewportPoint counts from the window's top-left; this gui's origin is its AbsolutePosition under the top bar)
+-	local g = gui
+-	local inset = GuiService:GetGuiInset()
+-	local ox, oy = 0, inset.Y
+-	if g then
+-		ox, oy = g.AbsolutePosition.X, g.AbsolutePosition.Y + inset.Y
+-	end
+-	rm.Position = UDim2.fromOffset(math.floor(x - ox + 0.5), math.floor(y - oy + 0.5))
++	rm.Position = UDim2.fromOffset(math.floor(x + 0.5), math.floor(y + 0.5))
+ 	local a = math.rad(rot)
++	local r = ui.M.ringBox * 0.38
+ 	ui.rmArrow.Rotation = rot
+-	ui.rmArrow.Position = UDim2.new(0.5, math.floor(math.sin(a) * 23 + 0.5), 0.5, math.floor(-math.cos(a) * 23 + 0.5))
++	ui.rmArrow.Position = UDim2.new(0.5, math.floor(math.sin(a) * r + 0.5), 0.5, math.floor(-math.cos(a) * r + 0.5))
+ 	set(rm, true)
+@@ -661,6 +844,3 @@ local function hideAll()
+ 	set(ui.arm, false)
+-	set(ui.card, false)
+-	bindBuy(false)
+ 	set(ui.pill, false)
+-	set(ui.cross, false)
+ 	set(ui.switch, false)
+@@ -668,2 +848,3 @@ local function hideAll()
+ 	set(ui.ringMark, false)
++	set(ui.prompt, false)
+ end
+@@ -671,3 +852,3 @@ end
+ ---------------------------------------------------------------------------------------------------------------------
+--- RING RUN 2026-11-27: DIVE AGAIN and the pill under the event's bar
++-- RING RUN 2026-11-27: DIVE AGAIN; V5: the event's numbers (SkyConfig.goal / landMark)
+ ---------------------------------------------------------------------------------------------------------------------
+@@ -675,3 +856,3 @@ local netMod: any = nil
+ local skyMod: any = nil
+-local function minLeft(): number
++local function sky(): any
+ 	if skyMod == nil then
+@@ -684,5 +865,30 @@ local function minLeft(): number
+ 	end
+-	local again = skyMod and skyMod.Again
++	return skyMod or nil
++end
++local function minLeft(): number
++	local S = sky()
++	local again = S and S.Again
+ 	return (type(again) == "table" and tonumber(again.MinLeft)) or AGAIN_MIN_LEFT
+ end
++-- V5: RING RUN's goal (20) and the landing's mark (10), from SkyConfig with defaults
++local function skyGoal(): number
++	local S = sky()
++	if S and type(S.goal) == "function" then
++		local ok, n = pcall(S.goal)
++		if ok and type(n) == "number" then
++			return n
++		end
++	end
++	return (S and tonumber(S.Goal)) or 20
++end
++local function skyLandMark(): number
++	local S = sky()
++	if S and type(S.landMark) == "function" then
++		local ok, n = pcall(S.landMark)
++		if ok and type(n) == "number" then
++			return n
++		end
++	end
++	return 10
++end
+ 
+@@ -782,3 +988,3 @@ end
+ 
+-local function stepAgain(kind: string)
++local function stepAgain(kind: string, L: any)
+ 	local again: Frame? = ui.again
+@@ -793,2 +999,3 @@ local function stepAgain(kind: string)
+ 	end
++	pos(again, UDim2.fromOffset(math.floor((L.again[1] + L.again[3]) / 2 + 0.5), math.floor(L.again[4] + 0.5)))
+ 	if againKind ~= kind then
+@@ -800,6 +1007,7 @@ local function stepAgain(kind: string)
+ 		end
++		local phone = ui.M.readOff == 6
+ 		if kind == "Keyboard" then
+-			UIKit.keycap(ui.againGlyph, "U", if PHONE then 24 else 28, 1)
++			UIKit.keycap(ui.againGlyph, "U", if phone then 24 else 28, 1)
+ 		elseif kind == "Gamepad" then
+-			UIKit.padImage(ui.againGlyph, AGAIN_PAD, if PHONE then 28 else 34, 1)
++			UIKit.padImage(ui.againGlyph, AGAIN_PAD, if phone then 28 else 34, 1)
+ 		end
+@@ -817,27 +1025,89 @@ end
+ 
+--- the pill just under the event's bar (AdminRunBottom: screen px, the space every ScreenGui's Absolute* share), never higher
+--- than its own place
+-local function placePill()
+-	local p: Frame = ui.pill
+-	local g = gui
+-	local want = pillHome
+-	local bottom = player:GetAttribute("AdminRunBottom")
+-	if g and player:GetAttribute("SkyEvent") == true and type(bottom) == "number" then
+-		local y = math.ceil(bottom - g.AbsolutePosition.Y + 8)
+-		if y > g.AbsoluteSize.Y * pillHome.Y.Scale then
+-			want = UDim2.new(0.5, 0, 0, y)
++---------------------------------------------------------------------------------------------------------------------
++-- V5: LAND IN TARGET
++---------------------------------------------------------------------------------------------------------------------
++-- may the prompt be told now (a course dive, this dive's count against its need in the quest, or RING RUN's goal before the
++-- landing's mark is paid)
++local function landWanted(v: any): boolean
++	if not v.diving or v.free == true then
++		return false
++	end
++	if v.quest == true and (tonumber(v.rings) or 0) >= math.max(1, tonumber(v.need) or 20) then
++		return true
++	end
++	if player:GetAttribute("SkyEvent") == true then
++		local got = tonumber(player:GetAttribute("SkyRings")) or 0
++		local paid = tonumber(player:GetAttribute("SkyPaid")) or 0
++		return got >= skyGoal() and paid < skyLandMark()
++	end
++	return false
++end
++SkydiveHud.landWanted = landWanted -- (checks)
++
++local function backOut(x: number): number
++	local c1 = 1.70158
++	local c3 = c1 + 1
++	return 1 + c3 * (x - 1) ^ 3 + c1 * (x - 1) ^ 2
++end
++
++local function stepPrompt(L: any)
++	local p: Frame = ui.prompt
++	local t0 = landAt
++	if not t0 then
++		set(p, false)
++		return
++	end
++	local t = os.clock() - t0
++	local b = L.prompt
++	local cx, cy = (b[1] + b[3]) / 2, (b[2] + b[4]) / 2
++	if t >= POP + HOLD + SHRINK then
++		set(p, false)
++		return
++	end
++	set(p, true)
++	local k, x, y = 1, cx, cy
++	if t < POP then
++		k = math.max(0.01, backOut(t / POP))
++	elseif t > POP + HOLD then
++		-- shrinking toward the target marker (where it is shown), else in place
++		local f = (t - POP - HOLD) / SHRINK
++		f = f * f
++		k = math.max(0.05, 1 - 0.85 * f)
++		local m: Frame = ui.mark
++		if m.Visible then
++			x = cx + (m.Position.X.Offset - cx) * f
++			y = cy + (m.Position.Y.Offset - cy) * f
+ 		end
+ 	end
+-	if p.Position ~= want then
+-		p.Position = want
++	ui.promptScale.Scale = k
++	pos(p, UDim2.fromOffset(x, y))
++end
++
++---------------------------------------------------------------------------------------------------------------------
++-- EACH FRAME
++---------------------------------------------------------------------------------------------------------------------
++-- the layout, made again only when what it depends on changed (no tables made per frame)
++local layoutKey = { class = "", W = -1, H = -1, kind = "", jx = -1, jt = -1 }
++local layoutNow: any = nil
++local function layoutFor(class: string, kind: string): any
++	local j = if kind == "Touch" then readJump() else nil
++	local jx, jt = if j then j.x else -1, if j then j.top else -1
++	local k = layoutKey
++	if layoutNow == nil or k.class ~= class or k.W ~= ui.W or k.H ~= ui.H or k.kind ~= kind or k.jx ~= jx or k.jt ~= jt then
++		k.class, k.W, k.H, k.kind, k.jx, k.jt = class, ui.W, ui.H, kind, jx, jt
++		layoutNow = SkydiveHud.layout(class, ui.W, ui.H, kind, j)
+ 	end
++	return layoutNow
+ end
+-SkydiveHud.debug = { againWanted = againWanted, placePill = placePill } -- (tools)
+ 
+ local function step()
++	local class, UI = classNow()
++	build(class)
++	fit(UI)
+ 	local SC = controller()
+ 	local v = SC and SC.state and SC.state()
++	local kind = inputKind()
++	local L = layoutFor(class, kind)
+ 	if gui and ui.again then
+-		stepAgain(inputKind()) -- RING RUN 2026-11-27 (before the hides below: the islet's wait for the car offers it too)
+-		placePill()
++		stepAgain(kind, L) -- RING RUN 2026-11-27 (before the hides below: the islet's wait for the car offers it too)
+ 	end
+@@ -846,2 +1116,9 @@ local function step()
+ 	end
++	-- a new dive: LAND IN TARGET may be told again
++	local diving = v.diving == true
++	if diving and not wasDiving then
++		landAt = nil
++		landGold = false
++	end
++	wasDiving = diving
+ 	-- the film (SkyIntro), a talk, or the car owed after a landing (SkyCar): nothing of this HUD
+@@ -852,12 +1129,10 @@ local function step()
+ 	end
+-	local kind = inputKind()
+-	drawGlyphs(kind)
+ 	local now = os.clock()
+ 	local last = v.last
+-	local ending = not v.diving and type(last) == "table" and last.result == "islet" and now - (v.lastAt or 0) < END_HOLD
++	local ending = not diving and type(last) == "table" and last.result == "islet" and now - (v.lastAt or 0) < END_HOLD
+ 
+-	-- the pad: the arming ring, the card
++	-- the pad: the arming ring
+ 	local armAt = player:GetAttribute("SkyArm")
+-	local arming = type(armAt) == "number" and not v.diving
+-	set(ui.arm, arming and v.offer == nil)
++	local arming = type(armAt) == "number" and not diving
++	set(ui.arm, arming)
+ 	if arming then
+@@ -872,9 +1147,7 @@ local function step()
+ 	end
+-	local offer = arming and v.offer ~= nil
+-	set(ui.card, offer)
+-	bindBuy(offer and kind ~= "Touch")
+ 
+-	-- the pill
+-	set(ui.pill, v.diving or ending)
+-	if v.diving then
++	-- THE READOUT (bottom centre)
++	set(ui.pill, diving or ending)
++	pos(ui.pill, UDim2.fromOffset(math.floor((L.readout[1] + L.readout[3]) / 2 + 0.5), math.floor(L.readout[4] + 0.5)))
++	if diving then
+ 		set(ui.down, true)
+@@ -882,10 +1155,18 @@ local function step()
+ 		text(ui.height, UIKit.commas(v.height or 0) .. " m")
+-		set(ui.gap, true)
+-		set(ui.ring, true)
+-		set(ui.rings, true)
+-		local got, need = math.floor(v.rings or 0), math.max(1, math.floor(v.need or 10))
+-		text(ui.rings, ("%d / %d"):format(got, need))
+-		local reached = got >= need
+-		set(ui.ringFill, reached)
+-		color(ui.rings, if reached then C.cyan else C.silver)
++		local free = v.free == true
++		set(ui.gap, not free)
++		set(ui.ring, not free)
++		set(ui.rings, not free)
++		if not free then
++			local got, need
++			if player:GetAttribute("SkyEvent") == true then
++				got, need = math.floor(tonumber(player:GetAttribute("SkyRings")) or 0), math.max(1, math.floor(skyGoal()))
++			else
++				got, need = math.floor(v.rings or 0), math.max(1, math.floor(v.need or 20))
++			end
++			text(ui.rings, ("%d / %d"):format(got, need))
++			local reached = got >= need
++			set(ui.ringFill, reached)
++			color(ui.rings, if reached then C.cyan else C.silver)
++		end
+ 		set(ui.target, false)
+@@ -908,45 +1189,33 @@ local function step()
+ 
+-	-- the dive: the controls, the switch, the target
+-	local diving = v.diving == true
++	-- THE GLIDER BUTTON, LAND IN TARGET, the target, the next ring
+ 	local mode = if not diving then nil elseif v.phase == "canopy" then "canopy" else "fall"
+-	local showCross = diving and (kind ~= "Touch" or v.first == true)
+-	set(ui.cross, showCross)
+-	if showCross and mode ~= shownMode then
+-		text(ui.top, if mode == "canopy" then "SPEED" else "DIVE")
+-		text(ui.bottom, if mode == "canopy" then "BRAKE" else "FLARE")
+-		text(ui.left, if mode == "canopy" then "TURN" else "TRACK")
+-		text(ui.right, if mode == "canopy" then "TURN" else "TRACK")
+-	end
+-	if showCross then
+-		local wordsOn = v.first == true
+-		set(ui.top, wordsOn)
+-		set(ui.bottom, wordsOn)
+-		set(ui.left, wordsOn)
+-		set(ui.right, wordsOn)
+-	end
+ 	set(ui.switch, diving)
+ 	if diving then
+-		alignSwitch(kind)
+-		if mode ~= shownMode and ui.swLabel then
+-			text(ui.swLabel, if mode == "canopy" then "CUT" else "OPEN")
+-		end
+-		-- SKYDIVE 4: above Canopy.OpenMaxY the switch is locked: dimmed, the padlock in place of its word
+-		local locked = v.locked == true and mode == "fall"
+-		if ui.swLabel then
+-			set(ui.swLabel, not locked)
++		placeButton(kind, L)
++		if mode ~= shownMode then
++			paintButton(mode :: string)
+ 		end
+-		set(ui.lock, locked)
+-		local want = if v.canSwitch and not locked then (if mode == "canopy" then "danger" else "on") else "disabled"
+-		if ui.switch:GetAttribute("Style") ~= want then
+-			UIKit.style(ui.switch, want)
++		set(ui.dim, v.canSwitch ~= true) -- (the 0.35 s debounce only)
++		if landAt == nil and landWanted(v) then
++			landAt = now
++			landGold = true
++			SkySfx.play("targetSting")
+ 		end
+-		-- the islet's marker under the cloud deck only (in the sky stage the islet cannot be seen)
+-		if v.pos and (v.pos :: Vector3).Y > SKY_BOTTOM then
++		local free = v.free == true
++		local high = v.pos and (v.pos :: Vector3).Y > SKY_BOTTOM
++		if free then
+ 			set(ui.mark, false)
++		elseif high and not landGold then
++			-- (in the sky stage the islet cannot be seen)
++			set(ui.mark, false)
++		else
++			stepTarget(v, high == true)
++		end
++		goldMarker(landGold and not free)
++		if free then
++			set(ui.ringMark, false)
+ 		else
+-			stepTarget(v)
++			stepRing(v)
+ 		end
+-		stepRing(v)
+ 	else
+-		alignAt = -math.huge
+ 		set(ui.mark, false)
+@@ -955,3 +1224,5 @@ local function step()
+ 		nextAt = -math.huge
++		landAt = nil
+ 	end
++	stepPrompt(L)
+ 	shownMode = mode
+@@ -959,2 +1230,6 @@ end
+ 
++SkydiveHud.debug = { againWanted = againWanted, landWanted = landWanted, ui = function()
++	return ui
++end } -- (tools)
++
+ function SkydiveHud:Init() end
+@@ -962,6 +1237,13 @@ function SkydiveHud:Init() end
+ function SkydiveHud:Start()
+-	build()
++	pcall(function()
++		build((classNow()))
++	end)
+ 	player.CharacterAdded:Connect(function()
+-		task.defer(build)
++		task.defer(function()
++			if not (gui and gui.Parent) then
++				builtClass = nil
++			end
++		end)
+ 	end)
++	local said: { [string]: boolean } = {}
+ 	RunService.RenderStepped:Connect(function()
+@@ -969,3 +1251,8 @@ function SkydiveHud:Start()
+ 		if not ok then
+-			warn("[SkydiveHud]", err)
++			-- (said once per message, never per frame)
++			local m = tostring(err)
++			if not said[m] then
++				said[m] = true
++				warn("[SkydiveHud]", m)
++			end
+ 		end

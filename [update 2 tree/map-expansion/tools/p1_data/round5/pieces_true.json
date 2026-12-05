@@ -1,0 +1,561 @@
+{
+"noCorner": {
+"3": [
+"MXC_FMarlin_14>MXC_FMarlin_15>MXC_FMarlin_13",
+"MXC_FMarlin_15>MXC_FMarlin_16>MXC_FMarlin_14",
+"MXC_FMarlin_16>MXC_FMarlin_17>MXC_FMarlin_15"
+]
+},
+"noCross": {
+"1": [
+"MXJ_1300_m6120>MXJ_400_m6120",
+"MXJ_400_m4200>MXJ_400_m4340",
+"MXJ_400_m4200>MXJ_m300_m4200",
+"MXJ_400_m7400>MXJ_400_m6760",
+"MXJ_m300_m5480>MXJ_400_m5480",
+"MXJ_m300_m6120>MXJ_400_m6120",
+"MXJ_m300_m6120>MXJ_CR15",
+"MXJ_m300_m6120>MXJ_m300_m6760",
+"MXJ_m300_m6760>MXJ_400_m6760",
+"MXJ_m300_m6760>MXJ_CR02",
+"MXJ_m300_m6760>MXJ_OT1",
+"MXJ_m300_m6760>MXJ_m300_m6120",
+"MXJ_m300_m6760>MXJ_m300_m7400"
+],
+"2": [
+"MXWT_J23>MXWT_Tar_01",
+"MXWT_J24>MXWT_Tar_04",
+"MXWX_A1>MXW_m14980_m320",
+"MXWX_A1>MXW_m14980_m616",
+"MXWX_A4>MXW_m13369_m1208",
+"MXW_m11757_m320>MXW_m11220_m320",
+"MXW_m11757_m3280>MXW_m11220_m3280",
+"MXW_m12294_m1800>MXWX_A6",
+"MXW_m12294_m1800>MXW_m11757_m1800",
+"MXW_m12294_m1800>MXW_m12294_m1504",
+"MXW_m12831_m3280>MXW_m12831_m2984",
+"MXW_m13369_m1800>MXW_m13906_m1800",
+"MXW_m13369_m2984>MXW_m13369_m3280",
+"MXW_m13369_m320>MXW_m12831_m320",
+"MXW_m13906_m1504>MXW_m13906_m1800",
+"MXW_m14980_m1504>MXWZ_COURTW7_01",
+"MXW_m14980_m1504>MXW_m14980_m1208",
+"MXW_m14980_m1504>MXW_m14980_m1800",
+"MXW_m14980_m1800>MXWR_60",
+"MXW_m14980_m2096>MXWZ_COURTW5_01",
+"MXW_m14980_m2096>MXW_m14980_m1800",
+"MXW_m14980_m2096>MXW_m14980_m2392"
+],
+"3": [
+"MXC_5020_6050>MXCR_61",
+"MXC_5020_6050>MXC_FBD_22",
+"MXC_5020_6515>MXCR_59",
+"MXC_5020_6515>MXC_FBD_36",
+"MXC_5506_6980>MXC_FBD_54",
+"MXC_6478_5120>MXCR_06",
+"MXC_6478_5585>MXC_6478_6050",
+"MXC_6478_6050>MXC_6478_5585",
+"MXC_6478_6050>MXC_6478_6515",
+"MXC_6478_6050>MXC_6964_6050",
+"MXC_6478_6515>MXC_6478_6980",
+"MXC_6478_6980>MXCR_48",
+"MXC_FBD_21>MXC_FBD_22",
+"MXC_FEgret_14>MXC_FEgret_15",
+"MXC_FEgret_16>MXC_FEgret_15",
+"MXC_FHeron_04>MXC_FM04",
+"MXC_FIbis_07>MXC_FM02",
+"MXC_FIbis_16>MXC_FIbis_17",
+"MXC_FIbis_18>MXC_FIbis_17",
+"MXC_FMarlin_17>MXC_FMarlin_18",
+"MXC_FOC_45>MXC_FOC_46",
+"MXC_FOC_46>MXC_FOC_45",
+"MXC_FOC_46>MXC_FOC_47",
+"MXC_FOC_47>MXC_FOC_46",
+"MXC_FOC_47>MXC_FOC_48",
+"MXC_FOC_48>MXC_FOC_47",
+"MXC_FOC_48>MXC_FOC_49",
+"MXC_FOC_49>MXC_FOC_48",
+"MXC_FOC_49>MXC_FOC_50",
+"MXC_FOC_50>MXC_FOC_49",
+"MXC_FPelican_15>MXC_FPelican_16",
+"MXC_FSandpiper_03>MXC_FSandpiper_04",
+"MXC_FSandpiper_05>MXC_FSandpiper_04"
+],
+"4": [
+"MXE_E_18400_595>MXE_E_18400_200",
+"MXE_E_18400_990>MXE_E_18840_990",
+"MXE_E_18400_m590>MXE_E_18840_m590",
+"MXE_E_18840_200>MXE_E_18400_200",
+"MXE_E_18840_200>MXE_E_18840_595",
+"MXE_E_18840_200>MXE_E_18840_m195",
+"MXE_E_18840_200>MXE_E_19280_200",
+"MXE_E_19280_1385>MXE_E_19280_1780",
+"MXE_E_19280_200>MXE_E_18840_200",
+"MXE_E_19280_200>MXE_E_19280_595",
+"MXE_W_15320_200>MXE_W_15760_200",
+"MXE_W_15320_m985>MXE_W_15760_m985"
+],
+"5": [
+"MXSK_1523_4560>MXSK_1760_4560",
+"MXSK_1523_4560>MXSK_R02",
+"MXSK_1526_4820>MXSK_1760_4820",
+"MXSK_1526_4820>MXSK_R23",
+"MXSK_1760_4346>MXSK_1760_4560",
+"MXSK_1760_4346>MXSK_R04",
+"MXSK_1760_5028>MXSK_1760_4820",
+"MXSK_1760_5028>MXSK_R21",
+"MXSK_2240_4346>MXSK_2240_4560",
+"MXSK_2240_4346>MXSK_R09",
+"MXSK_2240_5028>MXSK_R16",
+"MXSK_2474_4820>MXSK_2240_4820",
+"MXSK_2474_4820>MXSK_R14",
+"MXSK_2477_4560>MXSK_2240_4560",
+"MXSK_2477_4560>MXSK_R11"
+],
+"7": [
+"MXTN_900_m2700>MXTN_700_m2700",
+"MXTN_900_m2700>MXTN_900_m2950"
+]
+},
+"why": {
+"1|MXJ_1300_m6120>MXJ_400_m6120": [
+"cov",
+"road"
+],
+"1|MXJ_400_m4200>MXJ_400_m4340": [
+"body:Pole"
+],
+"1|MXJ_400_m4200>MXJ_m300_m4200": [
+"body:Pole"
+],
+"1|MXJ_400_m7400>MXJ_400_m6760": [
+"body:Pole"
+],
+"1|MXJ_m300_m5480>MXJ_400_m5480": [
+"body:Pole"
+],
+"1|MXJ_m300_m6120>MXJ_m300_m6760": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6120>MXJ_CR15": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6120>MXJ_400_m6120": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6760>MXJ_m300_m7400": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6760>MXJ_OT1": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6760>MXJ_400_m6760": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6760>MXJ_CR02": [
+"cov",
+"road"
+],
+"1|MXJ_m300_m6760>MXJ_m300_m6120": [
+"cov",
+"road"
+],
+"2|MXWT_J23>MXWT_Tar_01": [
+"road"
+],
+"2|MXWT_J24>MXWT_Tar_04": [
+"body:Pole",
+"road"
+],
+"2|MXWX_A1>MXW_m14980_m616": [
+"cov",
+"road"
+],
+"2|MXWX_A1>MXW_m14980_m320": [
+"road"
+],
+"2|MXWX_A4>MXW_m13369_m1208": [
+"cov",
+"road"
+],
+"2|MXW_m11757_m320>MXW_m11220_m320": [
+"cov",
+"road"
+],
+"2|MXW_m11757_m3280>MXW_m11220_m3280": [
+"cov",
+"road"
+],
+"2|MXW_m12294_m1800>MXWX_A6": [
+"body:Pole"
+],
+"2|MXW_m12294_m1800>MXW_m11757_m1800": [
+"body:Pole"
+],
+"2|MXW_m12294_m1800>MXW_m12294_m1504": [
+"body:Pole"
+],
+"2|MXW_m12831_m3280>MXW_m12831_m2984": [
+"cov",
+"road"
+],
+"2|MXW_m13369_m1800>MXW_m13906_m1800": [
+"body:Pole"
+],
+"2|MXW_m13369_m2984>MXW_m13369_m3280": [
+"cov",
+"road"
+],
+"2|MXW_m13369_m320>MXW_m12831_m320": [
+"cov"
+],
+"2|MXW_m13906_m1504>MXW_m13906_m1800": [
+"cov",
+"road"
+],
+"2|MXW_m14980_m1504>MXWZ_COURTW7_01": [
+"body:Pole",
+"cov",
+"road"
+],
+"2|MXW_m14980_m1504>MXW_m14980_m1800": [
+"cov",
+"road"
+],
+"2|MXW_m14980_m1504>MXW_m14980_m1208": [
+"cov"
+],
+"2|MXW_m14980_m1800>MXWR_60": [
+"body:Pole"
+],
+"2|MXW_m14980_m2096>MXW_m14980_m2392": [
+"cov"
+],
+"2|MXW_m14980_m2096>MXW_m14980_m1800": [
+"cov",
+"road"
+],
+"2|MXW_m14980_m2096>MXWZ_COURTW5_01": [
+"body:Pole",
+"cov",
+"road"
+],
+"3|MXC_5020_6050>MXC_FBD_22": [
+"body:Pole"
+],
+"3|MXC_5020_6050>MXCR_61": [
+"body:Pole"
+],
+"3|MXC_5020_6515>MXC_FBD_36": [
+"body:Pole"
+],
+"3|MXC_5020_6515>MXCR_59": [
+"body:Pole"
+],
+"3|MXC_5506_6980>MXC_FBD_54": [
+"body:Pole"
+],
+"3|MXC_6478_5120>MXCR_06": [
+"body:Pole"
+],
+"3|MXC_6478_5585>MXC_6478_6050": [
+"body:Pole"
+],
+"3|MXC_6478_6050>MXC_6478_5585": [
+"body:Pole"
+],
+"3|MXC_6478_6050>MXC_6964_6050": [
+"body:Pole"
+],
+"3|MXC_6478_6050>MXC_6478_6515": [
+"body:Pole"
+],
+"3|MXC_6478_6515>MXC_6478_6980": [
+"body:Pole"
+],
+"3|MXC_6478_6980>MXCR_48": [
+"body:Pole"
+],
+"3|MXC_FBD_21>MXC_FBD_22": [
+"body:Trunk"
+],
+"3|MXC_FEgret_14>MXC_FEgret_15": [
+"cov"
+],
+"3|MXC_FEgret_16>MXC_FEgret_15": [
+"cov"
+],
+"3|MXC_FHeron_04>MXC_FM04": [
+"body:Trunk"
+],
+"3|MXC_FIbis_07>MXC_FM02": [
+"body:Pole"
+],
+"3|MXC_FIbis_16>MXC_FIbis_17": [
+"cov"
+],
+"3|MXC_FIbis_18>MXC_FIbis_17": [
+"cov"
+],
+"3|MXC_FMarlin_17>MXC_FMarlin_18": [
+"blocker:Parapet"
+],
+"3|MXC_FOC_45>MXC_FOC_46": [
+"body:Trunk"
+],
+"3|MXC_FOC_46>MXC_FOC_45": [
+"body:Trunk"
+],
+"3|MXC_FOC_46>MXC_FOC_47": [
+"body:Trunk"
+],
+"3|MXC_FOC_47>MXC_FOC_46": [
+"body:Trunk"
+],
+"3|MXC_FOC_47>MXC_FOC_48": [
+"body:Trunk"
+],
+"3|MXC_FOC_48>MXC_FOC_47": [
+"body:Trunk"
+],
+"3|MXC_FOC_48>MXC_FOC_49": [
+"body:Trunk"
+],
+"3|MXC_FOC_49>MXC_FOC_48": [
+"body:Trunk"
+],
+"3|MXC_FOC_49>MXC_FOC_50": [
+"body:Trunk"
+],
+"3|MXC_FOC_50>MXC_FOC_49": [
+"body:Trunk"
+],
+"3|MXC_FPelican_15>MXC_FPelican_16": [
+"cov"
+],
+"3|MXC_FSandpiper_03>MXC_FSandpiper_04": [
+"floor:sidewalk",
+"height"
+],
+"3|MXC_FSandpiper_05>MXC_FSandpiper_04": [
+"floor:sidewalk",
+"height"
+],
+"4|MXE_E_18400_595>MXE_E_18400_200": [
+"body:Pole"
+],
+"4|MXE_E_18400_990>MXE_E_18840_990": [
+"body:Pole"
+],
+"4|MXE_E_18400_m590>MXE_E_18840_m590": [
+"body:Pole"
+],
+"4|MXE_E_18840_200>MXE_E_18840_m195": [
+"body:Pole"
+],
+"4|MXE_E_18840_200>MXE_E_19280_200": [
+"body:Pole"
+],
+"4|MXE_E_18840_200>MXE_E_18840_595": [
+"body:Pole"
+],
+"4|MXE_E_18840_200>MXE_E_18400_200": [
+"body:Pole"
+],
+"4|MXE_E_19280_1385>MXE_E_19280_1780": [
+"body:Pole"
+],
+"4|MXE_E_19280_200>MXE_E_19280_595": [
+"body:Pole"
+],
+"4|MXE_E_19280_200>MXE_E_18840_200": [
+"body:Pole"
+],
+"4|MXE_W_15320_200>MXE_W_15760_200": [
+"body:Pole"
+],
+"4|MXE_W_15320_m985>MXE_W_15760_m985": [
+"body:Pole"
+],
+"5|MXSK_1523_4560>MXSK_R02": [
+"cov",
+"road"
+],
+"5|MXSK_1523_4560>MXSK_1760_4560": [
+"cov",
+"road"
+],
+"5|MXSK_1526_4820>MXSK_1760_4820": [
+"cov",
+"road"
+],
+"5|MXSK_1526_4820>MXSK_R23": [
+"cov",
+"road"
+],
+"5|MXSK_1760_4346>MXSK_1760_4560": [
+"cov",
+"road"
+],
+"5|MXSK_1760_4346>MXSK_R04": [
+"cov",
+"road"
+],
+"5|MXSK_1760_5028>MXSK_R21": [
+"cov",
+"road"
+],
+"5|MXSK_1760_5028>MXSK_1760_4820": [
+"cov",
+"road"
+],
+"5|MXSK_2240_4346>MXSK_R09": [
+"cov",
+"road"
+],
+"5|MXSK_2240_4346>MXSK_2240_4560": [
+"cov",
+"road"
+],
+"5|MXSK_2240_5028>MXSK_R16": [
+"cov",
+"road"
+],
+"5|MXSK_2474_4820>MXSK_R14": [
+"cov",
+"road"
+],
+"5|MXSK_2474_4820>MXSK_2240_4820": [
+"cov",
+"road"
+],
+"5|MXSK_2477_4560>MXSK_R11": [
+"cov",
+"road"
+],
+"5|MXSK_2477_4560>MXSK_2240_4560": [
+"cov",
+"road"
+],
+"7|MXTN_900_m2700>MXTN_900_m2950": [
+"body:Pole"
+],
+"7|MXTN_900_m2700>MXTN_700_m2700": [
+"body:Pole"
+],
+"3|MXC_FMarlin_14>MXC_FMarlin_15>MXC_FMarlin_13": [
+"blocker:Parapet"
+],
+"3|MXC_FMarlin_15>MXC_FMarlin_16>MXC_FMarlin_14": [
+"blocker:Parapet"
+],
+"3|MXC_FMarlin_16>MXC_FMarlin_17>MXC_FMarlin_15": [
+"blocker:Parapet"
+]
+},
+"legs": {
+"JAvWest|L|5": {
+"cov": 2
+},
+"JAvWest|L|6": {
+"cov": 2
+},
+"WAv1|L|10": {
+"road": 29
+},
+"WSt5_7|R|1": {
+"blocker": 128
+},
+"WSt2_7|L|1": {
+"blocker": 95
+},
+"WSt4_6|L|1": {
+"blocker": 133
+},
+"WSt11_4|L|1": {
+"cov": 2
+},
+"WAv1|L|7": {
+"cov": 4
+},
+"WAv1|L|6": {
+"cov": 2
+},
+"WAv1|L|5": {
+"cov": 2
+},
+"WAv1|L|4": {
+"cov": 4
+},
+"CZAxisb|R|4": {
+"height": 66,
+"floor": 66
+},
+"CZAxisb|R|5": {
+"height": 69
+},
+"CZEgret2|L|6": {
+"cov": 54
+},
+"CZEgret2|L|5": {
+"cov": 51
+},
+"CZIbis2|L|6": {
+"cov": 54
+},
+"CZIbis2|L|5": {
+"cov": 51
+},
+"CZMarlin|L|14": {
+"blocker": 6
+},
+"CZMarlin|L|15": {
+"blocker": 33
+},
+"CZMarlin|L|16": {
+"blocker": 33
+},
+"CZMarlin|L|17": {
+"blocker": 33
+},
+"CZMarlin|L|18": {
+"blocker": 6
+},
+"CZPelican2|L|7": {
+"cov": 54
+},
+"CZPelican2|L|6": {
+"cov": 51
+},
+"CZPlover|L|4": {
+"height": 108,
+"floor": 12
+},
+"CZPlover|L|5": {
+"height": 108,
+"floor": 108
+},
+"CZSandpiper|L|4": {
+"height": 108,
+"floor": 12
+},
+"CZSandpiper|R|4": {
+"height": 108,
+"floor": 12
+},
+"CZSandpiper|L|5": {
+"height": 102,
+"floor": 102
+},
+"CZSandpiper|R|5": {
+"height": 108,
+"floor": 108
+}
+}
+}

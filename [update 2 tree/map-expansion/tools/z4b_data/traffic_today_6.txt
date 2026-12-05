@@ -1,0 +1,5 @@
+src seed 20: 2522 cars, 80 tours (3 empty), 0 dropped, 0 forced, attempt 3, 79.9 s | EOver1 3.0, EOver2 9.1, EOver3 3.0, EWAv3 4.3
+src seed 21: 2511 cars, 85 tours (1 empty), 1 dropped, 0 forced, attempt 7, 204.6 s | EOver1 3.1, EOver2 3.6, EOver3 3.1, EWAv3 4.4
+    DROP tour 82 len 7536 express false blockers 22: turn at MXE_R_18370_200 x48
+src seed 22: 2512 cars, 85 tours (2 empty), 0 dropped, 0 forced, attempt 6, 169.6 s | EOver1 3.0, EOver2 8.1, EOver3 3.0, EWAv3 4.4
+src seed 23: 2507 cars, 73 tours (0 empty), 0 dropped, 0 forced, attempt 4, 115.3 s | EOver1 3.3, EOver2 8.6, EOver3 3.4, EWAv3 4.8

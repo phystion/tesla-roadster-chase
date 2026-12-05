@@ -1,0 +1,143 @@
+tools/f3_traffic.luau and tools/f3_paint_test.luau, 2026-11-23 (contract F3): the runs reports/F3.md quotes
+
+== identity
+== identity: src/ against the staged edits with TODAY's numbers (C:/Users/physt/AppData/Local/Temp/claude/b07dc0221fa454cb/18d21277-e879-46bb-a3e8-6c2c4369aa42/scratchpad/f3today)
+today's numbers in the copy: Lanes.highway = { count = 6, width = 11, centre = 0, slip = 27.5 }
+RoadNetwork lane answers (5534 edges x every lane, frames, right offset, traffic lanes, 158 slip curves, turns, sides, Median.Lane): identical: 5930 lines
+laneLines (new) on today's numbers against the painted dashes (highway 11 / 22, boulevard width / 4): 0 of 5534 edges differ
+police routes (40 seeded pairs x keepLane false / true): identical: 80 lines
+planner on src/: 2545 cars (2043 express), 88 tours, 2 dropped, 0 forced, attempt 7, 162.1 s
+planner on the staged edits, today's numbers: 2545 cars (2043 express), 88 tours, 2 dropped, 0 forced, attempt 7, 168.4 s
+the plans, line for line: identical: 2632 lines
+poses identical: 2545 cars x 3 moments (largest component difference 0)
+IDENTITY PASSED
+
+== plan seed 0, 60 s overlaps
+src seed 0: 2545 cars (2043 express = highway), 88 tours (3 empty), 2 dropped, 0 forced, attempt 7, 173.8 s
+    DROP tour 84 len 7536 express false: turn at MXE_R_18370_200 x48
+    DROP tour 85 len 7516 express false: turn at MXE_R_18370_200 x48
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.012 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2043; studs out from the centre line (0.5 bins, 3+ cars): 5.5: 667, 16: 3, 16.5: 672, 27.5: 684
+    the lanes' middles (laneOffset): 27.50 16.50 5.50 5.50 16.50 27.50; cars more than 1 stud from any lane middle: 13 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 60 s at 0.25 s: 55 of 328090 pairs checked: cars 525/563 tours 9/16 at (10346, -4550) t+0.0; cars 525/563 tours 9/16 at (10346, -4550) t+0.2; cars 537/563 tours 10/16 at (10346, -4564) t+0.2; cars 537/563 tours 10/16 at (10346, -4564) t+0.5; cars 537/563 tours 10/16 at (10346, -4564) t+0.8; cars 497/559 tours 9/16 at (11254, -5062) t+4.5
+stage seed 0: 2505 cars (2007 express = highway), 88 tours (4 empty), 2 dropped, 0 forced, attempt 7, 167.9 s
+    DROP tour 84 len 7536 express false: turn at MXE_R_18370_200 x48
+    DROP tour 85 len 7516 express false: turn at MXE_R_18370_200 x48
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.057 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2007; studs out from the centre line (0.5 bins, 3+ cars): 8.5: 995, 23.5: 991
+    the lanes' middles (laneOffset): 23.50 8.50 8.50 23.50; cars more than 1 stud from any lane middle: 15 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 60 s at 0.25 s: 29 of 304533 pairs checked: cars 520/562 tours 9/16 at (10346, -4550) t+0.0; cars 520/562 tours 9/16 at (10346, -4550) t+0.2; cars 494/559 tours 9/16 at (11254, -5062) t+4.5; cars 494/559 tours 9/16 at (11254, -5062) t+4.8; cars 494/559 tours 9/16 at (11254, -5062) t+5.0; cars 547/559 tours 12/16 at (11266, -5055) t+5.0
+
+== plan seeds 1-4, 30 s overlaps
+src seed 1: 2561 cars (2055 express = highway), 81 tours (2 empty), 0 dropped, 0 forced, attempt 3, 60.1 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.045 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2055; studs out from the centre line (0.5 bins, 3+ cars): 0.5: 3, 5.5: 689, 16.5: 673, 27.5: 672
+    the lanes' middles (laneOffset): 27.50 16.50 5.50 5.50 16.50 27.50; cars more than 1 stud from any lane middle: 16 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 30 of 168408 pairs checked: cars 494/562 tours 9/16 at (10346, -4550) t+0.0; cars 494/562 tours 9/16 at (10346, -4550) t+0.2; cars 509/562 tours 10/16 at (10346, -4564) t+0.2; cars 509/562 tours 10/16 at (10346, -4564) t+0.5; cars 509/562 tours 10/16 at (10346, -4564) t+0.8; cars 509/562 tours 10/16 at (10346, -4564) t+1.0
+src seed 2: 2559 cars (2053 express = highway), 84 tours (5 empty), 0 dropped, 0 forced, attempt 1, 18.7 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.166 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2053; studs out from the centre line (0.5 bins, 3+ cars): 2: 4, 5.5: 687, 16.5: 677, 27.5: 664
+    the lanes' middles (laneOffset): 27.50 16.50 5.50 5.50 16.50 27.50; cars more than 1 stud from any lane middle: 21 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 32 of 168004 pairs checked: cars 508/588 tours 13/20 at (10346, -4550) t+0.0; cars 508/588 tours 13/20 at (10346, -4550) t+0.2; cars 577/584 tours 17/20 at (11254, -5062) t+4.2; cars 577/584 tours 17/20 at (11254, -5062) t+4.5; cars 577/584 tours 17/20 at (11254, -5062) t+4.8; cars 540/584 tours 16/20 at (11266, -5055) t+5.0
+src seed 3: 2578 cars (2057 express = highway), 74 tours (5 empty), 0 dropped, 0 forced, attempt 4, 83.4 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.185 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2057; studs out from the centre line (0.5 bins, 3+ cars): 4: 5, 5.5: 674, 16.5: 672, 27.5: 692
+    the lanes' middles (laneOffset): 27.50 16.50 5.50 5.50 16.50 27.50; cars more than 1 stud from any lane middle: 14 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 15 of 166211 pairs checked: cars 536/570 tours 14/18 at (11266, -5055) t+5.0; cars 536/570 tours 14/18 at (11266, -5055) t+5.2; cars 536/570 tours 14/18 at (11266, -5055) t+5.5; cars 557/571 tours 14/18 at (11232, -4013) t+7.8; cars 557/571 tours 14/18 at (11232, -4013) t+8.0; cars 557/571 tours 14/18 at (11232, -4013) t+8.2
+src seed 4: 2597 cars (2067 express = highway), 78 tours (2 empty), 0 dropped, 0 forced, attempt 5, 82.6 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.185 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2067; studs out from the centre line (0.5 bins, 3+ cars): 3: 3, 5.5: 676, 16.5: 666, 27.5: 711
+    the lanes' middles (laneOffset): 27.50 16.50 5.50 5.50 16.50 27.50; cars more than 1 stud from any lane middle: 12 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 15 of 171669 pairs checked: cars 533/578 tours 10/18 at (10346, -4550) t+0.0; cars 520/578 tours 10/18 at (10346, -4564) t+0.2; cars 533/578 tours 10/18 at (10346, -4550) t+0.2; cars 520/578 tours 10/18 at (10346, -4564) t+0.5; cars 533/578 tours 10/18 at (10346, -4550) t+0.5; cars 520/578 tours 10/18 at (10346, -4564) t+0.8
+stage seed 1: 2498 cars (1996 express = highway), 81 tours (1 empty), 0 dropped, 0 forced, attempt 3, 57.3 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.185 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 1996; studs out from the centre line (0.5 bins, 3+ cars): 8.5: 996, 23.5: 981
+    the lanes' middles (laneOffset): 23.50 8.50 8.50 23.50; cars more than 1 stud from any lane middle: 16 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 4 of 149856 pairs checked: cars 490/547 tours 9/16 at (10653, -5068) t+18.5; cars 490/547 tours 9/16 at (10653, -5068) t+18.8; cars 490/547 tours 9/16 at (10653, -5068) t+19.0; cars 490/547 tours 9/16 at (10653, -5068) t+19.2
+stage seed 2: 2492 cars (1981 express = highway), 84 tours (4 empty), 0 dropped, 0 forced, attempt 1, 18.4 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.021 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 1981; studs out from the centre line (0.5 bins, 3+ cars): 8.5: 981, 23.5: 984
+    the lanes' middles (laneOffset): 23.50 8.50 8.50 23.50; cars more than 1 stud from any lane middle: 11 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 33 of 145746 pairs checked: cars 487/564 tours 13/20 at (10346, -4550) t+0.0; cars 487/564 tours 13/20 at (10346, -4550) t+0.2; cars 500/564 tours 14/20 at (10346, -4564) t+0.2; cars 500/564 tours 14/20 at (10346, -4564) t+0.5; cars 500/564 tours 14/20 at (10346, -4564) t+0.8; cars 500/564 tours 14/20 at (10346, -4564) t+1.0
+stage seed 3: 2519 cars (2000 express = highway), 74 tours (4 empty), 0 dropped, 0 forced, attempt 4, 82.2 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.047 x its minimum, worst same-lane gap 0.999 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2000; studs out from the centre line (0.5 bins, 3+ cars): 8.5: 995, 23.5: 991
+    the lanes' middles (laneOffset): 23.50 8.50 8.50 23.50; cars more than 1 stud from any lane middle: 13 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 33 of 152239 pairs checked: cars 517/560 tours 13/18 at (11254, -5062) t+4.5; cars 517/560 tours 13/18 at (11254, -5062) t+4.8; cars 517/560 tours 13/18 at (11254, -5062) t+5.0; cars 522/560 tours 14/18 at (11266, -5055) t+5.0; cars 522/560 tours 14/18 at (11266, -5055) t+5.2; cars 522/560 tours 14/18 at (11266, -5055) t+5.5
+stage seed 4: 2531 cars (1997 express = highway), 78 tours (2 empty), 0 dropped, 0 forced, attempt 5, 84.2 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.261 x its minimum, worst same-lane gap 0.999 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 1997; studs out from the centre line (0.5 bins, 3+ cars): 6.5: 3, 8.5: 991, 23.5: 989
+    the lanes' middles (laneOffset): 23.50 8.50 8.50 23.50; cars more than 1 stud from any lane middle: 16 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 30 s at 0.25 s: 13 of 151120 pairs checked: cars 513/557 tours 10/18 at (10346, -4550) t+0.0; cars 513/557 tours 10/18 at (10346, -4550) t+0.2; cars 531/553 tours 13/18 at (11266, -5055) t+5.0; cars 531/553 tours 13/18 at (11266, -5055) t+5.2; cars 531/553 tours 13/18 at (11266, -5055) t+5.5; cars 533/555 tours 14/18 at (11243, -4020) t+7.2
+
+== seed 2, 120 s overlaps sorted
+src seed 2: 2559 cars (2053 express = highway), 84 tours (5 empty), 0 dropped, 0 forced, attempt 1, 19.7 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.166 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 2053; studs out from the centre line (0.5 bins, 3+ cars): 2: 4, 5.5: 687, 16.5: 677, 27.5: 664
+    the lanes' middles (laneOffset): 27.50 16.50 5.50 5.50 16.50 27.50; cars more than 1 stud from any lane middle: 21 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 120 s at 0.25 s: 97 (car pair, moment) of 667752 pairs checked, 0 with a highway car; places: (10350, -4550) x9, (10650, -4050) x16, (10650, -5050) x18, (11250, -4000) x20, (11250, -5050) x12, (11550, -4500) x12, (11550, -4550) x8, (7900, 1000) x2
+stage seed 2: 2492 cars (1981 express = highway), 84 tours (4 empty), 0 dropped, 0 forced, attempt 1, 18.8 s
+    band rules on 20 highway tours: 0 broken (worst cluster gap 1.021 x its minimum, worst same-lane gap 1.000 x LaneGap)
+    highway cars at t=600 on a straight-enough stretch: 1981; studs out from the centre line (0.5 bins, 3+ cars): 8.5: 981, 23.5: 984
+    the lanes' middles (laneOffset): 23.50 8.50 8.50 23.50; cars more than 1 stud from any lane middle: 11 (corners, slip ends, curve chords)
+    box overlaps (92 % x 95 % boxes) over 120 s at 0.25 s: 115 (car pair, moment) of 580736 pairs checked, 0 with a highway car; places: (10350, -4550) x20, (10650, -4050) x20, (10650, -5050) x23, (11250, -4000) x12, (11250, -5050) x18, (11550, -4500) x12, (11550, -4550) x8, (7900, 1000) x2
+
+== tools/f3_paint_test.luau stage (11 highway chains)
+fake world: 11 highway chains, 576 segments, 66793 studs; 576 deck parts; strokes 11816 (lane dashes 7678, edge lines 2026, yellow 2112) on 576 guis
+---- dry
+DRY RUN (nothing written)
+75_lane_paint dry: RoadNetwork.Lanes.highway = { count = 4, width = 15, centre = 2, slip = 27.5 }
+scanned 576 Paint guis, 11816 strokes: 7678 white 5-px (lane-dash paint), 7678 of them within 40 of a highway's centre line (1307 highway edges), 7678 along it, 0 at another offset (left alone)
+old lane dashes: 7678 pieces = 6771 dashes (3390 at 11, 3381 at 22); white 5-px strokes longer than 20.0 on those lines (solid, not touched): 0
+new dashes to draw at 16 studs out: 3383 (3835 strokes: a dash across a deck joint is one per segment)
+old dashes per road: CRing 1516, WRing 1490, Coast 1207, Ring 924, NorthSpur 858, BeltN 636, WestwayStub0 46, CoastBridgeStub0 46, HaloBridgeStub1 16, CoastBridgeStub1 16, MesaRoadStub0 16
+---- apply
+75_lane_paint apply: RoadNetwork.Lanes.highway = { count = 4, width = 15, centre = 2, slip = 27.5 }
+scanned 576 Paint guis, 11816 strokes: 7678 white 5-px (lane-dash paint), 7678 of them within 40 of a highway's centre line (1307 highway edges), 7678 along it, 0 at another offset (left alone)
+old lane dashes: 7678 pieces = 6771 dashes (3390 at 11, 3381 at 22); white 5-px strokes longer than 20.0 on those lines (solid, not touched): 0
+new dashes to draw at 16 studs out: 3383 (3835 strokes: a dash across a deck joint is one per segment)
+old dashes per road: CRing 1516, WRing 1490, Coast 1207, Ring 924, NorthSpur 858, BeltN 636, WestwayStub0 46, CoastBridgeStub0 46, HaloBridgeStub1 16, CoastBridgeStub1 16, MesaRoadStub0 16
+applied: 7678 old dash pieces moved to ServerStorage.MXRemoved.LanePaint, 3383 new dashes (3820 pieces) drawn as 3959 strokes, 15 pieces found no deck under them
+after apply: strokes 8097 (white 5-px 3959, edge lines 2026, yellow 2112); new strokes 3959 at 16.0: 3959 studs (lane lines 16); worst distance from its line 0.003
+edge lines and yellow untouched: true
+---- check
+75_lane_paint check: RoadNetwork.Lanes.highway = { count = 4, width = 15, centre = 2, slip = 27.5 }
+scanned 576 Paint guis, 8097 strokes: 3959 white 5-px (lane-dash paint), 3959 of them within 40 of a highway's centre line (1307 highway edges), 3959 along it, 0 at another offset (left alone)
+old dashes still at 11 / 22: 0 (OK)
+strokes on the new line(s) 16: 3959 (3959 drawn by this builder); this builder's strokes: 3959, off their line by more than 0.6: 0, not on a road deck: 0 
+kept for undo: 7678 old strokes in ServerStorage.MXRemoved.LanePaint
+---- undo
+75_lane_paint undo: RoadNetwork.Lanes.highway = { count = 4, width = 15, centre = 2, slip = 27.5 }
+undo: 3959 new dashes deleted, 0 Paint guis this builder made removed, 7678 old dashes back on their own SurfaceGui, 0 with no home left (kept in ServerStorage.MXRemoved.LanePaint)
+after undo: strokes 11816; of the 11816 before: 11816 back as they were (parent, place, size, angle, colour), 0 missing, 0 changed; 0 strokes that were not there before
+---- check
+75_lane_paint check: RoadNetwork.Lanes.highway = { count = 4, width = 15, centre = 2, slip = 27.5 }
+scanned 576 Paint guis, 11816 strokes: 7678 white 5-px (lane-dash paint), 7678 of them within 40 of a highway's centre line (1307 highway edges), 7678 along it, 0 at another offset (left alone)
+old dashes still at 11 / 22: 7678 (not repainted: undone, or a road not applied yet)
+strokes on the new line(s) 16: 0 (0 drawn by this builder); this builder's strokes: 0, off their line by more than 0.6: 0, not on a road deck: 0 
+kept for undo: 0 old strokes in ServerStorage.MXRemoved.LanePaint
+PAINT TEST PASSED
+STAGE_DONE
+
+== tools/f3_paint_test.luau today (the same world, today's numbers: the lines go back on 11 / 22; an earlier build of the test)
+applied: 7678 old dash pieces moved to ServerStorage.MXRemoved.LanePaint, 6766 new dashes (7644 pieces) drawn as 7942 strokes, 29 pieces found no deck under them
+after apply: strokes 12080 (white 5-px 7942, edge lines 2026, yellow 2112); new strokes 7942 at 6.4: 2, 6.8: 1, 7.4: 1, 10.4: 2, 10.6: 1, 10.9: 2, 11.0: 3947, 17.4: 2, 17.7: 1, 18.3: 1, 21.3: 2, 21.5: 1, 21.8: 1, 21.9: 2, 22.0: 3976 studs (lane lines 11 / 22); worst distance from its line 4.615
+edge lines and yellow untouched: true
+---- check
+75_lane_paint check: RoadNetwork.Lanes.highway = { count = 6, width = 11, centre = 0, slip = 27.5 }
+scanned 576 Paint guis, 12080 strokes: 7942 white 5-px (lane-dash paint), 7942 of them within 40 of a highway's centre line (1307 highway edges), 7942 along it, 0 at another offset (left alone)
+old dashes still at 11 / 22: 0 (OK)
+strokes on the new line(s) 11 / 22: 7942 (7942 drawn by this builder); this builder's strokes: 7942, off their line by more than 0.6: 0, not on a road deck: 0 
+kept for undo: 7678 old strokes in ServerStorage.MXRemoved.LanePaint
+---- undo
+75_lane_paint undo: RoadNetwork.Lanes.highway = { count = 6, width = 11, centre = 0, slip = 27.5 }
+undo: 7942 new dashes deleted, 0 Paint guis this builder made removed, 7678 old dashes back on their own SurfaceGui, 0 with no home left (kept in ServerStorage.MXRemoved.LanePaint)
+after undo: strokes 11816; of the 11816 before: 11816 back as they were (parent, place, size, angle, colour), 0 missing, 0 changed; 0 strokes that were not there before
+---- check
+75_lane_paint check: RoadNetwork.Lanes.highway = { count = 6, width = 11, centre = 0, slip = 27.5 }
+scanned 576 Paint guis, 11816 strokes: 7678 white 5-px (lane-dash paint), 7678 of them within 40 of a highway's centre line (1307 highway edges), 7678 along it, 0 at another offset (left alone)
+old dashes still at 11 / 22: 0 (OK)
+strokes on the new line(s) 11 / 22: 7678 (0 drawn by this builder); this builder's strokes: 0, off their line by more than 0.6: 0, not on a road deck: 0 
+kept for undo: 0 old strokes in ServerStorage.MXRemoved.LanePaint
+PAINT TEST FAILED
+TODAY_DONE

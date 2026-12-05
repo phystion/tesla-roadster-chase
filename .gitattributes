@@ -1,0 +1,2 @@
+# Store every file byte for byte: no line-ending conversion (CLAUDE.md and the build tools rely on CRLF being kept).
+* -text

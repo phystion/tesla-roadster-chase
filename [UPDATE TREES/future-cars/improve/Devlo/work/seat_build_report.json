@@ -1,0 +1,115 @@
+{
+ "shells": {
+  "right": {
+   "kept_whole": 42,
+   "split": 21,
+   "removed_whole": 0,
+   "pieces": 37,
+   "tris": 79,
+   "box": [
+    [
+     0.219,
+     0.66,
+     -2.648
+    ],
+    [
+     1.774,
+     2.69,
+     -0.359
+    ]
+   ]
+  },
+  "left": {
+   "kept_whole": 43,
+   "split": 19,
+   "removed_whole": 0,
+   "pieces": 34,
+   "tris": 77,
+   "box": [
+    [
+     -1.787,
+     0.66,
+     -2.648
+    ],
+    [
+     -0.231,
+     2.69,
+     -0.359
+    ]
+   ]
+  }
+ },
+ "column": {
+  "dash_face_along_axis": 1.707,
+  "dash_hit": [
+   -1.0,
+   1.9160000085830688,
+   -4.104000091552734
+  ],
+  "tris": 104
+ },
+ "set": {
+  "Paint": {
+   "changed": false,
+   "sha256": "c88557b523b702e18883f72132267b9245eac740a474689ad5171d408242cb9c"
+  },
+  "Trim": {
+   "tris": 5761,
+   "verts": 7225,
+   "center": [
+    -0.0062,
+    2.1198,
+    -0.5009
+   ],
+   "size": [
+    7.1383,
+    3.6397,
+    16.0067
+   ],
+   "faces_agreeing_with_normals": 1.0,
+   "changed": true,
+   "sha256": "e4c1ce90cb75a870b93907ccdde2705cb21af79ceca268625f4b5adea435947c"
+  },
+  "Accent": {
+   "changed": false,
+   "sha256": "83848611d91ff3829e2e65579227af4ea5af9d828adac8c8130737f6654b8f98"
+  },
+  "HeadLamp": {
+   "changed": false,
+   "sha256": "54f90b2c1be8e040ba8d72a01c4b70f7ca357da7dfa86a4405bb7b18b74d7569"
+  },
+  "TailLamp": {
+   "changed": false,
+   "sha256": "51dfc841acd71e2237e124a7f08420fe4afa5d2382f88bc85ec2b3e3044cf7cb"
+  },
+  "Glass": {
+   "changed": false,
+   "sha256": "355556db83940bf415eb1cc63559579e773683619baf19d4a21338f21ddf16c3"
+  },
+  "Rim": {
+   "changed": false,
+   "sha256": "6e5781649ed09b4cf54fa341cee205cbf3ff43917bdbb45b98ed3de976fe82c2"
+  },
+  "Tyre": {
+   "changed": false,
+   "sha256": "effb6cd96eacf41e609d3018b4f450fdc3689b306d5385165bd29f97f50a2fd3"
+  },
+  "Interior": {
+   "changed": true,
+   "removed": true
+  }
+ },
+ "eyes": {
+  "driver": [
+   -1.0,
+   3.35,
+   -1.4
+  ],
+  "passenger": [
+   1.0,
+   3.35,
+   -1.4
+  ],
+  "scale": 0.7454
+ }
+}

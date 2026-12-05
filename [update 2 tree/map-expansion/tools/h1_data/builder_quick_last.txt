@@ -1,0 +1,39 @@
+(the fake Prefab: 176 parts in the kit's modules)
+
+######## QUICK: H1's apply alone (no terrain written: the fake rays read W.height), the foot rays named, check, undo
+== H1 clear (0.0 s)
+moved to ServerStorage.MXRemoved.DistrictE: 8 road folders, 1 fill buildings, 1 kerb pines, 1 roadside trees, 1 sidewalk pieces: 12 in all (kept where they stand: 1 pines and 1 sidewalk pieces on the seam's strips)
+still standing inside (never moved): 1: run "dry" to see them
+== H1 roads (0.0 s)
+laid: 26 chains (40_roads.lua "apply" each: the 23 new and the 3 streets over the ridge); failed: none
+== H1 apply (18.5 s)
+Highstep: terrace walls and piers 216 parts; sidewalks 1594 parts (1 pieces made thicker to reach the ground); pavings 44 parts, 48 bays painted; buildings 257 stood (187 city-kit, 35 catalogue; 35 lights taken out); 311 pines; 392 fence panels, 60 props (4 lamps)
+the city kit (contract H1): 349 lots of part-built buildings -> 187 kit buildings (128 of them two or three lots merged), 0 lots kept as they were; their parts 9133 (the old ones 3740); the most added within 1,024 of a point 3978 (budget 4300: within); pass 8
+Map.MXBuildings.DistrictE: 9217 parts, 0 lights; Map.MXLand.DistrictE: 3006 parts, 4 lights
+next: add { "MXBuildings", "DistrictE" } to 80_ridewalls.lua's MORE list and run it; then build/map/breakables.lua; then this builder's "check"
+   (after H1's apply: part-built 0 (0 parts), city-kit 187 (9133 parts), catalogue 35, others 1; held in MXRemoved.DistrictE.Chalets 0; the builder's parts in all 12223)
+   apply: H223_224 corner (-1, -1) at (16863.6, -1129.6): the foot 58.86, the hit 59.80 (Terrain Game.Workspace.Terrain, size nil, at nil); W.height there 59.80
+   apply: H223_224 corner (1, -1) at (16882.7, -1064.1): the foot 58.86, the hit 59.80 (Terrain Game.Workspace.Terrain, size nil, at nil); W.height there 59.80
+   apply: H223_224 corner (-1, 1) at (16839.3, -1122.5): the foot 58.86, the hit 59.80 (Terrain Game.Workspace.Terrain, size nil, at nil); W.height there 59.80
+   (apply: 3 foot rays off their ground)
+== H1 check (3.6 s)
+chains laid: 26 of 26 (749 instances)
+EOver1 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver2 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+EOver3 east of the crest: 1 parts as built, 1 now, 1 the same to 0.01
+pieces of this builder on a deck: 0 of 12223
+terrain over a deck: 0 of 1744 samples
+the terrace walls: the ground off their faces between foot and top at 606 of 606 rays
+props and trees: 772 units; parts not crashable: 0; over the ground by more than 0.3: 0 (the most 0.00); into it by more than 0.6 (pines' trunks stand 0.5 in): 0
+BRAM (15784, 400): the nearest piece of this builder about 43.1 away; under him: Game.Workspace.Map.MXLand.SidewalksEW.Sidewalk at 0.80
+buildings standing: 223 (of 384 + the bell tower; lights in them: 0)
+the scale rule and contract H1: 35 catalogue buildings (under their scale 0), 187 city-kit buildings (doors under 6.2: 0), 0 others (want 0)
+LOOK: kit building H223_224's foot 0.94 under the ground at (16864, -1130) (the ray met Game.Workspace.Terrain)
+LOOK: kit building H223_224's foot 0.94 under the ground at (16883, -1064) (the ray met Game.Workspace.Terrain)
+LOOK: kit building H223_224's foot 0.94 under the ground at (16839, -1122) (the ray met Game.Workspace.Terrain)
+kit buildings on their ground: 0 feet over it by more than 0.3 (the most 0.00), 3 under it by more than 0.9 (the most 0.94); boxes overlapping: 0 pairs
+the most within 1,024: 9062 parts at (16600, 200), 4 lights at (15800, 400) (the budget: 12,500 and 165)
+RESULT: 3 things to look at
+== H1 undo (0.1 s)
+undone: 2 folders of this builder gone, 26 road folders gone, 12 things put back where they stood, 0 ground tiles pasted back
+next (reports/Z4b.md, Undo): pre/Z4b/layouts/east.lua back over layouts/east.lua; 60_world "net" / "slip" for the east, the rural's "net" again; 45_signals for the east; 75_map for the east; ride walls; breakables

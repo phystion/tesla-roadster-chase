@@ -1,0 +1,21 @@
+both layouts load (main_t1.lua's own checks passed at load)
+chains: 122 the same, changed 2 (JAvEast JAvWest), new 6 (LoopEastGate LoopEastTube LoopSpiral LoopVaultRing LoopWestGate LoopWestTube)
+  JAvWest: the new node's neighbours MXJ_m300_m5480 (240 from it) and MXJ_m300_m6120 (400)
+  JAvWest: MXJ_m300_m5720 at 4 (-300.0, 0.0, -5720.0); on the street's line: true; junction nodes still MXJ_m300_m4840 MXJ_m300_m5480 MXJ_m300_m6120 MXJ_m300_m6760
+  JAvEast: the new node's neighbours MXJ_1300_m5480 (240 from it) and MXJ_1300_m6120 (400)
+  JAvEast: MXJ_1300_m5720 at 4 (1300.0, 0.0, -5720.0); on the street's line: true; junction nodes still MXJ_1300_m4840 MXJ_1300_m5480 MXJ_1300_m6120 MXJ_1300_m6760
+the layout's ground over the pilot's area (x -600 .. 1,600, z -6,200 .. -5,300 every 40): 0 points differ
+the maps' road names: 54 -> 60 rows; spots 6 -> 8
+  LoopWestGate   root MXMain    13 nodes,  423.0 studs (flat), steepest 8.00 %, y -28.93 .. 0.00, MXT_WM .. MXJ_m300_m5720
+  LoopWestTube   root MXTunnels  8 nodes,  219.0 studs (flat), steepest 8.00 %, y -36.00 .. -28.93, MXT_V12 .. MXT_WM
+  LoopVaultRing  root MXTunnels 25 nodes,  363.4 studs (flat), steepest 0.00 %, y -36.00 .. -36.00, MXT_V00 .. MXT_V00
+  LoopEastTube   root MXTunnels  8 nodes,  602.0 studs (flat), steepest 0.00 %, y -36.00 .. -36.00, MXT_V00 .. MXT_SF
+  LoopSpiral     root MXTunnels 27 nodes,  451.1 studs (flat), steepest 7.98 %, y -36.00 .. 0.00, MXT_SF .. MXT_ST
+  LoopEastGate   root MXMain     3 nodes,  240.0 studs (flat), steepest 0.00 %, y 0.00 .. 0.00, MXT_ST .. MXJ_1300_m5720
+tubes: the highest top of the cleared range -8 (the rule: -8 or lower: a full cell [-8, -4) under the surface cell [-4, 0))
+the hall: floor -35.6, ceiling -10.6, cleared to -8, F -40
+the spiral: radius 72, one turn 452.4 studs, grade 7.96 %, between the foot and the top over it 36.0 (deck to deck)
+  its first and last chords: 1.26 and 1.26 studs; the gate's first chord heads (1.000, 0.000)
+the west portal: x 123.0, deck node -28.93; the west gate's T at (-300, -5720)
+the RoadNetwork block (536 bytes) compiles: true 
+RESULT: 0 failed

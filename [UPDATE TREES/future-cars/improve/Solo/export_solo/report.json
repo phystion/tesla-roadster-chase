@@ -1,0 +1,99 @@
+{
+ "car": "Solo",
+ "meshes": {
+  "Accent": {
+   "tris": 811,
+   "verts": 1000,
+   "sha256": "cd525c8e284e771160dc43f0e1ccc29b9206c08045d5cea662db2274be0e6d57",
+   "today_sha256": "cd525c8e284e771160dc43f0e1ccc29b9206c08045d5cea662db2274be0e6d57",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged (KitRole Accent, Neon)"
+  },
+  "Glass": {
+   "tris": 86,
+   "verts": 98,
+   "sha256": "b780de35d7f00132f6e7e4d523a1d0e18b7ec4f28bfaf93199175b5b79127493",
+   "today_sha256": "b780de35d7f00132f6e7e4d523a1d0e18b7ec4f28bfaf93199175b5b79127493",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged (Material Glass, hidden in first person by KitCar.setInteriorView)"
+  },
+  "HeadLamp": {
+   "tris": 424,
+   "verts": 771,
+   "sha256": "85da871d8c98cffc66ab9796b2e7112fcc60c62461db5e217da99b70d2d041fb",
+   "today_sha256": "85da871d8c98cffc66ab9796b2e7112fcc60c62461db5e217da99b70d2d041fb",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "Interior": {
+   "tris": 789,
+   "verts": 1294,
+   "sha256": "97ad24ec7a69a0e28f56e42603e8c79bc793e0872a69dc6828f33aa000d3ecd2",
+   "today_sha256": "3ed822b43bf5c4f9b98afff8daa4fb10a4bdacc44dc15364b91e1c7ba052d8ae",
+   "byte_identical_to_today": false,
+   "today_tris": 442,
+   "today_tris_kept_exactly": 254,
+   "new_tris": 535,
+   "box_same_as_today": false,
+   "changed": true,
+   "upload_as": "NC_TRC_Car_Solo2_Interior",
+   "template_look": "as today: SmoothPlastic, Color WHITE, no KitRole (its one vertex colour, today's (27, 41, 53), gives the tone of the whole cockpit: tub, seat, binnacle, column, canopy frame). Swap the MeshId only. No part of this car has KitRole Interior, as today: the shop's cabin colour does not show on the Solo. No new role is needed."
+  },
+  "Paint": {
+   "tris": 4276,
+   "verts": 4524,
+   "sha256": "c055646b26610732cadc7973dab823398dbaf71adac31d7f7f9fb6069c6a717e",
+   "today_sha256": "c055646b26610732cadc7973dab823398dbaf71adac31d7f7f9fb6069c6a717e",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged (KitRole Paint)"
+  },
+  "Rim": {
+   "tris": 254,
+   "verts": 399,
+   "sha256": "d300089a1aa132e0199c12e6999a7f7547d8fef50f145d63651834797d38a652",
+   "today_sha256": "d300089a1aa132e0199c12e6999a7f7547d8fef50f145d63651834797d38a652",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "TailLamp": {
+   "tris": 177,
+   "verts": 213,
+   "sha256": "2bfe89c83e8825730316a3e9432888dc0124a42a06e58841432f8a31b2e2b624",
+   "today_sha256": "2bfe89c83e8825730316a3e9432888dc0124a42a06e58841432f8a31b2e2b624",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "Trim": {
+   "tris": 3703,
+   "verts": 4721,
+   "sha256": "258f7ac72661779a3aa0b542da9efc78789b8f7d16570bd88390d91e8fd36a22",
+   "today_sha256": "258f7ac72661779a3aa0b542da9efc78789b8f7d16570bd88390d91e8fd36a22",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  },
+  "Tyre": {
+   "tris": 265,
+   "verts": 167,
+   "sha256": "004f7a85f422779641d2ace6d6c89251106e1143e8c96953d6599ae901e683ea",
+   "today_sha256": "004f7a85f422779641d2ace6d6c89251106e1143e8c96953d6599ae901e683ea",
+   "byte_identical_to_today": true,
+   "changed": false,
+   "template_look": "unchanged"
+  }
+ },
+ "removed": {},
+ "uploads": [
+  "NC_TRC_Car_Solo2_Interior"
+ ],
+ "template": {},
+ "total_tris": 10785,
+ "budget": 12000,
+ "within_budget": true
+}

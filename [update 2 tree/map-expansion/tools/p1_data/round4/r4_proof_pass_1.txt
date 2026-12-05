@@ -1,0 +1,33 @@
+samples 1008247; coverage failures 854, height 903, on a carriageway 437; survey tests: {'blocker': 491, 'floor': 546, 'body': 24}
+  what: {'along floor:sidewalk': 420, 'kerb floor:sidewalk': 126, 'along blocker:Parapet': 111, 'along blocker:Bldg_B_Bot_c90o_Window_a_wall': 74, 'along blocker:w': 68, 'along blocker:Bldg_B_Bot_15_Door_a_trim': 55, 'along blocker:Bldg_B_Bot_15_Window_a_wall': 45, 'along blocker:Bldg_B_Bot_c90o_Window_a_trim': 30, 'along blocker:Bldg_B_Bot_15_Window_a_glass': 30, 'along blocker:Bldg_B_Bot_15_Window_a_trim': 29, 'cross body:Trunk': 24, 'turn blocker:Parapet': 18, 'along blocker:Bldg_B_Bot_c90o_Window_a_glass': 15, 'along blocker:Bldg_Door_A_frame': 10, 'kerb blocker:Parapet': 6}
+along legs sampled 3441, legs failing 30 ({'cov': 333, 'road': 29, 'blocker': 467, 'height': 777, 'floor': 420})
+other pieces (kerb walks, corner turns): samples 192728; failures {('kerb', 'cov'): 521, ('kerb', 'road'): 408, ('kerb', 'blocker'): 6, ('cross', 'body'): 24, ('kerb', 'height'): 126, ('kerb', 'floor'): 126, ('turn', 'blocker'): 18}; corners failing 3, crossings failing 13
+height error (part top - plan - 0.4): n 882580, min -2.08, 1% -0.27, median -0.00, 99% 0.25, max 2.08; |err| <= 0.25: 97.9 %, <= 0.5: 99.2 %
+worst height error (-2.0754665051778165, ('along', 'CZPlover|L|4', 5658.5, 8.2, 6658.0))
+worst coverage miss (34.01352236890265, ('kerb', 'MXW_m14980_m1504>MXWZ_COURTW7_01', -14985.9, -1531.3))
+wrote C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\tools\p1_data\proof_off.json 289 leg offs, 104 corners, 95 crossings (all passes)
+   CZPlover|L|5 {'height': 108, 'floor': 108} of 330
+   CZSandpiper|R|5 {'height': 108, 'floor': 108} of 330
+   CZSandpiper|L|5 {'height': 102, 'floor': 102} of 330
+   WSt4_6|L|1 {'blocker': 133} of 1445
+   CZAxisb|R|4 {'height': 66, 'floor': 66} of 201
+   WSt5_7|R|1 {'blocker': 128} of 1469
+   CZPlover|L|4 {'height': 108, 'floor': 12} of 183
+   CZSandpiper|L|4 {'height': 108, 'floor': 12} of 183
+   CZSandpiper|R|4 {'height': 108, 'floor': 12} of 183
+   WSt2_7|L|1 {'blocker': 95} of 1454
+   CZAxisb|R|5 {'height': 69} of 171
+   CZEgret2|L|6 {'cov': 54} of 177
+   CZIbis2|L|6 {'cov': 54} of 177
+   CZPelican2|L|7 {'cov': 54} of 162
+   CZEgret2|L|5 {'cov': 51} of 147
+   CZIbis2|L|5 {'cov': 51} of 147
+   CZPelican2|L|6 {'cov': 51} of 132
+   CZMarlin|L|15 {'blocker': 33} of 36
+   CZMarlin|L|16 {'blocker': 33} of 36
+   CZMarlin|L|17 {'blocker': 33} of 36
+   WAv1|L|10 {'road': 29} of 409
+   CZMarlin|L|14 {'blocker': 6} of 36
+   CZMarlin|L|18 {'blocker': 6} of 162
+   WAv1|L|7 {'cov': 4} of 810
+   WAv1|L|4 {'cov': 4} of 810

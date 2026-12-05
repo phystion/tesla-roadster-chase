@@ -1,0 +1,11 @@
+both layouts load (main_z5.lua's own checks passed at load) in 26.5 s
+chains: today's 130: 130 the same, 0 changed ; new 20 (the block's: 20)
+W.Existing gains: C2G9430_1702 C2G9430_m550 C2H3 C2JE; W.Slips 12, W.Signals 7, W.Beds 124 (all as today)
+the ground every 16 studs over x 11,200 .. 13,200, z -6,400 .. -2,800: 28476 samples, 11844 in the district (the block's), outside 0 differ from today
+the ground over the whole mainland every 500 outside the district: 0 differ
+the block's chains: 20, 11565 studs (flat), 8011 on a grade (69.3 %), heights -9.0 .. 15.0, the steepest chord 5.85 %
+its own deck check: 4216 segment pairs looked at, 489 points where two decks pass 18+ apart (the bridges)
+the other set A loads: 0 chains differ in nodes; carrying traffic: HelixAeroC1 HelixAeroC2 HelixAeroE HelixAeroW HelixCyanN HelixCyanS HelixMagentaN HelixMagentaS
+the other set C loads: 0 chains differ in nodes; carrying traffic: HelixAeroC1 HelixAeroC2 HelixAeroE HelixAeroW
+the delivered set B (layouts/main_z5.lua) carrying traffic: HelixAeroC1 HelixAeroC2 HelixAeroE HelixAeroW HelixCyanN HelixCyanS
+RESULT: 0 failed

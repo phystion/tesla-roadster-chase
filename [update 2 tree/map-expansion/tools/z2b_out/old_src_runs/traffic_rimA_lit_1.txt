@@ -1,0 +1,14 @@
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 1: 2570 cars, 85 tours (5 empty), 0 dropped, 0 forced, attempt 5, 161.1 s | JStarN 1.5, JStarS 1.8, JStarCircus 1.5, JStarOutEa 1.7, JStarOutEb 1.2, JStarOutWa 1.8, JStarOutWb 1.1, JStarFeedE 0.7, JStarFeedW 0.4, JStrip 7.2, JSt0_0 1.2, JSt2_0 2.5
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 2: 2581 cars, 79 tours (4 empty), 1 dropped, 0 forced, attempt 5, 265.6 s | JStarN 1.1, JStarS 1.3, JStarCircus 1.1, JStarOutEa 1.7, JStarOutEb 1.2, JStarOutWa 1.7, JStarOutWb 1.1, JStarFeedE 0.7, JStarFeedW 0.3, JStrip 5.3, JSt0_0 1.2, JSt2_0 1.2
+    DROP tour 46 len 10817 express false: turn at MXJ_400_m5340 x48
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 3: 2566 cars, 92 tours (3 empty), 1 dropped, 0 forced, attempt 1, 215.0 s | JStarN 1.0, JStarS 1.2, JStarCircus 1.0, JStarOutEa 1.6, JStarOutEb 1.1, JStarOutWa 1.6, JStarOutWb 1.1, JStarFeedE 0.6, JStarFeedW 0.3, JStrip 4.8, JSt0_0 1.1, JSt2_0 1.0
+    DROP tour 51 len 10817 express false: turn at MXJ_400_m5340 x48
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 4: 2572 cars, 82 tours (5 empty), 1 dropped, 0 forced, attempt 2, 185.5 s | JStarN 1.3, JStarS 1.6, JStarCircus 1.3, JStarOutEa 1.8, JStarOutEb 1.3, JStarOutWa 1.9, JStarOutWb 1.2, JStarFeedE 0.9, JStarFeedW 0.4, JStrip 6.2, JSt0_0 1.4, JSt2_0 1.5
+    DROP tour 46 len 14350 express false: turn at MXJ_400_m5340 x48
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 5: 2573 cars, 78 tours (3 empty), 0 dropped, 0 forced, attempt 3, 61.5 s | JStarN 1.2, JStarS 1.5, JStarCircus 1.2, JStarOutEa 1.3, JStarOutEb 0.9, JStarOutWa 1.4, JStarOutWb 0.9, JStarFeedE 0.6, JStarFeedW 0.3, JStrip 6.0, JSt0_0 1.0, JSt2_0 2.2
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 6: 2565 cars, 76 tours (3 empty), 2 dropped, 0 forced, attempt 7, 150.3 s | JStarN 1.4, JStarS 1.8, JStarCircus 1.4, JStarOutEa 1.7, JStarOutEb 1.2, JStarOutWa 1.8, JStarOutWb 1.2, JStarFeedE 0.7, JStarFeedW 0.4, JStrip 7.0, JSt0_0 1.2, JSt2_0 2.5
+    DROP tour 72 len 7536 express false: turn at MXE_R_18370_200 x48
+    DROP tour 73 len 7516 express false: turn at MXE_R_18370_200 x48
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 7: 2598 cars, 85 tours (0 empty), 1 dropped, 0 forced, attempt 3, 146.3 s | JStarN 1.2, JStarS 1.5, JStarCircus 1.2, JStarOutEa 1.4, JStarOutEb 1.0, JStarOutWa 1.5, JStarOutWb 1.0, JStarFeedE 0.7, JStarFeedW 0.3, JStrip 5.8, JSt0_0 1.4, JSt2_0 1.2
+    DROP tour 48 len 10817 express false: turn at MXJ_400_m5340 x48
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 8: 2555 cars, 82 tours (7 empty), 0 dropped, 0 forced, attempt 2, 34.6 s | JStarN 1.3, JStarS 1.7, JStarCircus 1.3, JStarOutEa 1.7, JStarOutEb 1.2, JStarOutWa 1.8, JStarOutWb 1.1, JStarFeedE 0.7, JStarFeedW 0.4, JStrip 6.6, JSt0_0 1.1, JSt2_0 2.4

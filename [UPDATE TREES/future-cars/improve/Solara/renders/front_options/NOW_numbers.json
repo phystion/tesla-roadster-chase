@@ -1,0 +1,157 @@
+{
+ "option": "NOW",
+ "tris": {
+  "Paint": 4403,
+  "Trim": 3872,
+  "Accent": 829,
+  "HeadLamp": 40,
+  "TailLamp": 146,
+  "Glass": 204,
+  "Interior": 1464
+ },
+ "tris_total": 10958,
+ "first_person": {
+  "fenders": 0.031,
+  "bonnet": 0.038,
+  "cabin": 0.833,
+  "road": 0.098,
+  "upper_header": 0.0,
+  "upper_pillars_and_rails": 0.119,
+  "upper_clear": 0.881
+ },
+ "fender_holes": {
+  "rays": 6110,
+  "not_paint": 0,
+  "at": []
+ },
+ "wheel_clearance": {
+  "FL": {
+   "at_rest": 0.188,
+   "least_over_steering": 0.185,
+   "touch_rise": 0.26
+  },
+  "FR": {
+   "at_rest": 0.188,
+   "least_over_steering": 0.185,
+   "touch_rise": 0.26
+  },
+  "RL": {
+   "at_rest": 0.141,
+   "least_over_steering": 0.141,
+   "touch_rise": 0.26
+  },
+  "RR": {
+   "at_rest": 0.141,
+   "least_over_steering": 0.141,
+   "touch_rise": 0.26
+  },
+  "arch": 1.59
+ },
+ "quality": {
+  "Paint": {
+   "tris": 4403,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 1651,
+   "non_manifold_edges": 0
+  },
+  "Trim": {
+   "tris": 3872,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 1594,
+   "non_manifold_edges": 0
+  },
+  "Accent": {
+   "tris": 829,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 627,
+   "non_manifold_edges": 0
+  },
+  "HeadLamp": {
+   "tris": 40,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 44,
+   "non_manifold_edges": 0
+  },
+  "TailLamp": {
+   "tris": 146,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 94,
+   "non_manifold_edges": 0
+  },
+  "Glass": {
+   "tris": 204,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 38,
+   "non_manifold_edges": 0
+  },
+  "Interior": {
+   "tris": 1464,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 260,
+   "non_manifold_edges": 0
+  }
+ },
+ "light_gaps": {
+  "across_tested": 4016,
+  "across_through": 5,
+  "across_at": [
+   [
+    2.8,
+    6.0
+   ],
+   [
+    2.7,
+    6.3
+   ],
+   [
+    0.9,
+    8.1
+   ],
+   [
+    1.0,
+    8.1
+   ],
+   [
+    1.7,
+    8.3
+   ]
+  ],
+  "up_tested": 7785,
+  "up_through": 0,
+  "up_at": []
+ },
+ "lamps": {
+  "HeadLamp": {
+   "longest_upright_run": 0.14,
+   "longest_level_run": 0.66
+  },
+  "Accent": {
+   "longest_upright_run": 0.18,
+   "longest_level_run": 1.25
+  }
+ },
+ "lamp_design": {},
+ "lowest_y": 0.31,
+ "nose_z": -8.42,
+ "renders": [
+  "renders\\front_options\\NOW_front3q_colour.png",
+  "renders\\front_options\\NOW_front.png",
+  "renders\\front_options\\NOW_side.png",
+  "renders\\front_options\\NOW_top.png",
+  "renders\\front_options\\NOW_interior_driver.png"
+ ]
+}

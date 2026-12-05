@@ -1,0 +1,8 @@
+A  kit buildings whose extents (eaves, verges, balconies) meet another's: 0 pairs
+B  extents over a sidewalk 0, a terrace wall or pier 0, a landmark 0, a catalogue building 0; footprints on a paving 0, a prop 0; pines too near 0
+C  lots 349: in a kit building 349, kept as they were 0, in two buildings 0, in none 0
+D  the ground under the walls: the most spread 0.89 (0.9 allowed); BRAM's spot to the nearest extent corner 276.4 (25 wanted)
+BEFORE: 349 part-built buildings (344 chalets, the hall, the inn, 3 barns) + 35 catalogue + the bell tower; AFTER: 187 city-kit buildings (59 of one lot, 94 of two, 34 of three) + 35 catalogue + the bell tower
+parts: the kit buildings 9133 (31 .. 68, mean 48.8), the part-built ones they replace 3740; pass 8
+RESULT: 0 things to look at
+wrote reports/H1_plan.png (2178, 2425)

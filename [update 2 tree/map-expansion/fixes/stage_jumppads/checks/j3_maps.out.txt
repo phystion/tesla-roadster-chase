@@ -1,0 +1,6 @@
+1 badges: today 41, staged 31 (the ten gone, 31 the same)
+2 names: today 96 rows, staged 86
+4 big map at k 0.03 round (3000, -500): 31 places, 12 words; words placed differently from today: 0
+4 big map at k 0.12 round (-3000, -3400): 31 places, 34 words; words placed differently from today: 0
+4 big map at k 0.30 round (13350, -6800): 31 places, 84 words; words placed differently from today: 0
+j3_maps: 19 passed, 0 failed

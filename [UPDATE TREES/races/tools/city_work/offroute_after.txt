@@ -1,0 +1,18 @@
+TOTAL on-route points 6442, false off 0 | off points 1135, missed 3
+CityCoast (Ground): on 872, false-off 0 | off 112, missed 0
+CityDowntown (Ground): on 394, false-off 0 | off 65, missed 0
+CityIndustry (Ground): on 654, false-off 0 | off 97, missed 0
+CityPark (Ground): on 413, false-off 0 | off 62, missed 0
+CityRing (Ground): on 962, false-off 0 | off 105, missed 0
+CityUptown (Ground): on 775, false-off 0 | off 116, missed 0
+CityViaduct (Ground): on 832, false-off 0 | off 138, missed 0
+SkyCoaster (Sky): on 219, false-off 0 | off 58, missed 0
+SkyForge (Sky): on 103, false-off 0 | off 30, missed 0
+SkyHalo (Sky): on 125, false-off 0 | off 38, missed 0
+SkyLeap (Sky): on 186, false-off 0 | off 56, missed 0
+SkyLoop (Sky): on 169, false-off 0 | off 38, missed 0
+SkySpiral (Sky): on 245, false-off 0 | off 82, missed 2 [side45 wanted wide got fall; side180 wanted wide got fall]
+SkyStratos (Sky): on 265, false-off 0 | off 60, missed 1 [side80 wanted wide got nil]
+SkySwitchback (Sky): on 228, false-off 0 | off 78, missed 0
+grace (joined racer): t0 nil, t0+0.15 nil, t0+0.31 off, back on the line nil
+verge grid: off the line 5 s nil / nil, joins nil (joined true), then wide nil, after grace off

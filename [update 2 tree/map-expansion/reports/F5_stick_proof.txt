@@ -1,0 +1,43 @@
+Stick parts in the three dumps: 2647 in 38 units
+StickGuide values today: None x2316, 'wall' x216, 'true' x115
+(1) parts with StickGuide = 'tube' today: 0
+(2) 82_jump_fixes' targets: 40 TunnelPanels in tunnel_05 / tunnel_06 (expected 40)
+    TunnelPanels elsewhere, untouched: StuntPark/WallRideTunnel x20
+(3) every other Stick surface, untouched (unit: parts):
+    Activities/LABS_MAGROLL: 115
+    CityStunts/BaylineTunnel: 619
+    CityStunts/BeachStunts: 60
+    CityStunts/CoastEastWall: 8
+    CityStunts/CoastNorthStrip: 68
+    CityStunts/CoastTunnel: 619
+    CityStunts/DowntownAlleys: 20
+    CityStunts/IndustrialStunts: 60
+    CityStunts/PlazaLoop: 60
+    CityStunts/RingEastWall: 8
+    CityStunts/RingNorthStrip: 8
+    CityStunts/RingSouthStrip: 8
+    CityStunts/RingWestWall: 8
+    CityStunts/ViaductRun: 76
+    RoadStuntsmain/halftube_1: 54
+    RoadStuntsmain/halftube_2: 54
+    RoadStuntsmain/kickwall_1: 27
+    RoadStuntsmain/kickwall_2: 27
+    RoadStuntsmain/longwall_1: 27
+    RoadStuntsmain/longwall_2: 27
+    RoadStuntsmain/wave_1: 33
+    RoadStuntsmain/wave_2: 33
+    RoadStuntssouth/kickwall_1: 27
+    RoadStuntssouth/longwall_1: 27
+    RoadStuntssouth/longwall_2: 27
+    RoadStuntssouth/wave_1: 33
+    RoadStuntswest/longwall_1: 27
+    RoadStuntswest/wave_1: 33
+    StuntBaysmain/loop_01: 72
+    StuntBaysmain/loop_02: 72
+    StuntBaysmain/pipe_03: 19
+    StuntBaysmain/pipe_04: 19
+    StuntPark/Bowl: 121
+    StuntPark/HalfPipe: 19
+    StuntPark/Loop: 72
+    StuntPark/WallRideTunnel: 20
+RESULT: 0 failed

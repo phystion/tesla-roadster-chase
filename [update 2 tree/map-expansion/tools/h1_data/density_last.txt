@@ -1,0 +1,4 @@
+the dump: 17775 parts kept of 21749 (3974 taken out by Highstep's clear); Highstep's land, props and buildings added
+the model's most within 1,024 on the check's grid: 7079 at (19000, 600); at the measured most (16200, 400): 6631, measured 8503: the lift +1872
+AFTER THE REBUILD (187 kit buildings, 9133 parts; the old 3740): the most within 1,024 11947 at (16400, 200) (the rule: 12,500)
+headroom to 12,500 at that point: 553

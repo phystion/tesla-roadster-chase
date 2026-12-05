@@ -1,0 +1,116 @@
+{
+ "eye": [
+  -1.3,
+  3.3,
+  0.85
+ ],
+ "eyePassenger": [
+  1.3,
+  3.3,
+  0.85
+ ],
+ "yoke": {
+  "at": [
+   -1.3,
+   2.45,
+   -0.56
+  ],
+  "tilt": 20.0
+ },
+ "dash": {
+  "lip_z": -1.32,
+  "lip_y": 2.6,
+  "knee_y": 2.22,
+  "under_y": 1.8,
+  "fire_z": -3.0
+ },
+ "variant": "B",
+ "glassRoof": {
+  "transparency": 0.2,
+  "x_cut": 1.72,
+  "z_cut": 1.62
+ },
+ "screen": {
+  "at": [
+   0.1,
+   2.42,
+   -0.957
+  ],
+  "yaw": 22,
+  "tilt": 12,
+  "width": 1.3,
+  "stalk": [
+   0.05,
+   2.3,
+   -1.62
+  ]
+ },
+ "proof": {
+  "seat_fit": {
+   "driver": {
+    "head_top": 3.83,
+    "liner_over_head_least_y": 3.434,
+    "roof_outer_skin_over_head_least_y": 3.632,
+    "head_over_liner_by": 0.396,
+    "head_over_outer_skin_by": 0.198,
+    "shoulders_least_distance_to_shell": 0.004
+   },
+   "passenger": {
+    "head_top": 3.83,
+    "liner_over_head_least_y": 3.442,
+    "roof_outer_skin_over_head_least_y": 3.636,
+    "head_over_liner_by": 0.388,
+    "head_over_outer_skin_by": 0.194,
+    "shoulders_least_distance_to_shell": 0.004
+   }
+  },
+  "head_cap": 3.58,
+  "road_share": {
+   "pitch_-8": [
+    0.114,
+    0.751
+   ],
+   "pitch_-5_rest": [
+    0.165,
+    0.752
+   ]
+  },
+  "view": {
+   "headliner_above_the_eye": null,
+   "nearest_surface_to_the_eye": 0.425,
+   "windscreen_band_at_yaw_0_deg_from_level": [
+    -6.5,
+    30.0
+   ],
+   "band_in_the_rest_picture_deg_from_its_centre": [
+    -1.5,
+    35.0
+   ],
+   "band_share_of_the_picture_height": 0.521,
+   "passenger_band_at_yaw_0": [
+    -6.5,
+    30.0
+   ],
+   "eye_to_yoke_hub": [
+    0.0,
+    -0.85,
+    -1.41
+   ]
+  },
+  "screen": {
+   "hidden_points": 0,
+   "corner_reach_16_9": 0.993,
+   "corner_reach_19_5_9": 0.939,
+   "rim_points_into_the_road_view": 0,
+   "rim_highest_elevation_deg": -11.49,
+   "off_normal_deg": 17.6,
+   "distance": 2.449,
+   "bezel_least_gap_to_car": 0.023,
+   "bezel_points_inside_dash": 0,
+   "clear_of_yoke_swept_solid": 0.291,
+   "clear_of_driver_arm": 0.537,
+   "clear_of_passenger_body": 0.602,
+   "stalk_end_inside_dash": true
+  }
+ }
+}

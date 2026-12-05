@@ -1,0 +1,38 @@
+S4: measured in the main place by the coordinator, 2026-11-24 ~22:1xZ (edit mode, read only), AFTER the Double Helix
+build, the walking people, the map names and Halo City's own scale fix of that day.
+
+THE THREE LOTS (parts named "Lot" in Map.MXLand.DistrictH.Pavings; plain paved squares, top y 0.8)
+  LotId bank   centre (12192, -0.1, -4624)  size 50 x 1.8 x 80  LotFront (0, 0, 1)   LotDoor (12192, 0.8, -4584)
+  LotId shop1  centre (12384, -0.1, -4479)  size 50 x 1.8 x 50  LotFront (0, 0, -1)  LotDoor (12384, 0.8, -4504)
+  LotId shop2  centre (11800, -0.1, -4479)  size 50 x 1.8 x 50  LotFront (0, 0, -1)  LotDoor (11800, 0.8, -4504)
+
+PARTS / LIGHTS WITHIN 1,024 STUDS (flat distance) OF A POINT, TODAY
+  bank lot 11,186 / 117     shop1 10,342 / 95     shop2 11,783 / 156
+  THE DISTRICT'S DENSEST POINT ON A 128 GRID: (11796, -4664) = 12,561 parts / 165 lights  (THE CAP: 12,500 / 165:
+  the place is 61 parts OVER it there today; Z5 measured 12,322 at (11756, -4664) before the scale fix of the
+  city's own rows added about 100 within reach)
+  The grid, rows x 11540 .. 12436 (step 128), columns z -5048 .. -4152 (step 128): parts/lights
+    x      z-5048     -4920      -4792      -4664      -4536      -4408      -4280      -4152
+    11540  8512/158   9151/171   9762/185   10260/186  10494/192  10902/185  10647/179  10260/171
+    11668  8529/149   9184/160   10450/171  11614/174  11879/178  11851/175  11173/166  10540/158
+    11796  8450/137   9370/148   11490/157  12561/165  12096/160  11603/159  11151/151  10389/150
+    11924  8433/133   9977/141   11808/147  12201/149  11821/151  11342/148  10828/141  10248/147
+    12052  8575/122   9800/132   11418/138  11708/136  11493/136  11011/132  10561/133  9901/130
+    12180  8432/111   9633/122   10851/122  11177/121  11130/117  10661/120  10281/123  9637/118
+    12308  8261/97    9438/103   10295/102  10678/106  10717/104  10260/103  9830/103   9264/103
+    12436  8054/80    9062/87    9663/88    10157/91   10337/91   9865/90    9451/86    8919/84
+  West of x 11,668 the LIGHTS are over the cap today (171 .. 192: the old core's own lamps round the Spire; they were
+  192 before the district too). A shop at (11800, -4479) adds its lights to those points.
+
+WHAT THE DISTRICT IS MADE OF (stage_readback\S4_districtH_things.lua: JSON, one row a thing: folder, name, class,
+x y z, parts, solid parts, lights, CityKit look, Kind, the kit's own Parts / KitSize)
+  Map.MXBuildings.DistrictH   86 things, 6,437 parts, 0 lights (37 catalogue + 37 kit buildings + courts etc.)
+  Map.MXLand.DistrictH.Sidewalks  2,534 things, 2,534 parts
+  Map.MXLand.DistrictH.Trees      96 things, 236 parts      .Benches 20 / 60      .Parapets 56 / 56      .Pavings 12 / 12
+  (roads: Map.Roads, the Helix chains; retaining walls 161 parts; street lamps 80 lights: not in this table)
+
+WHAT STANDS ELSEWHERE (the same kinds)
+  Banks (Map.Banks.<id>): jackpot 324 parts / 8 lights, coral 324 / 8, neon 324 / 8, summit 325 / 8
+  Stores (Map.Stores.<id>): downtown1 64 / 3, jackpot1 79 / 4, jackpot2 98 / 4, coral1 63 / 4, neon1 77 / 4,
+    neon2 75 / 4, summit1 77 / 4, summit2 73 / 4, cloud1 59 / 4
+  Halo City has NO bank and NO store today.

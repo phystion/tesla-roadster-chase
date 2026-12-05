@@ -1,0 +1,33 @@
+the writer: the block from layouts/west.lua (as built) against src's MX WEST block: 0 lines differ (but a last digit)
+slip rows: written from the built layout = src's, and the re-laid layout's = the built one's: true
+nodes: 4646 standing; gone 17 (all inside the district: true); moved 0 = true; new 580
+edges: 4970 standing; 4926 stay unchanged (0 differ); 44 go, 42 of them with AI traffic, on: WAv2 (8), WAv3 (5), WAv4 (3), WDiag1E (1), WDiag2E (1), WDiag2W (1), WDiag3E (1), WDiag3W (1), WDiag4W (1), WSt10_1E (1), WSt10_1W (1), WSt10_2 (1), WSt10_3 (1), WSt10_4 (1), WSt5_1 (1), WSt5_2 (1), WSt6_1 (1), WSt6_2 (1), WSt7_1 (1), WSt7_2 (1), WSt8_1 (1), WSt8_2 (1), WSt8_3E (1), WSt8_3W (1), WSt9_1 (1), WSt9_2E (1), WSt9_2W (1), WSt9_3 (1), WSt9_4 (1)
+junctions with lights: 99 standing, 95 after (the four that no longer stand gone: MXW_m14443_m1800 MXW_m13906_m1208 MXW_m13906_m912 MXW_m13906_m616)
+standing approaches checked: 9852; changed outside the district: 0; changed at the seam (listed): 0
+the district's own junction approaches (chain ends at MXWT_ nodes): 17 stop, 0 signal, 52 go on
+  new leg TAsh at MXW_m14980_m616: stop
+  new leg TC0 at MXW_m14443_m320: nil
+  new leg TC1a at MXW_m14980_m2096: stop
+  new leg TC1f at MXW_m13906_m320: signal
+  new leg TC2Na at MXW_m14443_m2392: nil
+  new leg TC2Nc2 at MXW_m13906_m1504: signal
+  new leg TC2Sa at MXW_m13906_m1504: signal
+  new leg TC4 at MXW_m13369_m1208: nil
+  new leg TL10 at MXW_m12831_m616: nil
+  new leg TL10 at MXW_m13369_m320: stop
+  new leg TL4 at MXW_m14980_m1800: signal
+  new leg TL5 at MXW_m13906_m2096: signal
+  new leg TL5 at MXW_m14980_m1504: stop
+  new leg TL6 at MXW_m13906_m1800: signal
+  new leg TL6 at MXW_m14980_m1208: nil
+  new leg TL7 at MXW_m13906_m1504: signal
+  new leg TL7 at MXW_m14980_m912: stop
+  new leg TL8 at MXW_m13369_m1208: nil
+  new leg TL9 at MXW_m12831_m912: nil
+  new leg WDiagT1 at MXWX_A1: stop
+  new leg WDiagT5 at MXWX_A4: stop
+slip sides resolved: 79 standing, 79 after, changed 0
+new chains: 45; their ends reached from Downtown (D1) and back: all
+switch on: 209 new traffic edges on TC1f, TL6, TL9, WDiagT1, WDiagT2, WDiagT3, WDiagT4, WDiagT5; every one continued at both ends: true
+switch on: the standing traffic edges that go are the same 42 (the district's own streets replace them)
+RESULT: 0 failed

@@ -1,0 +1,122 @@
+# Orbit: design, round 6 (a restyle: a modern future hover coupe)
+
+All numbers are in the game's frame: Roblox studs, +Y up, the nose toward -Z, +X = the car's right, the road at y = 0.
+`model.py` and `export\report.json` are the truth; this file holds the plan and the reasons.
+- **Earlier rounds:** round 5 is kept in `renders\rounds\round5\` (with its report, script and this file as it was), round 4 in `round4\`, round 3 in `round3\`.
+- **Uploaded meshes:** the files that are uploaded and standing in cars2 are copied in `export_uploaded\`.
+- **This file:** sections (a) to (c) were written before modelling (the brief asks for that). The numbers below them are the
+  final ones of render round r21. What changed on the way is listed at the end.
+
+## What the user asked
+"make sure models look like modern futuristic cars" (2026-11-23, after seeing round 5 in Roblox Studio). Their earlier
+words still stand:
+- "make models similar to roadster v1,v2", "colors need more variety";
+- "each car even floating ones need to have the same tieres": Orbit hovers on the game's four wheels laid flat;
+- no bubble pods (round 2 was refused).
+
+The brief (`improve\BRIEF_Round6_modern.md`) sets eight checkable points and Orbit's own character: a compact, friendly
+future hover coupe, a one-volume teardrop, the four flat wheels in clean round turbine nacelles at the corners, their
+mouths ringed with a continuous violet light line.
+
+## (a) Five things in the round-5 car that read OLD
+1. **A 1970s wedge profile.** A flat bonnet plane meets a flat, upright windscreen at a crease (a 15 degree bonnet
+   against a 33 degree screen), with a cowl vent panel in the step between them.
+2. **Drawn panel work.** A bonnet lid outline, door shut lines as black strokes, a side intake notch.
+3. **An old face.** Two small rectangular lamp boxes in a flat upright nose face, with a dark chin slot under it.
+4. **A three-box greenhouse on slab sides.** Body-colour rails and C-pillar "sail" panels frame the windscreen, the side
+   windows and a separate hatch glass. Tall flat flanks carry one horizontal line (the halo).
+5. **A notch tail and boxy wheel slots.**
+   - A raised ducktail lid on a flat deck, a vertical tail face and a square plate box.
+   - The flat wheels show in rectangular side slots as plain black drums.
+
+## (b) The side silhouette in one sentence (as planned; the final numbers in brackets)
+One unbroken arc runs from a low rounded nose (its tip 1.85) up a long raked screen with no break to a roof peak of
+4.30 at z -0.40, ahead of the car's middle. It falls as one fastback over a gently sloping tail deck to a sharp Kamm
+edge (2.86). The yellow body floats over a dark undertray on four round, violet-ringed hover nacelles at the corners.
+
+## (c) The modern cues used, and where
+1. **One-line silhouette:** the top line `Y_TOP` is one smooth curve from the nose to the Kamm edge.
+   - The glass starts ON that curve (z -4.40), so bonnet and screen are tangent where they meet (0 degrees: the bonnet
+     runs at 9 degrees, the line at the glass's tip at 13, the screen steepening to 24 at z -2.8).
+   - The peak is at z -0.40; the car's middle is z +0.05.
+   - The tail falls from 3.27 at z 4.30 to 2.86 and narrows in plan from the haunches (7.4 wide) to the Kamm face
+     (5.8 at its foot, 4.48 at the edge).
+2. **One dark canopy:** one glass teardrop (role Glass) from z -4.40 to its point at z +4.40, no pillars, no rails, no
+   body-colour panel anywhere in it. It wraps down to the shoulder crease (0.003 inside it). From above a teardrop.
+3. **Taut skin, two lines per side, both the full length:**
+   - the shoulder crease (the bonnet's edge, the canopy's edge, the tail deck's edge);
+   - the lower crease, where the paint ends over the dark undertray: along the sills, then over each nacelle as an arch.
+   - No lids, no shut lines, no vents in the paint, no handles, no mirrors (the Roadsters have none).
+4. **Closed EV nose:** a smooth rounded nose between the two front nacelles. One thin dark slot low on its face (1.90 x
+   0.08, 0.15 deep). No grille, no lamp boxes, no badge.
+5. **Light is the decoration:**
+   - one head-lamp blade, 0.10 tall, across the nose face and wrapping its corners (a slight smile: it rises 0.24 to
+     the corners);
+   - one tail blade, 0.08 tall, right under the Kamm edge, wrapping onto the tail deck's side walls;
+   - violet Accent lines: a continuous ring round each nacelle's mouth (the signature), one line along each sill
+     undercut (0.06), and the diffuser's mouth outlined (0.05).
+6. **Aero in dark trim:**
+   - Below the lower crease everything is dark: the sill undercut, the nacelle walls, the floor (20 % of the body's
+     height at the sills; all of each nacelle under its arch).
+   - The Kamm face under the tail blade is dark, and the tail deck's side walls are dark: the deck reads as one blade
+     (the wing pad) standing over the haunches, its edge overhanging its walls by 0.06 (an air path between the deck and
+     each haunch).
+   - A deep diffuser (0.40) with four fins, the BOOST outlets inside it (a venturi tail).
+7. **Stance:** the nacelles are the corners: wheels at x +-2.10, z -4.95 / +4.60 (a 9.55 wheelbase); the nose is 0.30
+   ahead of the front nacelles, the Kamm edge 0.75 behind the rear ones. The flat wheels are as before: radius 1.25,
+   flat, fixed.
+8. **Rear:** fastback, sharp Kamm edge, the blade on it, the diffuser under it with the thrusters inside, the wing pad
+   flat across 4.44 (the deck slopes 0.12 over the blade's 0.9: within the check).
+
+## Key stations (side, x = 0)
+| z | what |
+|---|---|
+| -6.85 | nose tip: top 1.85, chin 1.00 (a small flat face with the head blade at 1.62 and the slot at 1.40) |
+| -6.55 .. -3.35 | front nacelles (wheel centre z -4.95; nacelle radius 1.60; housing radius 1.40) |
+| -4.40 | the canopy's front tip on the centre line (2.90), on the one curve |
+| -0.40 | roof peak 4.30 |
+| 1.20 | the canopy's sides start to taper to its point |
+| 3.00 .. 6.20 | rear nacelles (wheel centre z 4.60) |
+| 4.40 | the canopy's rear point (3.24) |
+| 4.60 .. 6.95 | the tail deck (the wing pad, x +-2.24), its side walls dark; the wing's middle z 5.66 at 3.05 |
+| 6.95 | the Kamm edge 2.86, the tail blade 0.10 under it; the dark Kamm face leans 0.55 in at its foot |
+
+## Plan (half widths)
+- **Shoulder crease:** nose 1.40, 2.66 at z -4.8, 2.90 along the cabin, 2.24 along the tail deck.
+- **Lower crease:** 3.38 at the doors; round each nacelle on a circle of 1.60 about its wheel (out to 3.71); 2.90 at the
+  Kamm face. The nacelles' circles are blended into the waist with a smooth max that widens toward the nose and the
+  tail, so they flow into them without a fold.
+- **Canopy:** base line z = -4.40 + 0.90 (x / 2.95)^2 at the front, the shoulder crease along the cabin, then tapering
+  behind z 1.20 ((1 - t^2.5)^0.4) to its point at z 4.40.
+
+## Heights
+- Shoulder crease: 1.72 at the nose, 2.50 at z -5.4, 2.60 at the canopy's tip, 2.70 at the cabin, 2.98 at the tail.
+- Lower crease: 1.55 along the sills; arches over the nacelles to 1.97 (front) and 2.15 (rear), each a rounded hump 2.05
+  long either side of its wheel; 1.88 at the Kamm face; 1.25 at the nose tip.
+- Floor 0.86 (the body's lowest point); the flat wheels' rim faces 0.82 under it (the hover gap).
+
+## What stays (BRIEF_COMMON)
+- the seats, the cabin (tub, dash, console, yoke recess, column), the eye (-1.30, 3.50, 1.10) and the yoke mount;
+- the roles, the palette and the budget; the checks;
+- the flat wheels (radius 1.25, flat, fixed).
+
+The cabin's "upper" air box went: the canopy's opening gives the headroom. The dash top is cut level with the door tops
+(2.52, the canopy's dark shelf).
+
+## Palette (unchanged)
+- **Body:** Orbit Yellow (255, 198, 26).
+- **Accent:** violet (176, 72, 255): the nacelle rings, the sill lines, the diffuser outline.
+- **Interior:** graphite (54, 56, 62).
+- **Trim:** (30, 31, 35).
+- **Glass:** (24, 26, 30) at transparency 0.4.
+
+## What changed over the render rounds (r18 .. r21)
+- **Before r18** (quick stills): the first body had a flat-topped nose shield over the front nacelles, a raised box
+  deck between two pods behind and slab flanks: a "dog bone" from above. Reworked: a pebble nose; the lower crease
+  arching over dark nacelles; a fuller waist (2.97 -> 3.38); soft barrel flanks; the fastback running on to a lower Kamm
+  edge (3.14 -> 2.86); the canopy widened to 2.90 (head room); the tail deck's walls and the Kamm face made dark.
+- **r19:** the cabin check's test points inside the dash are skipped; the sill line raised to 1.55; the deck's walls
+  lean in under its edge; longer arches.
+- **r20:** arch feet eased; the nacelles blended into the nose and tail with a wider smooth max (a fold at the nose's
+  corners); denser stations round the nose; fewer elsewhere (budget).
+- **r21:** the lower tail widened (2.58 -> 2.90 at the Kamm face) so the rear haunches flow into it.

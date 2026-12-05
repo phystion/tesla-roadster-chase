@@ -1,0 +1,43 @@
+today's RoadNetwork written again from layouts/main.lua (net, slip, the rural's bounds): the same text false, the same lines true
+the text step (72 "netcut"): chains out AeroEast Av9800N Av9800S St0E St1152E; shortened OuterN 43 -> 26 nodes, OuterS 43 -> 26 nodes; node lines out 58 (kept 693); undo gives the text back: true; again refused: true
+the cut module alone runs (before the Z5 block is written): true 
+the Z5 block written WITHOUT the cut first: the module fails: duplicate nodes (60_world's own run-check refuses to write it)
+RoadNetwork: today 515963 bytes, 6805 nodes, 7160 edges; with DOUBLE HELIX 540951 bytes, 7088 nodes, 7447 edges
+  C2G9800_576 moved (11848, -4544) -> (12093.46, -4544.00): its name and list place kept, the new crossing
+  C2G10250_576 moved (12298, -4544) -> (12482.62, -4544.00): its name and list place kept, the new crossing
+old nodes: 0 moved but the two lit names, 56 gone (all City 2's cut ones: 56), new 339 (all the block's: true)
+old edges: 7095 of 7160 the same; 65 of City 2's cut chains gone; other changes 0 
+old approaches checked: 14190, control changed: 0
+  the seam C2G9430_m550: today C2L2_02 nil; C2ON_25 nil; C2ON_27 nil; C2R2_08 nil | now C2L2_02 nil; C2ON_25 nil; C2R2_08 nil; MXDH_FN nil
+  the seam C2G9430_1702: today C2L4_02 nil; C2OS_17 nil; C2OS_19 nil; C2R4_08 nil | now C2L4_02 nil; C2OS_19 nil; C2R4_08 nil; MXDH_FS nil
+  the seam C2H3: today C2AE_02 signal; C2C2_10 signal; C2C3_02 signal; C2S3_600 signal | now C2C2_10 signal; C2C3_02 signal; C2S3_600 signal; MXDH_AW01 signal
+  the seam C2JE: today C2AE_09 stop; C2BN_67 nil; C2BS_02 nil | now C2BN_67 nil; C2BS_02 nil; MXDH_AE01 stop
+slip sides the same: true (79)
+lit junctions: today 95, now 95, the same list in the same order (every pole's offset as it is): true; C2 listed: true
+  the lit crossing C2G9800_576 (offset 17.2, was 17.2): MXDH_LABT signal phase 1; MXDH_MN052 signal phase 0; MXDH_MS051 signal phase 0; MXDH_RINGM signal phase 1
+  the lit crossing C2G10250_576 (offset 24.5, was 24.5): MXDH_CAPET signal phase 1; MXDH_CN054 signal phase 0; MXDH_CS052 signal phase 0; MXDH_RINGM signal phase 1
+  junction XM    C2G9800_576    MXDH_LABT signal; MXDH_MN052 signal; MXDH_MS051 signal; MXDH_RINGM signal
+  junction FN    MXDH_FN        C2G9430_m550 nil; MXDH_CN003 nil; MXDH_MN002 stop
+  junction RCS   MXDH_RCS       MXDH_CS029 nil; MXDH_CS030 nil; MXDH_LGardenA01 nil; MXDH_RSA01 nil
+  junction LT    MXDH_LABT      C2G9800_576 nil; MXDH_AW01 nil; MXDH_LLabA01 stop
+  junction XC    C2G10250_576   MXDH_CAPET signal; MXDH_CN054 signal; MXDH_CS052 signal; MXDH_RINGM signal
+  junction RCN   MXDH_RCN       MXDH_CN030 nil; MXDH_CN031 nil; MXDH_LLabB01 stop; MXDH_RNA01 stop
+  junction RMN   MXDH_RMN       MXDH_LDockA01 stop; MXDH_MN029 nil; MXDH_MN030 nil; MXDH_RNB01 stop
+  junction FS    MXDH_FS        C2G9430_1702 nil; MXDH_CS003 nil; MXDH_MS002 stop
+  junction GD    MXDH_GDL       MXDH_LGardenB01 stop; MXDH_MS011 nil; MXDH_MS012 nil
+  junction RMS   MXDH_RMS       MXDH_LCapeB01 stop; MXDH_MS028 nil; MXDH_MS029 nil; MXDH_RSB01 stop
+  junction CT    MXDH_CAPET     C2G10250_576 nil; MXDH_AE01 nil; MXDH_LCapeA01 stop
+  junction DK    MXDH_DKL       MXDH_CN013 nil; MXDH_CN014 nil; MXDH_LDockB01 stop
+traffic edges under 6 studs: today 0, now 0; the district's shortest traffic edge 6.25
+the district's traffic edges with no traffic edge after them: 0 
+dead-end traffic nodes in the whole network: today 42, now 42
+  DOCK BRIDGE   HelixMagentaN over HelixCyanN: nodes shared near it 0; a car on the deck is on HelixMagentaN, under it on HelixCyanN
+  LAB BRIDGE    HelixCyanN over HelixMagentaN: nodes shared near it 0; a car on the deck is on HelixCyanN, under it on HelixMagentaN
+  CAPE BRIDGE   HelixMagentaS over HelixCyanS: nodes shared near it 0; a car on the deck is on HelixMagentaS, under it on HelixCyanS
+  GARDEN BRIDGE HelixCyanS over HelixMagentaS: nodes shared near it 0; a car on the deck is on HelixCyanS, under it on HelixMagentaS
+new nodes reached from D1 and back by road: 339, not: 0 
+set A: the district's traffic edges 223 (8324 studs); edges in all 7447; bytes 548277
+set B: the district's traffic edges 117 (5064 studs); edges in all 7447; bytes 540951
+set C: the district's traffic edges 8 (1330 studs); edges in all 7447; bytes 540985
+
+RESULT: 0 failed

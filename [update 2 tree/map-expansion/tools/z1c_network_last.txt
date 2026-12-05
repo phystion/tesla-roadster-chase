@@ -1,0 +1,15 @@
+the writer: the block from today's layouts/west.lua against src's MX WEST block: 0 lines differ (but a last digit)
+slip rows: written from today's layout = src's: true; the revised layout's = today's: true
+RoadNetwork with the revised block: 515963 bytes (src 507868), written to tools/z1c_data/RoadNetwork_z1c.lua.txt
+nodes: 6679 standing, 6805 after; gone 0 (none); district nodes in plan unmoved: true, raised or lowered 422; new 126 (the vertical curves' and ramps' points); the district's heights -5.50 .. 24.00
+edges: 7035 standing, 7160 after; 6949 stay (0 with another road name or option, all the district's own: true); 86 go (split by the new points or the bridge), 38 of them with AI traffic, on: TC1a (2), TC1b1 (1), TC1b2 (1), TC1c1 (1), TC1c2 (1), TC1d2 (1), TC1e1 (1), TC1e2 (7), TC1f (4), TL6 (13), TL9 (6)
+junctions with lights: 95 standing, 95 after, the same list in the same order: true
+signal offsets (each pole's timing): 0 moved
+standing approaches checked: 14070; changed outside the district: 0; at the seam: 0; inside (listed): 0
+the district's own junction approaches (chain ends at MXWT_ nodes): 17 stop, 0 signal, 48 go on
+slip sides resolved: 79 standing, 79 after, changed 0
+THE CHANDLER BRIDGE: TC1e over WDiagT3 at (-14187.2, -1069.3): node lines at 24.00 and 0.00, 22.00 clear under the deck (2 thick); no shared node; MXWT_J01 has 2 legs (from MXWT_BW_41: nil; from MXWT_BW_43: nil); nearestOnRoad on the deck: TC1e, under it: WDiagT3
+traffic edges: 3131 in all; in the district on TC1a 16, TC1b1 6, TC1b2 7, TC1c1 6, TC1c2 7, TC1d1 4, TC1d2 5, TC1e 46, TL6 73, TL9 55, WAv1 8, WDiagT1 16, WDiagT2 17, WDiagT3 18, WDiagT4 17, WDiagT5 16, WLinkW4 1, WLinkW6 1, WLinkW8 1, WSt4_1 1, WSt4_2 1, WSt7_3 1, WSt8_4 1; the shortest in the district 6.10 (MXWT_C1_20|MXWT_M02 (TC1c2)); every one continued at both ends: true
+traffic edges: 3076 standing, 3131 after
+the district's chains: 43; their ends reached from Downtown (D1) and back: all
+RESULT: 0 failed

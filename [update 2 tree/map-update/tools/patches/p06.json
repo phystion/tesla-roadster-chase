@@ -1,0 +1,36 @@
+[
+  {
+    "file": "build/world.lua",
+    "edits": [
+      {
+        "old": "function W.natural(x: number, z: number): number\n\tlocal h = W.SURF",
+        "new": "-- rock outcrops (set by W.outcrops(), further down: their places need the roads)\nlocal outcrop: (number, number) -> number = function()\n\treturn 0\nend\n\nfunction W.natural(x: number, z: number): number\n\tlocal h = W.SURF"
+      },
+      {
+        "old": "\th += bumps(W.Hills, x, z) + bumps(W.Mounds, x, z)\n\tlocal r = W.ridge(x, z)",
+        "new": "\th += bumps(W.Hills, x, z) + bumps(W.Mounds, x, z) + outcrop(x, z)\n\tlocal r = W.ridge(x, z)"
+      },
+      {
+        "old": "-- The land's final height at a column whose natural (new land) or existing (old land) height is `nat`, the",
+        "new": "----------------------------------------------------------------------------------------\n-- Rock outcrops: boulders and ledges as TERRAIN (no parts), seeded, on open new land clear of the roads, the zones,\n-- the hills' tops and the rim. W.outcrops() -> the list { x, z, r, h }; W.rockAt(x, z) -> true on one.\n----------------------------------------------------------------------------------------\nW.Outcrop = { count = 170, seed = 20261114, rMin = 7, rMax = 17 }\nlocal outcropList = nil\nlocal outcropGrid = {}\nfunction W.outcrops()\n\tif outcropList then\n\t\treturn outcropList\n\tend\n\tlocal corr = W.corridors()\n\tlocal O = W.Outcrop\n\tlocal rng = Random.new(O.seed)\n\tlocal list = {}\n\tlocal tries = 0\n\twhile #list < O.count and tries < 20000 do\n\t\ttries += 1\n\t\tlocal x, z = rng:NextNumber(-3520, 4520), rng:NextNumber(-4520, 2050)\n\t\tlocal r = rng:NextNumber(O.rMin, O.rMax)\n\t\tlocal h = r * rng:NextNumber(0.55, 0.95)\n\t\tlocal _, zd = zoneAt(x, z)\n\t\tlocal d = corr(x, z)\n\t\tif oldDist(x, z) > 40 and W.rimDist(x, z) < 40 and zd > 50 and (d == nil or d > 26 + r) and W.ridge(x, z) <= 0\n\t\t\tand bumps(W.Mounds, x, z) <= 0 and bumps(W.Hills, x, z) < 30 then\n\t\t\tlocal rail = math.abs(x + 560) < 40 or (z < -3440 and z > -3600 and x > -700 and x < 2460) or ((x + 40) ^ 2 + (z + 3000) ^ 2 < 580 ^ 2 and (x + 40) ^ 2 + (z + 3000) ^ 2 > 460 ^ 2 and x < -40 and z < -3000)\n\t\t\tif not rail then\n\t\t\t\ttable.insert(list, { x, z, r, h })\n\t\t\tend\n\t\tend\n\tend\n\tfor _, b in list do\n\t\tfor cx = math.floor((b[1] - b[3]) / 64), math.floor((b[1] + b[3]) / 64) do\n\t\t\tfor cz = math.floor((b[2] - b[3]) / 64), math.floor((b[2] + b[3]) / 64) do\n\t\t\t\tlocal key = (cx + 512) * 1024 + (cz + 512)\n\t\t\t\toutcropGrid[key] = outcropGrid[key] or {}\n\t\t\t\ttable.insert(outcropGrid[key], b)\n\t\t\tend\n\t\tend\n\tend\n\toutcropList = list\n\toutcrop = function(x: number, z: number): number\n\t\tlocal cell = outcropGrid[(math.floor(x / 64) + 512) * 1024 + (math.floor(z / 64) + 512)]\n\t\treturn if cell then bumps(cell, x, z) else 0\n\tend\n\treturn list\nend\nfunction W.rockAt(x: number, z: number): boolean\n\treturn outcrop(x, z) > 0.6\nend\n\n-- The land's final height at a column whose natural (new land) or existing (old land) height is `nat`, the"
+      },
+      {
+        "old": "\tlocal n = math.noise(x / 37, z / 37, 9.1)\n\tif h > 205 + 25 * n then\n\t\treturn MAT.Snow",
+        "new": "\tlocal n = math.noise(x / 37, z / 37, 9.1)\n\tif W.rockAt(x, z) then\n\t\treturn if n > 0 then MAT.Rock else MAT.Slate\n\telseif h > 205 + 25 * n then\n\t\treturn MAT.Snow"
+      }
+    ]
+  },
+  {
+    "file": "build/10_terrain.lua",
+    "edits": [
+      {
+        "old": "local corr = W.corridors()\nlocal RB = W.RidgeBox",
+        "new": "local corr = W.corridors()\nlocal outcrops = W.outcrops()\nlocal RB = W.RidgeBox"
+      },
+      {
+        "old": "say(\"terrain %s: tiles new %d, seam %d, old to edit %d; corridor segments %d\", MODE, #newTiles, #seamTiles, #oldTiles, W.corridorCount)",
+        "new": "say(\"terrain %s: tiles new %d, seam %d, old to edit %d; corridor segments %d; rock outcrops %d\", MODE, #newTiles, #seamTiles, #oldTiles, W.corridorCount, #outcrops)"
+      }
+    ]
+  }
+]

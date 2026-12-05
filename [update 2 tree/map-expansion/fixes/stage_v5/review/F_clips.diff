@@ -1,0 +1,169 @@
+diff --git a/pre/src/Shared/SkydiveIntroClips.lua b/src/Shared/SkydiveIntroClips.lua
+index b41ef9c..e310dca 100644
+--- a/pre/src/Shared/SkydiveIntroClips.lua
++++ b/src/Shared/SkydiveIntroClips.lua
+@@ -21,2 +21,8 @@
+ -- the vest's straps and buckle: [update 2 tree/map-expansion/reports/V3_F.md section 4). They are GUESSES until seen.
++-- V5 2026-11-28 (design reports/V5_design.md F17, report reports/V5_F.md):
++--   SkydiveIntroClips.getIn(seated)    SHOT G "GET IN" (3.2 s): from the vest take's last pose, three steps round the nose to
++--                                     the driver's door, a stand while it opens, the turn (its back to the seat), the sit; it
++--                                     ends EXACTLY in `seated` (the seated copy's joints at the swap: SkydiveIntro.seatedPose)
++--   SkydiveIntroClips.GetIn           G's moments; SkydiveIntroClips.sample(track, t) = CineRig's sampler (the same eases)
++--   (RING RUN's glance at the call, Clips.Call, is gone with shot E1)
+ local Clips = {}
+@@ -124,2 +130,128 @@ Clips.VestYaw = { { 0, 0 }, { 7.3, 0 }, { 8.0, -80 } }
+ 
++---------------------------------------------------------------------------------------------------------------------
++-- V5 2026-11-28: SHOT G "GET IN" (design F17; every angle and moment a GUESS on a standard R15)
++---------------------------------------------------------------------------------------------------------------------
++-- CineRig's keyframe sampler (Shared/AdminAbuse/CineRig `sample`, the same eases), here so the film's plan can read a take
++-- without the rig module
++local function ease(kind: any, x: number): number
++	if kind == nil then
++		return x * x * (3 - 2 * x)
++	elseif kind == "lin" then
++		return x
++	elseif kind == "out" then
++		return 1 - (1 - x) * (1 - x)
++	elseif kind == "in" then
++		return x * x
++	elseif kind == "snap" then
++		return 1 - (1 - x) ^ 4
++	elseif kind == "back" then
++		local c = 1.70158
++		local y = x - 1
++		return 1 + (c + 1) * y * y * y + c * y * y
++	end
++	return x
++end
++function Clips.sample(track: { any }, t: number): (number, number, number)
++	local n = #track
++	if t <= track[1][1] then
++		local k = track[1]
++		return k[2], k[3], k[4]
++	end
++	for i = 2, n do
++		local b = track[i]
++		if t <= b[1] then
++			local a = track[i - 1]
++			local u = ease(b[5], (t - a[1]) / math.max(1e-4, b[1] - a[1]))
++			return a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u, a[4] + (b[4] - a[4]) * u
++		end
++	end
++	local k = track[n]
++	return k[2], k[3], k[4]
++end
++
++-- G's moments (s into the shot): the walk (three steps, their landings), the stop at the door facing the car while it opens,
++-- the turn (its back to the seat), the sit (down outside, then in: THE SWAP at Swap, the seated copy shown from then on),
++-- the door shut (2.05 .. 2.45), the engine (Start on)
++Clips.GetIn = {
++	Walk = 0.95, Steps = { 0.10, 0.40, 0.70 }, Face = 0.65, -- (the walk's heading turns to face the car from Face to Walk)
++	Turn = 1.35, Sit = 1.75, Swap = 2.05, Start = 2.45, Len = 3.2,
++	DoorOpen = 0.95, DoorShut = 2.05,
++}
++
++-- every joint the take moves
++local GET_IN_JOINTS = { "Waist", "Neck", "RightShoulder", "RightElbow", "LeftShoulder", "LeftElbow", "RightWrist", "LeftWrist",
++	"RightHip", "RightKnee", "RightAnkle", "LeftHip", "LeftKnee", "LeftAnkle" }
++Clips.GetInJoints = GET_IN_JOINTS
++
++-- the walk and the stand (s, rx, ry, rz per joint), before the sit; the vest take's last pose comes first (the same take)
++local WALK = {
++	RightHip = { { 0.10, 26, 0, 0 }, { 0.25, -5, 0, 0 }, { 0.40, -20, 0, 0 }, { 0.55, 5, 0, 0 }, { 0.70, 24, 0, 0 }, { 0.83, -3, 0, 0 }, { 0.95, 0, 0, 0 } },
++	RightKnee = { { 0.10, -5, 0, 0 }, { 0.25, -4, 0, 0 }, { 0.40, -20, 0, 0 }, { 0.55, -40, 0, 0 }, { 0.70, -5, 0, 0 }, { 0.83, -6, 0, 0 }, { 0.95, 0, 0, 0 } },
++	LeftHip = { { 0.10, -20, 0, 0 }, { 0.25, 5, 0, 0 }, { 0.40, 26, 0, 0 }, { 0.55, -5, 0, 0 }, { 0.70, -18, 0, 0 }, { 0.83, 4, 0, 0 }, { 0.95, 0, 0, 0 } },
++	LeftKnee = { { 0.10, -20, 0, 0 }, { 0.25, -40, 0, 0 }, { 0.40, -5, 0, 0 }, { 0.55, -4, 0, 0 }, { 0.70, -18, 0, 0 }, { 0.83, -25, 0, 0 }, { 0.95, 0, 0, 0 } },
++	RightAnkle = { { 0.10, -6, 0, 0 }, { 0.40, 10, 0, 0 }, { 0.70, -6, 0, 0 }, { 0.95, 0, 0, 0 } },
++	LeftAnkle = { { 0.10, 10, 0, 0 }, { 0.40, -6, 0, 0 }, { 0.70, 10, 0, 0 }, { 0.95, 0, 0, 0 } },
++	RightShoulder = { { 0.10, -20, 0, 4 }, { 0.40, 20, 0, 4 }, { 0.70, -18, 0, 4 }, { 0.95, 2, 0, 4 } },
++	LeftShoulder = { { 0.10, 20, 0, -4 }, { 0.40, -20, 0, -4 }, { 0.70, 18, 0, -4 }, { 0.95, 2, 0, -4 } },
++	RightElbow = { { 0.10, 22, 0, 0 }, { 0.40, 30, 0, 0 }, { 0.70, 22, 0, 0 }, { 0.95, 10, 0, 0 } },
++	LeftElbow = { { 0.10, 30, 0, 0 }, { 0.40, 22, 0, 0 }, { 0.70, 30, 0, 0 }, { 0.95, 10, 0, 0 } },
++	Waist = { { 0.30, 0, 0, 0 }, { 0.95, 0, 0, 0 } },
++	Neck = { { 0.30, -6, 0, 0 }, { 0.95, -4, 0, 0 }, { 1.30, 8, 0, 0 }, { 1.45, -4, 0, 0 } },
++}
++-- the turn (a small dip of the knees) and the sit's middle (down outside the car: knees bent, leaning in, hands forward to the
++-- seat's edge); then the seated pose itself at Swap
++local TURN_SIT = {
++	RightHip = { { 1.35, 0, 0, 0 }, { 1.55, 6, 0, 0 }, { 1.75, 0, 0, 0 }, { 1.92, 62, 0, 0 } },
++	LeftHip = { { 1.35, 0, 0, 0 }, { 1.55, 6, 0, 0 }, { 1.75, 0, 0, 0 }, { 1.92, 62, 0, 0 } },
++	RightKnee = { { 1.35, 0, 0, 0 }, { 1.55, -10, 0, 0 }, { 1.75, 0, 0, 0 }, { 1.92, -62, 0, 0 } },
++	LeftKnee = { { 1.35, 0, 0, 0 }, { 1.55, -10, 0, 0 }, { 1.75, 0, 0, 0 }, { 1.92, -62, 0, 0 } },
++	RightAnkle = { { 1.75, 0, 0, 0 }, { 1.92, -10, 0, 0 } },
++	LeftAnkle = { { 1.75, 0, 0, 0 }, { 1.92, -10, 0, 0 } },
++	RightShoulder = { { 1.35, 2, 0, 4 }, { 1.75, 4, 0, 6 }, { 1.92, 40, 0, -10 } },
++	LeftShoulder = { { 1.35, 2, 0, -4 }, { 1.75, 4, 0, -6 }, { 1.92, 40, 0, 10 } },
++	RightElbow = { { 1.35, 10, 0, 0 }, { 1.92, 30, 0, 0 } },
++	LeftElbow = { { 1.35, 10, 0, 0 }, { 1.92, 30, 0, 0 } },
++	Waist = { { 1.75, 0, 0, 0 }, { 1.92, -10, 0, 0 } },
++	Neck = { { 1.75, -4, 0, 0 }, { 1.92, 4, 0, 0 } },
++}
++
++-- the take G plays on the standing copy: from the vest take's last pose (Clips.vest at its end) through the walk, the stand,
++-- the turn and the sit, to `seated` at Swap (= { [joint] = { rx, ry, rz } }: the seated copy's joints there, SkydiveIntro's
++-- seatedPose; a joint it lacks ends at 0) and held after
++function Clips.getIn(seated: { [string]: { number } }): any
++	local GI = Clips.GetIn
++	local tracks = {}
++	for _, name in GET_IN_JOINTS do
++		local tr = {}
++		local v = Clips.vest.tracks[name]
++		local first = if v then v[#v] else nil
++		table.insert(tr, { 0, if first then first[2] else 0, if first then first[3] else 0, if first then first[4] else 0 })
++		for _, src in { WALK[name], TURN_SIT[name] } do
++			if src then
++				for _, k in src do
++					if k[1] > tr[#tr][1] + 1e-4 then
++						table.insert(tr, { k[1], k[2], k[3], k[4], k[5] })
++					end
++				end
++			end
++		end
++		local s = seated[name] or { 0, 0, 0 }
++		-- (held until the sit, so a joint the turn / sit lists don't move stays still until it eases into the seat)
++		if tr[#tr][1] < GI.Sit - 1e-4 then
++			local k = tr[#tr]
++			table.insert(tr, { GI.Sit, k[2], k[3], k[4] })
++		end
++		table.insert(tr, { GI.Swap, s[1], s[2], s[3] })
++		tracks[name] = tr
++	end
++	return {
++		len = GI.Len,
++		tracks = tracks,
++		face = {
++			{ 0, look(nil, 0.6, nil, 0.2) }, { 0.5, look(nil, 0.3, nil, 0.4) }, { 1.2, look(nil, nil, 0.4, 0.5) },
++			{ 2.0, look(nil, 0.4, nil, 0.6) }, { 3.2, look(nil, 0.5, nil, 0.4) },
++		},
++	}
++end
++
+ ---------------------------------------------------------------------------------------------------------------------
+@@ -129,5 +261,3 @@ Clips.VestYaw = { { 0, 0 }, { 7.3, 0 }, { 8.0, -80 } }
+ -- hold: the same instant on both sides of every cut. Arms are left at the base pose (on the yoke) throughout.
+--- RING RUN 2026-11-27: ev.call (film s): the glance at the centre screen during the event cut's E1 (Clips.Call: s after it;
+--- the neck's degrees: +rx tips the head back, +ry turns it left, so Down < 0 and Turn < 0 = down and to the right). GUESSES.
+-Clips.Call = { From = 0.3, At = 0.75, Hold = 1.6, Back = 2.0, Down = -10, Turn = -25 }
++-- (V5 2026-11-28: RING RUN's glance at the call, Clips.Call and ev.call, gone with shot E1)
+ function Clips.seat(ev: any): any
+@@ -146,19 +276,2 @@ function Clips.seat(ev: any): any
+ 	table.insert(face, { s, look(nil, 0.5) })
+-	-- RING RUN 2026-11-27 (the event cut, ev.call = the film second the call's shot E1 begins): a glance down and right at the
+-	-- centre screen as it rings, held while the admin's face is up, back on the road ahead by Call.Back s: the E1 -> E2 cut is
+-	-- on a still head (no pose jump at the cut)
+-	local call = ev.call
+-	if type(call) == "number" then
+-		local CT = Clips.Call
+-		key(neck, call + CT.From, 0, 3, 0)
+-		key(neck, call + CT.At, CT.Down, CT.Turn, 0, "out")
+-		key(neck, call + CT.Hold, CT.Down, CT.Turn, 0)
+-		key(neck, call + CT.Back, 0, 3, 0)
+-		key(waist, call + CT.At, 0, CT.Turn * 0.2, 0)
+-		key(waist, call + CT.Hold, 0, CT.Turn * 0.2, 0)
+-		key(waist, call + CT.Back, 0, 0, 0)
+-		table.insert(face, { call + CT.At, look(nil, nil, 0.55, 0.35) })
+-		table.insert(face, { call + CT.Hold, look(nil, nil, 0.2, 0.75) })
+-		table.insert(face, { call + CT.Back, look(nil, 0.5, nil, 0.4) })
+-	end
+ 	local c, r = ev.contact, ev.release

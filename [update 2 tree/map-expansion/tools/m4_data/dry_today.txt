@@ -1,0 +1,4 @@
+  MapRoadNames: 29020 -> 29020 bytes; MapRoadNames: no MAP NAMES markers (a script from before contract M4): left as it is
+  MinimapPOI: 35993 -> 35993 bytes; MinimapPOI: no MAP NAMES markers (a script from before contract M4): left as it is
+  MapData: 123492 -> 125063 bytes; MapData: 55 anchors; regions on south, main, west, east, sky, rural, halo
+m4_emit: done -> C:/Users/physt/AppData/Local/Temp/claude/b07dc0221fa454cb/18d21277-e879-46bb-a3e8-6c2c4369aa42/scratchpad/dry

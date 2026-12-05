@@ -1,0 +1,43 @@
+FillJ         90 judged:   82 right,    8 scaled (7 in place, 1 back, 0 along),    0 replaced,   0 out; parts 8015 -> 8015; the most within 1,024 9126 -> 9126
+            rule 1 refused by: -
+            replaced by: -
+FillTW        96 judged:   14 right,    8 scaled (2 in place, 6 back, 0 along),   74 replaced,   0 out; parts 6315 -> 9334; the most within 1,024 9039 -> 11984
+            rule 1 refused by: building 22, road 23, too 26, walk 3
+            replaced by: kit 55, kit+suburb 16, suburb 2, suburb+suburb 1
+FillTE        96 judged:   14 right,    8 scaled (2 in place, 6 back, 0 along),   62 replaced,  12 out; parts 6315 -> 8631; the most within 1,024 9897 -> 12167
+            rule 1 refused by: building 20, road 23, too 26, walk 5
+            replaced by: kit 50, kit+suburb 8, kit+suburb+suburb 1, suburb 2, suburb+suburb 1
+FillTN        89 judged:   14 right,    8 scaled (6 in place, 1 back, 1 along),   58 replaced,   9 out; parts 6501 -> 8753; the most within 1,024 10014 -> 12140
+            rule 1 refused by: building 36, road 12, too 15, walk 4
+            replaced by: kit 42, kit+suburb 14, suburb 1, suburb+suburb 1
+Stopsmain     23 judged:   10 right,    2 scaled (0 in place, 0 back, 2 along),   11 replaced,   0 out; parts 3048 -> 3645; the most within 1,024 12308 -> 12308
+            rule 1 refused by: building 8, too 3
+            replaced by: kit 8, kit+kit 3
+FillC        481 judged:   86 right,  247 scaled (23 in place, 156 back, 68 along),   99 replaced,  49 out; parts 26467 -> 34973; the most within 1,024 10393 -> 12498
+            rule 1 refused by: building 48, road 9, walk 91
+            replaced by: kit 91, kit+kit 1, kit+prefab 1, prefab 6
+FillNH       237 judged:  111 right,  120 scaled (58 in place, 46 back, 16 along),    6 replaced,   0 out; parts 16325 -> 18353; the most within 1,024 10331 -> 11022
+            rule 1 refused by: building 2, walk 4
+            replaced by: kit+prefab 3, prefab+prefab 3
+StructNH      42 judged:    2 right,   22 scaled (13 in place, 3 back, 6 along),   15 replaced,   3 out; parts 1220 -> 2990; the most within 1,024 11022 -> 11095
+            rule 1 refused by: building 13, walk 5
+            replaced by: kit 6, kit+kit 9
+DistrictNH   160 judged:   31 right,   25 scaled (0 in place, 14 back, 11 along),   65 replaced,  39 out; parts 4787 -> 9904; the most within 1,024 11441 -> 12452
+            rule 1 refused by: building 49, road 13, walk 42
+            replaced by: kit 65
+FillEW       150 judged:   15 right,  106 scaled (47 in place, 37 back, 22 along),   29 replaced,   0 out; parts 7460 -> 14933; the most within 1,024 6142 -> 11287
+            rule 1 refused by: building 9, walk 20
+            replaced by: kit 4, kit+kit 2, kit+prefab 14, prefab 3, prefab+prefab 6
+FillEE       156 judged:   13 right,  113 scaled (49 in place, 41 back, 23 along),   30 replaced,   0 out; parts 8455 -> 15118; the most within 1,024 6196 -> 10281
+            rule 1 refused by: building 3, road 3, walk 24
+            replaced by: kit 5, kit+kit 5, kit+prefab 12, prefab 4, prefab+prefab 4
+FillSK        46 judged:   19 right,   22 scaled (14 in place, 5 back, 3 along),    5 replaced,   0 out; parts 6081 -> 6779; the most within 1,024 7810 -> 8503
+            rule 1 refused by: walk 5
+            replaced by: kit 3, kit+kit 1, kit+prefab 1
+ALL: 411 right, 689 scaled, 454 replaced, 112 out; 562 replacement buildings (kit 441, prefab 70, suburb 51); 135 lots planned fewer or none for the part budget
+kit buildings by folder and storeys: DistrictNH 2 20, DistrictNH 3 13, DistrictNH 4 32, FillC 2 38, FillC 3 36, FillC 4 12, FillC 5 8, FillEE 2 10, FillEE 3 11, FillEE 4 6, FillEW 2 3, FillEW 3 5, FillEW 4 14, FillNH 3 1, FillNH 6 2, FillSK 2 4, FillSK 3 1, FillSK 4 1, FillTE 1 28, FillTE 2 31, FillTN 1 23, FillTN 2 33, FillTW 1 33, FillTW 2 38, Stopsmain 1 7, Stopsmain 2 7, StructNH 2 5, StructNH 3 18, StructNH 4 1
+the budget model's unseen parts per circle: DistrictNH 3056, FillC 412, FillEE 0, FillEW 1043, FillJ 4078, FillNH 2710, FillSK 1427, FillTE 2710, FillTN 2710, FillTW 2710, Stopsmain 2710, StructNH 2710 (towns and stops: the median 2710)
+road pieces offline: 11289; spots 29; taken lots 13
+F.kitFit: 566 widths 13.5 .. 70, 0 off the kit's rule
+problems in the planned replacements: 0
+wrote tools/f4_data/proof.json

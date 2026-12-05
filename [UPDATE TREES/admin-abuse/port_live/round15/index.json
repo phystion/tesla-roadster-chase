@@ -1,0 +1,46 @@
+[
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.Config",
+  "file": "src/Shared/AdminAbuse/Config.lua"
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineDirector",
+  "file": "src/Shared/AdminAbuse/CineDirector.lua"
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineAudio",
+  "file": "src/Shared/AdminAbuse/CineAudio.lua"
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroCast",
+  "file": "src/Shared/IntroCast.lua"
+ },
+ {
+  "path": "ServerScriptService.Services.AdminAbuseService",
+  "file": "src/Server/Services/AdminAbuseService.lua"
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminAbuseSync",
+  "file": "src/Server/Lib/AdminAbuseSync.lua"
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminRun",
+  "file": "src/Server/Lib/AdminRun.lua"
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AdminAbusePanel",
+  "file": "src/Client/UI/AdminAbusePanel.lua"
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Cinematic",
+  "file": "src/Shared/Cinematic.lua"
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroAudio",
+  "file": "src/Shared/IntroAudio.lua"
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroAudioConfig",
+  "file": "src/Shared/IntroAudioConfig.lua"
+ }
+]

@@ -1,0 +1,2 @@
+Bayline piece 14.80 long, its free end at (3334.9, 344.8): turned 2.00 away over 14.80 (1 in 7.4); the joint partner's end inside the turned piece: Bayline yes; rays along the old line meeting an end face: 0
+ZHarborLine piece 11.18 long, its free end at (-11064.5, -888.6): turned 1.86 away over 11.18 (1 in 6.0); the joint partner's end inside the turned piece: ZHarborLine yes; rays along the old line meeting an end face: 0

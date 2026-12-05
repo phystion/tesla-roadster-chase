@@ -1,0 +1,517 @@
+{
+ "roles": {
+  "Interior": {
+   "tris": 544,
+   "verts": 702,
+   "center": [
+    0.0,
+    1.925,
+    -0.0736
+   ],
+   "size": [
+    5.8782,
+    2.39,
+    3.7528
+   ],
+   "quality": {
+    "tris": 544,
+    "degenerate": 0,
+    "doubled": 0,
+    "open_edges": 40,
+    "non_manifold_edges": 0
+   },
+   "pieces": [
+    [
+     "door_card_L",
+     48
+    ],
+    [
+     "door_card_R",
+     48
+    ],
+    [
+     "armrest",
+     32
+    ],
+    [
+     "seat0_L",
+     32
+    ],
+    [
+     "seat0_R",
+     32
+    ],
+    [
+     "seat1_L",
+     48
+    ],
+    [
+     "seat1_R",
+     48
+    ],
+    [
+     "seat2_L",
+     48
+    ],
+    [
+     "seat2_R",
+     48
+    ],
+    [
+     "seat3_L",
+     48
+    ],
+    [
+     "seat3_R",
+     48
+    ],
+    [
+     "seat4_L",
+     32
+    ],
+    [
+     "seat4_R",
+     32
+    ]
+   ],
+   "sha256": "677022812bf5519d5b204780c596f832e4931aadfc36c30bcadfb65cd55e7971",
+   "upload_sha256": null,
+   "changed": true,
+   "new_role": true,
+   "same_as_variant_A": true
+  },
+  "CabinTrim": {
+   "tris": 810,
+   "verts": 1081,
+   "center": [
+    0.0,
+    2.235,
+    -1.25
+   ],
+   "size": [
+    5.9995,
+    3.0401,
+    7.57
+   ],
+   "quality": {
+    "tris": 810,
+    "degenerate": 0,
+    "doubled": 0,
+    "open_edges": 304,
+    "non_manifold_edges": 0
+   },
+   "pieces": [
+    [
+     "floor",
+     52
+    ],
+    [
+     "firewall",
+     12
+    ],
+    [
+     "kick_L",
+     32
+    ],
+    [
+     "kick_R",
+     32
+    ],
+    [
+     "sill_L",
+     8
+    ],
+    [
+     "sill_R",
+     8
+    ],
+    [
+     "rear_corner_L",
+     28
+    ],
+    [
+     "rear_corner_R",
+     28
+    ],
+    [
+     "dash",
+     234
+    ],
+    [
+     "column",
+     80
+    ],
+    [
+     "console_stack",
+     32
+    ],
+    [
+     "console_tunnel",
+     32
+    ],
+    [
+     "bulkhead_low",
+     12
+    ],
+    [
+     "rear_headliner",
+     48
+    ],
+    [
+     "seal_rail_L",
+     45
+    ],
+    [
+     "seal_rail_R",
+     45
+    ],
+    [
+     "seal_rear",
+     8
+    ],
+    [
+     "inner_liner",
+     74
+    ]
+   ],
+   "sha256": "342f647cedd6e62c5e93e550dca5845170ffa38f33862d664f002b4db33ab6f1",
+   "upload_sha256": null,
+   "changed": true,
+   "new_role": true,
+   "same_as_variant_A": false
+  },
+  "Glass": {
+   "tris": 196,
+   "verts": 500,
+   "center": [
+    0.0364,
+    2.97,
+    -1.1301
+   ],
+   "size": [
+    5.8669,
+    1.3799,
+    8.083
+   ],
+   "kept_faces": 196,
+   "dropped_faces": 51,
+   "sha256": "ed360c56051356e48770306d61c28cccb54107900f64a7675dd1ff430e2fd688",
+   "upload_sha256": "57e53a74fc299e25a6f8a18a68694a9fb4b4197974649179f8b3d1299dff6f45",
+   "changed": true,
+   "new_role": false,
+   "same_as_variant_A": true
+  },
+  "Trim": {
+   "tris": 4438,
+   "copied_from_upload": true,
+   "sha256": "f6fc3accf66145f0134554226d296ca1487de016b92ff04a42af463cf5c41f2d",
+   "upload_sha256": "f6fc3accf66145f0134554226d296ca1487de016b92ff04a42af463cf5c41f2d",
+   "changed": false,
+   "new_role": false,
+   "same_as_variant_A": true
+  },
+  "HeadLamp": {
+   "tris": 92,
+   "copied_from_upload": true,
+   "sha256": "835814f27e79bff7b9bde20b17503a1956811ad8f99634f77070a107feb487ef",
+   "upload_sha256": "835814f27e79bff7b9bde20b17503a1956811ad8f99634f77070a107feb487ef",
+   "changed": false,
+   "new_role": false,
+   "same_as_variant_A": true
+  },
+  "TailLamp": {
+   "tris": 102,
+   "copied_from_upload": true,
+   "sha256": "00b3ba66f9133b529d00170b3d4d2f8849a249f98b4bb2313ec2e1519867c6c0",
+   "upload_sha256": "00b3ba66f9133b529d00170b3d4d2f8849a249f98b4bb2313ec2e1519867c6c0",
+   "changed": false,
+   "new_role": false,
+   "same_as_variant_A": true
+  },
+  "Rim": {
+   "tris": 325,
+   "copied_from_upload": true,
+   "sha256": "62d1a308286e405ef5775d1072b38f7268ceaa20d43bbd61f43e17f8064d16e8",
+   "upload_sha256": "62d1a308286e405ef5775d1072b38f7268ceaa20d43bbd61f43e17f8064d16e8",
+   "changed": false,
+   "new_role": false,
+   "same_as_variant_A": true
+  },
+  "Tyre": {
+   "tris": 191,
+   "copied_from_upload": true,
+   "sha256": "237732f810c48b35afffbcff4b674d6c5e8a54f272ef44229bdcbea06894996e",
+   "upload_sha256": "237732f810c48b35afffbcff4b674d6c5e8a54f272ef44229bdcbea06894996e",
+   "changed": false,
+   "new_role": false,
+   "same_as_variant_A": true
+  },
+  "Paint": {
+   "tris": 5058,
+   "verts": 11925,
+   "center": [
+    0.0244,
+    2.0325,
+    -0.5288
+   ],
+   "size": [
+    7.6643,
+    3.445,
+    15.3682
+   ],
+   "sha256": "74369f0a444388941ed166f0471820fef363db713b932e8781cd1ba44930bf6e",
+   "upload_sha256": "a55d9b9c6cf7346c2414f05ee8db46713bcd7adccb0c2d69cd070a3b3a231109",
+   "changed": true,
+   "new_role": false,
+   "same_as_variant_A": false
+  },
+  "GlassRoof": {
+   "tris": 106,
+   "verts": 225,
+   "center": [
+    0.0,
+    3.6952,
+    -0.1888
+   ],
+   "size": [
+    3.44,
+    0.3697,
+    3.6177
+   ],
+   "sha256": "41df606a34e88cf3705c34949a56d2fc50ae32e3d519adb332eaa88feee81e8c",
+   "upload_sha256": null,
+   "changed": true,
+   "new_role": true,
+   "same_as_variant_A": false
+  }
+ },
+ "notes": {
+  "floor_half_width_by_z": {
+   "-3.0": 2.443,
+   "-2.5": 2.443,
+   "-1.95": 2.969,
+   "-1.0": 2.889,
+   "0.0": 2.805,
+   "1.0": 2.72,
+   "1.36": 2.69
+  },
+  "firewall_half_width": 2.468,
+  "side_glass_low_by_z": {
+   "-1.95": [
+    2.834,
+    2.5
+   ],
+   "-1.1": [
+    2.764,
+    2.57
+   ],
+   "-0.25": [
+    2.695,
+    2.64
+   ],
+   "0.6": [
+    2.601,
+    2.72
+   ],
+   "1.38": [
+    2.481,
+    2.83
+   ]
+  },
+  "rear_corner": {
+   "z": 1.4,
+   "rows": [
+    [
+     -2.108,
+     1.6,
+     1.4
+    ],
+    [
+     -2.836,
+     2.05,
+     1.4
+    ],
+    [
+     -2.623,
+     2.45,
+     1.4
+    ],
+    [
+     -2.474,
+     2.826,
+     1.4
+    ]
+   ]
+  },
+  "dash": {
+   "lip_z": -1.32,
+   "lip_top_y_max": 2.6,
+   "front_edge_by_x": {
+    "-2.45": [
+     -4.5,
+     2.618
+    ],
+    "-2.1": [
+     -4.59,
+     2.609
+    ],
+    "-1.7": [
+     -4.68,
+     2.601
+    ],
+    "-1.3": [
+     -4.76,
+     2.596
+    ],
+    "-0.85": [
+     -4.85,
+     2.59
+    ],
+    "-0.4": [
+     -4.89,
+     2.562
+    ],
+    "0.0": [
+     -5.0,
+     2.501
+    ],
+    "0.4": [
+     -5.05,
+     2.551
+    ],
+    "0.85": [
+     -4.91,
+     2.574
+    ],
+    "1.3": [
+     -4.78,
+     2.593
+    ],
+    "1.7": [
+     -4.66,
+     2.612
+    ],
+    "2.1": [
+     -4.57,
+     2.62
+    ],
+    "2.45": [
+     -4.41,
+     2.647
+    ]
+   }
+  },
+  "column": {
+   "enters_dash_at_t": 0.809
+  },
+  "bulkhead_low": {
+   "z": 1.384,
+   "half_width": 2.66
+  },
+  "headliner_front_edge": [
+   [
+    -2.0,
+    3.425,
+    1.61
+   ],
+   [
+    -1.5,
+    3.447,
+    1.61
+   ],
+   [
+    -1.0,
+    3.47,
+    1.61
+   ],
+   [
+    -0.5,
+    3.493,
+    1.61
+   ],
+   [
+    0.0,
+    3.516,
+    1.61
+   ],
+   [
+    0.5,
+    3.497,
+    1.61
+   ],
+   [
+    1.0,
+    3.474,
+    1.61
+   ],
+   [
+    1.5,
+    3.45,
+    1.61
+   ],
+   [
+    2.0,
+    3.479,
+    1.61
+   ]
+  ],
+  "seals": {
+   "seal_rail_L": {
+    "segments": 103,
+    "top_corners": 64,
+    "bottom_corners": 70,
+    "span": [
+     -1.8808,
+     1.62
+    ],
+    "triangles": 45,
+    "polygon_area": 0.71571,
+    "triangles_area": 0.71571
+   },
+   "seal_rail_R": {
+    "segments": 92,
+    "top_corners": 65,
+    "bottom_corners": 66,
+    "span": [
+     -1.8849,
+     1.62
+    ],
+    "triangles": 45,
+    "polygon_area": 0.72092,
+    "triangles_area": 0.72092
+   },
+   "seal_rear": {
+    "segments": 27,
+    "top_corners": 8,
+    "bottom_corners": 8,
+    "span": [
+     -1.72,
+     1.72
+    ],
+    "triangles": 8,
+    "polygon_area": 0.70072,
+    "triangles_area": 0.70072
+   }
+  },
+  "kept_corners_on_the_floor_plane": 0,
+  "exposure": {
+   "parents_cut": 158,
+   "seen_from_outside": 66,
+   "walls_cut_at_their_lip": 33
+  },
+  "inner_liner_seen_faces": 171,
+  "inner_liner_faces": 74
+ },
+ "roof": {
+  "X_CUT": 1.72,
+  "Z_CUT": 1.62,
+  "Y_MIN": 3.25,
+  "paint_whole": 4865,
+  "paint_pieces": 193,
+  "glass_roof_pieces": 106,
+  "dropped_pieces": 179,
+  "parents_cut": 158
+ },
+ "tris_body": 11346,
+ "tris_with_uploaded_wheel_meshes": 11862
+}

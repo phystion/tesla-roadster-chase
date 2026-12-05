@@ -1,0 +1,27 @@
+the writer: the block from layouts/south.lua (as built) against src's MX SOUTH block: 0 lines differ (but a last digit)
+slip rows: written from the built layout = src's (18 rows); the re-laid layout's = the built one's: true
+the new RoadNetwork: 502253 bytes (standing 473901)
+names of the gone lit crossings taken by the district's two lit junctions: MXC_5506_6050 8.9 studs from where the grid's stood; MXC_5992_6050 31.4 studs from where the grid's stood
+nodes: 6152 standing; gone 8 (all inside the district: true): MXC_5020_5120 MXC_5020_6980 MXC_5506_5585 MXC_5506_6515 MXC_5992_5120 MXC_5992_5585 MXC_5992_6515 MXC_5992_6980; moved 0 = true; new 457
+edges: 6504 standing; 6477 stay unchanged (0 differ); 27 go, 27 of them with AI traffic, on: CAv0 (4), CAv1 (4), CAv2 (4), CSt0_0 (1), CSt0_1 (1), CSt0_2 (1), CSt1_0 (1), CSt1_1 (1), CSt1_2 (1), CSt2_0 (1), CSt2_1 (1), CSt2_2 (1), CSt3_0 (1), CSt3_1 (1), CSt3_2 (1), CSt4_0 (1), CSt4_1 (1), CSt4_2 (1)
+new edges: the shortest 6.02 studs (none under 6: true)
+junctions with lights: 95 standing, 95 after (gone: ; new at the end: ; kept names: MXC_5992_6050 MXC_5506_6050); lights whose place in the list (their offset) changes: 0
+standing approaches checked: 12964; changed outside the district: 0; changed at the seam (listed): 1
+  seam: MXC_5020_6515 from MXCR_59: nil -> stop
+the district's own 19 junctions: 15 approaches stop, 7 at lights, 38 go on
+  MXC_6478_5120: MXCR_06(signal) MXC_6478_5585(signal) MXC_6964_5120(signal) MXC_FOC_01(signal)
+  MXC_6478_5585: MXC_6478_5120(signal) MXC_6478_6050(signal) MXC_6964_5585(signal) MXC_FSP_01(signal)
+  MXC_6478_6050: MXC_6478_5585(signal) MXC_6478_6515(signal) MXC_6964_6050(signal)
+  MXC_6478_6515: MXC_6478_6050(signal) MXC_6478_6980(signal) MXC_6964_6515(signal) MXC_FSP_82(signal)
+  MXC_6478_6980: MXCR_48(signal) MXC_6478_6515(signal) MXC_6964_6980(signal) MXC_FOC_81(signal)
+  MXC_5506_5120: MXCR_02(nil) MXC_FBD_01(stop) MXC_FSandpiper_14(nil)
+  MXC_5506_6980: MXCR_52(nil) MXC_FBD_54(stop) MXC_FPlover_14(nil)
+  MXC_5020_5585: MXCR_63(nil) MXC_FBD_19(nil) MXC_FBD_21(nil) MXC_FMarlin_26(nil)
+  MXC_5020_6050: MXCR_61(signal) MXC_FAX_33(signal) MXC_FBD_22(signal) MXC_FBD_24(signal)
+  MXC_5020_6515: MXCR_59(stop) MXC_FBD_34(nil) MXC_FBD_36(nil)
+slip sides resolved: 79 standing, 79 after, changed 0
+new chains: 25; their ends reached from Downtown (D1) and back: all
+AI traffic (the file's switch, variant B): 220 new traffic edges on CZBeach, CZOuter, CZSpine; every one continued at both ends: true
+switch off: 0 new traffic edges
+45_signals' poles in and at the district (tools/z3b_data/furniture.json): 30 light poles, 18 stop signs
+RESULT: 0 failed

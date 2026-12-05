@@ -1,0 +1,14 @@
+[
+ {
+  "key": "Violet",
+  "file": "build/upload/galaxy_Violet.b64",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "key": "Rose",
+  "file": "build/upload/galaxy_Rose.b64",
+  "w": 1024,
+  "h": 1024
+ }
+]

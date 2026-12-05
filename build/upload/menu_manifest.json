@@ -1,0 +1,374 @@
+[
+ {
+  "name": "btn_primary",
+  "file": "build/upload/menu_btn_primary.b64",
+  "w": 1024,
+  "h": 195
+ },
+ {
+  "name": "btn_secondary",
+  "file": "build/upload/menu_btn_secondary.b64",
+  "w": 1024,
+  "h": 185
+ },
+ {
+  "name": "logo",
+  "file": "build/upload/menu_logo.b64",
+  "w": 1024,
+  "h": 293
+ },
+ {
+  "name": "trophy",
+  "file": "build/upload/menu_trophy.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "logo_trc",
+  "file": "build/upload/menu_logo_trc.b64",
+  "w": 1024,
+  "h": 462
+ },
+ {
+  "name": "logo_trc_color",
+  "file": "build/upload/menu_logo_trc_color.b64",
+  "w": 1024,
+  "h": 462
+ },
+ {
+  "name": "logo_trc_police",
+  "file": "build/upload/menu_logo_trc_police.b64",
+  "w": 1024,
+  "h": 462
+ },
+ {
+  "name": "bar_fill",
+  "file": "build/upload/menu_bar_fill.b64",
+  "w": 1024,
+  "h": 129
+ },
+ {
+  "name": "loading_art",
+  "file": "build/upload/menu_loading_art.b64",
+  "w": 1024,
+  "h": 520
+ },
+ {
+  "name": "garage",
+  "file": "build/upload/menu_garage.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "bestchase",
+  "file": "build/upload/menu_bestchase.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "wing",
+  "file": "build/upload/menu_wing.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "loading_bg",
+  "file": "build/upload/menu_loading_bg.b64",
+  "w": 1024,
+  "h": 576
+ },
+ {
+  "name": "logo_trl_police",
+  "file": "build/upload/menu_logo_trl_police.b64",
+  "w": 1024,
+  "h": 462
+ },
+ {
+  "name": "upgrades",
+  "file": "build/upload/menu_upgrades.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "rims",
+  "file": "build/upload/menu_rims.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "doors",
+  "file": "build/upload/menu_doors.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "cabin",
+  "file": "build/upload/menu_cabin.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "callcar",
+  "file": "build/upload/menu_callcar.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "loading_pattern",
+  "file": "build/upload/menu_loading_pattern.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "bucket_body",
+  "file": "build/upload/menu_bucket_body.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "bucket_paint",
+  "file": "build/upload/menu_bucket_paint.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "bucket_galaxy_violet",
+  "file": "build/upload/menu_bucket_galaxy_violet.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "bucket_galaxy_rose",
+  "file": "build/upload/menu_bucket_galaxy_rose.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "handling",
+  "file": "build/upload/menu_handling.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "speed",
+  "file": "build/upload/menu_speed.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "glow_base",
+  "file": "build/upload/menu_glow_base.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "glow_fx",
+  "file": "build/upload/menu_glow_fx.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "jets_base",
+  "file": "build/upload/menu_jets_base.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "jets_fx",
+  "file": "build/upload/menu_jets_fx.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "jets_top",
+  "file": "build/upload/menu_jets_top.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "trail_base",
+  "file": "build/upload/menu_trail_base.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "trail_fx",
+  "file": "build/upload/menu_trail_fx.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "trail_top",
+  "file": "build/upload/menu_trail_top.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "tint_base",
+  "file": "build/upload/menu_tint_base.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "tint_fx",
+  "file": "build/upload/menu_tint_fx.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "tint_top",
+  "file": "build/upload/menu_tint_top.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "cabin_base",
+  "file": "build/upload/menu_cabin_base.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "cabin_fx",
+  "file": "build/upload/menu_cabin_fx.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "cabin_top",
+  "file": "build/upload/menu_cabin_top.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "doors_gullwing_base",
+  "file": "build/upload/menu_doors_gullwing_base.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "doors_butterfly_base",
+  "file": "build/upload/menu_doors_butterfly_base.b64",
+  "w": 512,
+  "h": 384
+ },
+ {
+  "name": "engine_tier_base",
+  "file": "build/upload/menu_engine_tier_base.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "engine_tier_fx",
+  "file": "build/upload/menu_engine_tier_fx.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "invite",
+  "file": "build/upload/menu_invite.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "like",
+  "file": "build/upload/menu_like.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "logo_re_police",
+  "file": "build/upload/menu_logo_re_police.b64",
+  "w": 1024,
+  "h": 370
+ },
+ {
+  "name": "Cash27_S",
+  "file": "build/upload/menu_Cash27_S.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "Cash27_M",
+  "file": "build/upload/menu_Cash27_M.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "Cash27_L",
+  "file": "build/upload/menu_Cash27_L.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "Cash27_XL",
+  "file": "build/upload/menu_Cash27_XL.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "lock",
+  "file": "build/upload/menu_lock.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "building",
+  "file": "build/upload/menu_building.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "closecall",
+  "file": "build/upload/menu_closecall.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "crew-v2",
+  "file": "build/upload/menu_crew-v2.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "copBadge",
+  "file": "build/upload/menu_copBadge.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "thiefMask",
+  "file": "build/upload/menu_thiefMask.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "playerChase",
+  "file": "build/upload/menu_playerChase.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "arrestSpeed",
+  "file": "build/upload/menu_arrestSpeed.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "body_v2",
+  "file": "build/upload/menu_body_v2.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "body_roadster",
+  "file": "build/upload/menu_body_roadster.b64",
+  "w": 512,
+  "h": 512
+ },
+ {
+  "name": "crate_premium",
+  "file": "build/upload/menu_crate_premium.b64",
+  "w": 512,
+  "h": 512
+ }
+]

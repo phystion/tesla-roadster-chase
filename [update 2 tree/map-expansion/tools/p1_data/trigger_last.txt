@@ -1,0 +1,8 @@
+desktop 60 fps, slices x1: 10 drives at 310 studs/s, 0 with a city due before ready, worst 0.0 s
+desktop 60 fps, slices x3: 10 drives at 310 studs/s, 2 with a city due before ready, worst 5.9 s; spawn -> Neon Harbor: Neon Harbor 5.9 s; spawn -> Jackpot City: Jackpot City 1.5 s
+desktop 30 fps, slices x1: 10 drives at 310 studs/s, 0 with a city due before ready, worst 0.0 s
+desktop 30 fps, slices x3: 10 drives at 310 studs/s, 8 with a city due before ready, worst 10.3 s; spawn -> Neon Harbor: Neon Harbor 10.3 s; spawn -> Summit City: Summit City 10.3 s; spawn -> Jackpot City: Jackpot City 9.7 s; spawn -> Coral Key: Coral Key 9.1 s
+phone   60 fps, slices x1: 90 drives at 310 studs/s, 0 with a city due before ready, worst 0.0 s
+phone   60 fps, slices x3: 90 drives at 310 studs/s, 9 with a city due before ready, worst 3.1 s; Coral Key -> Neon Harbor: Neon Harbor 3.1 s; North Town -> Neon Harbor: Neon Harbor 3.0 s; Halo City -> Neon Harbor: Neon Harbor 3.0 s; Jackpot City -> Neon Harbor: Neon Harbor 2.9 s
+phone   30 fps, slices x1: 90 drives at 310 studs/s, 0 with a city due before ready, worst 0.0 s
+phone   30 fps, slices x3: 90 drives at 310 studs/s, 26 with a city due before ready, worst 10.6 s; Cloud Nine -> Neon Harbor: Neon Harbor 10.6 s; Coral Key -> Neon Harbor: Neon Harbor 10.5 s; Jackpot City -> Neon Harbor: Neon Harbor 10.3 s; Downtown -> Neon Harbor: Neon Harbor 10.1 s

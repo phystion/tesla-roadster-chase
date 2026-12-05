@@ -1,0 +1,89 @@
+"""The 7 GROUND race routes through the current city (city agent, races local copy 2026-11-06).
+
+Each route: checkpoints (cp) and path points (via) in lap order, XZ in studs; Y comes from the probe
+(the real surface in races.rbxl). Heading convention: yaw 0 = north (-Z), 90 = west, 180 = south,
+-90 = east. A cp's yaw defaults to the direction it is entered from (previous path point -> cp).
+
+Widths: city street 36 + sidewalks -> gates 52; boulevards 52 (+14 sidewalks) -> 70; highways 66 ->
+76 (posts just outside the barriers); dirt 28 -> 40; alleys 20 (pipe walls) -> 22.
+"""
+import math
+
+from city_core import Route, yaw_of
+
+RINGR = 420.0
+C_NE, C_SE, C_SW, C_NW = (1130.0, -730.0), (1130.0, 630.0), (-830.0, 630.0), (-830.0, -730.0)
+
+# The city's loops (build/map/citystunts.lua, stunts.lua; checked against Map.StuntGates):
+# entry point on the surface, travel direction at the entry, sideways shift of the exit, radius.
+LOOPS = {
+    "PlazaLoop": {"entry": (520.0, 250.0), "look": (0.0, 1.0), "shift": (-34.0, 0.0), "R": 36.0, "w": 28.0, "entryY": 0.8},
+    "InterchangeLoop": {"entry": (1990.0, -185.0), "look": (-1.0, 0.0), "shift": (0.0, -34.0), "R": 36.0, "w": 28.0, "entryY": 0.4},
+    "ViaductLoop": {"entry": (-2100.0, 360.0), "look": (0.0, 1.0), "shift": (-34.0, 0.0), "R": 36.0, "w": 28.0, "entryY": 0.4},
+    "IndustrialLoop": {"entry": (-380.0, -900.0), "look": (1.0, 0.0), "shift": (0.0, 32.0), "R": 36.0, "w": 26.0, "entryY": 0.38},
+    "ParkLoop": {"entry": (1080.0, 250.0), "look": (0.0, 1.0), "shift": (80.0, 0.0), "R": 55.0, "w": 66.0, "entryY": 0.4},
+    "BeachLoop": {"entry": (1582.0, 2321.5), "look": (-0.998, -0.063), "shift": (-2.1, 33.9), "R": 36.0, "w": 28.0, "entryY": 0.3},
+    # BeachLoop: entry from the Loop_1 / Loop_3 gates (26 before / after the loop), see beach_loop()
+}
+
+
+def ring_pt(corner, phi_deg):
+    """Point on a ring corner arc for clockwise travel, phi 0..90 from the straight before it."""
+    p = math.radians(phi_deg)
+    R = RINGR
+    if corner == "NE":
+        c = C_NE
+        return (c[0] + R * math.sin(p), c[1] - R * math.cos(p)), yaw_of(math.cos(p), math.sin(p))
+    if corner == "SE":
+        c = C_SE
+        return (c[0] + R * math.cos(p), c[1] + R * math.sin(p)), yaw_of(-math.sin(p), math.cos(p))
+    if corner == "SW":
+        c = C_SW
+        return (c[0] - R * math.sin(p), c[1] + R * math.cos(p)), yaw_of(-math.cos(p), -math.sin(p))
+    if corner == "NW":
+        c = C_NW
+        return (c[0] - R * math.cos(p), c[1] - R * math.sin(p)), yaw_of(math.sin(p), -math.cos(p))
+    raise ValueError(corner)
+
+
+def ring_arc(route, corner, phis, reverse=False, cp_at=(), w=76, **kw):
+    for phi in phis:
+        (x, z), yaw = ring_pt(corner, phi)
+        if reverse:
+            yaw = yaw + 180.0
+        if phi in cp_at:
+            route.cp(x, z, w, yaw=yaw, **kw)
+        else:
+            route.via(x, z)
+
+
+def coast_z(x):
+    X0, X1, Z, AMP = -1700.0, 3000.0, 2150.0, 80.0
+    u = min(1.0, max(0.0, (x - X0) / (X1 - X0)))
+    return Z + AMP * (1 - math.cos(u * 4 * math.pi)) / 2
+
+
+def coast_yaw_west(x):
+    return yaw_of(-4.0, coast_z(x - 2) - coast_z(x + 2))
+
+
+def coast_yaw_east(x):
+    return yaw_of(4.0, coast_z(x + 2) - coast_z(x - 2))
+
+
+def loop_cps(route, name, w=None, before=26.0, after=50.0, rs_back=110.0, **kw):
+    """Three checkpoints for a loop: entry runway, the top (inside the loop, up = toward its centre),
+    exit runway. The top one can only be crossed by riding the loop. A respawn at the entry gate puts
+    the car rs_back studs before the loop (a run-up), facing it."""
+    L = LOOPS[name]
+    ex, ez = L["entry"]
+    lx, lz = L["look"]
+    sx, sz = L["shift"]
+    w = w or (L["w"] + 6)
+    yaw = yaw_of(lx, lz)
+    route.cp(ex - lx * before, ez - lz * before, w, yaw=yaw, name=name + " in", fit=False,
+             rs=(ex - lx * rs_back, ez - lz * rs_back, yaw), **kw)
+    route.cp(ex + sx / 2, ez + sz / 2, w, name=name + " top", loop_top=name, h=26, style="Hoop")
+    route.cp(ex + sx + lx * after, ez + sz + lz * after, w, yaw=yaw, name=name + " out", fit=False, **kw)
+
+

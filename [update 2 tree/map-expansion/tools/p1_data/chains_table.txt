@@ -1,0 +1,734 @@
+Cloud Nine     SKAv1_N        L share 0.98 n   94 len     474 inner   0.00 width 12.00 [ 5.23 41.31] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv1_N        R share 1.00 n   94 len     474 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv1_S        L share 1.00 n   38 len     208 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv1_S        R share 1.00 n   38 len     208 inner   0.00 width 12.00 [ 8.37 40.32] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv2_N        L share 1.00 n   98 len     520 inner   0.00 width 14.00 [14.00 40.35] kerb 0.4 [0.4 0.4] road w52
+Cloud Nine     SKAv2_N        R share 1.00 n   98 len     520 inner   0.00 width 14.00 [14.00 42.00] kerb 0.4 [0.4 0.4] road w52
+Cloud Nine     SKAv2_S        L share 1.00 n   48 len     254 inner   0.00 width 14.00 [14.00 41.94] kerb 0.4 [0.4 0.4] road w52
+Cloud Nine     SKAv2_S        R share 1.00 n   48 len     254 inner   0.00 width 14.00 [14.00 42.00] kerb 0.4 [0.4 0.4] road w52
+Cloud Nine     SKAv3_N        L share 1.00 n   94 len     474 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv3_N        R share 1.00 n   94 len     474 inner   0.00 width 12.00 [ 7.82 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv3_S        L share 0.95 n   38 len     208 inner   0.00 width 12.00 [ 6.38 41.24] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKAv3_S        R share 1.00 n   38 len     208 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_1        L share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_1        R share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_2        L share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_2        R share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_E        L share 0.94 n   46 len     237 inner   0.00 width 12.00 [ 6.64 41.58] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_E        R share 1.00 n   46 len     237 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_W        L share 1.00 n   46 len     237 inner   0.00 width 12.00 [12.00 40.67] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt1_W        R share 0.96 n   46 len     237 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_1        L share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_1        R share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_2        L share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_2        R share 1.00 n   47 len     240 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_E        L share 1.00 n   45 len     234 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_E        R share 0.96 n   45 len     234 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_W        L share 0.93 n   45 len     234 inner   0.00 width 12.00 [ 5.48 40.70] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SKSt2_W        R share 1.00 n   45 len     234 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Cloud Nine     SkyRing        L share 0.99 n  555 len    2810 inner  -2.00 width 20.71 [ 7.67 42.00] kerb 0.4 [0.4 0.4] road w52
+Cloud Nine     SkyRing        R share 1.00 n  555 len    2810 inner  -2.00 width 16.00 [14.32 28.01] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CAv10          L share 0.98 n  428 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv10          R share 1.00 n  428 len    1860 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv3           L share 1.00 n  404 len    1860 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CAv3           R share 1.00 n  404 len    1860 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CAv4           L share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv4           R share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv5           L share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv5           R share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv6           L share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv6           R share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv7           L share 1.00 n  404 len    1860 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CAv7           R share 1.00 n  404 len    1860 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CAv8           L share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv8           R share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv9           L share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CAv9           R share 1.00 n  416 len    1860 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_3         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_3         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_4         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_4         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_5         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_5         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_6         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_6         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_7         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_7         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_8         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_8         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_9         L share 0.96 n  116 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt0_9         R share 1.00 n  116 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_3         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_3         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_4         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_4         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_5         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_5         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_6         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_6         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_7         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_7         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_8         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_8         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_9         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt1_9         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt2_3         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_3         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_4         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_4         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_5         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_5         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_6         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_6         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_7         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_7         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_8         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_8         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_9         L share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt2_9         R share 1.00 n  106 len     486 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Coral Key      CSt3_3         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_3         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_4         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_4         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_5         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_5         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_6         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_6         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_7         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_7         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_8         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_8         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_9         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt3_9         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_3         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_3         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_4         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_4         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_5         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_5         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_6         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_6         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_7         L share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_7         R share 1.00 n  108 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_8         L share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_8         R share 1.00 n  110 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_9         L share 1.00 n  116 len     486 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CSt4_9         R share 0.96 n  116 len     486 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CZAxisa1       L share 1.00 n   58 len     235 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.27 21.4] road w36
+Coral Key      CZAxisa1       R share 1.00 n   58 len     235 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.27 21.4] road w36
+Coral Key      CZAxisa2       L share 1.00 n   52 len     230 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.4 21.39] road w36
+Coral Key      CZAxisa2       R share 1.00 n   52 len     230 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.4 21.41] road w36
+Coral Key      CZAxisb        L share 0.98 n  117 len     478 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [-1.5 2.24] road w36
+Coral Key      CZAxisb        R share 0.98 n  117 len     478 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [-1.5 2.24] road w36
+Coral Key      CZBeach        L share 1.00 n  611 len    2596 inner   0.00 width 12.00 [12.00 12.05] kerb 0.4 [0.4 0.4] road w36
+Coral Key      CZBeach        R share 1.00 n  611 len    2596 inner   0.00 width 12.00 [12.00 40.58] kerb 0.4 [0.4 0.44] road w36
+Coral Key      CZEgret1       L share 1.00 n   23 len     118 inner   0.00 width 12.00 [11.99 40.00] kerb 0.4 [0.23 0.41] road w36
+Coral Key      CZEgret1       R share 0.91 n   23 len     118 inner   0.00 width 12.00 [ 7.44 40.00] kerb 0.4 [0.23 0.41] road w36
+Coral Key      CZEgret2       L share 0.97 n   75 len     348 inner  -0.00 width 12.00 [12.00 40.21] kerb 0.39 [0.23 0.41] road w36
+Coral Key      CZEgret2       R share 0.97 n   75 len     348 inner  -0.00 width 12.00 [11.99 40.21] kerb 0.39 [0.23 0.41] road w36
+Coral Key      CZHeron1       L share 0.92 n   24 len     118 inner  -0.00 width 12.00 [ 4.31 39.99] kerb 0.4 [0.28 0.41] road w36
+Coral Key      CZHeron1       R share 0.92 n   24 len     118 inner   0.00 width 12.00 [10.40 40.00] kerb 0.4 [0.28 0.44] road w36
+Coral Key      CZHeron2       L share 0.96 n   80 len     348 inner   0.00 width 12.00 [12.00 40.19] kerb 0.4 [0.28 0.42] road w36
+Coral Key      CZHeron2       R share 0.97 n   80 len     348 inner   0.00 width 12.00 [ 0.56 40.23] kerb 0.4 [0.28 0.44] road w36
+Coral Key      CZIbis1        L share 0.96 n   25 len     118 inner   0.00 width 12.00 [ 2.73 40.00] kerb 0.4 [0.27 0.45] road w36
+Coral Key      CZIbis1        R share 1.00 n   25 len     118 inner  -0.00 width 12.00 [10.82 40.00] kerb 0.4 [0.27 0.41] road w36
+Coral Key      CZIbis2        L share 1.00 n   74 len     348 inner   0.00 width 12.00 [10.42 40.19] kerb 0.39 [0.25 0.45] road w36
+Coral Key      CZIbis2        R share 1.00 n   74 len     348 inner   0.01 width 11.99 [ 8.54 40.20] kerb 0.39 [0.25 0.41] road w36
+Coral Key      CZLanea1       L share 1.00 n   40 len     165 inner   0.00 width  8.00 [ 7.99 39.99] kerb 0.39 [0.11 0.7] road w24
+Coral Key      CZLanea1       R share 1.00 n   40 len     165 inner   0.01 width  8.00 [ 8.00 40.27] kerb 0.39 [0.11 0.7] road w24
+Coral Key      CZLanea2       L share 1.00 n   40 len     165 inner   0.00 width  8.00 [ 8.00 40.26] kerb 0.37 [0.11 0.7] road w24
+Coral Key      CZLanea2       R share 1.00 n   40 len     165 inner  -0.00 width  8.00 [ 8.00 40.00] kerb 0.37 [0.11 0.7] road w24
+Coral Key      CZLaneb1       L share 1.00 n   35 len     156 inner  -0.00 width  8.00 [ 8.00 40.00] kerb 0.4 [-0.07 0.87] road w24
+Coral Key      CZLaneb1       R share 1.00 n   35 len     156 inner   0.00 width  8.00 [ 8.00 40.34] kerb 0.4 [-0.07 0.88] road w24
+Coral Key      CZLaneb2       L share 1.00 n  163 len     626 inner   0.00 width  8.00 [ 6.53 42.00] kerb 0.4 [-20.6 1.03] road w24
+Coral Key      CZLaneb2       R share 1.00 n  163 len     626 inner   0.00 width  8.00 [ 6.86 42.00] kerb 0.4 [-20.6 1.03] road w24
+Coral Key      CZLanec1       L share 1.00 n   31 len     140 inner   0.00 width  8.00 [ 7.99 40.00] kerb 0.4 [0.14 0.67] road w24
+Coral Key      CZLanec1       R share 1.00 n   31 len     140 inner   0.00 width  8.01 [ 8.00 40.19] kerb 0.4 [0.14 0.67] road w24
+Coral Key      CZLanec2       L share 1.00 n   31 len     140 inner  -0.00 width  8.00 [ 8.00 40.20] kerb 0.4 [0.14 0.67] road w24
+Coral Key      CZLanec2       R share 1.00 n   31 len     140 inner   0.00 width  8.00 [ 8.00 40.01] kerb 0.4 [0.14 0.67] road w24
+Coral Key      CZMarlin       L share 0.99 n  141 len     559 inner  -0.00 width 12.00 [ 2.25 40.00] kerb 0.4 [-1.78 1.47] road w36
+Coral Key      CZMarlin       R share 0.98 n  141 len     559 inner   0.00 width 12.00 [ 6.30 40.00] kerb 0.4 [-1.78 1.47] road w36
+Coral Key      CZOuter        L share 1.00 n  681 len    3021 inner  -0.00 width 12.00 [ 3.82 40.01] kerb 0.4 [0.06 0.74] road w36
+Coral Key      CZOuter        R share 1.00 n  681 len    3021 inner   0.00 width 12.00 [10.33 40.24] kerb 0.4 [0.06 0.74] road w36
+Coral Key      CZPelican1     L share 0.91 n   23 len     118 inner   0.00 width 12.00 [ 8.36 40.00] kerb 0.4 [0.23 0.41] road w36
+Coral Key      CZPelican1     R share 0.91 n   23 len     118 inner   0.00 width 12.00 [12.00 39.99] kerb 0.4 [0.23 0.41] road w36
+Coral Key      CZPelican2     L share 0.99 n   79 len     348 inner  -0.00 width 12.00 [ 8.50 40.20] kerb 0.39 [0.23 0.46] road w36
+Coral Key      CZPelican2     R share 0.97 n   79 len     348 inner   0.00 width 12.00 [12.00 40.21] kerb 0.4 [0.23 0.42] road w36
+Coral Key      CZPlover       L share 1.00 n  106 len     423 inner   0.00 width 11.99 [ 7.16 40.00] kerb 0.4 [-1.7 2.5] road w36
+Coral Key      CZPlover       R share 1.00 n  106 len     423 inner  -0.00 width 12.00 [12.00 40.00] kerb 0.4 [-1.7 2.5] road w36
+Coral Key      CZSandpiper    L share 0.99 n  106 len     423 inner  -0.00 width 12.00 [10.77 40.00] kerb 0.4 [-1.7 2.5] road w36
+Coral Key      CZSandpiper    R share 1.00 n  106 len     423 inner   0.00 width 11.99 [ 7.16 40.00] kerb 0.4 [-1.7 2.5] road w36
+Coral Key      CZSpine        L share 0.97 n  362 len    1561 inner   0.00 width 14.00 [ 4.81 42.00] kerb 0.4 [0.07 0.73] road w52
+Coral Key      CZSpine        R share 0.98 n  362 len    1561 inner   0.00 width 14.00 [ 5.62 42.00] kerb 0.4 [0.07 0.73] road w52
+Coral Key      CZTarpon1      L share 0.97 n  122 len     433 inner   0.00 width 12.00 [ 4.17 40.00] kerb 0.4 [0.12 0.7] road w36
+Coral Key      CZTarpon1      R share 0.97 n  122 len     433 inner  -0.00 width 12.00 [ 0.68 40.00] kerb 0.4 [-0.0 0.63] road w36
+Coral Key      CZTarpon2      L share 1.00 n   20 len      96 inner   0.00 width 12.00 [12.00 40.46] kerb 0.4 [-0.0 0.75] road w36
+Coral Key      CZTarpon2      R share 1.00 n   20 len      96 inner   0.00 width 12.00 [12.00 40.46] kerb 0.4 [0.07 0.75] road w36
+East Town      TEMain         L share 0.92 n  197 len    1024 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TEMain         R share 0.92 n  197 len    1024 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt0_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt0_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt0_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt0_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt1_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt1_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt1_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt1_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt2_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt2_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt2_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt2_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt3_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt3_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt3_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt3_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt4_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt4_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt4_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+East Town      TESt4_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Halo City      HelixAeroC1    L share 1.00 n   41 len     195 inner  -1.70 width 22.58 [13.99 42.00] kerb 0.4 [0.4 0.49] road w52
+Halo City      HelixAeroC1    R share 1.00 n   41 len     195 inner  -0.95 width 22.71 [14.03 40.89] kerb 0.4 [0.25 0.4] road w52
+Halo City      HelixAeroC2    L share 1.00 n   41 len     195 inner  -2.00 width 16.00 [14.03 42.00] kerb 0.4 [0.4 0.46] road w52
+Halo City      HelixAeroC2    R share 1.00 n   41 len     195 inner  -1.78 width 19.48 [13.99 41.94] kerb 0.4 [0.33 0.4] road w52
+Halo City      HelixAeroE     L share 1.00 n   71 len     415 inner  -2.00 width 19.45 [10.35 42.00] kerb 0.4 [0.4 0.4] road w52
+Halo City      HelixAeroE     R share 1.00 n   71 len     415 inner   0.00 width 16.52 [10.35 42.00] kerb 0.4 [0.4 0.4] road w52
+Halo City      HelixAeroW     L share 1.00 n  101 len     526 inner  -2.00 width 17.48 [14.00 42.00] kerb 0.4 [0.4 0.4] road w52
+Halo City      HelixAeroW     R share 1.00 n  101 len     526 inner  -2.00 width 17.61 [14.00 42.00] kerb 0.4 [0.4 0.4] road w52
+Halo City      HelixCyanN     L share 0.92 n  434 len    1869 inner  -2.00 width 20.28 [ 1.37 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixCyanN     R share 0.93 n  434 len    1869 inner  -2.00 width 20.16 [14.00 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixCyanS     L share 0.93 n  441 len    1863 inner  -2.00 width 20.53 [ 0.17 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixCyanS     R share 0.92 n  441 len    1863 inner  -2.00 width 20.57 [ 1.27 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixLaneCapea L share 1.00 n   92 len     389 inner   0.00 width  8.00 [ 2.76 23.51] kerb 0.4 [0.35 0.45] road w24
+Halo City      HelixLaneCapea R share 1.00 n   92 len     389 inner   0.00 width  8.00 [ 8.00 42.00] kerb 0.4 [0.35 0.45] road w24
+Halo City      HelixLaneCapeb L share 1.00 n   98 len     412 inner   0.00 width  8.00 [ 3.91 18.48] kerb 0.41 [0.35 0.45] road w24
+Halo City      HelixLaneCapeb R share 0.94 n   98 len     412 inner   0.00 width  8.00 [ 6.60 36.42] kerb 0.41 [0.35 2.41] road w24
+Halo City      HelixLaneDocka L share 1.00 n   80 len     342 inner   0.00 width  8.00 [ 1.90 16.07] kerb 0.4 [0.23 0.58] road w24
+Halo City      HelixLaneDocka R share 0.99 n   80 len     342 inner   0.00 width  8.00 [ 6.01 40.41] kerb 0.43 [0.23 0.87] road w24
+Halo City      HelixLaneDockb L share 1.00 n   80 len     342 inner   0.00 width  8.00 [ 8.00 42.00] kerb 0.4 [0.13 0.58] road w24
+Halo City      HelixLaneDockb R share 1.00 n   80 len     342 inner   0.00 width  8.00 [ 8.00 42.00] kerb 0.4 [0.23 0.58] road w24
+Halo City      HelixLaneGardena L share 1.00 n   62 len     275 inner  -0.00 width  8.00 [ 3.64 42.00] kerb 0.4 [0.19 0.62] road w24
+Halo City      HelixLaneGardena R share 1.00 n   62 len     275 inner  -0.00 width  8.00 [ 8.00 42.00] kerb 0.43 [0.19 0.67] road w24
+Halo City      HelixLaneGardenb L share 1.00 n   68 len     298 inner   0.00 width  8.00 [ 8.00 23.66] kerb 0.39 [0.19 0.62] road w24
+Halo City      HelixLaneGardenb R share 1.00 n   68 len     298 inner  -0.00 width  8.00 [ 8.00 42.00] kerb 0.41 [0.19 0.9] road w24
+Halo City      HelixLaneLaba  L share 0.98 n   56 len     252 inner   0.00 width  8.00 [ 8.00 41.63] kerb 0.4 [0.32 0.48] road w24
+Halo City      HelixLaneLaba  R share 1.00 n   56 len     252 inner  -0.00 width  8.00 [ 8.00 42.00] kerb 0.39 [0.32 0.48] road w24
+Halo City      HelixLaneLabb  L share 1.00 n   61 len     275 inner  -0.00 width  8.00 [ 8.00 25.85] kerb 0.4 [0.32 0.48] road w24
+Halo City      HelixLaneLabb  R share 0.98 n   61 len     275 inner  -0.00 width  8.00 [ 8.00 40.05] kerb 0.42 [0.32 0.68] road w24
+Halo City      HelixMagentaN  L share 1.00 n  402 len    1631 inner  -2.00 width 20.17 [14.00 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixMagentaN  R share 1.00 n  402 len    1631 inner  -2.00 width 20.39 [ 0.90 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixMagentaS  L share 0.99 n  382 len    1628 inner  -2.00 width 20.46 [ 0.92 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixMagentaS  R share 1.00 n  382 len    1628 inner  -2.00 width 20.11 [14.00 42.00] kerb 0.4 [-23.6 24.4] road w52
+Halo City      HelixRungNa    L share 0.94 n   35 len     164 inner   0.00 width 12.00 [11.29 42.00] kerb 0.4 [0.4 0.57] road w36
+Halo City      HelixRungNa    R share 0.94 n   35 len     164 inner   0.00 width 12.00 [11.02 42.00] kerb 0.4 [0.23 0.4] road w36
+Halo City      HelixRungNb    L share 0.97 n   35 len     164 inner   0.00 width 12.00 [ 3.41 42.00] kerb 0.4 [0.4 0.57] road w36
+Halo City      HelixRungNb    R share 0.94 n   35 len     164 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.23 0.4] road w36
+Halo City      HelixRungSa    L share 0.94 n   35 len     165 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.4 0.6] road w36
+Halo City      HelixRungSa    R share 0.97 n   35 len     165 inner   0.00 width 12.00 [ 3.04 42.00] kerb 0.4 [0.23 0.4] road w36
+Halo City      HelixRungSb    L share 0.97 n   35 len     165 inner  -0.00 width 12.00 [11.43 42.00] kerb 0.4 [0.4 0.57] road w36
+Halo City      HelixRungSb    R share 0.94 n   35 len     165 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.23 0.4] road w36
+Jackpot City   JAvEast        L share 1.00 n  738 len    3200 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JAvEast        R share 0.97 n  738 len    3200 inner   0.00 width 12.00 [ 3.94 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JAvWest        L share 0.97 n  742 len    3200 inner   0.00 width 12.00 [10.46 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JAvWest        R share 1.00 n  742 len    3200 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JCrescent      L share 0.96 n  197 len     811 inner  -2.00 width 16.60 [ 1.04 35.99] kerb 0.4 [0.4 0.4] road w32
+Jackpot City   JCrescent      R share 0.93 n  197 len     811 inner  -2.00 width 16.17 [ 4.96 32.05] kerb 0.4 [0.4 0.4] road w32
+Jackpot City   JOldMain       L share 0.94 n  126 len     620 inner  -0.00 width 10.00 [ 0.56 24.95] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JOldMain       R share 0.95 n  126 len     620 inner   0.00 width 10.00 [ 9.33 28.18] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt0_0         L share 1.00 n  168 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt0_0         R share 0.97 n  168 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt0_1         L share 1.00 n  218 len     900 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt0_1         R share 0.98 n  218 len     900 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt2_0         L share 1.00 n  160 len     700 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JSt2_0         R share 1.00 n  160 len     700 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JSt2_1         L share 1.00 n  208 len     900 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JSt2_1         R share 0.97 n  208 len     900 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JSt3_0         L share 1.00 n  162 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt3_0         R share 0.96 n  162 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt3_1         L share 1.00 n  212 len     900 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt3_1         R share 0.97 n  212 len     900 inner   0.00 width 12.00 [ 1.13 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt4_0         L share 0.96 n  162 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt4_0         R share 0.96 n  162 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt4_1         L share 0.97 n  212 len     900 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt4_1         R share 0.99 n  212 len     900 inner   0.00 width 12.00 [ 6.18 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt5_0         L share 0.97 n  168 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt5_0         R share 1.00 n  168 len     700 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt5_1         L share 0.98 n  218 len     900 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JSt5_1         R share 1.00 n  218 len     900 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JStarCircus    L share 1.00 n  130 len     815 inner   0.00 width 12.00 [12.00 12.40] kerb 0.4 [0.4 0.4] road w40
+Jackpot City   JStarCircus    R share 1.00 n  130 len     815 inner  -0.00 width 12.00 [12.00 39.05] kerb 0.4 [0.4 0.4] road w40
+Jackpot City   JStarFeedE     L share 1.00 n   90 len     400 inner   0.00 width 12.00 [10.54 42.00] kerb 0.39 [0.04 0.59] road w36
+Jackpot City   JStarFeedE     R share 1.00 n   90 len     400 inner   0.00 width 12.00 [10.54 42.00] kerb 0.39 [0.15 0.59] road w36
+Jackpot City   JStarFeedW     L share 0.96 n   45 len     200 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [-0.16 0.41] road w36
+Jackpot City   JStarFeedW     R share 0.96 n   45 len     200 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [-0.11 0.41] road w36
+Jackpot City   JStarHookNa    L share 1.00 n  132 len     537 inner  -2.00 width 12.80 [ 8.00 42.00] kerb 0.4 [-0.05 0.92] road w24
+Jackpot City   JStarHookNa    R share 1.00 n  132 len     537 inner  -2.00 width 10.00 [ 7.99 40.00] kerb 0.4 [-0.15 0.85] road w24
+Jackpot City   JStarHookNb    L share 1.00 n   17 len      80 inner   0.00 width  8.00 [ 8.00 40.00] kerb 0.4 [0.08 0.41] road w24
+Jackpot City   JStarHookNb    R share 1.00 n   17 len      80 inner   0.00 width  8.00 [ 7.92 42.00] kerb 0.4 [0.36 0.7] road w24
+Jackpot City   JStarHookSa    L share 1.00 n  128 len     514 inner  -2.00 width 10.00 [ 8.00 40.00] kerb 0.4 [-0.13 0.78] road w24
+Jackpot City   JStarHookSa    R share 1.00 n  128 len     514 inner  -2.00 width 13.43 [ 8.00 40.14] kerb 0.4 [0.03 0.96] road w24
+Jackpot City   JStarHookSb    L share 1.00 n   13 len      72 inner   0.00 width  8.00 [ 8.00 42.00] kerb 0.39 [0.34 1.26] road w24
+Jackpot City   JStarHookSb    R share 1.00 n   13 len      72 inner   0.00 width  8.00 [ 8.00 40.00] kerb 0.39 [0.08 0.43] road w24
+Jackpot City   JStarIn0a      L share 1.00 n   33 len     156 inner  -1.91 width 18.26 [12.00 40.92] kerb 0.4 [0.24 0.56] road w36
+Jackpot City   JStarIn0a      R share 1.00 n   33 len     156 inner  -2.00 width 17.31 [12.00 40.86] kerb 0.4 [0.24 0.56] road w36
+Jackpot City   JStarIn0b      L share 1.00 n   35 len     156 inner  -2.00 width 18.72 [12.03 42.00] kerb 0.4 [-0.34 1.14] road w36
+Jackpot City   JStarIn0b      R share 1.00 n   35 len     156 inner  -2.00 width 18.24 [12.01 40.01] kerb 0.4 [-0.34 1.14] road w36
+Jackpot City   JStarIn1a      L share 1.00 n   44 len     184 inner  -2.00 width 19.21 [12.00 40.63] kerb 0.4 [-0.46 1.26] road w36
+Jackpot City   JStarIn1a      R share 1.00 n   44 len     184 inner  -2.00 width 19.00 [12.02 40.00] kerb 0.4 [-0.46 1.3] road w36
+Jackpot City   JStarIn1b      L share 1.00 n   44 len     184 inner  -2.00 width 19.23 [12.02 42.00] kerb 0.4 [-0.51 1.32] road w36
+Jackpot City   JStarIn1b      R share 1.00 n   44 len     184 inner  -2.00 width 18.60 [12.00 40.00] kerb 0.4 [-0.51 1.32] road w36
+Jackpot City   JStarIn2a      L share 1.00 n   35 len     162 inner  -2.00 width 19.23 [12.05 40.47] kerb 0.4 [-1.1 1.16] road w36
+Jackpot City   JStarIn2a      R share 1.00 n   35 len     162 inner  -2.00 width 18.70 [12.05 36.01] kerb 0.4 [-0.35 1.4] road w36
+Jackpot City   JStarIn2b      L share 1.00 n   33 len     162 inner  -2.00 width 17.31 [12.01 40.91] kerb 0.4 [0.26 0.54] road w36
+Jackpot City   JStarIn2b      R share 1.00 n   33 len     162 inner  -2.00 width 18.26 [12.01 41.04] kerb 0.4 [0.3 0.54] road w36
+Jackpot City   JStarIn3a      L share 1.00 n   33 len     156 inner   0.00 width 12.00 [ 7.14 40.92] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JStarIn3a      R share 0.97 n   33 len     156 inner   0.00 width 12.00 [12.00 40.86] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JStarIn3b      L share 0.97 n   35 len     156 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.4 [-0.55 0.4] road w36
+Jackpot City   JStarIn3b      R share 1.00 n   35 len     156 inner  -0.00 width 12.00 [ 7.14 40.01] kerb 0.4 [-0.13 0.4] road w36
+Jackpot City   JStarIn4a      L share 0.98 n   44 len     184 inner   0.00 width 12.00 [12.00 40.63] kerb 0.4 [-0.13 0.4] road w36
+Jackpot City   JStarIn4a      R share 0.98 n   44 len     184 inner  -0.00 width 12.00 [12.00 40.00] kerb 0.4 [-0.38 0.4] road w36
+Jackpot City   JStarIn4b      L share 0.98 n   44 len     184 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [-0.56 0.4] road w36
+Jackpot City   JStarIn4b      R share 0.98 n   44 len     184 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [-0.13 0.4] road w36
+Jackpot City   JStarIn5a      L share 1.00 n   35 len     162 inner  -0.00 width 12.00 [12.00 40.47] kerb 0.4 [-0.77 0.4] road w36
+Jackpot City   JStarIn5a      R share 1.00 n   35 len     162 inner  -0.00 width 12.00 [12.00 36.10] kerb 0.4 [-0.28 0.4] road w36
+Jackpot City   JStarIn5b      L share 1.00 n   33 len     162 inner  -0.01 width 12.00 [ 8.22 40.91] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JStarIn5b      R share 1.00 n   33 len     162 inner  -0.01 width 12.01 [12.00 41.04] kerb 0.4 [0.4 0.4] road w36
+Jackpot City   JStarLaneNW    L share 0.85 n   54 len     200 inner   0.00 width  8.00 [ 1.08 40.00] kerb 0.39 [-0.28 0.93] road w24
+Jackpot City   JStarLaneNW    R share 0.85 n   54 len     200 inner   0.00 width  8.00 [ 4.30 40.01] kerb 0.39 [-3.36 0.56] road w24
+Jackpot City   JStarLaneSW    L share 0.92 n   52 len     200 inner   0.00 width  8.00 [ 8.00 40.00] kerb 0.4 [-0.11 0.41] road w24
+Jackpot City   JStarLaneSW    R share 0.92 n   52 len     200 inner   0.00 width  8.00 [ 8.00 40.00] kerb 0.4 [0.25 0.96] road w24
+Jackpot City   JStarN         L share 1.00 n   65 len     412 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JStarN         R share 1.00 n   65 len     412 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JStarOutEa     L share 1.00 n  111 len     489 inner  -2.00 width 17.82 [12.00 40.82] kerb 0.4 [-0.47 1.28] road w36
+Jackpot City   JStarOutEa     R share 1.00 n  111 len     489 inner  -2.00 width 18.16 [12.00 40.76] kerb 0.4 [-0.47 1.28] road w36
+Jackpot City   JStarOutEb     L share 1.00 n  181 len     785 inner  -2.00 width 18.20 [12.00 42.00] kerb 0.4 [-0.46 1.27] road w36
+Jackpot City   JStarOutEb     R share 1.00 n  181 len     785 inner  -2.00 width 17.84 [ 3.18 40.77] kerb 0.4 [-0.46 1.27] road w36
+Jackpot City   JStarOutEmid   L share 1.00 n   70 len     297 inner  -2.00 width 18.65 [12.04 42.00] kerb 0.4 [-0.39 1.2] road w36
+Jackpot City   JStarOutEmid   R share 1.00 n   70 len     297 inner  -2.00 width 18.70 [14.12 42.00] kerb 0.4 [-0.39 1.2] road w36
+Jackpot City   JStarOutWa     L share 1.00 n  181 len     785 inner  -2.00 width 18.16 [12.00 42.00] kerb 0.4 [-0.09 0.9] road w36
+Jackpot City   JStarOutWa     R share 1.00 n  181 len     785 inner  -2.00 width 17.82 [12.00 42.00] kerb 0.4 [-0.16 0.96] road w36
+Jackpot City   JStarOutWb     L share 1.00 n  111 len     489 inner  -2.00 width 17.84 [12.00 40.82] kerb 0.4 [-0.24 1.04] road w36
+Jackpot City   JStarOutWb     R share 1.00 n  111 len     489 inner  -2.00 width 18.16 [12.00 40.76] kerb 0.4 [-0.24 1.04] road w36
+Jackpot City   JStarOutWmid   L share 1.00 n   70 len     297 inner  -2.00 width 17.81 [ 3.18 23.44] kerb 0.4 [-0.3 1.1] road w36
+Jackpot City   JStarOutWmid   R share 1.00 n   70 len     297 inner  -2.00 width 18.60 [12.41 39.98] kerb 0.4 [-0.3 1.1] road w36
+Jackpot City   JStarRayNEa    L share 0.93 n   58 len     280 inner   0.00 width 12.00 [ 8.14 42.00] kerb 0.4 [0.11 0.67] road w36
+Jackpot City   JStarRayNEa    R share 0.97 n   58 len     280 inner  -0.00 width 12.00 [ 0.37 42.00] kerb 0.4 [-0.4 0.55] road w36
+Jackpot City   JStarRayNEb    L share 1.00 n   17 len      90 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.35 [-0.15 0.44] road w36
+Jackpot City   JStarRayNEb    R share 1.00 n   17 len      90 inner   0.00 width 12.00 [12.00 42.00] kerb 0.39 [0.26 0.92] road w36
+Jackpot City   JStarRayNWa    L share 0.93 n   56 len     280 inner  -0.00 width 12.00 [11.99 42.00] kerb 0.4 [0.23 0.67] road w36
+Jackpot City   JStarRayNWa    R share 0.95 n   56 len     280 inner   0.00 width 12.00 [10.99 42.00] kerb 0.4 [0.23 0.67] road w36
+Jackpot City   JStarRayNWb    L share 0.89 n   18 len      90 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.35 [-0.16 0.47] road w36
+Jackpot City   JStarRayNWb    R share 0.89 n   18 len      90 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.3 0.93] road w36
+Jackpot City   JStarRaySEa    L share 0.93 n   58 len     280 inner  -0.00 width 12.00 [11.99 42.00] kerb 0.4 [0.03 0.54] road w36
+Jackpot City   JStarRaySEa    R share 0.95 n   58 len     280 inner   0.00 width 12.00 [10.99 42.00] kerb 0.4 [-0.4 0.67] road w36
+Jackpot City   JStarRaySEb    L share 1.00 n   18 len      90 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.39 [0.29 0.96] road w36
+Jackpot City   JStarRaySEb    R share 1.00 n   18 len      90 inner  -0.01 width 12.00 [10.50 18.74] kerb 0.39 [0.29 0.44] road w36
+Jackpot City   JStarRaySWa    L share 0.93 n   55 len     280 inner  -0.00 width 12.00 [ 8.17 42.00] kerb 0.4 [0.24 0.68] road w36
+Jackpot City   JStarRaySWa    R share 0.96 n   55 len     280 inner  -0.00 width 12.00 [ 0.37 42.00] kerb 0.4 [-0.39 0.68] road w36
+Jackpot City   JStarRaySWb    L share 1.00 n   15 len      90 inner   0.00 width 12.00 [12.00 42.00] kerb 0.4 [0.24 0.96] road w36
+Jackpot City   JStarRaySWb    R share 1.00 n   15 len      90 inner  -0.00 width 12.00 [10.51 18.83] kerb 0.4 [0.24 0.46] road w36
+Jackpot City   JStarS         L share 1.00 n   82 len     510 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JStarS         R share 1.00 n   82 len     510 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JStrip         L share 1.00 n  452 len    2018 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JStrip         R share 0.91 n  452 len    2018 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JTowerRing     R share 1.00 n   70 len     312 inner  -2.00 width 20.52 [12.01 31.30] kerb 0.4 [0.4 0.4] road w30
+Jackpot City   JTowerSpoke    L share 1.00 n   10 len      95 inner   0.00 width 14.00 [14.00 16.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JTowerSpoke    R share 1.00 n   10 len      95 inner  -0.65 width 19.25 [14.00 23.94] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JWelcomeRing   R share 1.00 n   70 len     312 inner  -2.00 width 20.51 [10.17 31.33] kerb 0.4 [0.4 0.4] road w30
+Jackpot City   JWelcomeSpoke  L share 1.00 n   10 len      95 inner   0.00 width 14.00 [ 5.59 14.00] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   JWelcomeSpoke  R share 1.00 n   10 len      95 inner  -0.65 width 19.25 [10.21 22.90] kerb 0.4 [0.4 0.4] road w52
+Jackpot City   LoopVaultRing  L share 0.50 n   80 len     363 inner  -2.00 width 14.45 [ 6.07 17.65] kerb 36.4 [36.4 36.4] road w28
+Neon Harbor    TAsh           L share 1.00 n   35 len     180 inner   0.00 width  8.00 [ 7.99 40.00] kerb 0.4 [0.4 0.4] road w24
+Neon Harbor    TAsh           R share 0.97 n   35 len     180 inner   0.00 width  8.00 [ 8.00 40.00] kerb 0.4 [0.4 0.4] road w24
+Neon Harbor    TC0            L share 0.98 n  114 len     486 inner  -0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    TC0            R share 1.00 n  114 len     486 inner  -0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    TC1a           L share 0.97 n   77 len     320 inner  -2.00 width 18.24 [11.01 42.00] kerb 0.4 [-2.35 3.64] road w36
+Neon Harbor    TC1a           R share 1.00 n   77 len     320 inner  -0.01 width 14.22 [ 1.77 40.00] kerb 0.4 [-2.6 3.34] road w36
+Neon Harbor    TC1b1          L share 1.00 n   23 len     108 inner  -0.00 width 12.01 [ 2.08 40.28] kerb 0.4 [0.16 0.44] road w36
+Neon Harbor    TC1b1          R share 1.00 n   23 len     108 inner  -0.00 width 12.00 [11.97 21.85] kerb 0.41 [0.33 0.47] road w36
+Neon Harbor    TC1b2          L share 0.93 n   27 len     111 inner   0.00 width 12.00 [12.00 42.00] kerb 0.33 [0.24 0.4] road w36
+Neon Harbor    TC1b2          R share 1.00 n   27 len     111 inner  -0.00 width 12.00 [12.00 32.80] kerb 0.34 [0.25 0.46] road w36
+Neon Harbor    TC1c1          L share 1.00 n   24 len     105 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.27 [-0.58 1.24] road w36
+Neon Harbor    TC1c1          R share 1.00 n   24 len     105 inner   0.00 width 12.00 [12.00 20.54] kerb 0.38 [-0.58 1.24] road w36
+Neon Harbor    TC1c2          L share 1.00 n   26 len     105 inner  -0.00 width 12.00 [ 2.44 42.00] kerb 0.4 [-0.57 1.3] road w36
+Neon Harbor    TC1c2          R share 1.00 n   26 len     105 inner  -0.00 width 12.00 [11.95 34.10] kerb 0.42 [-0.57 1.3] road w36
+Neon Harbor    TC1d1          L share 1.00 n   18 len      86 inner  -0.05 width 12.38 [12.00 42.00] kerb 0.34 [-0.15 0.74] road w36
+Neon Harbor    TC1d1          R share 1.00 n   18 len      86 inner  -0.00 width 12.00 [12.00 20.48] kerb 0.36 [-0.15 0.75] road w36
+Neon Harbor    TC1d2          L share 1.00 n   19 len      93 inner   0.00 width 12.00 [11.41 42.00] kerb 0.41 [-0.15 0.85] road w36
+Neon Harbor    TC1d2          R share 1.00 n   19 len      93 inner   0.00 width 12.00 [12.00 37.06] kerb 0.41 [-0.15 0.84] road w36
+Neon Harbor    TC1e           L share 0.99 n  294 len    1224 inner   0.00 width 12.00 [ 8.16 42.00] kerb 0.4 [-23.6 4.09] road w36
+Neon Harbor    TC1e           R share 0.96 n  294 len    1224 inner   0.00 width 12.00 [ 3.83 42.00] kerb 0.4 [-23.6 4.09] road w36
+Neon Harbor    TC2Na          L share 0.99 n   85 len     372 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.15 0.65] road w36
+Neon Harbor    TC2Na          R share 0.95 n   85 len     372 inner   0.00 width 12.00 [ 3.33 42.00] kerb 0.4 [0.15 1.04] road w36
+Neon Harbor    TC2Nb1         L share 1.00 n   35 len     156 inner   0.00 width 12.00 [ 8.90 39.99] kerb 0.4 [-0.1 0.87] road w36
+Neon Harbor    TC2Nb1         R share 1.00 n   35 len     156 inner  -0.00 width 12.00 [12.00 40.00] kerb 0.35 [-0.1 0.87] road w36
+Neon Harbor    TC2Nb2         L share 1.00 n   37 len     156 inner   0.00 width 12.00 [11.25 12.00] kerb 0.4 [-0.1 0.85] road w36
+Neon Harbor    TC2Nb2         R share 1.00 n   37 len     156 inner   0.01 width 17.95 [ 9.98 40.01] kerb 0.45 [-0.07 0.82] road w36
+Neon Harbor    TC2Nc1         L share 1.00 n   47 len     189 inner  -0.06 width 12.00 [12.00 29.78] kerb 0.4 [-1.7 2.44] road w36
+Neon Harbor    TC2Nc1         R share 0.96 n   47 len     189 inner   0.07 width 17.34 [ 2.62 39.99] kerb 0.4 [-1.54 2.44] road w36
+Neon Harbor    TC2Nc2         L share 0.91 n   44 len     189 inner  -2.00 width 18.50 [ 5.46 32.27] kerb 0.4 [-0.01 0.8] road w36
+Neon Harbor    TC2Nc2         R share 0.86 n   44 len     189 inner  -1.43 width 19.09 [ 4.67 35.54] kerb 0.4 [-0.13 0.78] road w36
+Neon Harbor    TC2Sa          L share 1.00 n   67 len     317 inner   0.00 width 12.00 [12.00 12.06] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    TC2Sa          R share 1.00 n   67 len     317 inner   0.00 width 12.01 [11.64 39.66] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    TC2Sb1         L share 1.00 n   34 len     153 inner  -0.00 width 12.00 [12.00 32.23] kerb 0.35 [-0.84 1.4] road w36
+Neon Harbor    TC2Sb1         R share 0.97 n   34 len     153 inner  -0.00 width 12.00 [12.00 42.00] kerb 0.4 [-0.71 1.4] road w36
+Neon Harbor    TC2Sb2         L share 0.92 n   36 len     153 inner  -2.00 width 20.41 [ 0.92 42.00] kerb 0.37 [-0.74 1.16] road w36
+Neon Harbor    TC2Sb2         R share 1.00 n   36 len     153 inner  -0.00 width 12.00 [ 3.33 12.24] kerb 0.4 [-0.84 1.55] road w36
+Neon Harbor    TC2Sc1         L share 0.97 n   30 len     137 inner  -2.00 width 18.90 [ 1.68 42.00] kerb 0.38 [0.03 0.68] road w36
+Neon Harbor    TC2Sc1         R share 1.00 n   30 len     137 inner   0.33 width 17.68 [12.00 22.94] kerb 0.39 [0.28 0.52] road w36
+Neon Harbor    TC2Sc2         L share 1.00 n   29 len     137 inner  -2.00 width 19.04 [12.00 42.00] kerb 0.41 [0.29 0.53] road w36
+Neon Harbor    TC2Sc2         R share 1.00 n   29 len     137 inner  -0.01 width 18.10 [12.02 33.94] kerb 0.42 [0.28 0.53] road w36
+Neon Harbor    TC4            L share 0.98 n   84 len     370 inner  -0.01 width 12.00 [12.00 40.00] kerb 0.4 [-0.72 1.47] road w36
+Neon Harbor    TC4            R share 0.99 n   84 len     370 inner   0.00 width 12.00 [12.00 41.16] kerb 0.4 [-0.72 1.47] road w36
+Neon Harbor    TL10           L share 1.00 n  172 len     705 inner  -2.00 width 13.91 [ 7.82 42.00] kerb 0.4 [-0.15 0.95] road w36
+Neon Harbor    TL10           R share 1.00 n  172 len     705 inner  -0.01 width 16.17 [12.00 42.00] kerb 0.4 [-0.15 0.95] road w36
+Neon Harbor    TL4            L share 0.95 n  195 len     767 inner  -0.01 width 12.01 [ 1.93 42.00] kerb 0.4 [-1.07 1.87] road w36
+Neon Harbor    TL4            R share 0.97 n  195 len     767 inner  -0.00 width 14.09 [ 2.84 40.00] kerb 0.4 [-1.07 1.87] road w36
+Neon Harbor    TL5            L share 0.99 n  317 len    1314 inner   0.00 width 12.00 [ 1.94 42.00] kerb 0.4 [-0.07 0.88] road w36
+Neon Harbor    TL5            R share 0.98 n  317 len    1314 inner  -0.09 width 12.00 [ 3.54 42.00] kerb 0.4 [-0.59 0.88] road w36
+Neon Harbor    TL6            L share 0.98 n  318 len    1298 inner   0.00 width 13.55 [ 1.48 42.00] kerb 0.4 [-4.36 5.17] road w36
+Neon Harbor    TL6            R share 0.98 n  318 len    1298 inner  -0.01 width 12.91 [ 2.59 42.00] kerb 0.4 [-4.36 5.17] road w36
+Neon Harbor    TL7            L share 0.97 n  335 len    1329 inner   0.00 width 12.00 [ 2.20 42.00] kerb 0.4 [-3.15 3.86] road w36
+Neon Harbor    TL7            R share 0.98 n  335 len    1329 inner  -0.15 width 12.00 [ 2.63 40.00] kerb 0.4 [-3.07 3.95] road w36
+Neon Harbor    TL8            L share 0.97 n  213 len     896 inner  -0.85 width 15.55 [ 5.45 40.75] kerb 0.4 [-0.4 1.2] road w36
+Neon Harbor    TL8            R share 0.98 n  213 len     896 inner  -0.47 width 15.94 [11.99 40.02] kerb 0.4 [-0.46 1.76] road w36
+Neon Harbor    TL9            L share 0.99 n  284 len    1222 inner   0.00 width 12.00 [11.99 40.37] kerb 0.4 [-0.79 1.51] road w36
+Neon Harbor    TL9            R share 0.99 n  284 len    1222 inner  -0.09 width 12.00 [10.36 42.00] kerb 0.4 [-0.79 1.51] road w36
+Neon Harbor    TNet1          L share 1.00 n   34 len     151 inner   0.00 width  8.00 [ 8.00 10.65] kerb 0.37 [-0.1 0.86] road w24
+Neon Harbor    TNet1          R share 1.00 n   34 len     151 inner  -0.00 width  8.00 [ 8.00 41.59] kerb 0.37 [-0.1 0.86] road w24
+Neon Harbor    TNet2          L share 1.00 n   35 len     151 inner   0.00 width  8.00 [ 8.00 42.00] kerb 0.4 [-0.05 0.9] road w24
+Neon Harbor    TNet2          R share 1.00 n   35 len     151 inner   0.00 width  8.00 [ 8.00 41.68] kerb 0.4 [-0.09 0.85] road w24
+Neon Harbor    TRopeA1        L share 1.00 n   30 len     125 inner   0.00 width  8.00 [ 3.62 42.00] kerb 0.37 [0.3 0.42] road w24
+Neon Harbor    TRopeA1        R share 1.00 n   30 len     125 inner   0.00 width  8.00 [ 8.00 13.52] kerb 0.37 [0.35 0.42] road w24
+Neon Harbor    TRopeA2        L share 0.96 n   28 len     125 inner  -0.00 width  8.00 [ 8.00 40.00] kerb 0.44 [0.42 0.66] road w24
+Neon Harbor    TRopeA2        R share 1.00 n   28 len     125 inner  -0.00 width  8.00 [ 7.98 16.53] kerb 0.43 [0.37 0.45] road w24
+Neon Harbor    TRopeB1        L share 0.93 n   29 len     127 inner   0.00 width  8.00 [ 8.00 40.10] kerb 0.39 [0.03 0.74] road w24
+Neon Harbor    TRopeB1        R share 1.00 n   29 len     127 inner   0.00 width  8.00 [ 8.00 29.44] kerb 0.4 [0.03 0.74] road w24
+Neon Harbor    TRopeB2        L share 1.00 n   29 len     127 inner  -0.00 width  8.00 [ 8.00 41.95] kerb 0.4 [0.03 0.74] road w24
+Neon Harbor    TRopeB2        R share 1.00 n   29 len     127 inner   0.00 width  8.00 [ 3.32 27.25] kerb 0.39 [0.03 0.74] road w24
+Neon Harbor    TRopeC1        L share 1.00 n   22 len     102 inner   0.00 width  8.00 [ 3.59 39.99] kerb 0.41 [0.4 0.41] road w24
+Neon Harbor    TRopeC1        R share 1.00 n   22 len     102 inner   0.46 width 11.57 [ 7.84 42.00] kerb 0.4 [0.4 0.4] road w24
+Neon Harbor    TRopeC2        L share 1.00 n   22 len     102 inner   0.00 width  8.00 [ 7.41 42.00] kerb 0.4 [0.4 0.48] road w24
+Neon Harbor    TRopeC2        R share 0.95 n   22 len     102 inner   0.01 width  8.00 [ 8.00 15.03] kerb 0.41 [0.41 0.41] road w24
+Neon Harbor    TTar1          L share 0.95 n   22 len     106 inner   0.00 width  8.00 [ 8.00 41.98] kerb 0.4 [-0.85 0.4] road w24
+Neon Harbor    TTar1          R share 1.00 n   22 len     106 inner  -0.00 width  8.00 [ 8.00 30.66] kerb 0.4 [0.4 0.46] road w24
+Neon Harbor    TTar2          L share 1.00 n   21 len     106 inner  -2.00 width 13.21 [ 7.23 42.00] kerb 0.4 [0.4 0.4] road w24
+Neon Harbor    TTar2          R share 0.95 n   21 len     106 inner  -0.01 width  8.00 [ 8.00  8.03] kerb 0.4 [0.4 0.4] road w24
+Neon Harbor    WAv1           L share 0.96 n  623 len    2960 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv1           R share 0.98 n  623 len    2960 inner   0.00 width 12.00 [12.00 41.43] kerb 0.4 [0.4 0.45] road w36
+Neon Harbor    WAv2           L share 1.00 n  189 len     888 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv2           R share 1.00 n  189 len     888 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv3           L share 0.99 n  356 len    1776 inner   0.00 width 14.00 [ 3.89 40.00] kerb 0.4 [0.4 1.12] road w52
+Neon Harbor    WAv3           R share 0.98 n  356 len    1776 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WAv4           L share 0.98 n  421 len    2072 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv4           R share 0.99 n  421 len    2072 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv5N          L share 0.99 n  189 len     888 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv5N          R share 1.00 n  189 len     888 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv5S          L share 1.00 n  189 len     888 inner   0.00 width 12.00 [12.00 41.00] kerb 0.4 [0.32 0.4] road w36
+Neon Harbor    WAv5S          R share 1.00 n  189 len     888 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv6           L share 1.00 n  574 len    2960 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WAv6           R share 0.99 n  574 len    2960 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WAv7           L share 0.98 n  610 len    2960 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv7           R share 0.99 n  610 len    2960 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv8           L share 0.97 n  623 len    2960 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WAv8           R share 1.00 n  623 len    2960 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WDiagT1        L share 1.00 n   87 len     378 inner  -0.16 width 14.00 [14.00 14.01] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WDiagT1        R share 0.92 n   87 len     378 inner   0.17 width 14.00 [ 1.77 32.70] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WDiagT2        L share 1.00 n   86 len     369 inner   0.01 width 14.00 [ 9.99 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WDiagT2        R share 1.00 n   86 len     369 inner  -0.00 width 14.00 [14.00 14.01] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WDiagT3        L share 1.00 n  101 len     379 inner   0.04 width 14.00 [13.63 42.00] kerb 0.4 [0.4 24.4] road w52
+Neon Harbor    WDiagT3        R share 1.00 n  101 len     379 inner  -0.05 width 14.00 [13.75 42.00] kerb 0.4 [0.4 24.4] road w52
+Neon Harbor    WDiagT4        L share 0.99 n   87 len     369 inner   0.01 width 14.00 [13.99 41.90] kerb 0.4 [0.35 0.4] road w52
+Neon Harbor    WDiagT4        R share 0.97 n   87 len     369 inner  -0.00 width 14.00 [ 8.39 42.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WDiagT5        L share 1.00 n   92 len     378 inner   0.16 width 14.00 [14.00 14.02] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WDiagT5        R share 0.97 n   92 len     378 inner  -0.17 width 14.00 [13.99 32.95] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt10_5        L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt10_5        R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt10_6        L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt10_6        R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt10_7        L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt10_7        R share 0.89 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_1        L share 1.00 n  129 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_1        R share 0.96 n  129 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_2        L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_2        R share 1.00 n  121 len     537 inner   2.38 width 14.51 [ 9.70 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_3        L share 0.97 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_3        R share 1.00 n  121 len     537 inner   2.38 width 14.58 [ 9.82 40.00] kerb 0.4 [0.34 0.4] road w36
+Neon Harbor    WSt11_4        L share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_4        R share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 41.15] kerb 0.4 [0.34 0.4] road w36
+Neon Harbor    WSt11_5        L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_5        R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_6        L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_6        R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_7        L share 0.98 n  129 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt11_7        R share 0.96 n  129 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_1         L share 0.96 n  129 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_1         R share 1.00 n  129 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_2         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_2         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_3         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_3         R share 0.97 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_4         L share 0.89 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_4         R share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_5         L share 0.79 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_5         R share 0.95 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_7         L share 0.96 n  129 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt1_7         R share 0.98 n  129 len     537 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_1         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_1         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_2         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_2         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_3         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_3         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_4         L share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_4         R share 0.89 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_5         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_5         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_7         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt2_7         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_1         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_1         R share 0.80 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_2         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_2         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_3         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_3         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_4         L share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_4         R share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_5         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_5         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_7         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt3_7         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_1         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 41.35] kerb 0.4 [0.4 0.46] road w36
+Neon Harbor    WSt4_1         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_2         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.07] kerb 0.4 [0.4 0.46] road w36
+Neon Harbor    WSt4_2         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_3         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_3         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_4         L share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_4         R share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_5         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_5         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_7E        L share 1.00 n   54 len     269 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_7E        R share 0.63 n   54 len     269 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_7W        L share 1.00 n   54 len     268 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt4_7W        R share 0.63 n   54 len     268 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_3         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_3         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_6E        L share 1.00 n   54 len     269 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_6E        R share 0.63 n   54 len     269 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_6W        L share 1.00 n   52 len     268 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_6W        R share 0.61 n   52 len     268 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_7         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt5_7         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt6_3         L share 1.00 n  119 len     537 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt6_3         R share 1.00 n  119 len     537 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt6_6         L share 1.00 n  119 len     537 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt6_6         R share 1.00 n  119 len     537 inner   0.00 width 14.00 [14.00 40.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt6_7         L share 1.00 n  119 len     537 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt6_7         R share 1.00 n  119 len     537 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Neon Harbor    WSt7_3         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt7_3         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt7_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt7_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt7_7         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt7_7         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_4         L share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_4         R share 1.00 n  123 len     538 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_5         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_5         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_7         L share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt8_7         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt9_5         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt9_5         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt9_6         L share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt9_6         R share 1.00 n  121 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt9_7         L share 0.89 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    WSt9_7         R share 1.00 n  123 len     537 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    ZCourtN4       L share 0.78 n   37 len     170 inner   0.00 width 10.00 [10.00 10.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtN4       R share 0.68 n   37 len     170 inner   0.00 width 10.00 [ 7.71 24.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtN7       L share 0.68 n   37 len     170 inner   0.00 width 10.00 [ 7.71 24.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtN7       R share 0.78 n   37 len     170 inner   0.00 width 10.00 [10.00 10.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtS4       L share 0.68 n   37 len     170 inner   0.00 width 10.00 [ 7.71 24.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtS4       R share 0.78 n   37 len     170 inner   0.00 width 10.00 [10.00 10.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtS7       L share 0.78 n   37 len     170 inner   0.00 width 10.00 [10.00 10.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtS7       R share 0.68 n   37 len     170 inner   0.00 width 10.00 [ 7.71 24.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtW5       L share 0.78 n   37 len     170 inner   0.00 width 10.00 [10.00 10.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtW5       R share 0.65 n   37 len     170 inner   0.00 width 10.00 [ 5.94 20.92] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtW7       L share 0.65 n   37 len     170 inner   0.00 width 10.00 [ 5.94 20.92] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCourtW7       R share 0.78 n   37 len     170 inner   0.00 width 10.00 [10.00 10.00] kerb 0.4 [0.4 0.4] road w30
+Neon Harbor    ZCrescentNWN   L share 1.00 n   58 len     241 inner  -2.00 width 19.59 [12.00 23.94] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    ZCrescentNWS   R share 1.00 n   58 len     241 inner  -2.00 width 14.00 [12.00 22.78] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    ZCrescentSWN   L share 1.00 n   58 len     241 inner  -2.00 width 19.59 [12.00 23.94] kerb 0.4 [0.4 0.4] road w36
+Neon Harbor    ZCrescentSWS   R share 1.00 n   58 len     241 inner  -2.00 width 14.00 [12.00 22.78] kerb 0.4 [0.4 0.4] road w36
+North Town     TNEdgeNorth    L share 0.96 n  246 len    1200 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNEdgeNorth    R share 1.00 n  246 len    1200 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNEdgeSouth    L share 1.00 n  246 len    1200 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNEdgeSouth    R share 0.96 n  246 len    1200 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNMain         L share 0.95 n  304 len    1540 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNMain         R share 0.95 n  304 len    1540 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt0_0        L share 1.00 n  132 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt0_0        R share 0.96 n  132 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt0_1        L share 1.00 n   57 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt0_1        R share 0.91 n   57 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt1_0        L share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt1_0        R share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt1_1        L share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt1_1        R share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt2_0        L share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt2_0        R share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt2_1        L share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt2_1        R share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt3_0        L share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt3_0        R share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt3_1        L share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt3_1        R share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt4_0        L share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt4_0        R share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt4_1        L share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt4_1        R share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt5_0        L share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt5_0        R share 1.00 n  126 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt5_1        L share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt5_1        R share 1.00 n   51 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt6_0        L share 0.96 n  132 len     550 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt6_0        R share 1.00 n  132 len     550 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt6_1        L share 0.91 n   57 len     250 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+North Town     TNSt6_1        R share 1.00 n   57 len     250 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    ECrestN        L share 1.00 n  272 len    1185 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    ECrestS        L share 1.00 n  283 len    1185 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EEAv1          L share 1.00 n  704 len    3160 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EEAv1          R share 0.99 n  704 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EEAv2          L share 1.00 n  692 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EEAv2          R share 1.00 n  692 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EEAv3          L share 0.99 n  704 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EEAv3          R share 1.00 n  704 len    3160 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt1_1        L share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt1_1        R share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt1_2        L share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt1_2        R share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt2_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt2_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt2_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt2_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt3_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt3_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt3_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt3_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt4_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt4_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt4_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt4_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt5_1        L share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EESt5_1        R share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EESt5_2        L share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EESt5_2        R share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EESt6_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt6_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt6_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt6_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt7_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt7_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt7_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt7_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt8_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt8_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt8_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt8_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt9_1        L share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt9_1        R share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt9_2        L share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EESt9_2        R share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWAv1          L share 1.00 n  704 len    3160 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWAv1          R share 0.99 n  704 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWAv2          L share 1.00 n  692 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWAv2          R share 1.00 n  692 len    3160 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt1_1        L share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt1_1        R share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt1_2        L share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt1_2        R share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt2_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt2_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt2_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt2_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt3_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt3_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt4_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt4_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt5_1        L share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EWSt5_1        R share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EWSt5_2        L share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EWSt5_2        R share 1.00 n   95 len     440 inner   0.00 width 14.00 [14.00 14.00] kerb 0.4 [0.4 0.4] road w52
+Summit City    EWSt6_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt6_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt7_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt7_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt8_1        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt8_1        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt8_2        L share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt8_2        R share 1.00 n   99 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt9_1        L share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt9_1        R share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt9_2        L share 1.00 n  105 len     440 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    EWSt9_2        R share 0.95 n  105 len     440 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4BendN        L share 0.79 n  220 len     872 inner   0.00 width 12.00 [12.00 12.15] kerb 0.4 [0.08 0.71] road w36
+Summit City    Z4BendN        R share 0.78 n  220 len     872 inner   0.00 width 12.00 [12.00 12.15] kerb 0.4 [0.08 0.72] road w36
+Summit City    Z4BendS        L share 0.68 n  191 len     747 inner   0.00 width 12.00 [12.00 12.68] kerb 0.4 [0.07 0.69] road w36
+Summit City    Z4BendS        R share 0.69 n  191 len     747 inner   0.00 width 12.00 [12.00 12.68] kerb 0.4 [0.07 0.73] road w36
+Summit City    Z4Foot         L share 0.99 n  760 len    3212 inner   0.00 width 12.00 [ 8.45 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4Foot         R share 1.00 n  760 len    3212 inner   0.00 width 12.00 [12.00 12.43] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegBrewery   L share 1.00 n   95 len     403 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegBrewery   R share 1.00 n   95 len     403 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegDairy     L share 1.00 n  100 len     405 inner  -0.00 width 12.00 [12.00 40.03] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegDairy     R share 1.00 n  100 len     405 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegMill      L share 1.00 n  104 len     440 inner   0.00 width 12.00 [12.00 40.12] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegMill      R share 1.00 n  104 len     440 inner   0.00 width 12.00 [12.00 40.11] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegTannery   L share 1.00 n   99 len     416 inner   0.00 width 12.00 [12.00 40.16] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4LegTannery   R share 1.00 n   99 len     416 inner   0.00 width 12.00 [12.00 40.15] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T1a          L share 1.00 n  271 len    1217 inner   0.00 width 12.00 [12.00 12.03] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T1a          R share 1.00 n  271 len    1217 inner   0.00 width 12.00 [12.00 12.03] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T1b          L share 1.00 n  272 len    1223 inner  -0.00 width 12.00 [12.00 12.04] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T1b          R share 1.00 n  272 len    1223 inner   0.00 width 12.00 [12.00 12.04] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T2a          L share 1.00 n  278 len    1194 inner   0.00 width 12.00 [12.00 12.01] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T2a          R share 1.00 n  278 len    1194 inner  -0.00 width 12.00 [12.00 12.01] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T2b          L share 1.00 n  278 len    1204 inner   0.00 width 12.00 [12.00 12.02] kerb 0.4 [0.4 0.4] road w36
+Summit City    Z4T2b          R share 1.00 n  278 len    1204 inner   0.00 width 12.00 [12.00 12.02] kerb 0.4 [0.4 0.4] road w36
+West Town      TWMain         L share 0.92 n  191 len    1000 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWMain         R share 0.92 n  191 len    1000 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt0_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt0_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt0_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt0_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt1_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt1_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt1_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt1_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt2_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt2_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt2_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt2_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt3_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt3_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt3_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt3_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt4_0        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt4_0        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt4_1        L share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 12.00] kerb 0.4 [0.4 0.4] road w36
+West Town      TWSt4_1        R share 1.00 n  145 len     600 inner   0.00 width 12.00 [12.00 40.00] kerb 0.4 [0.4 0.4] road w36
+CITY Cloud Nine     sides  30  side length    13697  covered    13594
+CITY Coral Key      sides 156  side length    96792  covered    90257
+CITY East Town      sides  24  side length    14401  covered    13908
+CITY Halo City      sides  40  side length    23130  covered    22457
+CITY Jackpot City   sides 136  side length    67301  covered    57470
+CITY Neon Harbor    sides 272  side length   141953  covered   127144
+CITY North Town     sides  34  side length    19080  covered    18745
+CITY Summit City    sides 142  side length   103797  covered    84539
+CITY West Town      sides  26  side length    14552  covered    13865

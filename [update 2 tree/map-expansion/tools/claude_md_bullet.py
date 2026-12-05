@@ -1,0 +1,40 @@
+"""Puts this job's PUBLISH STATE bullet at the top of that list in the project's CLAUDE.md (once; re-running replaces it)."""
+import io
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+PATH = os.path.join(ROOT, "CLAUDE.md")
+MARK = "MAP EXPANSION, STAGE 1 (SOUTH) IN PROGRESS"
+BULLET = r"""- **Built in the main place, NOT finished, NOT published, DO NOT PUBLISH AS IT IS (2026-11-21 10:25Z-10:33Z by this PC's `date -u`, the map-expansion session, window `instance:xs7-ckp`, under `build\PORT_LOCK.txt`; planned by the session, the builders written by two Opus subagents at max effort from written contracts and read line by line, as the user asked for this job): MAP EXPANSION, STAGE 1 (SOUTH) IN PROGRESS: THE SOUTH SEA, AN ISLAND WITH A RING EXPRESSWAY AND A STREET GRID (CORAL KEY), TWO SEA BRIDGES TO IT, A SEA BORDER, ONE SAMPLE BLOCK OF BUILDINGS.** User (11-20): "expanding it a LOT to make it significantly bigger"; (11-21): "look at 2 local maps in map testing server ... high way and night city. Dont use the same models as the buildings themselves are 2d images, not 3d models which is important because the car needs to climb on buildings and fly \"not through\" the buildings. High way is especially good for showing off the large size and connecting cities we need, and then the night city is a good structure of a city but with the 3d buildings". Everything (the user's words and answers, the two reference maps' numbers, the approved plan, gates, every stage note): `[update 2 tree\map-expansion\` (`NOTES.md` first, `PLAN.md`, `STAGE1.md`, `plan_overview.png`, `contracts\`, `reports\`).
+  - **Decided by the user:** world 60,000 x 24,000 studs ("C"), "all around with sea bridges" with a border in the sea outside the outer shores, three new cities named by them: CORAL KEY (south island, stage 1), NEON HARBOR (west), SUMMIT CITY (east); Halo City stays as built; AI traffic everywhere; quests per city; built straight in the main place; low-end phones the limit. **And, while stage 1's frame was going in (11-21): "can you make highways more complex like the highway map -> you dont even have it open either": the two bridges below are the first, plain version (a line with two bends); the highways are to be redesigned after a proper look at that map, so expect the bridges to be rebuilt.**
+  - **In the place (the map is not in `src`), by the builders `[update 2 tree\map-expansion\*.lua` (runner: `_G.MX_MAIN = true`, `common.lua`, `C.run(file, mode)`; each has dry / apply / undo):** `10_clear` (6 pines, 4 Coast barrier pieces and 2 beltway barrier pieces moved to `ServerStorage.MXRemoved.Beds`, 3 shortened copies laid, attribute MX) -> `20_terrain` (2,319 tiles: the sea from today's end, z 3,600 / 3,744, to z 11,264 and x -3,072 .. 16,384, and the island; recorded in `ServerStorage.MXRemoved.Terrain.Tiles`) -> `40_roads` (`Map.Roads.MXSouth`: 74 chains, 72,121 studs, 2,426 parts, 489 lights, 443 paint SurfaceGuis: the ring expressway CRing 14,957 round box x 5,500 .. 11,000, z 6,400 .. 8,900; 11 avenues x 5 streets; 6 links; the COAST BRIDGE 6,057 from Coast node C150 (3000, 2150), forking straight on where the Coast highway bends north; the HALO BRIDGE 4,428 from beltway node C2BS_33 (8900, 2050); decks to y 57 over the sea, piers every 160) -> `60_world` "net" + "traffic" -> `70_border` (20 unseen walls in `Map.Bounds` + 20 concrete sea walls in `Map.EdgeWall` along 31,657 studs; the old south bound's 7 pieces in `ServerStorage.MXRemoved.Bounds`; Map attributes WorldMax (15412, 960, 10712)) -> `45_signals` (`Map.MXLand.SignalsC` 76 poles at 19 junctions, `StopSignsC` 18) -> `50_sidewalks` (`Map.MXLand.SidewalksC` 170 parts) -> `55_buildings` "sample" (`Map.MXBuildings.Sample`: ONE block, 10 buildings: 6 of the new night towers, 2 pack, 2 kit towers) -> `80_ridewalls`. Workspace 50,713 -> 54,129 parts, 103,041 -> 115,545 instances, lights 1,254 -> 1,740.
+  - **Scripts (Studio = disk 284 / 284 after; before: `backups\2026-11-21-map-expansion-stage1\pre\`, as written: `stage\`):** `Shared/RoadNetwork` (+ the block `-- MX SOUTH BEGIN` .. `END` right after `-- CITY2 END`: 228 nodes, 74 chains; `WorldBounds` max (15412, 960, 10712); `Signals` + 19 `MXC_...`; every old edge keeps its index; 1,509 nodes / 1,624 edges), `Shared/ChaseConfig` (`Traffic.MaxCars` 900 -> 1600). The builders wrote them in Studio; each was read back to `src\` through the relay's upload and `pack.py` run.
+  - **AI traffic, the rule found by measuring (gate G1, NOTES.md): a new highway joined to an old one with traffic up to the junction empties both (stage 1 that way: 636 cars, one direction of the Coast highway and of the beltway gone). So each bridge is its own route whose traffic stops short of each end (450 / 150 and 150 / 150 studs: chains `...Stub0` / `Stub1` with `traffic = false`) and turns round there; the ring is a closed loop.** On the place's own modules after the port: 1,445 cars (832 before), 39 routes, 0 dropped, 0 forced turns, 0.87 s; Ring 94, Coast 171 + 178, beltway 124 + 130 as before; CRing 153 + 154, Coast Bridge 120, Halo Bridge 89, the island's streets 96 on 9 routes.
+  - **Checked by code (edit mode; nothing driven or played):** `90_check` road: 20,727 surface samples, 0 off level, 0 car boxes blocked; net: all 70 chain ends reached from Downtown, the farthest 18,287 studs (96 s at 190 studs/s); border: 0 gaps, 0 short walls; ride walls: tags 408 -> 408 (the 398 + the sample's 10; `80_ridewalls` of THIS folder is now the one to run: City 2's alone would un-tag the new buildings); `92_solid_check` on the sample: the 6 night towers and 2 kit towers pass every ray; the 2 pack buildings (the game's own, as in Downtown) miss 9 of 250 roof rays and 10 of 117 wall rays at their open ground floors and stepped roofs. Stills: `[update 2 tree\map-expansion\stills\`.
+  - **NOT done / open:** City C's 403 buildings are not built (only the sample: the user looks first); **no pedestrians on the island: its streets carry no `sidewalk` width in the road data (`layout.lua` `PEDS = false`), because `Shared/Peds` spreads `PedConfig.Count` = 90 people over every sidewalk and Downtown would lose most of them: to settle with whoever owns PedConfig**; map data (`UI/MapData` bounds, the island, CORAL KEY in `MinimapPOI.DISTRICTS`, road names) not made: the world map still has the old bounds; no quests, coins, safe zones, breakables pass, police / helicopter heights or free-cam range for the new land; trees none; the turn-round of AI cars on the bridges has not been seen; phones unmeasured. Stages 2-5 (east, west, north, Bayshore) not begun.
+  - **Undo (backwards, each builder's own mode):** `55_buildings` "sample-undo", `50_sidewalks` "undo", `45_signals` "undo", `70_border` "undo", `60_world` "traffic-undo" + "net-undo" (then read RoadNetwork / ChaseConfig back to `src\`, or copy `pre\src\` and push), `40_roads` "undo", `20_terrain` "undo", `10_clear` "undo"; or the Studio waypoints "... MX South ...". To only close the region again without removing it: `10_clear` "undo" + `70_border` "undo".
+"""
+
+
+def main():
+    s = io.open(PATH, encoding="utf-8", newline="").read()
+    EOL = "\r\n" if "\r\n" in s else "\n"  # (the file's own line ends are kept: it is CRLF)
+    lines = s.split(EOL)
+    out, skipping = [], False
+    for ln in lines:
+        if ln.startswith("- **") and MARK in ln:
+            skipping = True
+            continue
+        if skipping:
+            if ln.startswith("  - "):
+                continue
+            skipping = False
+        out.append(ln)
+    idx = next(i for i, ln in enumerate(out) if ln.startswith("**PUBLISH STATE ("))
+    assert out[idx + 1].startswith("- "), "the PUBLISH STATE list does not start where expected"
+    out[idx + 1:idx + 1] = BULLET.rstrip("\n").split("\n")
+    io.open(PATH, "w", encoding="utf-8", newline="").write(EOL.join(out))
+    print("inserted at line", idx + 2, "; CLAUDE.md now", len(EOL.join(out)), "chars")
+
+
+main()

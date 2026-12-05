@@ -1,0 +1,267 @@
+diff --git a/pre/src/Client/Controllers/RaceFeatureController.lua b/src/Client/Controllers/RaceFeatureController.lua
+index 2885fc4..9a727e5 100644
+--- a/pre/src/Client/Controllers/RaceFeatureController.lua
++++ b/src/Client/Controllers/RaceFeatureController.lua
+@@ -42,2 +42,19 @@
+ --         the car's LEVEL travel: a gliding car is not pushed down its own sink).
++--   V5 2026-11-28 (design reports/V5_design.md B15; job D): THE BOUNCER. Two more zone attributes, carried only by the
++--   bouncy castle's zone (81_skydive_launch.lua: Map.MXLand.Skydive2.Bounce.BounceZone); a zone with neither runs exactly as
++--   before (tools/g2_check.luau: the same force frame for frame):
++--   KICK (Kick = true, KickGap): the crossing is seen AHEAD: in the frame before the car's nose (the chassis's centre + half
++--         the car's length along the arrow) would pass the zone's middle plane (nose + v dt >= -KickGap), moving along the
++--         arrow within MaxAngle at MinSpeed or more, the chassis inside the box's X / Y half sizes. Then the velocity
++--         arrow x LaunchV + up x LaunchU (sideways 0) is set AT ONCE on every assembly of the car (the chassis's and each
++--         wheel's: a chassis set alone would yank the suspension); AChassis/Arcade's own state (DriveController.sim().arcade)
++--         is told it is the car's own change (lastVel = the same, blockUntil = now + KICK_BLOCK): no impact, no crash sound,
++--         no wreck; the pushes under way cleared; the zone's cooldown; Controllers/BouncerController.kicked(zone) squashes the
++--         castle on this client at once. Sounds (Shared/SkySfx): whooshUp at the car.
++--   SOFT LANDING (SoftLand studs/s, SoftAcc studs/s^2): from a kick (or a launch from a zone carrying it) until the tyres touch
++--         (or SOFT_MAX s): while falling, one ray down a frame (length = what the brake needs + 20); when the height left is
++--         need = (vy^2 - SoftLand^2) / (2 (a - g)) + |vy| dt + 1 (a = min(SoftAcc, LAUNCH_FRAME_DV / dt)), the car is pushed
++--         up by a (its weight held) until it sinks at SoftLand, then held at that to the touch. No frame changes its velocity
++--         by more than LAUNCH_FRAME_DV (Arcade's ImpactMin is 22): no impact; it touches at SoftLand (WreckSpeed 60): no wreck.
++--         Sounds: airBrake as the brake starts, bounceLand at the touch.
+ -- How: one VectorForce "#RaceForce" on the car's #Weight part, next to AChassis' own ArcadeForce (Arcade rewrites
+@@ -69,2 +86,7 @@ local FeatureConfig = require(Shared:WaitForChild("Race"):WaitForChild("FeatureC
+ local DriveConfig = require(Shared:WaitForChild("DriveConfig"))
++-- V5 2026-11-28: the bouncer's sounds (a missing module = no sound, never an error)
++local okSfx, SkySfxMod = pcall(function()
++	return require(Shared:WaitForChild("SkySfx", 5) :: any)
++end)
++local SkySfx: any = if okSfx and type(SkySfxMod) == "table" then SkySfxMod else { play = function() end }
+ 
+@@ -92,2 +114,30 @@ local launches: { [BasePart]: number } = {}
+ local launch: { untilT: number, endT: number, target: Vector3 }? = nil
++-- V5 2026-11-28 (B15): the bouncer's KICK and SOFT LANDING. KICK_BLOCK = s Arcade's wreck rule is held off after a kick (its
++-- own BlockGrace); SOFT_MAX = s a soft landing waits at most for the touch; SOFT_MARGIN = studs of the brake's spare height;
++-- SOFT_TOUCH = studs over the ground that count as the tyres touching (the car's centre height measured at the kick)
++local KICK_BLOCK = 0.6
++local SOFT_MAX = 12
++local SOFT_MARGIN = 1
++local SOFT_TOUCH = 0.6
++type Soft = { untilT: number, land: number, acc: number, centreUp: number, braking: boolean, landed: boolean }
++local soft: Soft? = nil
++local softParamsObj: RaycastParams? = nil -- (made at the first kick: nothing new at load)
++local function softParams(model: Model): RaycastParams
++	local p = softParamsObj
++	if not p then
++		p = RaycastParams.new()
++		p.FilterType = Enum.RaycastFilterType.Exclude
++		p.IgnoreWater = false
++		p.RespectCanCollide = true
++		softParamsObj = p
++	end
++	local rp = p :: RaycastParams
++	rp.FilterDescendantsInstances = { model }
++	return rp
++end
++local carHalf = 8.1 -- half the car's length (measured at attach)
++local bouncerMod: any = nil
++local startSoft: (BasePart, Model, BasePart, number) -> ()
++local tryKick: (BasePart, Model, BasePart, Vector3, Vector3, number, number) -> boolean
++local softStep: (Model, BasePart, Vector3, Vector3, number, number, number) -> Vector3
+ -- ACTIVITIES 2 2026-11-23 (contract G2b): the COLUMN's own constants (the zone's attributes carry its numbers; tools/
+@@ -536,2 +586,3 @@ local function release()
+ 	launch = nil
++	soft = nil -- V5 2026-11-28
+ 	column, columnExit = nil, nil
+@@ -563,2 +614,7 @@ local function attach(model: Model): boolean
+ 	lastForce = Vector3.zero
++	-- V5 2026-11-28: half the car's length (the kick's nose); the model's own frame (cars face -Z)
++	local okE, ext = pcall(function()
++		return model:GetExtentsSize()
++	end)
++	carHalf = if okE and typeof(ext) == "Vector3" and ext.Z > 2 and ext.Z < 60 then ext.Z / 2 else 8.1
+ 	local ch = model.PrimaryPart
+@@ -577,2 +633,148 @@ end
+ 
++---------------------------------------------------------------------------------------------------------------------
++-- V5 2026-11-28 (B15): THE BOUNCER'S KICK AND SOFT LANDING
++---------------------------------------------------------------------------------------------------------------------
++local function bouncer(): any
++	if bouncerMod == nil then
++		local m = script.Parent and script.Parent:FindFirstChild("BouncerController")
++		local ok, mod = pcall(function(): any
++			return if m then require(m :: any) else nil
++		end)
++		bouncerMod = if ok and type(mod) == "table" then mod else false
++	end
++	return bouncerMod or nil
++end
++
++local function arcadeState(): any
++	local dc = driveController
++	if dc and dc.sim then
++		local ok, v = pcall(dc.sim)
++		local a = ok and type(v) == "table" and v.arcade
++		if type(a) == "table" then
++			return a
++		end
++	end
++	return nil
++end
++
++-- the soft landing from a zone carrying SoftLand (the car's centre height over the ground measured now: it is on the deck)
++function startSoft(part: BasePart, model: Model, ch: BasePart, now: number)
++	local land = part:GetAttribute("SoftLand")
++	if type(land) ~= "number" then
++		return
++	end
++	local accA = part:GetAttribute("SoftAcc")
++	local hit = workspace:Raycast(ch.Position, Vector3.new(0, -12, 0), softParams(model))
++	local centreUp = if hit then math.clamp(ch.Position.Y - hit.Position.Y, 0.5, 6) else 1.4
++	soft = { untilT = now + SOFT_MAX, land = math.max(1, land), acc = if type(accA) == "number" then accA else 1260, centreUp = centreUp, braking = false, landed = false }
++end
++
++-- THE KICK: true when it fired
++function tryKick(part: BasePart, model: Model, ch: BasePart, pos: Vector3, vel: Vector3, dt: number, now: number): boolean
++	local cf = part.CFrame
++	local V, U = part:GetAttribute("LaunchV"), part:GetAttribute("LaunchU")
++	if type(V) ~= "number" or type(U) ~= "number" then
++		return false
++	end
++	local lp = cf:PointToObjectSpace(pos)
++	local h = part.Size / 2
++	if math.abs(lp.X) > h.X or math.abs(lp.Y) > h.Y then
++		return false
++	end
++	local arrow = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
++	arrow = if arrow.Magnitude > 1e-3 then arrow.Unit else cf.LookVector
++	local along = vel:Dot(arrow)
++	local flat = Vector3.new(vel.X, 0, vel.Z).Magnitude
++	local maxA, minS, gapA = part:GetAttribute("MaxAngle"), part:GetAttribute("MinSpeed"), part:GetAttribute("KickGap")
++	local cosA = math.cos(math.rad(if type(maxA) == "number" then maxA else 55))
++	if along < (if type(minS) == "number" then minS else 30) or along < flat * cosA then
++		return false
++	end
++	-- the nose's place past the plane along the arrow (the arrow is local -Z: past = -lp.Z), and where it would be next frame
++	local gap = if type(gapA) == "number" then gapA else 0.3
++	local nose = -lp.Z + carHalf
++	if nose > h.Z + carHalf or nose + along * dt < -gap then
++		return false -- (already through, or not yet within a frame of it)
++	end
++	local target = arrow * V + Y * U
++	-- every assembly of the car at once (the chassis's and each wheel's)
++	local seen: { [BasePart]: boolean } = {}
++	for _, d in model:GetDescendants() do
++		if d:IsA("BasePart") and not d.Anchored then
++			local root = d.AssemblyRootPart
++			if root and not seen[root] then
++				seen[root] = true
++				pcall(function()
++					root.AssemblyLinearVelocity = target
++				end)
++			end
++		end
++	end
++	pcall(function()
++		ch.AssemblyAngularVelocity = Vector3.zero
++	end)
++	local a = arcadeState()
++	if a then
++		a.lastVel = target -- (Arcade: the car's own change, not an impact)
++		a.blockUntil = now + KICK_BLOCK
++	end
++	table.clear(kicks)
++	launch = nil
++	local again = part:GetAttribute("Again")
++	launches[part] = now + (if type(again) == "number" then again else LAUNCH_COOLDOWN)
++	startSoft(part, model, ch, now)
++	RaceFeatureController.debug.launchHits += 1
++	RaceFeatureController.debug.kickHits = (RaceFeatureController.debug.kickHits or 0) + 1
++	SkySfx.play("whooshUp", ch)
++	local b = bouncer()
++	if b and b.kicked then
++		pcall(b.kicked, part)
++	end
++	return true
++end
++
++-- THE SOFT LANDING's acceleration this frame (its weight held while braking); ends at the touch or after SOFT_MAX s
++function softStep(model: Model, ch: BasePart, pos: Vector3, vel: Vector3, dt: number, now: number, g: number): Vector3
++	local s = soft :: Soft
++	if now >= s.untilT then
++		soft = nil
++		return Vector3.zero
++	end
++	local vy = vel.Y
++	if vy >= 0 and not s.braking then
++		return Vector3.zero -- (still climbing / at the apex)
++	end
++	local a = math.min(s.acc, LAUNCH_FRAME_DV / math.max(dt, 1e-3))
++	local need = (vy * vy - s.land * s.land) / (2 * math.max(1e-3, a - g)) + math.abs(vy) * dt + SOFT_MARGIN
++	local hit = workspace:Raycast(pos, Vector3.new(0, -(need + 20 + s.centreUp), 0), softParams(model))
++	local left = if hit then (pos.Y - hit.Position.Y) - s.centreUp else math.huge
++	if s.braking and vy > -1 then
++		-- the tyres are on the ground (it stopped the fall): the soft landing is over
++		soft = nil
++		if not s.landed then
++			SkySfx.play("bounceLand", ch)
++		end
++		return Vector3.zero
++	end
++	if s.braking and left <= SOFT_TOUCH and not s.landed then
++		-- the touch: its sound now; the weight still held until the ground has the car (no last unbraked frame)
++		s.landed = true
++		s.untilT = math.min(s.untilT, now + 0.5)
++		SkySfx.play("bounceLand", ch)
++	end
++	if not s.braking then
++		if left > need then
++			return Vector3.zero
++		end
++		s.braking = true
++		SkySfx.play("airBrake", ch)
++	end
++	-- the push up that brings the fall to SoftLand this frame, at most a (the car's weight held: + g)
++	local up = g
++	if vy < -s.land then
++		up = math.min(a, g + (-s.land - vy) / math.max(dt, 1e-3))
++	end
++	return Y * up
++end
++
+ local function step(dt: number)
+@@ -596,2 +798,3 @@ local function step(dt: number)
+ 		launch = nil
++		soft = nil -- V5 2026-11-28
+ 		column, columnExit = nil, nil
+@@ -683,2 +886,17 @@ local function step(dt: number)
+ 
++	-- V5 2026-11-28 (B15): THE KICK, seen ahead (a zone with Kick = true only)
++	if prev and not launch and (pos - prev).Magnitude < 60 then
++		for part, cd in launches do
++			if now < cd or not part.Parent or part:GetAttribute("Kick") ~= true then
++				continue
++			end
++			if (part.Position - pos).Magnitude > 160 then
++				continue
++			end
++			if tryKick(part, model, ch, pos, vel, dt, now) then
++				break
++			end
++		end
++	end
++
+ 	-- LAUNCH plates (G2): the chassis crossed a zone's middle plane along its arrow this frame (not across a teleport)
+@@ -693,2 +911,5 @@ local function step(dt: number)
+ 			end
++			if part:GetAttribute("Kick") == true then
++				continue -- V5 2026-11-28 (the KICK's own rule above)
++			end
+ 			-- the arrow is the LookVector = the box's local -Z: along it, local Z goes from + to -
+@@ -711,2 +932,3 @@ local function step(dt: number)
+ 						table.clear(kicks) -- (a boost push under way would bend the arc)
++						startSoft(part, model, ch, now) -- V5 2026-11-28 (only a zone carrying SoftLand)
+ 						RaceFeatureController.debug.launchHits += 1
+@@ -790,2 +1012,6 @@ local function step(dt: number)
+ 	end
++	-- V5 2026-11-28 (B15): THE SOFT LANDING (after a kick): the fall braked to SoftLand
++	if soft then
++		acc += softStep(model, ch, pos, vel, dt, now, g)
++	end
+ 	-- the COLUMN (ACTIVITIES 2 2026-11-23, contract G2b): the climb driven to its speed for the height left, the car drawn
+@@ -862,2 +1088,3 @@ local function step(dt: number)
+ 	d.kicks, d.float, d.force, d.launching, d.inColumn = #kicks, floatK, acc * M, launch ~= nil, column ~= nil
++	d.softLanding = soft ~= nil -- V5 2026-11-28
+ end

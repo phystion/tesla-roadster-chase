@@ -1,0 +1,968 @@
+diff --git a/pre/src/Shared/SkydiveIntro.lua b/src/Shared/SkydiveIntro.lua
+index df2231b..a53fa7a 100644
+--- a/pre/src/Shared/SkydiveIntro.lua
++++ b/src/Shared/SkydiveIntro.lua
+@@ -39,2 +39,16 @@
+ --   event  E1 E2 E3 E4 B C D1 D2       SkydiveIntro.cutLength(cut) -> s (Intro.Cuts[cut]; "event" defaults to E1..E4 + run)
++-- V5 2026-11-28 (design reports/V5_design.md section 5 F17 / F18, report reports/V5_F.md): THE RE-CUT.
++--   full   A1 A2 A3 A4 G B C D1 D2 (20.2)       event  E2 E4 A1 A2 A3 A4 G B C D1 D2 (25.8)       run / bounce / jets unchanged
++--   * NEW SHOT G "GET IN" (3.2 s, both cuts, at the set): the standing copy walks round the nose's left corner to the driver's
++--     door, the door opens, it turns its back to the seat and sits (Clips.getIn: it ends EXACTLY in the seated copy's pose in
++--     the seat, plan.swap = THE SWAP, the seated copy shown from then on), the door shuts, the engine starts.
++--   * E1 (the call), E3 (the hairpin), the call card and B's flying start are gone: E4 brakes to a stop at the runway's head
++--     (Car.Runway), the convoy stops in a row behind it; the gear-on of the event cut is shot there (a FIXED set: ctx.set
++--     made by the controller at Car.Runway); B is the run cut's B in every cut.
++--   * Every A / G time is film time: the vest's take starts at plan.take (A1's start: 0 in "full", 5.6 in "event").
++--   * Sound: SoundRows name a SkydiveConfig.Sfx row (sfx) and today's CineSounds row(s) it falls back to while its id is 0
++--     (from); every loop's level is continuous across every cut and never moves by more than 0.15 in 0.1 s (SkydiveIntro.mixes).
++--   SkydiveIntro.squashAt(s) -> (height, width)     the castle's curve s s after a contact (the gameplay bouncer's too)
++--   SkydiveIntro.standClip(plan, t) -> (clip, ct)    the standing copy's take and its own time at film time t
++--   SkydiveIntro.standOn(plan, t), driverOn(plan, t), driverVest(plan, t) -> boolean   who is shown when
+ local SkydiveConfig = require(script.Parent:WaitForChild("SkydiveConfig"))
+@@ -109,12 +123,11 @@ SkydiveIntro.N = {
+ local N = SkydiveIntro.N
+--- RING RUN 2026-11-27: the event cut. B's flying start: from z0 at a constant v to the mat (v = RunV1, so the contact falls at
+--- the run cut's moment: z0 + v x B.len = the run cut's end of B, RunStart + (RunV0 + RunV1) / 2 x B.len; plan() works z0 out:
+--- 4991.5 at today's numbers, the design's)
+-N.EventRun = { v = N.RunV1 }
++-- RING RUN 2026-11-27: the event cut.
++-- V5 2026-11-28: E1 / E3 and B's flying start (N.EventRun) gone; E4 brakes to rest at the runway's head (N.RunStart =
++-- Car.Runway.z): from z `from` at the speed that stops it there over E4's length (2 x (stop - from) / len: 120 studs/s at
++-- 4,984 over 2.4 s, the design's z = 4,984 + 120u - 25u^2)
+ N.Event = {
+-	-- E1 .. E3 on the sky road (RoadNetwork's chains: SkydiveIntro.EventRoad): from a node (minus `back` studs), v studs/s
+-	E1 = { from = "MXSKY_066", back = 0, v = 90 },
++	-- E2 on the sky road (RoadNetwork's chains: SkydiveIntro.EventRoad): from a node (minus `back` studs), v studs/s
+ 	E2 = { from = "MXSKY_076", back = 0, v = 110 },
+-	E3 = { from = "MXSKY_097", back = 20, v = 100 },
+-	-- E4 straight down the avenue (x = the runway's line, 2000) into B's flying start
++	-- E4 straight down the avenue (x = the runway's line, 2000), braking to rest at the runway's head
++	E4 = { from = 4984 },
+ 	Lane = 8.5, -- studs right of the sky road's centre line: the inner lane of the way up (RoadNetwork.Lanes.highway)
+@@ -124,3 +137,17 @@ N.Event = {
+ 	Count = 4, Phone = 2, -- convoy cars (GUESS: the design's 4, 2 on phones)
+-	BoostLead = 0.2, -- s before E1's end BOOST lights (the cut onto the rock)
++}
++-- V5 2026-11-28: SHOT G "GET IN" (design F17; every number a GUESS). In the car's ground frame: the driver's door (where the
++-- copy stops, facing the car), the walk's tangents (studs: how wide it rounds the nose's left corner), the car's rock as the
++-- engine starts (degrees / studs), BOOST's lights at thrust Lights from Start on
++N.GetIn = {
++	Door = V3(-5.0, 0, 0.2),
++	-- the walk's Hermite: out along the nose (Out, a little away from it) at the start, down the car's side (+Z) at the end;
++	-- K0 / K1 = the tangents' lengths (studs: how wide it rounds the nose's left corner); its heading turns from the vest
++	-- take's last onto the walk's way over its first Settle s
++	-- (tuned by v5_intro_check K1: the body 0.72 off the Roadster's footprint at the nose's corner, 12.2 studs, 17.8 at most)
++	Out = V3(-1, 0, -0.5), K0 = 18, K1 = 6, Settle = 0.25,
++	Bob = 0.06, -- studs the root bobs a step
++	Rock = 0.6, RockUp = 0.05, RockHz = 7,
++	Lights = 0.2,
++	Crouch = 0.45, -- the sit: where (share of the sit) the root has come down to the seat's height, still outside
+ }
+@@ -148,9 +175,10 @@ SkydiveIntro.Shots = {
+ 	-- RING RUN 2026-11-27: the event cut's own shots (design A2 section 2.2; every lens, speed and length a GUESS)
+-	E1 = { len = 2.2, job = "THE CALL: the admin's face on the car's screen, an up arrow" },
++	-- (V5 2026-11-28: E1 and E3 gone; E4 re-timed: it brakes to rest at the runway's head)
+ 	E2 = { len = 3.2, job = "UP THE ROCK: the convoy climbs the sky road, BOOST lit" },
+-	E3 = { len = 2.4, job = "THE TOP: over the crest, round the hairpin onto Cloud Nine" },
+-	E4 = { len = 2.4, job = "THE CITY: down the avenue, the runway ahead" },
++	E4 = { len = 2.4, job = "THE CITY: down the avenue, braking to a stop at the runway's head" },
++	-- V5 2026-11-28: the new shot (design F17)
++	G = { len = 3.2, job = "GET IN: round the nose to the door, it opens, sits, the door shuts, the engine starts" },
+ }
+ SkydiveIntro.Order = {
+-	full = { "A1", "A2", "A3", "A4", "B", "C", "D1", "D2" },
++	full = { "A1", "A2", "A3", "A4", "G", "B", "C", "D1", "D2" }, -- V5 2026-11-28: + G
+ 	run = { "B", "C", "D1", "D2" },
+@@ -158,3 +186,3 @@ SkydiveIntro.Order = {
+ 	jets = { "C2", "D1", "D2" },
+-	event = { "E1", "E2", "E3", "E4", "B", "C", "D1", "D2" }, -- RING RUN 2026-11-27
++	event = { "E2", "E4", "A1", "A2", "A3", "A4", "G", "B", "C", "D1", "D2" }, -- V5 2026-11-28 (was E1 E2 E3 E4 B C D1 D2)
+ }
+@@ -162,3 +190,3 @@ SkydiveIntro.Order = {
+ -- RING RUN 2026-11-27: a cut's length to THE HOLD. SkydiveConfig.Intro.Cuts[cut] (S's); "event" before S's row lands: its own
+--- shots E1 .. E4 + the run cut's (19.2 at today's numbers, the design's 2.3)
++-- shots + the run cut's. V5 2026-11-28: E2 + E4 + A1 .. A4 + G + the run cut's = 25.8; "full" before S's row: A1 .. G + run
+ function SkydiveIntro.cutLength(cut: string): number?
+@@ -168,5 +196,8 @@ function SkydiveIntro.cutLength(cut: string): number?
+ 	end
+-	if cut == "event" then
++	if cut == "event" or cut == "full" then
+ 		local e = 0
+-		for _, id in { "E1", "E2", "E3", "E4" } do
++		for _, id in SkydiveIntro.Order[cut] do
++			if id == "B" then
++				break
++			end
+ 			e += SkydiveIntro.Shots[id].len
+@@ -190,2 +221,10 @@ SkydiveIntro.Vest = {
+ SkydiveIntro.BodyInCar = CF(-1.5, 0, -9.3) * CFrame.Angles(0, math.pi, 0)
++-- V5 2026-11-28: the event cut's FIXED set (design F17 [MINE]): the car at the runway's head (Car.Runway: the put-back spot),
++-- facing the bouncer; the controller makes ctx.set there (the copy at BodyInCar, the vest on the bonnet)
++function SkydiveIntro.eventSetCar(): CFrame
++	local r = (K.Car :: any).Runway
++	local x = (type(r) == "table" and tonumber(r.x)) or RUN_X
++	local z = (type(r) == "table" and tonumber(r.z)) or N.RunStart
++	return CF(x, STREET, z) * CFrame.Angles(0, math.pi, 0)
++end
+ 
+@@ -376,6 +415,7 @@ end
+ -- }
+--- RING RUN 2026-11-27: ctx also { road: route? (SkydiveIntro.route; nil = SkydiveIntro.eventRoute()), screen: CFrame? (the car
+--- copy's centre-screen display face in its ground frame; nil = none: E1 from the passenger's eye, seatEye: Vector3? = the
+--- body's passenger eye, BodyKits.eye(body, true)), convoy: number? (cars
++-- RING RUN 2026-11-27: ctx also { road: route? (SkydiveIntro.route; nil = SkydiveIntro.eventRoute()), convoy: number? (cars
+ -- behind the player's: 0 .. N.Event.Count) } for cut "event". No road: the run cut's plan (plan.fellBack = "road").
++-- V5 2026-11-28: ctx.set for cut "event" too (the fixed set at SkydiveIntro.eventSetCar()); ctx.seat = { root: CFrame (the
++-- seated copy's root in the car's ground frame: CineCast's rig.seat), base: { [joint] = CFrame } (its seated pose: rig.base) }
++-- for shot G's sit (nil = a standard R15 in the Roadster's seat, DriverPose's numbers)
+ function SkydiveIntro.plan(cut: string, ctx: any): any
+@@ -425,2 +465,7 @@ function SkydiveIntro.plan(cut: string, ctx: any): any
+ 	ev.sky = D1.t
++	-- V5 2026-11-28: where the vest's take starts (A1: 0 in "full", 5.6 in "event"), shot G's swap (the seated copy shown)
++	plan.take = if byId.A1 then byId.A1.t else 0
++	if byId.G then
++		plan.swap = byId.G.t + Clips.GetIn.Swap
++	end
+ 	if byId.B then
+@@ -433,6 +478,8 @@ function SkydiveIntro.plan(cut: string, ctx: any): any
+ 		ev.seatStart = B.t
+-		if byId.E1 then
+-			-- RING RUN 2026-11-27: B's flying start (the same end of B, so the same contact); the driver from E1 on
+-			plan.eventRun = { z0 = zEnd - N.EventRun.v * B.len, v = N.EventRun.v }
+-			ev.seatStart = byId.E1.t
++		-- V5 2026-11-28: the driver's take from G's swap ("full") or from E2 (the event: seated without the vest up the rock and
++		-- down the avenue, hidden from A1 to the swap); B is the run cut's B in every cut (no flying start)
++		if byId.E2 then
++			ev.seatStart = byId.E2.t
++		elseif plan.swap then
++			ev.seatStart = plan.swap
+ 		end
+@@ -449,10 +496,11 @@ function SkydiveIntro.plan(cut: string, ctx: any): any
+ 	-- RING RUN 2026-11-27: where each road shot starts (studs along the route) and E4's line down the avenue
+-	if byId.E1 and road and plan.eventRun then
++	-- (V5 2026-11-28: E2 on the road; E4 braking from `from` to rest at the runway's head: z0, v0, a = the deceleration)
++	if byId.E2 and road then
+ 		local es: any = {}
+-		for _, id in { "E1", "E2", "E3" } do
+-			local e = N.Event[id]
+-			es[id] = { s0 = math.max(0, (road.at[e.from] or 0) - e.back), v = e.v }
+-		end
++		local e = N.Event.E2
++		es.E2 = { s0 = math.max(0, (road.at[e.from] or 0) - e.back), v = e.v }
+ 		local E4 = byId.E4
+-		es.E4 = { z0 = plan.eventRun.z0 - plan.eventRun.v * E4.len, v = plan.eventRun.v }
++		local z0 = N.Event.E4.from
++		local v0 = 2 * (N.RunStart - z0) / E4.len
++		es.E4 = { z0 = z0, v = v0, a = v0 / E4.len }
+ 		plan.eshot = es
+@@ -504,4 +552,7 @@ function SkydiveIntro.plan(cut: string, ctx: any): any
+ 	end
+-	plan.seat = Clips.seat({ start = ev.seatStart, contact = ev.contact, release = ev.release, sky = ev.sky, top = ev.top,
+-		call = if byId.E1 then byId.E1.t else nil }) -- (RING RUN 2026-11-27: the glance at the call)
++	plan.seat = Clips.seat({ start = ev.seatStart, contact = ev.contact, release = ev.release, sky = ev.sky, top = ev.top })
++	-- V5 2026-11-28: shot G's take, ending EXACTLY in the seated copy's pose at the swap (its seat's base x the seat take there)
++	if byId.G and ctx.set then
++		SkydiveIntro._getIn(plan, ctx)
++	end
+ 	-- SKYDIVE 4: the hold's aim, turned toward the first sky rings under the apex while the car stays whole in the frame
+@@ -511,2 +562,99 @@ end
+ 
++-- V5 2026-11-28: the seat shot G ends in: ctx.seat, else a standard R15 in the Roadster's seat (DriverPose's numbers: the hip
++-- point, the cushion, the recline; a 5-stud body's hip 1.0 under its root, its thigh 0.5 thick)
++local function defaultSeat(): any
++	local ok, DP = pcall(function(): any
++		local m = (script :: any).Parent:FindFirstChild("DriverPose")
++		return if m then (require :: any)(m) else nil
++	end)
++	if ok and type(DP) == "table" and DP.pose and DP.rootIn then
++		local okR, root = pcall(DP.rootIn, { hipDrop = 1.0, thighHalf = 0.5, headUp = 2.2, r6 = false }, 1)
++		local okB, base = pcall(DP.pose, false, DP.RECLINE, false)
++		if okR and okB then
++			return { root = root, base = base }
++		end
++	end
++	-- (DriverPose unreachable: its numbers as of 2026-11-28, BodyKits.Seat.Driver: hip (-1.3, 1.35, 0.75), cushion 0.85, 18 deg)
++	local R = 18
++	local P = { thigh = 102, knee = -24, ankle = -26, arm = 82, armIn = 34, elbow = 12 }
++	return {
++		root = CF(-1.3, 0.85 + 0.5, 0.75) * CFrame.Angles(RAD(R), 0, 0) * CF(0, 1.0, 0),
++		base = {
++			RightHip = CFrame.Angles(RAD(P.thigh - R), 0, RAD(-2)), LeftHip = CFrame.Angles(RAD(P.thigh - R), 0, RAD(2)),
++			RightKnee = CFrame.Angles(RAD(P.knee), 0, 0), LeftKnee = CFrame.Angles(RAD(P.knee), 0, 0),
++			RightAnkle = CFrame.Angles(RAD(P.ankle), 0, 0), LeftAnkle = CFrame.Angles(RAD(P.ankle), 0, 0),
++			RightShoulder = CFrame.Angles(RAD(P.arm - R), 0, RAD(-P.armIn)), LeftShoulder = CFrame.Angles(RAD(P.arm - R), 0, RAD(P.armIn)),
++			RightElbow = CFrame.Angles(RAD(P.elbow), 0, 0), LeftElbow = CFrame.Angles(RAD(P.elbow), 0, 0),
++			Neck = CFrame.Angles(RAD(-R), 0, 0), Waist = CFrame.identity,
++		},
++	}
++end
++SkydiveIntro.defaultSeat = defaultSeat
++
++-- the seated copy at film time t: its root in the car's ground frame (the seat x the seat take's Offset) and every joint's
++-- angles (degrees, XYZ: CFrame.Angles order) = its base x the seat take's angles
++function SkydiveIntro.seatedPose(plan: any, seat: any, t: number): (CFrame, { [string]: { number } })
++	local clip = plan.seat
++	local ct = Clips.seatTime(clip, t)
++	local root: CFrame = seat.root
++	local off = clip.tracks.Offset
++	if off then
++		local x, y, z = Clips.sample(off, ct)
++		root = root * CF(x, y, z)
++	end
++	local out = {}
++	local names = {}
++	for name in seat.base do
++		names[name] = true
++	end
++	for name in clip.tracks do
++		if name ~= "Offset" then
++			names[name] = true
++		end
++	end
++	for name in names do
++		local b: CFrame = seat.base[name] or CFrame.identity
++		local tr = clip.tracks[name]
++		if tr then
++			local rx, ry, rz = Clips.sample(tr, ct)
++			b = b * CFrame.Angles(RAD(rx), RAD(ry), RAD(rz))
++		end
++		local x, y, z = b:ToEulerAnglesXYZ()
++		out[name] = { math.deg(x), math.deg(y), math.deg(z) }
++	end
++	return root, out
++end
++
++-- V5 2026-11-28: shot G: the take (Clips.getIn) to the seated pose at the swap, and the root's way (the walk round the nose,
++-- the stop at the door, the turn, the sit)
++function SkydiveIntro._getIn(plan: any, ctx: any)
++	local set = ctx.set
++	local seat = if type(ctx.seat) == "table" and typeof(ctx.seat.root) == "CFrame" and type(ctx.seat.base) == "table" then ctx.seat else defaultSeat()
++	plan.seatSpec = seat
++	local seatRoot, angles = SkydiveIntro.seatedPose(plan, seat, plan.swap)
++	plan.getIn = Clips.getIn(angles)
++	local car: CFrame = set.car
++	-- the walk: from the vest take's last root (set.body turned by the take's last yaw), a Hermite round the nose's left corner
++	-- to the door, along the copy's look at the start and down the car's side (+Z) at the end
++	local start = car:ToObjectSpace(set.body * CFrame.Angles(0, RAD(Clips.VestYaw[#Clips.VestYaw][2]), 0))
++	local look0 = flat(start.LookVector)
++	local GI = N.GetIn
++	local p0 = V3(start.Position.X, 0, start.Position.Z)
++	local p1 = V3(GI.Door.X, 0, GI.Door.Z)
++	local w: any = { p0 = p0, m0 = GI.Out.Unit * GI.K0, p1 = p1, m1 = V3(0, 0, 1) * GI.K1, y0 = start.Position.Y }
++	-- its length (for an even pace) by 64 chords
++	local L, last = 0, p0
++	local table_: { number } = { 0 }
++	for i = 1, 64 do
++		local p = hermite(w.p0, w.m0, w.p1, w.m1, i / 64)
++		L += (p - last).Magnitude
++		last = p
++		table_[i + 1] = L
++	end
++	w.len, w.arc = L, table_
++	w.theta0 = math.atan2(-look0.X, -look0.Z)
++	plan.walk = w
++	plan.seatRoot = seatRoot
++end
++
+ ---------------------------------------------------------------------------------------------------------------------
+@@ -692,8 +840,4 @@ function SkydiveIntro._ground(plan: any, t: number): (CFrame, Vector3)
+ 	local z, v
+-	local er = plan.eventRun
+-	if er then
+-		-- RING RUN 2026-11-27: the event cut's flying start, at one speed all the way to the mat
+-		z = er.z0 + er.v * u
+-		v = er.v
+-	elseif u <= B.len then
++	-- (V5 2026-11-28: RING RUN's flying start gone: B is the run cut's B in every cut)
++	if u <= B.len then
+ 		local a = (N.RunV1 - N.RunV0) / B.len
+@@ -732,5 +876,7 @@ function SkydiveIntro._road(plan: any, t: number, k: number?): (CFrame?, Vector3
+ 	if id == "E4" then
+-		local z = e.z0 + e.v * u - E.Gap * n
++		-- V5 2026-11-28: braking to rest at the runway's head over the shot; the convoy stops in a row behind (Gap, left / right)
++		local uu = math.min(u, shot.len)
++		local z = e.z0 + e.v * uu - 0.5 * e.a * uu * uu - E.Gap * n
+ 		local side = if n == 0 then 0 elseif n % 2 == 1 then -E.AveSide else E.AveSide
+-		return CF(RUN_X + side, STREET, z) * SOUTH, V3(0, 0, e.v), id
++		return CF(RUN_X + side, STREET, z) * SOUTH, V3(0, 0, math.max(0, e.v - e.a * uu)), id
+ 	end
+@@ -748,3 +894,3 @@ function SkydiveIntro.convoy(plan: any, t: number, k: number): CFrame?
+ 	local shot = SkydiveIntro.shotAt(plan, t)
+-	if shot.id ~= "E2" and shot.id ~= "E3" and shot.id ~= "E4" then
++	if shot.id ~= "E2" and shot.id ~= "E4" then -- (V5 2026-11-28: E3 gone; gone from A1 on)
+ 		return nil
+@@ -760,3 +906,3 @@ function SkydiveIntro.eventSpots(plan: any): { any }
+ 	local by = plan.byId
+-	for _, id in { "E1", "E2", "E3", "E4" } do
++	for _, id in { "E2", "E4" } do -- (V5 2026-11-28: E1 / E3 gone; the set stands on B's first point, the runway's head)
+ 		local s = by[id]
+@@ -786,8 +932,7 @@ function SkydiveIntro.car(plan: any, t: number): any
+ 	if t < ev.sky then
+-		-- RING RUN 2026-11-27: the event's road shots; BOOST lights BoostLead s before E1 ends and burns on into B
+-		if by.E1 and plan.eshot and t < by.B.t then
+-			local cf, v = SkydiveIntro._road(plan, t, 0)
++		-- RING RUN 2026-11-27: the event's road shots (V5 2026-11-28: BOOST lit up the rock (E2), off as it brakes (E4))
++		if by.E2 and plan.eshot and t < (if by.A1 then by.A1.t else by.B.t) then
++			local cf, v, id = SkydiveIntro._road(plan, t, 0)
+ 			if cf and v then
+-				local boost = t >= by.E1.t + by.E1.len - N.Event.BoostLead
+-				return { cf = cf, centre = cf * V3(0, N.CentreUp, 0), speed = v.Magnitude, vel = v, steer = 0, boost = boost, fly = false, shown = true }
++				return { cf = cf, centre = cf * V3(0, N.CentreUp, 0), speed = v.Magnitude, vel = v, steer = 0, boost = id == "E2", fly = false, shown = true }
+ 			end
+@@ -795,6 +940,24 @@ function SkydiveIntro.car(plan: any, t: number): any
+ 		if by.A1 and t < by.B.t then
+-			-- the lifejacket: the car parked by the player (the set)
++			-- the lifejacket: the car parked by the player (the set). V5 2026-11-28: through G too: its driver's door open from
++			-- DoorOpen to DoorShut, the engine started at Start (the body rocks on its springs, BOOST's lights at Lights)
+ 			local set = plan.ctx.set
+ 			local cf = if set then set.car else CF(0, -500, 0)
+-			return { cf = cf, centre = cf * V3(0, N.CentreUp, 0), speed = 0, vel = Vector3.zero, steer = 0, boost = false, fly = false, shown = set ~= nil }
++			local doors, thrust = nil, 0
++			local G = by.G
++			if G and t >= G.t then
++				local GI, GN = Clips.GetIn, N.GetIn
++				local u = t - G.t
++				if u >= GI.DoorOpen and u < GI.DoorShut then
++					doors = "Open"
++				end
++				if u >= GI.Start then
++					thrust = GN.Lights
++					local x = (u - GI.Start) / (G.len - GI.Start)
++					local env = math.sin(math.clamp(x, 0, 1) * math.pi) -- (0 at both ends: still at the cut into B)
++					local w = 2 * math.pi * GN.RockHz * (u - GI.Start)
++					cf = cf * CF(0, GN.RockUp * env * math.sin(w), 0) * CFrame.Angles(RAD(GN.Rock * 0.5) * env * math.sin(w * 0.9 + 1), 0, RAD(GN.Rock) * env * math.sin(w))
++				end
++			end
++			return { cf = cf, centre = cf * V3(0, N.CentreUp, 0), speed = 0, vel = Vector3.zero, steer = 0, boost = false, fly = false, shown = set ~= nil,
++				doors = doors, thrust = thrust }
+ 		end
+@@ -802,3 +965,3 @@ function SkydiveIntro.car(plan: any, t: number): any
+ 		local speed = v:Dot(cf.LookVector)
+-		local boost = by.B ~= nil and t >= by.B.t + (if plan.eventRun then 0 else 0.15) and t < by.B.t + by.B.len - 0.5
++		local boost = by.B ~= nil and t >= by.B.t + 0.15 and t < by.B.t + by.B.len - 0.5
+ 		local fly = by.C2 ~= nil and t >= by.C2.t + 0.3
+@@ -848,9 +1011,8 @@ SkydiveIntro.LingerTime = 1.0
+ ---------------------------------------------------------------------------------------------------------------------
+--- (height, width) scale of the castle at film time t: squashed by the car, sprung back past its size, a wobble, still again
+-function SkydiveIntro.squash(plan: any, t: number): (number, number)
+-	local c = plan.ev.contact
+-	if not c then
++-- V5 2026-11-28: the curve by seconds since a contact (s < 0 = 1, 1), shared with the gameplay bouncer
++-- (Controllers/BouncerController); squash(plan, t) = squashAt(t - plan.ev.contact), its numbers unchanged
++function SkydiveIntro.squashAt(s: number): (number, number)
++	if s ~= s or s < 0 then
+ 		return 1, 1
+ 	end
+-	local s = t - c
+ 	local deep = 1 - (I.Bouncer.Squash or 0.45)
+@@ -875,2 +1037,11 @@ end
+ 
++-- (height, width) scale of the castle at film time t: squashed by the car, sprung back past its size, a wobble, still again
++function SkydiveIntro.squash(plan: any, t: number): (number, number)
++	local c = plan.ev.contact
++	if not c then
++		return 1, 1
++	end
++	return SkydiveIntro.squashAt(t - c)
++end
++
+ ---------------------------------------------------------------------------------------------------------------------
+@@ -893,2 +1064,74 @@ end
+ 
++-- V5 2026-11-28: every time below is FILM time; the vest's take runs from plan.take (A1's start)
++local function wrapPi(a: number): number
++	return (a + math.pi) % (2 * math.pi) - math.pi
++end
++
++-- shot G's root at u s into it, in the car's ground frame
++function SkydiveIntro._gRoot(plan: any, u: number): CFrame
++	local GI, GN = Clips.GetIn, N.GetIn
++	local w = plan.walk
++	local standY = plan.ctx.set.standY or 3
++	local door = V3(GN.Door.X, standY, GN.Door.Z)
++	local thetaFace = w.theta0 + wrapPi(-math.pi / 2 - w.theta0) -- (facing +X: the car's side)
++	if thetaFace < math.pi then
++		thetaFace += 2 * math.pi -- (270 degrees: the left turn at the door after the walk's heading of 180)
++	end
++	if u < GI.Walk then
++		-- an even walk: up to speed in Ta s, down to rest over Td s
++		local T, Ta, Td = GI.Walk, 0.2, 0.3
++		local vmax = w.len / (T - (Ta + Td) / 2)
++		local d
++		if u < Ta then
++			d = 0.5 * vmax / Ta * u * u
++		elseif u < T - Td then
++			d = vmax * (u - Ta / 2)
++		else
++			local r = T - u
++			d = w.len - 0.5 * vmax / Td * r * r
++		end
++		-- the Hermite's parameter at that length (its chord table)
++		local arc = w.arc
++		local x = 1
++		for i = 2, #arc do
++			if arc[i] >= d then
++				local a, b = arc[i - 1], arc[i]
++				x = ((i - 2) + (d - a) / math.max(1e-6, b - a)) / (#arc - 1)
++				break
++			end
++		end
++		x = math.clamp(x, 0, 1)
++		local p = hermite(w.p0, w.m0, w.p1, w.m1, x)
++		local dv = hermiteD(w.p0, w.m0, w.p1, w.m1, x)
++		local th = w.theta0
++		if dv.Magnitude > 1e-4 then
++			th = w.theta0 + wrapPi(math.atan2(-dv.X, -dv.Z) - w.theta0)
++		end
++		-- (from the vest take's last heading onto the walk's way, as it gets going)
++		th = lerp(w.theta0, th, smooth(u / GN.Settle))
++		-- the last stretch: the heading turns to face the car
++		th = lerp(th, thetaFace, smooth((u - GI.Face) / (T - GI.Face)))
++		local y = w.y0 * (1 - x) + standY + GN.Bob * math.abs(math.sin(u / 0.3 * math.pi)) * (1 - smooth((u - 0.7) / 0.25))
++		return CF(p.X, y, p.Z) * CFrame.Angles(0, th, 0)
++	end
++	if u < GI.Turn then
++		return CF(door) * CFrame.Angles(0, thetaFace, 0)
++	end
++	local thBack = thetaFace - math.pi -- (its back to the car: turned right through the car's rear)
++	if u < GI.Sit then
++		return CF(door) * CFrame.Angles(0, lerp(thetaFace, thBack, smooth((u - GI.Turn) / (GI.Sit - GI.Turn))), 0)
++	end
++	-- the sit: down beside the car first, then in (a quadratic curve), turning to the seat's way; exactly the seat at Swap
++	local seat: CFrame = plan.seatRoot
++	local x = smooth((u - GI.Sit) / (GI.Swap - GI.Sit))
++	local p0, p2 = door, seat.Position
++	local c = V3(p0.X + (p2.X - p0.X) * (1 - GN.Crouch) * 0.5, p2.Y, lerp(p0.Z, p2.Z, 0.5))
++	local p = p0 * (1 - x) * (1 - x) + c * (2 * x * (1 - x)) + p2 * (x * x)
++	local rot = CFrame.Angles(0, thBack, 0):Lerp(seat.Rotation, x)
++	if x >= 1 then
++		return seat
++	end
++	return CF(p) * rot
++end
++
+ function SkydiveIntro.standRoot(plan: any, t: number): CFrame
+@@ -898,3 +1141,41 @@ function SkydiveIntro.standRoot(plan: any, t: number): CFrame
+ 	end
+-	return set.body * CFrame.Angles(0, RAD(sampleYaw(t)), 0) * CF(0, set.standY or 3, 0)
++	local G = plan.byId.G
++	if G and plan.walk and t >= G.t then
++		return set.car * SkydiveIntro._gRoot(plan, t - G.t)
++	end
++	return set.body * CFrame.Angles(0, RAD(sampleYaw(t - (plan.take or 0))), 0) * CF(0, set.standY or 3, 0)
++end
++
++-- V5 2026-11-28: the standing copy's take at film time t and the take's own time: the vest's (shots A) or G's
++function SkydiveIntro.standClip(plan: any, t: number): (any, number)
++	local G = plan.byId.G
++	if G and plan.getIn and t >= G.t then
++		return plan.getIn, t - G.t
++	end
++	return Clips.vest, t - (plan.take or 0)
++end
++
++-- V5 2026-11-28: who is shown at film time t: the standing copy (shots A, and G until the swap), the seated driver (from the
++-- take's start, but not from A1 to the swap: it is the standing copy then), the driver's vest (not before A1: E2 / E4 show the
++-- driver without it; it goes on in A)
++function SkydiveIntro.standOn(plan: any, t: number): boolean
++	local by = plan.byId
++	if not by.A1 or not plan.ctx.set or t >= plan.length then
++		return false
++	end
++	return t >= by.A1.t and t < (plan.swap or by.B.t)
++end
++function SkydiveIntro.driverOn(plan: any, t: number): boolean
++	local by = plan.byId
++	if t < (plan.ev.seatStart or 0) then
++		return false
++	end
++	if by.A1 and t >= by.A1.t and t < (plan.swap or by.B.t) then
++		return false
++	end
++	return true
++end
++function SkydiveIntro.driverVest(plan: any, t: number): boolean
++	local A1 = plan.byId.A1
++	return not (A1 and t < A1.t)
+ end
+@@ -921,3 +1202,5 @@ function SkydiveIntro.vest(plan: any, t: number, fk: (number) -> any, scale: num
+ 	local rest: CFrame = set.vestRest
+-	if t < T.Lift then
++	local a0 = plan.take or 0 -- (V5 2026-11-28: t is film time, the take's moments from a0; fk takes film time)
++	local a = t - a0
++	if a < T.Lift then
+ 		return "car", rest
+@@ -929,6 +1212,6 @@ function SkydiveIntro.vest(plan: any, t: number, fk: (number) -> any, scale: num
+ 		local f = fk(at)
+-		local rot = rest.Rotation:Lerp(set.body.Rotation, smooth((at - T.Lift) / (T.Hang - T.Lift)))
++		local rot = rest.Rotation:Lerp(set.body.Rotation, smooth((at - a0 - T.Lift) / (T.Hang - T.Lift)))
+ 		return CF(f.grip.Position - rot * gripK) * rot
+ 	end
+-	if t < T.Both then
++	if a < T.Both then
+ 		return "hand", carried(t)
+@@ -937,9 +1220,9 @@ function SkydiveIntro.vest(plan: any, t: number, fk: (number) -> any, scale: num
+ 	local on = f.ut * V.Hi
+-	if t < T.On then
+-		local e = smooth((t - T.Both) / (T.On - T.Both))
++	if a < T.On then
++		local e = smooth((a - T.Both) / (T.On - T.Both))
+ 		return "torso", carried(t):Lerp(on, e)
+ 	end
+-	if t < T.Settled then
++	if a < T.Settled then
+ 		-- drops into place, a little under it, back
+-		local x = (t - T.On) / (T.Settled - T.On)
++		local x = (a - T.On) / (T.Settled - T.On)
+ 		local hi = V.Hi
+@@ -959,3 +1242,3 @@ function SkydiveIntro.vest(plan: any, t: number, fk: (number) -> any, scale: num
+ 	for _, tug in T.Tugs do
+-		local s = t - tug[1]
++		local s = a - tug[1]
+ 		if s >= -0.08 and s < 0.25 then
+@@ -1012,18 +1295,15 @@ SkydiveIntro.Cam = {
+ 	Hold = { eye = V3(3, 15, 20), at = V3(0, -12, -8), fov = 66 }, -- (the car in the frame's upper middle, the sea below it)
+-	-- RING RUN 2026-11-27 (design A2 2.2; GUESSES). E1: in the cabin, off the centre screen's display face (`eye` in the face's
+-	-- frame: +Z out of the display), pushed in by `push` over the shot; a car with no screen: the passenger's eye (car frame)
+-	-- with the call card drawn in the frame's lower right by the controller
+-	E1 = { eye = V3(0, 0.35, 1.3), fov = 44, push = 0.1, seat = { eye = V3(1.25, 3.3, 0.9), at = V3(-0.35, 2.75, -9), fov = 62 } },
+-	-- E2 .. E4: fixed lenses that turn after the lead car (`lag` s behind it)
++	-- RING RUN 2026-11-27 (design A2 2.2; GUESSES). E2 / E4: fixed lenses that turn after the lead car (`lag` s behind it)
+ 	-- (E2: the design's (1120, 300, 4700) held the car under 8 % of the frame for its first 0.25 s, 300 studs off, and stood
+-	-- under the deck's level; nearer and over it. E4: the design's lens at (2034, 423.5, 5012) held it at 6 % for 0.6 s: it
+-	-- backs down the avenue's east side from eye0 to eye1 as the convoy comes on)
++	-- under the deck's level; nearer and over it)
++	-- (V5 2026-11-28: E1 / E3 and the centre screen's face gone. E4 re-timed: the car brakes from z 4,984 to rest at 5,128;
++	-- the lens moves down the avenue's east side with it, F's GUESS, the design's example)
+ 	E2 = { eye = V3(1185, 334, 4770), fov = 40, lag = 0.1 }, -- over the void west of the rock, the convoy climbing past
+-	E3 = { eye = V3(1960, 424, 3880), fov = 46, lag = 0.12 }, -- low, just north of the hairpin
+-	E4 = { eye = V3(2034, 426, 4880), eye1 = V3(2034, 423.5, 5012), fov = 40, fov1 = 46, lag = 0.1 }, -- the avenue's east side
++	E4 = { eye = V3(2030, 427, 5000), eye1 = V3(2024, 425, 5104), fov = 40, fov1 = 46, lag = 0.1 },
++	-- V5 2026-11-28: G, in the car's frame (design F17, GUESSES): beside its left front, looking at the driver's door; pushed in
++	-- by `push` of the way to `at` over the shot (the copy, the door and the whole car in frame). The design's eye (-11.5, 3.6,
++	-- -7.5) cut the nose's corners out of a 16:9 frame (1.44 of its half-width): pulled back 1.6x along the same line
++	G = { eye = V3(-16.5, 4.2, -11.8), at = V3(-3.2, 2.6, -0.4), fov = 48, push = 0.06 },
+ }
+ local CAM = SkydiveIntro.Cam
+--- the Roadster's own centre screen's display face in its ground frame (Visuals' SCREEN_CF + half its 0.04 depth): the
+--- controller measures the copy's own; this when it can't
+-SkydiveIntro.ScreenFace = CF(0.32, 2.68, -0.81) * CFrame.Angles(0, RAD(-22), 0) * CFrame.Angles(RAD(-12), 0, 0) * CF(0, 0, 0.02)
+ 
+@@ -1051,23 +1331,12 @@ function SkydiveIntro.camera(plan: any, t: number): (CFrame, number, Vector3)
+ 		fov = c.fov
+-	elseif id == "E1" and plan.eshot then
+-		-- RING RUN 2026-11-27: THE CALL, in the cabin (riding with the car; the road's rumble on the lens, hardly there)
+-		local c = CAM.E1
+-		local car = SkydiveIntro._road(plan, t, 0) :: CFrame
++	elseif id == "G" and set then
++		-- V5 2026-11-28: GET IN, from beside the car's left front, pushed in a little over the shot
++		local c = CAM.G
+ 		local x = smooth(u / shot.len)
+-		local screen: CFrame? = plan.ctx.screen
+-		if screen then
+-			local face = car * screen
+-			eye = face * (c.eye * (1 - c.push * x))
+-			at = face.Position
+-			fov = c.fov
+-		else
+-			-- (the passenger's eye of this body: ctx.seatEye, BodyKits.eye(body, true); the same look ahead from it)
+-			local seat = c.seat
+-			local e = if typeof(plan.ctx.seatEye) == "Vector3" then plan.ctx.seatEye else seat.eye
+-			eye = car * e
+-			at = car * (e + (seat.at - seat.eye))
+-			fov = seat.fov
+-		end
+-		eye += car.RightVector * (0.012 * math.sin(t * 53)) + V3(0, 0.01 * math.sin(t * 67 + 1), 0)
+-	elseif (id == "E2" or id == "E3" or id == "E4") and plan.eshot then
++		local car: CFrame = set.car
++		local e = c.eye:Lerp(c.at, c.push * x)
++		eye = car * e
++		at = car * c.at
++		fov = c.fov
++	elseif (id == "E2" or id == "E4") and plan.eshot then
+ 		local c = CAM[id]
+@@ -1084,4 +1353,4 @@ function SkydiveIntro.camera(plan: any, t: number): (CFrame, number, Vector3)
+ 		at = car * c.at
+-		-- the runway's rumble on the lens, hardly there
+-		eye += car.RightVector * (0.025 * math.sin(t * 57)) + V3(0, 0.02 * math.sin(t * 71 + 1), 0)
++		-- the runway's rumble on the lens, hardly there (V5 2026-11-28: on B's own clock, so B is the same in every cut)
++		eye += car.RightVector * (0.025 * math.sin(u * 57)) + V3(0, 0.02 * math.sin(u * 71 + 1), 0)
+ 		fov = c.fov
+@@ -1201,2 +1470,5 @@ end
+ -- rows: CineSounds; a few are looped here (the FLY hum) and levelled for this film (GUESS: nobody has heard the mix)
++-- V5 2026-11-28 (design F18, reports/V5_sounds.md): a row may name a SkydiveConfig.Sfx row (`sfx`): it plays that one when
++-- its id is not 0, else its CineSounds fallback (`from`: a row name, or a list of { row, volume? }: `alternate` = the n-th cue
++-- plays the n-th row in turn, else every row of the list together), else nothing. `voices` = copies that may overlap.
+ SkydiveIntro.SoundRows = {
+@@ -1210,8 +1482,23 @@ SkydiveIntro.SoundRows = {
+ 	whine = { from = "whine" }, blowoff = { from = "blowoff" }, flameBy = { from = "flameBy" },
+-	-- RING RUN 2026-11-27: the event cut's (existing CineSounds rows)
+-	ring = { from = "ring" }, gear = { from = "gear" }, passHero = { from = "passHero" }, whoosh = { from = "whoosh" },
++	-- RING RUN 2026-11-27: the event cut's (existing CineSounds rows; V5: ring / gear / whoosh went with E1 / E3)
++	passHero = { from = "passHero" },
++	-- V5 2026-11-28: the new rows (SkydiveConfig.Sfx) and what plays while their id is 0
++	vestRustle = { sfx = "vestRustle", from = "cloth", voices = 2 },
++	strapClick = { sfx = "strapClick", from = { { "beep", 3.2 }, { "phoneClick" } } },
++	strapTug = { sfx = "strapTug", from = "leather", voices = 2 },
++	footstep = { sfx = "footstep", from = { { "step1" }, { "heel" } }, alternate = true, voices = 3 },
++	doorOpen = { sfx = "doorOpen" }, doorClose = { sfx = "doorClose" },
++	seatSettle = { sfx = "seatSettle", from = "leather" },
++	engineStart = { sfx = "engineStart" }, revRun = { sfx = "revRun" }, brakeStop = { sfx = "brakeStop" },
++	windSky = { sfx = "windSky", from = "wind", loop = true },
++	holdSting = { sfx = "holdSting" },
++	castleBoing = { sfx = "castleBoing", from = { { "landingLow", 3.6 } } }, -- (today's contact thump at its cue's 1.2)
++	castleAir = { sfx = "castleAir" },
++	whooshUp = { sfx = "whooshUp", from = "whooshBig" },
++	cloudBand = { sfx = "cloudBand" },
+ }
+-SkydiveIntro.Loops = { "engine", "engineIn", "sirenFar", "air", "road", "wind", "jet", "jets", "weightless" }
++SkydiveIntro.Loops = { "engine", "engineIn", "sirenFar", "air", "road", "wind", "jet", "jets", "weightless", "windSky" }
+ 
+--- each shot's loop levels { name = level or { { u, level }, ... } } (u = s into the shot)
++-- each shot's loop levels as written { name = level or { { u, level }, ... } } (u = s into the shot); SkydiveIntro.mixes
++-- makes them flow (the design's rules)
+ local function mixFor(plan: any, shot: any): { [string]: any }
+@@ -1219,17 +1506,25 @@ local function mixFor(plan: any, shot: any): { [string]: any }
+ 	local ev = plan.ev
++	local by = plan.byId
++	local L = shot.len
+ 	if string.sub(id, 1, 1) == "A" then
++		if id == "A1" and by.E4 then
++			-- V5 2026-11-28 (the event): the driver got out: the engine dies over 0.6 s, the street's air comes up
++			return { air = { { 0, 0.3 }, { 0.4, 0.5 } }, engine = { { 0, 0.35 }, { 0.6, 0 } }, road = { { 0, 0.2 }, { 0.4, 0 } }, wind = { { 0, 0.1 }, { 0.4, 0 } } }
++		end
+ 		return { air = 0.5 }
+-	elseif id == "E1" then
+-		-- RING RUN 2026-11-27: the event cut (GUESS levels): the cabin (muffled outside: the shot is INT), then the road
+-		return { engineIn = 0.9, road = 0.6, air = 0.15 }
++	elseif id == "G" then
++		-- V5 2026-11-28: the street's air down a little; the engine idles in after the starter
++		return { air = { { 0, 0.5 }, { L, 0.35 } }, engine = { { 0, 0 }, { 2.6, 0 }, { L, 0.45 } } }
+ 	elseif id == "E2" then
+ 		return { engine = 1, road = 0.9, wind = 0.45 }
+-	elseif id == "E3" then
+-		return { engine = 0.9, wind = 0.65, road = 0.5 }
+ 	elseif id == "E4" then
+-		return { engine = 1, road = 0.9, wind = 0.3 }
+-	elseif id == "B" and plan.eventRun then
+-		return { engine = 1, road = 1, wind = 0.3, air = 0.2 } -- (the flying start: at full speed from its first frame)
++		-- V5 2026-11-28: braking to a stop
++		return { engine = { { 0, 1 }, { 1.0, 1 }, { L, 0.35 } }, road = { { 0, 0.9 }, { L, 0.2 } }, wind = { { 0, 0.45 }, { L, 0.1 } },
++			air = { { 0, 0 }, { 1.8, 0 }, { L, 0.3 } } }
++	elseif id == "B" and by.G then
++		-- V5 2026-11-28: from the idle after GET IN: the launch
++		return { engine = { { 0, 0.45 }, { 0.3, 0.85 }, { L, 1 } }, road = { { 0, 0 }, { 0.4, 0.6 }, { L, 1 } }, wind = 0.25,
++			air = { { 0, 0.35 }, { L, 0.2 } } }
+ 	elseif id == "B" then
+-		return { engine = { { 0, 0.7 }, { shot.len, 1 } }, road = { { 0, 0.6 }, { shot.len, 1 } }, wind = 0.25, air = 0.2 }
++		return { engine = { { 0, 0.7 }, { L, 1 } }, road = { { 0, 0.6 }, { L, 1 } }, wind = 0.25, air = 0.2 }
+ 	elseif id == "C" or id == "Cb" then
+@@ -1239,10 +1534,15 @@ local function mixFor(plan: any, shot: any): { [string]: any }
+ 			road = { { 0, if id == "C" then 1 else 0.3 }, { c, if id == "C" then 1 else 0.3 }, { c + 0.1, 0 } },
+-			wind = { { 0, 0.2 }, { c + 0.5, 0.2 }, { c + 1.5, 0.7 } },
++			wind = { { 0, 0.25 }, { c + 0.5, 0.25 }, { c + 1.5, 0.7 } },
+ 		}
+ 	elseif id == "C2" then
+-		return { jets = { { 0, 0 }, { 0.3, 0.5 }, { shot.len, 1 } }, engine = 0.3, wind = { { 0, 0.1 }, { shot.len, 0.5 } } }
++		return { jets = { { 0, 0 }, { 0.3, 0.5 }, { L, 1 } }, engine = 0.3, wind = { { 0, 0.1 }, { L, 0.5 } } }
+ 	elseif id == "D1" then
+-		return { wind = 1, jet = { { 0, 0.4 }, { shot.len, 0.9 } }, jets = if plan.byId.C2 then { { 0, 1 }, { 0.4, 0 } } else 0 }
++		-- V5 2026-11-28: the wind ramps 0.7 -> 1.0 over 0.4 s (was a jump at the cut); the sky's own wind above the deck
++		local deck = if ev.deck then ev.deck - shot.t else 1.4
++		local sky0 = math.min(L - 0.5, deck + 0.1)
++		return { wind = { { 0, 0.7 }, { 0.4, 1.0 } }, jet = { { 0, 0.4 }, { L, 0.9 } }, jets = if by.C2 then { { 0, 1 }, { 0.7, 0 } } else 0,
++			windSky = { { 0, 0 }, { sky0, 0 }, { L, 0.6 } } }
+ 	elseif id == "D2" then
+-		return { wind = { { 0, 0.9 }, { shot.len, 0.3 } }, jet = { { 0, 0.8 }, { shot.len, 0.2 } }, jets = { { 0, 0 }, { 0.4, 0.9 } }, weightless = { { 0, 0 }, { shot.len, 0.6 } } }
++		return { wind = { { 0, 1.0 }, { 0.25, 0.9 }, { L, 0.3 } }, jet = { { 0, 0.9 }, { 0.25, 0.8 }, { L, 0.2 } }, jets = { { 0, 0 }, { 0.6, 0.9 } },
++			weightless = { { 0, 0 }, { L, 0.6 } }, windSky = { { 0, 0.6 }, { L, 0.4 } } }
+ 	end
+@@ -1250,3 +1550,85 @@ local function mixFor(plan: any, shot: any): { [string]: any }
+ end
+-SkydiveIntro.HoldMix = { jets = 0.6, weightless = 0.6, wind = 0.25 }
++SkydiveIntro.HoldMix = { jets = 0.6, weightless = 0.6, wind = 0.25, windSky = 0.35 }
++
++-- V5 2026-11-28: THE FLOW (design F18, V5_sounds.md section 2): each shot's written levels made into keys every Step s that
++-- start at the previous shot's last level (a loop never jumps at a cut: a carried level eases to the written one over
++-- max(Ramp, gap / CarryRate) s) and never move faster than Rate per s (0.15 in 0.1 s at most: an impact's written drop
++-- becomes a ramp of that rate). The hold's mix the same, from D2's last level, for HoldSpan s, then steady.
++SkydiveIntro.Flow = { Step = 0.05, Rate = 1.4, Ramp = 0.25, CarryRate = 1.2, HoldSpan = 3 }
++local function keyedAt(v: any, u: number): number
++	if v == nil then
++		return 0
++	end
++	if type(v) ~= "table" then
++		return v
++	end
++	if u <= v[1][1] then
++		return v[1][2]
++	end
++	for i = 2, #v do
++		if u <= v[i][1] then
++			local a, b = v[i - 1], v[i]
++			return a[2] + (b[2] - a[2]) * (u - a[1]) / math.max(1e-9, b[1] - a[1])
++		end
++	end
++	return v[#v][2]
++end
++SkydiveIntro.keyedAt = keyedAt
++local function flowShot(written: { [string]: any }, len: number, from: { [string]: number }): ({ [string]: any }, { [string]: number })
++	local F = SkydiveIntro.Flow
++	local out, last = {}, {}
++	local names = {}
++	for name in written do
++		names[name] = true
++	end
++	for name, v in from do
++		if v > 1e-6 then
++			names[name] = true
++		end
++	end
++	for name in names do
++		local w = written[name]
++		local p = from[name] or 0
++		local w0 = keyedAt(w, 0)
++		local carry = if math.abs(w0 - p) > 1e-6 then math.max(F.Ramp, math.abs(w0 - p) / F.CarryRate) else 0
++		local n = math.max(1, math.ceil(len / F.Step - 1e-9))
++		local keys = { { 0, p } }
++		local cur = p
++		for i = 1, n do
++			local u = math.min(len, i * F.Step)
++			local target = keyedAt(w, u)
++			if carry > 0 and u < carry then
++				-- (the carried level eased onto the written curve)
++				local x = smooth(u / carry)
++				target = p + (target - p) * x
++			end
++			local maxStep = F.Rate * (u - keys[#keys][1])
++			cur = cur + math.clamp(target - cur, -maxStep, maxStep)
++			table.insert(keys, { u, cur })
++		end
++		out[name] = keys
++		last[name] = cur
++	end
++	return out, last
++end
++
++-- every shot's mix (and the hold's) as CineAudio reads it, made to flow: { [shot index] = mix }, hold mix
++function SkydiveIntro.mixes(plan: any): ({ [number]: any }, any)
++	local res = {}
++	local from: { [string]: number } = {}
++	for i, s in plan.shots do
++		local written = mixFor(plan, s)
++		if i == 1 then
++			-- (the film's first frame comes out of the black at its own written levels)
++			for name, v in written do
++				from[name] = keyedAt(v, 0)
++			end
++		end
++		local m, last = flowShot(written, s.len, from)
++		res[s.index] = m
++		from = last
++	end
++	local hold = flowShot(SkydiveIntro.HoldMix, SkydiveIntro.Flow.HoldSpan, from)
++	return res, hold
++end
+ 
+@@ -1261,21 +1643,32 @@ local function cuesFor(plan: any): { any }
+ 	end
++	-- V5 2026-11-28 (V5_sounds.md section 3): the gear-on's rows (the vest's rustle, the strap's tug and click, the steps);
++	-- every time from the take's start (plan.take)
+ 	if by.A1 then
+ 		local T = Clips.Times
+-		add(T.Grab + 0.02, "cloth", 0.9)
+-		add(T.Both, "cloth", 0.7)
+-		add(T.On + 0.05, "cloth", 1)
+-		add(T.Settled - 0.12, "cloth", 0.8)
+-		add(T.Tugs[1][1], "leather", 0.7)
+-		add(T.Click, "beep")
+-		add(T.Click, "phoneClick")
+-		add(T.Tugs[2][1] - 0.02, "leather", 0.9)
+-		add(T.Tugs[3][1], "cloth", 0.6)
+-		add(T.TurnFrom + 0.25, "step1", 0.8)
+-		add(T.TurnFrom + 0.48, "heel", 0.7)
+-	end
+-	if by.E1 then
+-		-- RING RUN 2026-11-27: the call rings, a key, the shift; BOOST up the rock, a pass-by, the crest, the avenue
+-		add(by.E1.t + 0.15, "ring")
+-		add(by.E1.t + 0.7, "beep")
+-		add(by.E1.t + 1.9, "gear")
++		local a0 = plan.take or 0
++		add(a0 + T.Grab + 0.02, "vestRustle", 0.9)
++		add(a0 + T.Both, "vestRustle", 0.7)
++		add(a0 + T.On + 0.05, "vestRustle", 1)
++		add(a0 + T.Settled - 0.12, "vestRustle", 0.8)
++		add(a0 + T.Tugs[1][1], "strapTug", 0.7)
++		add(a0 + T.Click, "strapClick")
++		add(a0 + T.Tugs[2][1] - 0.02, "strapTug", 0.9)
++		add(a0 + T.Tugs[3][1], "vestRustle", 0.6)
++		add(a0 + T.TurnFrom + 0.25, "footstep", 0.8)
++		add(a0 + T.TurnFrom + 0.48, "footstep", 0.7)
++	end
++	if by.G then
++		-- V5 2026-11-28: GET IN: three steps, the door, the seat, the door shut, the starter
++		local g = by.G.t
++		for _, s in Clips.GetIn.Steps do
++			add(g + s, "footstep")
++		end
++		add(g + Clips.GetIn.DoorOpen, "doorOpen")
++		add(g + 1.85, "seatSettle")
++		add(g + 2.30, "doorClose")
++		add(g + 2.50, "engineStart")
++	end
++	if by.E2 then
++		-- RING RUN 2026-11-27: BOOST up the rock, a pass-by (V5 2026-11-28: the call, the crest and the avenue's pass-by gone;
++		-- E4 brakes to a stop)
+ 		add(by.E2.t + 0.1, "flame")
+@@ -1283,7 +1676,10 @@ local function cuesFor(plan: any): { any }
+ 		add(by.E2.t + 2.0, "whooshBig", 0.8)
+-		add(by.E3.t + 1.2, "whoosh")
+-		add(by.E4.t + 1.8, "elecPass", 0.8)
++		add(by.E4.t + 1.2, "brakeStop")
+ 	end
+-	if by.B and plan.eventRun then
+-		add(by.B.t + 1.55, "elecPass", 0.6) -- (no tyre chirp, no new burst: it is at speed, BOOST already lit)
++	if by.B and by.G then
++		-- V5 2026-11-28: the launch from GET IN's idle (each cue 0.05 s after the cut at least)
++		add(by.B.t + 0.05, "chirp")
++		add(by.B.t + 0.05, "revRun")
++		add(by.B.t + 0.15, "flame")
++		add(by.B.t + 1.55, "elecPass", 0.8)
+ 	elseif by.B then
+@@ -1298,3 +1694,4 @@ local function cuesFor(plan: any): { any }
+ 	if ev.contact then
+-		add(ev.contact, "landingLow", 1.2)
++		-- V5 2026-11-28: the castle's own boing (today's thump while its id is 0) and its air; the throw's whoosh
++		add(ev.contact, "castleBoing")
+ 		add(ev.contact, "thud", 0.9)
+@@ -1302,3 +1699,4 @@ local function cuesFor(plan: any): { any }
+ 		add(ev.contact + N.SquashDeep, "sub")
+-		add(ev.release - 0.05, "whooshBig")
++		add(ev.contact + 0.35, "castleAir")
++		add(ev.release - 0.05, "whooshUp")
+ 		add(ev.release + 0.2, "jetRise")
+@@ -1313,4 +1711,8 @@ local function cuesFor(plan: any): { any }
+ 	add(by.D1.t + 0.05, "thruster", 0.6)
++	if ev.deck then
++		add(ev.deck - 0.2, "cloudBand") -- V5 2026-11-28
++	end
+ 	add(by.D2.t + 0.05, "blowoff")
+ 	add(by.D2.t + 0.25, "thruster")
++	add(plan.length, "holdSting") -- V5 2026-11-28: the hold's first frame
+ 	table.sort(out, function(a, b)
+@@ -1320,17 +1722,76 @@ local function cuesFor(plan: any): { any }
+ end
++SkydiveIntro._cuesFor = cuesFor
++
++-- V5 2026-11-28: a SkydiveConfig.Sfx row as CineAudio plays one (nil while its id is 0 or it is not a row)
++local function sfxRow(name: string?): any
++	if type(name) ~= "string" then
++		return nil
++	end
++	local all = (K :: any).Sfx
++	local r = type(all) == "table" and all[name] or nil
++	if type(r) ~= "table" then
++		return nil
++	end
++	local id = tonumber(r.id)
++	if not id or id <= 0 then
++		return nil
++	end
++	local start = tonumber(r.start) or 0
++	return { id = "rbxassetid://" .. string.format("%d", id), volume = tonumber(r.volume) or 1, pitch = tonumber(r.pitch) or 1,
++		loop = r.loop == true, timePos = if start > 0 then start else nil }
++end
++SkydiveIntro.sfxRow = sfxRow
+ 
+ -- CineAudio's film table for this cut (rows = Shared/AdminAbuse/Config.CineSounds). A row it lacks is left out.
++-- V5 2026-11-28: a row with `sfx` plays its SkydiveConfig.Sfx row while that id is not 0, else its fallback(s), else nothing;
++-- a list fallback plays as name, name#2 ... (together: every cue on all; alternate: the n-th cue on the n-th in turn)
+ function SkydiveIntro.audio(plan: any, rows: { [string]: any }): any
+ 	local sounds = {}
++	local fallbacks: { [string]: any } = {}
++	local function base(name: string): any
++		local b = rows[name]
++		return if type(b) == "table" and type(b.id) == "string" then b else nil
++	end
+ 	for name, spec in SkydiveIntro.SoundRows do
+-		local base = rows[spec.from]
+-		if type(base) == "table" and type(base.id) == "string" then
+-			local row = table.clone(base)
+-			if spec.volume then
+-				row.volume = spec.volume
++		local own = sfxRow(spec.sfx)
++		if own then
++			if spec.voices then
++				own.voices = spec.voices
++			end
++			sounds[name] = own
++		elseif type(spec.from) == "table" then
++			local names = {}
++			for i, f in spec.from do
++				local b = base(f[1])
++				if b then
++					local row = table.clone(b)
++					if f[2] then
++						row.volume = f[2]
++					end
++					if spec.voices then
++						row.voices = spec.voices
++					end
++					local key = if i == 1 then name else name .. "#" .. i
++					sounds[key] = row
++					table.insert(names, key)
++				end
+ 			end
+-			if spec.loop then
+-				row.loop = true
++			if #names > 0 then
++				fallbacks[name] = { names = names, alternate = spec.alternate == true }
++			end
++		elseif type(spec.from) == "string" then
++			local b = base(spec.from)
++			if b then
++				local row = table.clone(b)
++				if spec.volume then
++					row.volume = spec.volume
++				end
++				if spec.loop then
++					row.loop = true
++				end
++				if spec.voices then
++					row.voices = math.max(row.voices or 1, spec.voices)
++				end
++				sounds[name] = row
+ 			end
+-			sounds[name] = row
+ 		end
+@@ -1338,4 +1799,16 @@ function SkydiveIntro.audio(plan: any, rows: { [string]: any }): any
+ 	local cues = {}
++	local nth: { [string]: number } = {}
+ 	for _, c in cuesFor(plan) do
+-		if sounds[c[2]] then
++		local fb = fallbacks[c[2]]
++		if fb then
++			nth[c[2]] = (nth[c[2]] or 0) + 1
++			if fb.alternate then
++				local key = fb.names[(nth[c[2]] - 1) % #fb.names + 1]
++				table.insert(cues, { c[1], key, c[3], c[4] })
++			else
++				for _, key in fb.names do
++					table.insert(cues, { c[1], key, c[3], c[4] })
++				end
++			end
++		elseif sounds[c[2]] then
+ 			table.insert(cues, c)
+@@ -1354,8 +1827,9 @@ function SkydiveIntro.audio(plan: any, rows: { [string]: any }): any
+ 	}
+-	-- each shot as CineAudio reads one: its start, its mix, outside
++	-- each shot as CineAudio reads one: its start, its mix (made to flow), outside
++	local mixes, hold = SkydiveIntro.mixes(plan)
+ 	plan.audioShots = {}
+ 	for _, s in plan.shots do
+-		plan.audioShots[s.index] = { t = s.t, id = s.id, mix = mixFor(plan, s), kind = if s.id == "E1" then "INT" else "EXT" }
++		plan.audioShots[s.index] = { t = s.t, id = s.id, mix = mixes[s.index], kind = "EXT" }
+ 	end
+-	plan.audioHold = { t = plan.length, id = "Hold", mix = SkydiveIntro.HoldMix, kind = "EXT" }
++	plan.audioHold = { t = plan.length, id = "Hold", mix = hold, kind = "EXT" }
+ 	return film

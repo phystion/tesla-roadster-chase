@@ -1,0 +1,443 @@
+{
+ "folder": "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\improve\\Solara\\export",
+ "front": "R10",
+ "triangles": {
+  "Paint": 4341,
+  "Trim": 3682,
+  "Accent": 563,
+  "HeadLamp": 84,
+  "TailLamp": 146,
+  "Glass": 204,
+  "Interior": 1464
+ },
+ "triangles_total": 10484,
+ "hard_means_degrees_apart_at_both_ends": 2.0,
+ "creases": {
+  "floor edge (F)": {
+   "designed_length": 32.314,
+   "from_z": -8.6,
+   "to_z": 8.35,
+   "edges": 62,
+   "length_found": 22.1,
+   "hard_edges": 62,
+   "hard_length": 22.1,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    31.18,
+    37.95,
+    71.08
+   ],
+   "faces_apart_deg_min_median_max": [
+    31.18,
+    40.1,
+    71.08
+   ],
+   "between": [
+    "Trim|Trim"
+   ],
+   "smooth_where": []
+  },
+  "sill line (W)": {
+   "designed_length": 33.373,
+   "from_z": -8.6,
+   "to_z": 8.35,
+   "edges": 46,
+   "length_found": 19.807,
+   "hard_edges": 46,
+   "hard_length": 19.807,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    21.63,
+    36.35,
+    51.68
+   ],
+   "faces_apart_deg_min_median_max": [
+    21.22,
+    38.22,
+    51.42
+   ],
+   "between": [
+    "Paint|Trim"
+   ],
+   "smooth_where": []
+  },
+  "crest (B)": {
+   "designed_length": 30.034,
+   "from_z": -6.0,
+   "to_z": 8.35,
+   "edges": 68,
+   "length_found": 30.034,
+   "hard_edges": 66,
+   "hard_length": 29.514,
+   "fading_edges": 2,
+   "fading_length": 0.52,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    2.95,
+    11.92,
+    40.25
+   ],
+   "faces_apart_deg_min_median_max": [
+    1.08,
+    14.93,
+    32.46
+   ],
+   "between": [
+    "Paint|Paint"
+   ],
+   "smooth_where": []
+  },
+  "keel (T)": {
+   "designed_length": 4.574,
+   "from_z": -8.6,
+   "to_z": -4.15,
+   "edges": 20,
+   "length_found": 4.574,
+   "hard_edges": 19,
+   "hard_length": 4.317,
+   "fading_edges": 1,
+   "fading_length": 0.257,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    7.17,
+    17.69,
+    17.69
+   ],
+   "faces_apart_deg_min_median_max": [
+    6.68,
+    17.67,
+    17.69
+   ],
+   "between": [
+    "Paint|Paint"
+   ],
+   "smooth_where": []
+  },
+  "arrow edge (E)": {
+   "designed_length": 11.93,
+   "from_z": -8.6,
+   "to_z": -3.17,
+   "edges": 48,
+   "length_found": 11.93,
+   "hard_edges": 48,
+   "hard_length": 11.93,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    50.62,
+    56.89,
+    72.88
+   ],
+   "faces_apart_deg_min_median_max": [
+    50.62,
+    56.88,
+    69.6
+   ],
+   "between": [
+    "Paint|Paint"
+   ],
+   "smooth_where": []
+  },
+  "fender top inner edge (S)": {
+   "designed_length": 13.426,
+   "from_z": -8.6,
+   "to_z": -3.17,
+   "edges": 48,
+   "length_found": 13.426,
+   "hard_edges": 48,
+   "hard_length": 13.426,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    38.88,
+    46.34,
+    59.61
+   ],
+   "faces_apart_deg_min_median_max": [
+    38.74,
+    49.96,
+    58.92
+   ],
+   "between": [
+    "Paint|Paint"
+   ],
+   "smooth_where": []
+  },
+  "shoulder top edge (B0)": {
+   "designed_length": 10.721,
+   "from_z": -8.6,
+   "to_z": -3.17,
+   "edges": 48,
+   "length_found": 10.721,
+   "hard_edges": 48,
+   "hard_length": 10.721,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    57.01,
+    66.73,
+    78.96
+   ],
+   "faces_apart_deg_min_median_max": [
+    60.52,
+    66.72,
+    79.59
+   ],
+   "between": [
+    "Paint|Paint"
+   ],
+   "smooth_where": []
+  },
+  "nose face outline": {
+   "designed_length": 10.967,
+   "from_z": -8.6,
+   "to_z": -8.6,
+   "edges": 14,
+   "length_found": 7.491,
+   "hard_edges": 14,
+   "hard_length": 7.491,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    2.38,
+    13.24,
+    62.6
+   ],
+   "faces_apart_deg_min_median_max": [
+    3.27,
+    13.24,
+    62.6
+   ],
+   "between": [
+    "Paint|Paint",
+    "Trim|Trim"
+   ],
+   "smooth_where": []
+  },
+  "prow stem (the nose face's centre line)": {
+   "designed_length": 0.841,
+   "from_z": -8.6,
+   "to_z": -8.6,
+   "edges": 8,
+   "length_found": 0.556,
+   "hard_edges": 8,
+   "hard_length": 0.556,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    48.3,
+    53.13,
+    64.49
+   ],
+   "faces_apart_deg_min_median_max": [
+    47.43,
+    53.13,
+    60.26
+   ],
+   "between": [
+    "Paint|Paint",
+    "Trim|Trim"
+   ],
+   "smooth_where": []
+  },
+  "inner slope's fold at the arrow's corner": {
+   "designed_length": 2.851,
+   "from_z": -6.4,
+   "to_z": -6.4,
+   "edges": 8,
+   "length_found": 2.851,
+   "hard_edges": 8,
+   "hard_length": 2.851,
+   "fading_edges": 0,
+   "fading_length": 0.0,
+   "smooth_edges": 0,
+   "smooth_length": 0.0,
+   "normals_apart_deg_min_median_max": [
+    21.46,
+    26.06,
+    33.82
+   ],
+   "faces_apart_deg_min_median_max": [
+    21.46,
+    26.89,
+    32.08
+   ],
+   "between": [
+    "Paint|Paint"
+   ],
+   "smooth_where": []
+  }
+ },
+ "front_paint_edges_hard_but_not_designed": {
+  "count": 0,
+  "length": 0,
+  "at_xyz_normals_faces_length": []
+ },
+ "front_paint_folds_over_25_deg_shaded_smooth": {
+  "count": 0,
+  "length": 0,
+  "at_xyz_faces_length": []
+ },
+ "front_paint_corner_normal_off_face_deg": {
+  "faces": 1630,
+  "area": 40.95,
+  "area_share_within_1_deg": 0.4266,
+  "area_share_within_5_deg": 0.8684,
+  "area_share_over_15_deg": 0.0,
+  "median_by_area": 1.55,
+  "p95_by_area": 7.05,
+  "max": 14.62
+ },
+ "flipped": {
+  "faces_whose_normals_point_against_them": 0,
+  "least_dot_of_a_face_and_its_corner_normal": 0.6767,
+  "two_sided_edges_run_the_same_way_by_both_faces": 18,
+  "those_edges_at": [
+   [
+    -0.616,
+    2.968,
+    -2.075,
+    "Glass",
+    "Glass"
+   ],
+   [
+    0.616,
+    2.968,
+    -2.075,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -1.224,
+    3.433,
+    -1.475,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -1.728,
+    3.631,
+    -1.475,
+    "Glass",
+    "Glass"
+   ],
+   [
+    1.224,
+    3.433,
+    -1.475,
+    "Glass",
+    "Glass"
+   ],
+   [
+    1.728,
+    3.631,
+    -1.475,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -1.89,
+    2.937,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -1.43,
+    2.955,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -0.93,
+    2.975,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -0.33,
+    2.996,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    0.33,
+    2.996,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    0.93,
+    2.975,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    1.43,
+    2.955,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    1.89,
+    2.937,
+    5.2,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -2.36,
+    3.377,
+    -2.575,
+    "Glass",
+    "Glass"
+   ],
+   [
+    2.36,
+    3.377,
+    -2.575,
+    "Glass",
+    "Glass"
+   ],
+   [
+    -2.27,
+    3.496,
+    -2.075,
+    "Glass",
+    "Glass"
+   ],
+   [
+    2.27,
+    3.496,
+    -2.075,
+    "Glass",
+    "Glass"
+   ]
+  ],
+  "signed_volume_without_glass": 137.23
+ }
+}

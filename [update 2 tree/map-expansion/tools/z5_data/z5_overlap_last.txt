@@ -1,0 +1,8 @@
+things that stay (measured, not moved by "clear"): 501; pieces of the new build tested: 1396; overlaps (over 0.25 studs2, heights meeting): 7
+  deck             in Map/Roads/City2/Radial2/Deck                   x1, 156.0 studs2 at (11478, -1, -5621)
+  deck             in Map/Roads/City2/Radial4/Deck                   x1, 156.0 studs2 at (11478, -1, -3467)
+  deck             in Map/Roads/City2/Link2/Deck                     x1, 120.0 studs2 at (11478, -1, -5742)
+  deck             in Map/Roads/City2/Link4/Deck                     x1, 120.0 studs2 at (11478, -1, -3350)
+  deck             in Map/City2Land/Signals/TrafficSignal            x1, 54.5 studs2 at (11589, 9, -4526)
+  deck             in Map/Roads/City2/OuterN/Deck                    x1, 2.0 studs2 at (11412, -1, -5670)
+  deck             in Map/Roads/City2/OuterS/Deck                    x1, 2.0 studs2 at (11412, -1, -3418)

@@ -1,0 +1,46 @@
+[
+  {
+    "from": "src/Shared/DayNightConfig.lua",
+    "to": "src/ReplicatedStorage/Shared/DayNightConfig.lua",
+    "edits": [
+      {
+        "old": "\tLighting: { [string]: any },\n\tAtmosphere: { [string]: any },\n\tBloom: { [string]: any },\n\tSunRays: { [string]: any },\n\tColorCorrection: { [string]: any },\n}",
+        "new": "\tLighting: { [string]: any },\n\tAtmosphere: { [string]: any },\n\tBloom: { [string]: any },\n\tSunRays: { [string]: any },\n\tColorCorrection: { [string]: any },\n\tColorGrading: { [string]: any }?, -- map update: the ColorGradingEffect's switch (Enabled); nil = left as it is\n}"
+      },
+      {
+        "old": "\t\t\tBrightness = 3.5, Ambient = C(70, 70, 70), OutdoorAmbient = C(70, 70, 70),\n\t\t\tColorShift_Top = C(0, 0, 0), ColorShift_Bottom = C(0, 0, 0),\n\t\t\tEnvironmentDiffuseScale = 1, EnvironmentSpecularScale = 1, ExposureCompensation = 0,\n\t\t\tShadowSoftness = 0.2,\n\t\t},",
+        "new": "\t\t\t-- MAP UPDATE (local copy, 2026-11-14; user: \"shuto expresway has best lighting\"): the Shuto Expressway reference\n\t\t\t-- map's daylight, read off that file (backups/2026-11-14-map-update/refs/SUMMARY.md): Brightness 2, Exposure 0.2,\n\t\t\t-- warm Ambient (122,106,95), grey OutdoorAmbient (55,55,55), ColorShift_Top (201,174,151), ShadowSoftness 0.15;\n\t\t\t-- its Atmosphere (0.2 / 0.36 / black / (92,60,14) / haze 0.01), ColorCorrection contrast 0.12, saturation -0.1;\n\t\t\t-- no Bloom, no SunRays, no ColorGrading effect (below). Not taken: its sky faces (the game's own Day set stays),\n\t\t\t-- its clock 10 and latitude 26 (FixedClock 12.16 / DayLatitude 62 stay: tuned against glare on the wet road).\n\t\t\t-- Its clouds are a Clouds object under Terrain (build 50_look.lua): cover 0.536, density 0.6, in every look.\n\t\t\t-- Before (main's): Brightness 3.5, Ambient (70,70,70), OutdoorAmbient (70,70,70), ColorShift_Top (0,0,0),\n\t\t\t-- ExposureCompensation 0, ShadowSoftness 0.2; Atmosphere 0.3 / 0.25 / (199,199,199) / (106,112,125) / haze 0;\n\t\t\t-- Bloom 1 / 24 / 2; SunRays 0.01 / 0.1; ColorCorrection 0 / 0.\n\t\t\tBrightness = 2, Ambient = C(122, 106, 95), OutdoorAmbient = C(55, 55, 55),\n\t\t\tColorShift_Top = C(201, 174, 151), ColorShift_Bottom = C(0, 0, 0),\n\t\t\tEnvironmentDiffuseScale = 1, EnvironmentSpecularScale = 1, ExposureCompensation = 0.2,\n\t\t\tShadowSoftness = 0.15,\n\t\t},"
+      },
+      {
+        "old": "\t\tAtmosphere = { Density = 0.3, Offset = 0.25, Color = C(199, 199, 199), Decay = C(106, 112, 125), Glare = 0, Haze = 0 },\n\t\tBloom = { Intensity = 1, Size = 24, Threshold = 2 },\n\t\tSunRays = { Intensity = 0.01, Spread = 0.1 },\n\t\tColorCorrection = { Brightness = 0, Contrast = 0, Saturation = 0, TintColor = C(255, 255, 255) },\n\t},",
+        "new": "\t\tAtmosphere = { Density = 0.2, Offset = 0.36, Color = C(0, 0, 0), Decay = C(92, 60, 14), Glare = 0, Haze = 0.01 },\n\t\tBloom = { Intensity = 0, Size = 24, Threshold = 2 }, -- (Shuto has no Bloom: intensity 0 = off; Size / Threshold kept for the blends)\n\t\tSunRays = { Intensity = 0, Spread = 0.1 }, -- (none in Shuto)\n\t\tColorCorrection = { Brightness = 0, Contrast = 0.12, Saturation = -0.1, TintColor = C(255, 255, 255) },\n\t\tColorGrading = { Enabled = false }, -- (none in Shuto: the engine's own tone curve by day)\n\t},"
+      },
+      {
+        "old": "\t\tColorCorrection = { Brightness = 0, Contrast = 0.05, Saturation = 0.08, TintColor = C(255, 238, 224) },\n\t},",
+        "new": "\t\tColorCorrection = { Brightness = 0, Contrast = 0.05, Saturation = 0.08, TintColor = C(255, 238, 224) },\n\t\tColorGrading = { Enabled = true }, -- (map update: as before; only Day turns the effect off)\n\t},"
+      },
+      {
+        "old": "\t\tColorCorrection = { Brightness = 0, Contrast = 0.06, Saturation = 0, TintColor = C(244, 248, 255) },\n\t},",
+        "new": "\t\tColorCorrection = { Brightness = 0, Contrast = 0.06, Saturation = 0, TintColor = C(244, 248, 255) },\n\t\tColorGrading = { Enabled = true },\n\t},"
+      },
+      {
+        "old": "\t\tColorCorrection = { Brightness = 0, Contrast = 0.04, Saturation = 0.06, TintColor = C(255, 242, 236) },\n\t},",
+        "new": "\t\tColorCorrection = { Brightness = 0, Contrast = 0.04, Saturation = 0.06, TintColor = C(255, 242, 236) },\n\t\tColorGrading = { Enabled = true },\n\t},"
+      },
+      {
+        "old": "\t\tColorCorrection = { Brightness = 0.02, Contrast = 0.1, Saturation = -0.1, TintColor = C(236, 244, 255) },\n\t},",
+        "new": "\t\tColorCorrection = { Brightness = 0.02, Contrast = 0.1, Saturation = -0.1, TintColor = C(236, 244, 255) },\n\t\tColorGrading = { Enabled = true },\n\t},"
+      }
+    ]
+  },
+  {
+    "from": "src/Client/Controllers/DayNightController.lua",
+    "to": "src/StarterPlayer/StarterPlayerScripts/Controllers/DayNightController.lua",
+    "edits": [
+      {
+        "old": "\tapplyBlock(effect(\"ColorCorrectionEffect\"), a.ColorCorrection, b.ColorCorrection, t)\n",
+        "new": "\tapplyBlock(effect(\"ColorCorrectionEffect\"), a.ColorCorrection, b.ColorCorrection, t)\n\t-- map update (local copy): a look may switch the ColorGradingEffect (the Shuto day look has none). Only when both\n\t-- looks say so and the effect is there; a switch takes the nearer look's value (lerp's rule for non-numbers).\n\tif a.ColorGrading and b.ColorGrading then\n\t\tlocal grade = Lighting:FindFirstChildOfClass(\"ColorGradingEffect\")\n\t\tif grade then\n\t\t\tapplyBlock(grade, a.ColorGrading, b.ColorGrading, t)\n\t\tend\n\tend\n"
+      }
+    ]
+  }
+]

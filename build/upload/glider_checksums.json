@@ -1,0 +1,92 @@
+{
+ "icon": {
+  "file": "build/upload/glider_icon.b64",
+  "asset": "NC_TRC_Icon_Glider",
+  "w": 512,
+  "h": 512,
+  "sa": 24482160,
+  "sr": 1612509602,
+  "op": 95904
+ },
+ "classic": {
+  "file": "build/upload/glider_classic.b64",
+  "asset": "NC_TRC_Card_Glider_Classic",
+  "w": 512,
+  "h": 512,
+  "sa": 24007415,
+  "sr": 2673363311,
+  "op": 94065
+ },
+ "dome": {
+  "file": "build/upload/glider_dome.b64",
+  "asset": "NC_TRC_Card_Glider_Dome",
+  "w": 512,
+  "h": 512,
+  "sa": 30855119,
+  "sr": 4200460522,
+  "op": 120898
+ },
+ "para": {
+  "file": "build/upload/glider_para.b64",
+  "asset": "NC_TRC_Card_Glider_Para",
+  "w": 512,
+  "h": 512,
+  "sa": 16972590,
+  "sr": 693408753,
+  "op": 66425
+ },
+ "kite": {
+  "file": "build/upload/glider_kite.b64",
+  "asset": "NC_TRC_Card_Glider_Kite",
+  "w": 512,
+  "h": 512,
+  "sa": 22797537,
+  "sr": 2978153861,
+  "op": 89297
+ },
+ "delta": {
+  "file": "build/upload/glider_delta.b64",
+  "asset": "NC_TRC_Card_Glider_Delta",
+  "w": 512,
+  "h": 512,
+  "sa": 17512668,
+  "sr": 590058977,
+  "op": 68622
+ },
+ "twin": {
+  "file": "build/upload/glider_twin.b64",
+  "asset": "NC_TRC_Card_Glider_Twin",
+  "w": 512,
+  "h": 512,
+  "sa": 32104909,
+  "sr": 3675661461,
+  "op": 125812
+ },
+ "checker": {
+  "file": "build/upload/glider_checker.b64",
+  "asset": "NC_TRC_Card_Glider_Checker",
+  "w": 512,
+  "h": 512,
+  "sa": 24608942,
+  "sr": 1636648386,
+  "op": 96377
+ },
+ "neon": {
+  "file": "build/upload/glider_neon.b64",
+  "asset": "NC_TRC_Card_Glider_Neon",
+  "w": 512,
+  "h": 512,
+  "sa": 22293975,
+  "sr": 1353500855,
+  "op": 87305
+ },
+ "admin": {
+  "file": "build/upload/glider_admin.b64",
+  "asset": "NC_TRC_Card_Glider_AdminHex",
+  "w": 512,
+  "h": 512,
+  "sa": 25389333,
+  "sr": 2340072047,
+  "op": 99451
+ }
+}

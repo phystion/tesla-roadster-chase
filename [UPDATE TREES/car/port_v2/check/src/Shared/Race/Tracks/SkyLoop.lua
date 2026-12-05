@@ -1,0 +1,68 @@
+--!strict
+-- Race/Tracks/SkyLoop (sky agent): CLOUD LOOP, a circuit 520 studs over Downtown. Wide and forgiving:
+-- banked corners with barriers on their outsides, a boost pad and a hoop on the main straight, a kicker
+-- jump on the east side, the city's loop on the north side, an S-bend down the west side.
+return {
+	id = "SkyLoop",
+	name = "CLOUD LOOP",
+	kind = "Sky",
+	order = 1,
+	laps = 1, -- every race is 1 lap (user, 2026-11-06: "Make races 1 lap")
+	allowFly = true,
+	road = {
+		closed = true, -- a circuit (it was one by its laps before): the start / finish line is where the grid starts
+		start = CFrame.lookAt(Vector3.new(-300, 520, 260), Vector3.new(0, 520, 260)),
+		width = 40,
+		-- catch pads, baked by tools/sky_bake.lua from this road (TrackKit/Catch.compute): { x0, z0, x1, z1, top }
+		pads = {
+			{ -40, -600, 160, -320, 440 },
+			{ -240, -560, -120, -280, 440 },
+			{ -80, -560, -40, -280, 440 },
+			{ 160, -560, 320, 320, 440 },
+			{ -400, -520, -240, 80, 440 },
+			{ -120, -520, -80, -320, 440 },
+			{ -440, -480, -400, 120, 440 },
+			{ -480, -360, -440, -240, 440 },
+			{ 40, -320, 160, -40, 440 },
+			{ -240, -240, -200, 40, 440 },
+			{ -680, -160, -640, 400, 440 },
+			{ -640, -120, -440, 440, 440 },
+			{ -200, -120, -160, 0, 440 },
+			{ -720, -80, -680, 280, 440 },
+			{ 80, -40, 160, 80, 440 },
+			{ -760, 0, -720, 160, 440 },
+			{ 320, 0, 360, 280, 440 },
+			{ -400, 80, -320, 120, 440 },
+			{ 120, 80, 160, 320, 440 },
+			{ -240, 120, 120, 240, 440 },
+			{ -360, 160, -240, 400, 440 },
+			{ -440, 200, -360, 440, 440 },
+			{ -240, 240, -80, 400, 440 },
+			{ -80, 240, 0, 400, 460 },
+			{ 0, 240, 120, 280, 440 },
+			{ 0, 280, 80, 400, 460 },
+			{ 80, 280, 120, 320, 440 },
+			{ 320, 280, 360, 320, 460 },
+			{ 80, 320, 320, 400, 460 },
+			{ -360, 400, -280, 440, 440 },
+		},
+		chain = {
+			{ "S", 380, boosts = { { u = 0.2 } }, hoops = { { u = 0.72 } } },
+			{ "T", -90, 110, bank = 10, rail = "out" },
+			{ "S", 150 },
+			{ "Gap", 44, drop = 8, kick = { 30, 2 }, land = false },
+			{ "S", 270, rise = -6 },
+			{ "T", -90, 110, bank = 10, rail = "out" },
+			{ "S", 60, w = 28 },
+			{ "S", 40 },
+			{ "Loop", side = -1 },
+			{ "S", 60, w = 40 },
+			{ "S", 100 },
+			{ "T", -90, 110, bank = 10, rail = "out" },
+			{ "S", 40 },
+			{ "T", 75, 170, bank = 6 },
+			{ "T", -75, 170, bank = 6 },
+			{ "Close", radius = 110, bank = 8, rail = "out" },
+		},
+	},
+}

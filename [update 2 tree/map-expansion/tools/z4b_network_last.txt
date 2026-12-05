@@ -1,0 +1,14 @@
+the writer: the block from layouts/east.lua (as built) against src's MX EAST block: 0 lines differ (but a last digit)
+slip rows: written from the built layout = src's: true; the re-laid layout's = the built one's: true
+nodes: 5209 standing; gone 121 (all inside the district: true); moved: 0; new 714
+edges: 5534 standing; 5402 stay unchanged (0 differ); 132 go, 132 of them with AI traffic, on: EOver1 (40), EOver2 (40), EOver3 (40), EWAv3 (8), EWSt3_2 (1), EWSt4_2 (1), EWSt6_2 (1), EWSt7_2 (1)
+junctions with lights: 95 standing, 95 after (the district's at the end: )
+standing approaches checked: 10808; changed outside the district: 0; changed on the seam or inside (listed): 0
+the district's own 20 junctions: approaches 12 stop, 0 signal, 56 go on
+slip sides resolved: 79 standing, 79 after, changed 0
+every chain's nodes where the network has them: true
+the district's chains: 23 new + 3 laid again; their ends reached from Downtown (D1) and back: all
+Streets 3: 383 new traffic edges on EOver1, EOver2, EOver3, Z4Foot, Z4T1a, Z4T1b, Z4T2a, Z4T2b; every one continued at both ends: true; the shortest traffic edge in the district 8.00
+Streets 2: 319 new traffic edges on EOver1, EOver2, EOver3, Z4Foot, Z4T1a, Z4T1b; every one continued at both ends: true; the shortest traffic edge in the district 8.00
+Streets 1: 253 new traffic edges on EOver1, EOver2, EOver3, Z4Foot; every one continued at both ends: true; the shortest traffic edge in the district 8.00
+RESULT: 0 failed

@@ -1,0 +1,3655 @@
+{
+ "roles": {
+  "p001": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p002": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p003": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p004": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p005": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p006": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p007": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p008": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p009": {
+   "was": "Wedge",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p010": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p011": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p012": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p013": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p014": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p015": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p016": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p017": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p018": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p019": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p020": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p021": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p022": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p023": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p024": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p025": {
+   "was": "BrakeLights",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p026": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p027": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p028": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p029": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p030": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p031": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p032": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p033": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p034": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p035": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p036": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p037": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p038": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p039": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p040": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p041": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p042": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p043": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p044": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p045": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p046": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p047": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p048": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p049": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p050": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p051": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p052": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p053": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p054": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p055": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p056": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p057": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p058": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p059": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p060": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p061": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p062": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p063": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p064": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p065": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p066": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p067": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p068": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p069": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p070": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p071": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p072": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p073": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p074": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p075": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p076": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p077": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p078": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p079": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p080": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p081": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p082": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p083": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p084": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p085": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p086": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p087": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p088": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p089": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p090": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p091": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p092": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p093": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p094": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p095": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p096": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p097": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p098": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p099": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p100": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p101": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p102": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p103": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p104": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p105": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p106": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p107": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p108": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p109": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p110": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p111": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p112": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p113": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p114": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p115": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p116": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p117": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p118": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p119": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p120": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p121": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p122": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p123": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p124": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p125": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p126": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p127": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p128": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p129": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p130": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p131": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p132": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p133": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p134": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p135": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p136": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p137": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p138": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p139": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p140": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p141": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p142": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p143": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p144": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p145": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p146": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p147": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p148": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p149": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p150": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p151": {
+   "was": "Light2",
+   "role": "HeadLamp",
+   "why": "the white Neon Y-shaped lamps"
+  },
+  "p152": {
+   "was": "Light1",
+   "role": "HeadLamp",
+   "why": "the white Neon Y-shaped lamps"
+  },
+  "p153": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p154": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p155": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p156": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p157": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p158": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p159": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p160": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p161": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p162": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p163": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p164": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p165": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p166": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p167": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p168": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p169": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p170": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p171": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p172": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p173": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p174": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p175": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p176": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p177": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p178": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p179": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p180": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p181": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p182": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p183": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p184": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p185": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p186": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p187": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p188": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p189": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p190": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p191": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p192": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p193": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p194": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p195": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p196": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p197": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p198": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p199": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p200": {
+   "was": "Wedge",
+   "role": null,
+   "why": "smoked lens covers (black at 0.3 transparency) over the head lamps: the game's dark glass would hide the Y lamps; the lamps under them are the lens"
+  },
+  "p201": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p202": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p203": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p204": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p205": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p206": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p207": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p208": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p209": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p210": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p211": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p212": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p213": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p214": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p215": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p216": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p217": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p218": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p219": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p220": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p221": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p222": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p223": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p224": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p225": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p226": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p227": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p228": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p229": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p230": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p231": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p232": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p233": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p234": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p235": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p236": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p237": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p238": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p239": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p240": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p241": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p242": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p243": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p244": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p245": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p246": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p247": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p248": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p249": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p250": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p251": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p252": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p253": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p254": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p255": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p256": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p257": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p258": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p259": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p260": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p261": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p262": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p263": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p264": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p265": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p266": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p267": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p268": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p269": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p270": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p271": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p272": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p273": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p274": {
+   "was": "Muffler",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p275": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p276": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p277": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p278": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p279": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p280": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p281": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p282": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p283": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p284": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p285": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p286": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p287": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p288": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p289": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p290": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p291": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p292": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p293": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p294": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p295": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p296": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p297": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p298": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p299": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p300": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p301": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p302": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p303": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p304": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p305": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p306": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p307": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p308": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p309": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p310": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p311": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p312": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p313": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p314": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p315": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p316": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p317": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p318": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p319": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p320": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p321": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p322": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p323": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p324": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p325": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p326": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p327": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p328": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p329": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p330": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p331": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p332": {
+   "was": "Part",
+   "role": "TailLamp",
+   "why": "the red rear lamps: tail clusters and the high stop strip"
+  },
+  "p333": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p334": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p335": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p336": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p337": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p338": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p339": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p340": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p341": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p342": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p343": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p344": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p345": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p346": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p347": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p348": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p349": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p350": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p351": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p352": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p353": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p354": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p355": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p356": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p357": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p358": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p359": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p360": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p361": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p362": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p363": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p364": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p365": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p366": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p367": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p368": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p369": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p370": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p371": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p372": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p373": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p374": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p375": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p376": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p377": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p378": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p379": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p380": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p381": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p382": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p383": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p384": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p385": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p386": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p387": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p388": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p389": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p390": {
+   "was": "Wedge",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p391": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p392": {
+   "was": "Part",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p393": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p394": {
+   "was": "WINERS",
+   "role": "Glass",
+   "why": "'WINERS' is the windows union: windscreen, side and rear windows (opaque black in the source, and there is no cabin behind it: see-through glass would show an empty shell)"
+  },
+  "p395": {
+   "was": "PAINT",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p396": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p397": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p398": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p399": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p400": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p401": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p402": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p403": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p404": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p405": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p406": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p407": {
+   "was": "Union",
+   "role": "Paint",
+   "why": "the bright blue body"
+  },
+  "p408": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p409": {
+   "was": "Union",
+   "role": "Trim",
+   "why": "dark structure, splitter, diffuser, vents, mirrors, exhaust pipes and burnt-titanium tips"
+  },
+  "p410": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p411": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p412": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p413": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p414": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p415": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p416": {
+   "was": "Lug Nuts [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p417": {
+   "was": "Main [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p418": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p419": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p420": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p421": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p422": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p423": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p424": {
+   "was": "Lug Nuts [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p425": {
+   "was": "Main [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p426": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p427": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p428": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p429": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p430": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p431": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p432": {
+   "was": "Lug Nuts [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p433": {
+   "was": "Main [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p434": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p435": {
+   "was": "Brakes",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p436": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p437": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p438": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p439": {
+   "was": "Union",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p440": {
+   "was": "Lug Nuts [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p441": {
+   "was": "Main [Paint]",
+   "role": "Rim",
+   "why": "spokes, lip, barrel, lug nuts, brake disc: all turn with the wheel"
+  },
+  "p442": {
+   "was": "Union",
+   "role": null,
+   "why": "brake caliper bolted to the rear-left wheel only: it would spin with a cloned wheel"
+  },
+  "p443": {
+   "was": "Union",
+   "role": null,
+   "why": "brake caliper bolted to the rear-left wheel only: it would spin with a cloned wheel"
+  },
+  "p444": {
+   "was": "Union",
+   "role": null,
+   "why": "brake caliper bolted to the rear-left wheel only: it would spin with a cloned wheel"
+  },
+  "p445": {
+   "was": "Union",
+   "role": null,
+   "why": "brake caliper bolted to the rear-left wheel only: it would spin with a cloned wheel"
+  }
+ },
+ "removal": {
+  "faces_welded": 43319,
+  "hidden_removed": 22242,
+  "interior_from_trim": 12,
+  "clutter_removed": 12,
+  "turned_outward": 752,
+  "parts_left_out": {
+   "p153": 10,
+   "p154": 10,
+   "p155": 10,
+   "p156": 10,
+   "p157": 10,
+   "p158": 10,
+   "p159": 10,
+   "p160": 10,
+   "p161": 10,
+   "p162": 10,
+   "p163": 10,
+   "p164": 10,
+   "p165": 10,
+   "p166": 10,
+   "p167": 10,
+   "p168": 10,
+   "p169": 10,
+   "p170": 10,
+   "p171": 10,
+   "p172": 10,
+   "p173": 10,
+   "p174": 10,
+   "p175": 10,
+   "p176": 10,
+   "p177": 10,
+   "p178": 10,
+   "p179": 10,
+   "p180": 10,
+   "p181": 10,
+   "p182": 10,
+   "p183": 10,
+   "p184": 10,
+   "p185": 10,
+   "p186": 10,
+   "p187": 10,
+   "p188": 10,
+   "p189": 10,
+   "p190": 10,
+   "p191": 10,
+   "p192": 10,
+   "p193": 10,
+   "p194": 10,
+   "p195": 10,
+   "p196": 10,
+   "p197": 10,
+   "p198": 10,
+   "p199": 10,
+   "p200": 10,
+   "p442": 28,
+   "p443": 272,
+   "p444": 904,
+   "p445": 1548
+  },
+  "wheel_hidden_removed": 3520,
+  "wheel_detail_removed": 1992
+ },
+ "wheels": {
+  "FL": {
+   "centre": [
+    -2.8945,
+    1.08,
+    -4.4933
+   ],
+   "radius": 1.0629,
+   "width": 1.3993,
+   "axle_tilt_deg": 1.43
+  },
+  "FR": {
+   "centre": [
+    2.973,
+    1.08,
+    -4.51
+   ],
+   "radius": 1.0629,
+   "width": 1.3996,
+   "axle_tilt_deg": 1.42
+  },
+  "RL": {
+   "centre": [
+    -3.0631,
+    1.08,
+    4.4652
+   ],
+   "radius": 1.0629,
+   "width": 1.3994,
+   "axle_tilt_deg": 1.43
+  },
+  "RR": {
+   "centre": [
+    3.086,
+    1.08,
+    4.5454
+   ],
+   "radius": 1.0629,
+   "width": 1.3996,
+   "axle_tilt_deg": 1.45
+  },
+  "built_from": "FR"
+ },
+ "split": {
+  "body_budget": 9920,
+  "common_score": 0.001905,
+  "weights": {
+   "Accent": 0.5,
+   "HeadLamp": 0.5,
+   "TailLamp": 0.5
+  },
+  "wheel_weights": {
+   "Tyre": 0.5,
+   "Rim": 1.0
+  }
+ },
+ "meshes": {
+  "Paint": {
+   "tris_before": 12909,
+   "tris_after_removal": 6121,
+   "tris": 5023,
+   "deviation": {
+    "max": 0.00714,
+    "p99": 0.00103,
+    "mean": 5.4e-05,
+    "reduced_to_orig_max": 0.00154,
+    "reduced_to_orig_p99": 0.00048
+   },
+   "check": {
+    "tris": 5023,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "planar2_collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00707,
+     "p99": 0.00179,
+     "mean": 9e-05,
+     "reduced_to_orig_max": 0.00375,
+     "reduced_to_orig_p99": 0.00089
+    },
+    "planar2_collapse": {
+     "max": 0.00714,
+     "p99": 0.00103,
+     "mean": 5.4e-05,
+     "reduced_to_orig_max": 0.00154,
+     "reduced_to_orig_p99": 0.00048
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      6121,
+      7.5e-06
+     ],
+     [
+      4269,
+      0.00479
+     ],
+     [
+      3007,
+      0.01935
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ],
+     [
+      2796,
+      0.02123
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      5618,
+      0.0001275
+     ],
+     [
+      4264,
+      0.00461
+     ],
+     [
+      3001,
+      0.01587
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ],
+     [
+      2731,
+      0.02184
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     0.0244,
+     2.095,
+     -0.5288
+    ],
+    "size": [
+     7.6643,
+     3.57,
+     15.3682
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.8077,
+     0.31,
+     -8.2129
+    ],
+    "vertices_max": [
+     3.8566,
+     3.88,
+     7.1554
+    ],
+    "triangles": 5023,
+    "all_triangles": true
+   }
+  },
+  "Trim": {
+   "tris_before": 31982,
+   "tris_after_removal": 13824,
+   "tris": 4438,
+   "deviation": {
+    "max": 0.0045,
+    "p99": 0.00174,
+    "mean": 0.000195,
+    "reduced_to_orig_max": 0.00304,
+    "reduced_to_orig_p99": 0.00146
+   },
+   "check": {
+    "tris": 4438,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.0045,
+     "p99": 0.00174,
+     "mean": 0.000195,
+     "reduced_to_orig_max": 0.00304,
+     "reduced_to_orig_p99": 0.00146
+    },
+    "planar2_collapse": {
+     "max": 0.01502,
+     "p99": 0.00158,
+     "mean": 0.00019,
+     "reduced_to_orig_max": 0.00304,
+     "reduced_to_orig_p99": 0.0014
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      13824,
+      3.25e-05
+     ],
+     [
+      9675,
+      0.000135
+     ],
+     [
+      6909,
+      0.00029
+     ],
+     [
+      4835,
+      0.00118
+     ],
+     [
+      3416,
+      0.00409
+     ],
+     [
+      2385,
+      0.0110875
+     ],
+     [
+      2150,
+      0.0276
+     ],
+     [
+      2150,
+      0.0276
+     ],
+     [
+      2150,
+      0.0276
+     ],
+     [
+      2150,
+      0.0276
+     ],
+     [
+      2150,
+      0.0276
+     ],
+     [
+      2150,
+      0.0276
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      13100,
+      8e-05
+     ],
+     [
+      9662,
+      0.000125
+     ],
+     [
+      6898,
+      0.00028
+     ],
+     [
+      4824,
+      0.001215
+     ],
+     [
+      3406,
+      0.00443
+     ],
+     [
+      2376,
+      0.0138225
+     ],
+     [
+      2151,
+      0.0306325
+     ],
+     [
+      2151,
+      0.0306325
+     ],
+     [
+      2151,
+      0.0306325
+     ],
+     [
+      2151,
+      0.0306325
+     ],
+     [
+      2151,
+      0.0306325
+     ],
+     [
+      2151,
+      0.0306325
+     ]
+    ]
+   },
+   "vertex_colours_srgb": [
+    [
+     0,
+     16,
+     176
+    ],
+    [
+     17,
+     17,
+     17
+    ],
+    [
+     27,
+     42,
+     53
+    ],
+    [
+     107,
+     50,
+     124
+    ],
+    [
+     110,
+     153,
+     202
+    ],
+    [
+     163,
+     162,
+     165
+    ],
+    [
+     196,
+     40,
+     28
+    ],
+    [
+     248,
+     217,
+     109
+    ]
+   ],
+   "box": {
+    "centre": [
+     0.0244,
+     1.9652,
+     -0.6396
+    ],
+    "size": [
+     7.6438,
+     3.3828,
+     15.623
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.7975,
+     0.2738,
+     -8.4512
+    ],
+    "vertices_max": [
+     3.8463,
+     3.6567,
+     7.1719
+    ],
+    "triangles": 4438,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      0,
+      16,
+      176
+     ],
+     [
+      17,
+      17,
+      17
+     ],
+     [
+      27,
+      42,
+      53
+     ],
+     [
+      107,
+      50,
+      124
+     ],
+     [
+      110,
+      153,
+      202
+     ],
+     [
+      163,
+      162,
+      165
+     ],
+     [
+      196,
+      40,
+      28
+     ],
+     [
+      248,
+      217,
+      109
+     ]
+    ]
+   }
+  },
+  "TailLamp": {
+   "tris_before": 120,
+   "tris_after_removal": 120,
+   "tris": 102,
+   "deviation": {
+    "max": 0.00211,
+    "p99": 0.00132,
+    "mean": 0.000124,
+    "reduced_to_orig_max": 0.00077,
+    "reduced_to_orig_p99": 0.00077
+   },
+   "check": {
+    "tris": 102,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "planar2_collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00175,
+     "p99": 0.00133,
+     "mean": 0.000158,
+     "reduced_to_orig_max": 0.00109,
+     "reduced_to_orig_p99": 0.00109
+    },
+    "planar2_collapse": {
+     "max": 0.00211,
+     "p99": 0.00132,
+     "mean": 0.000124,
+     "reduced_to_orig_max": 0.00077,
+     "reduced_to_orig_p99": 0.00077
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      120,
+      0.0
+     ],
+     [
+      84,
+      0.00285
+     ],
+     [
+      60,
+      0.00285
+     ],
+     [
+      42,
+      0.00297
+     ],
+     [
+      25,
+      0.00571
+     ],
+     [
+      13,
+      0.00571
+     ],
+     [
+      10,
+      0.00591
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      120,
+      2.5e-06
+     ],
+     [
+      84,
+      0.00212
+     ],
+     [
+      60,
+      0.00224
+     ],
+     [
+      42,
+      0.00419
+     ],
+     [
+      25,
+      0.00571
+     ],
+     [
+      13,
+      0.00571
+     ],
+     [
+      10,
+      0.00591
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     0.0348,
+     2.5026,
+     6.5236
+    ],
+    "size": [
+     5.4987,
+     0.6251,
+     0.8109
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.7146,
+     2.19,
+     6.1181
+    ],
+    "vertices_max": [
+     2.7841,
+     2.8151,
+     6.929
+    ],
+    "triangles": 102,
+    "all_triangles": true
+   }
+  },
+  "HeadLamp": {
+   "tris_before": 752,
+   "tris_after_removal": 678,
+   "tris": 92,
+   "deviation": {
+    "max": 0.00135,
+    "p99": 0.001,
+    "mean": 0.000305,
+    "reduced_to_orig_max": 0.0009,
+    "reduced_to_orig_p99": 0.00085
+   },
+   "check": {
+    "tris": 92,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00135,
+     "p99": 0.001,
+     "mean": 0.000305,
+     "reduced_to_orig_max": 0.0009,
+     "reduced_to_orig_p99": 0.00085
+    },
+    "planar2_collapse": {
+     "max": 0.00135,
+     "p99": 0.001,
+     "mean": 0.000296,
+     "reduced_to_orig_max": 0.0009,
+     "reduced_to_orig_p99": 0.00085
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      678,
+      0.0
+     ],
+     [
+      475,
+      0.00014
+     ],
+     [
+      339,
+      0.00025
+     ],
+     [
+      237,
+      0.00047
+     ],
+     [
+      170,
+      0.00059
+     ],
+     [
+      122,
+      0.00083
+     ],
+     [
+      81,
+      0.00103
+     ],
+     [
+      54,
+      0.00127
+     ],
+     [
+      34,
+      0.00215
+     ],
+     [
+      20,
+      0.00599
+     ],
+     [
+      14,
+      0.01235
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      671,
+      2.75e-05
+     ],
+     [
+      474,
+      0.00014
+     ],
+     [
+      339,
+      0.00025
+     ],
+     [
+      236,
+      0.00044
+     ],
+     [
+      169,
+      0.00058
+     ],
+     [
+      122,
+      0.00076
+     ],
+     [
+      80,
+      0.00106
+     ],
+     [
+      54,
+      0.00127
+     ],
+     [
+      33,
+      0.0022
+     ],
+     [
+      20,
+      0.00599
+     ],
+     [
+      13,
+      0.01832
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     0.0249,
+     1.7852,
+     -6.7073
+    ],
+    "size": [
+     5.4244,
+     0.4912,
+     1.067
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.6873,
+     1.5396,
+     -7.2408
+    ],
+    "vertices_max": [
+     2.7371,
+     2.0308,
+     -6.1738
+    ],
+    "triangles": 92,
+    "all_triangles": true
+   }
+  },
+  "Glass": {
+   "tris_before": 704,
+   "tris_after_removal": 300,
+   "tris": 247,
+   "deviation": {
+    "max": 0.00191,
+    "p99": 0.00044,
+    "mean": 2.9e-05,
+    "reduced_to_orig_max": 0.00192,
+    "reduced_to_orig_p99": 0.00014
+   },
+   "check": {
+    "tris": 247,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "planar2_collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00845,
+     "p99": 0.00364,
+     "mean": 0.000167,
+     "reduced_to_orig_max": 0.0038,
+     "reduced_to_orig_p99": 0.00323
+    },
+    "planar2_collapse": {
+     "max": 0.00191,
+     "p99": 0.00044,
+     "mean": 2.9e-05,
+     "reduced_to_orig_max": 0.00192,
+     "reduced_to_orig_p99": 0.00014
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      300,
+      0.0
+     ],
+     [
+      210,
+      0.00782
+     ],
+     [
+      164,
+      0.02455
+     ],
+     [
+      164,
+      0.02455
+     ],
+     [
+      164,
+      0.02455
+     ],
+     [
+      164,
+      0.02455
+     ],
+     [
+      164,
+      0.02455
+     ],
+     [
+      164,
+      0.02455
+     ],
+     [
+      164,
+      0.02455
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      259,
+      0.00025
+     ],
+     [
+      209,
+      0.00802
+     ],
+     [
+      164,
+      0.0179
+     ],
+     [
+      164,
+      0.0179
+     ],
+     [
+      164,
+      0.0179
+     ],
+     [
+      164,
+      0.0179
+     ],
+     [
+      164,
+      0.0179
+     ],
+     [
+      164,
+      0.0179
+     ],
+     [
+      164,
+      0.0179
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     0.0364,
+     2.97,
+     -1.1301
+    ],
+    "size": [
+     5.8669,
+     1.3799,
+     8.083
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -2.8971,
+     2.28,
+     -5.1715
+    ],
+    "vertices_max": [
+     2.9698,
+     3.66,
+     2.9114
+    ],
+    "triangles": 247,
+    "all_triangles": true
+   }
+  },
+  "Rim": {
+   "tris_before": 13404,
+   "tris_after_removal": 6063,
+   "tris": 325,
+   "deviation": {
+    "max": 0.01103,
+    "p99": 0.00492,
+    "mean": 0.001177,
+    "reduced_to_orig_max": 0.00591,
+    "reduced_to_orig_p99": 0.00413
+   },
+   "check": {
+    "tris": 325,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 17
+   },
+   "parts": {
+    "p410": {
+     "tris": 48,
+     "method": "lathe",
+     "candidates": {
+      "collapse": {
+       "max": 0.01389,
+       "p99": 0.01095,
+       "mean": 0.003113,
+       "reduced_to_orig_max": 0.0028,
+       "reduced_to_orig_p99": 0.0026
+      },
+      "planar2_collapse": {
+       "max": 0.0136,
+       "p99": 0.01062,
+       "mean": 0.003143,
+       "reduced_to_orig_max": 0.01461,
+       "reduced_to_orig_p99": 0.00445
+      },
+      "lathe": {
+       "max": 0.00669,
+       "p99": 0.00575,
+       "mean": 0.001935,
+       "reduced_to_orig_max": 0.00278,
+       "reduced_to_orig_p99": 0.00256
+      }
+     }
+    },
+    "p411": {
+     "tris": 36,
+     "method": "lathe",
+     "candidates": {
+      "collapse": {
+       "max": 0.00977,
+       "p99": 0.00838,
+       "mean": 0.000952,
+       "reduced_to_orig_max": 0.00789,
+       "reduced_to_orig_p99": 0.00602
+      },
+      "planar2_collapse": {
+       "max": 0.01165,
+       "p99": 0.00989,
+       "mean": 0.001054,
+       "reduced_to_orig_max": 0.00874,
+       "reduced_to_orig_p99": 0.00817
+      },
+      "lathe": {
+       "max": 0.00368,
+       "p99": 0.00274,
+       "mean": 0.000871,
+       "reduced_to_orig_max": 0.00581,
+       "reduced_to_orig_p99": 0.00562
+      }
+     }
+    },
+    "p414": {
+     "tris": 36,
+     "method": "planar2_collapse",
+     "candidates": {
+      "collapse": {
+       "max": 0.00744,
+       "p99": 0.00584,
+       "mean": 0.00205,
+       "reduced_to_orig_max": 0.00405,
+       "reduced_to_orig_p99": 0.00358
+      },
+      "planar2_collapse": {
+       "max": 0.00746,
+       "p99": 0.00571,
+       "mean": 0.0021,
+       "reduced_to_orig_max": 0.00447,
+       "reduced_to_orig_p99": 0.0036
+      },
+      "lathe": {
+       "max": 0.00607,
+       "p99": 0.00573,
+       "mean": 0.002355,
+       "reduced_to_orig_max": 0.00251,
+       "reduced_to_orig_p99": 0.00247
+      }
+     }
+    },
+    "p415": {
+     "tris": 36,
+     "method": "collapse",
+     "candidates": {
+      "collapse": {
+       "max": 0.01103,
+       "p99": 0.00877,
+       "mean": 0.001936,
+       "reduced_to_orig_max": 0.00591,
+       "reduced_to_orig_p99": 0.0056
+      },
+      "planar2_collapse": {
+       "max": 0.01345,
+       "p99": 0.0105,
+       "mean": 0.001838,
+       "reduced_to_orig_max": 0.00859,
+       "reduced_to_orig_p99": 0.00814
+      },
+      "lathe": {
+       "max": 0.00951,
+       "p99": 0.00922,
+       "mean": 0.003199,
+       "reduced_to_orig_max": 0.00255,
+       "reduced_to_orig_p99": 0.00255
+      }
+     }
+    },
+    "p417": {
+     "tris": 169,
+     "method": "planar2_collapse",
+     "candidates": {
+      "collapse": {
+       "max": 0.00636,
+       "p99": 0.00541,
+       "mean": 0.001116,
+       "reduced_to_orig_max": 0.0046,
+       "reduced_to_orig_p99": 0.0042
+      },
+      "planar2_collapse": {
+       "max": 0.00658,
+       "p99": 0.0053,
+       "mean": 0.001094,
+       "reduced_to_orig_max": 0.00869,
+       "reduced_to_orig_p99": 0.00401
+      }
+     }
+    }
+   },
+   "vertex_colours_srgb": [
+    [
+     17,
+     17,
+     17
+    ],
+    [
+     248,
+     248,
+     248
+    ]
+   ],
+   "box": {
+    "centre": [
+     0.0831,
+     0.0139,
+     0.0075
+    ],
+    "size": [
+     1.3961,
+     1.6635,
+     1.6913
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -0.615,
+     -0.8179,
+     -0.8382
+    ],
+    "vertices_max": [
+     0.7811,
+     0.8456,
+     0.8531
+    ],
+    "triangles": 325,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      17,
+      17,
+      17
+     ],
+     [
+      248,
+      248,
+      248
+     ]
+    ]
+   }
+  },
+  "Tyre": {
+   "tris_before": 1312,
+   "tris_after_removal": 1079,
+   "tris": 191,
+   "deviation": {
+    "max": 0.00376,
+    "p99": 0.00296,
+    "mean": 0.000743,
+    "reduced_to_orig_max": 0.00333,
+    "reduced_to_orig_p99": 0.0029
+   },
+   "check": {
+    "tris": 191,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 1
+   },
+   "parts": {
+    "p412+p413": {
+     "tris": 191,
+     "method": "planar2_collapse",
+     "candidates": {
+      "collapse": {
+       "max": 0.00365,
+       "p99": 0.00299,
+       "mean": 0.000693,
+       "reduced_to_orig_max": 0.00364,
+       "reduced_to_orig_p99": 0.00268
+      },
+      "planar2_collapse": {
+       "max": 0.00376,
+       "p99": 0.00296,
+       "mean": 0.000743,
+       "reduced_to_orig_max": 0.00333,
+       "reduced_to_orig_p99": 0.0029
+      },
+      "lathe": {
+       "max": 0.00404,
+       "p99": 0.00384,
+       "mean": 0.001441,
+       "reduced_to_orig_max": 0.00651,
+       "reduced_to_orig_p99": 0.00618
+      }
+     }
+    }
+   },
+   "vertex_colours_srgb": [
+    [
+     17,
+     17,
+     17
+    ]
+   ],
+   "box": {
+    "centre": [
+     0.0035,
+     0.0014,
+     -0.0003
+    ],
+    "size": [
+     1.362,
+     2.0964,
+     2.1003
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -0.6775,
+     -1.0468,
+     -1.0504
+    ],
+    "vertices_max": [
+     0.6845,
+     1.0496,
+     1.0499
+    ],
+    "triangles": 191,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      17,
+      17,
+      17
+     ]
+    ]
+   }
+  }
+ },
+ "L": 15.62360954284668,
+ "tris_as_drawn": 11966,
+ "notes": {
+  "frame": "Roblox studs, +Y up, nose toward -Z, +X = the car's right; origin between the wheels, wheels' lowest points at about y = 0; Tyre and Rim at the origin, axle along X, outer face +X (left wheels: turn them 180 degrees about Y), built from the front-right wheel turned square to its own axle (axle_tilt_deg). Roblox places an imported MeshPart by its box centre: see each mesh's box.",
+  "hidden_faces": "Two id-buffer renders per camera (160 cameras on a sphere at 2.4 x a 10-stud radius, straight above down to 20 degrees below the horizon, 1024 px): with everything drawn, then without the glass and see-through parts (a see-through lamp cover stays: it is the lens). Faces no camera sees are removed, except small regions closed in by seen faces (missed slivers, pockets under details). One side drawn per face, as Roblox draws it, but both sides of see-through parts (turned to face away from the car's centre for the output) and of Orbit's double-sided shell. Wheels: the same with a full sphere round the lone wheel.",
+  "interior": "Trim islands seen mostly through the glass are Interior; interior islands under 1 stud^2 (steering wheels, levers) are left out.",
+  "reduction": "Each mesh (and the tyre and each rim part) is reduced by quadric edge collapse, with and without a 2-degree planar pre-pass, at a ladder of counts; a turned wheel piece (every cut through the axle alike: tyre, lip, barrel, disc, not spokes) is also rebuilt as a lathe (its own cross-section turned round the axle). The triangles are split so every mesh sits at the same deviation (lamps and accents, and the tyre, held to half of it), and at its count each mesh keeps the best method. Deviation = from the visible source's vertices and face centres to the reduced surface (and back: reduced_to_orig), as a fraction of the car's length; the split and the choice use the worse 99th percentile of the two, or a quarter of the largest miss.",
+  "normals": "Smooth, hard where faces meet at over 40 degrees (Solo's source, whose vertex splits follow its normals, draws most edges above 40 degrees hard and most below 30 smooth), then face-area weighted, for every role: the reduced meshes leave long thin triangles that the weighting keeps from shading crumpled."
+ },
+ "size": [
+  7.664,
+  3.606,
+  15.623
+ ],
+ "stills": [
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_original_front3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_reduced_front3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_original_rear3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_reduced_rear3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_original_side.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_reduced_side.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_original_top.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_reduced_top.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Cyclone_reduced_wire.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\lineup.png"
+ ]
+}

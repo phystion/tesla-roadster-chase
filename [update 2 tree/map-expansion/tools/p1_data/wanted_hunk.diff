@@ -1,0 +1,33 @@
+@@ -9,9 +9,10 @@
+ 	A player's client reports its own car's hits (remote NpcHit "ped" | "car", id, server time): PedController a pedestrian it threw,
+ 	TrafficController a traffic car it hit and flipped (not one that ran into it). The server checks them lightly (a report only ever
+ 	works against its sender): driving their own car, the time within Late s of now, a traffic car's timetable pose within
+-	Reach + ReachPerSpeed x their speed of their car then (as TrafficService's BUMP), a pedestrian's id one of PedConfig.Count, the
+-	same one not within Again s. Nothing counts in the tutorial, a race (lobby included), a chase quest or Admin Abuse's run / event
+-	(ChaseService.override gives them a table), cuffed or being arrested.
++	Reach + ReachPerSpeed x their speed of their car then (as TrafficService's BUMP), a pedestrian's id one Shared/Peds knows
++	(Peds.groupOf: PEDS EVERYWHERE 2026-11-24, every city's people), the same one not within Again s. Nothing counts in the
++	tutorial, a race (lobby included), a chase quest or Admin Abuse's run / event (ChaseService.override gives them a table),
++	cuffed or being arrested.
+ 	Each hit that counts: hits + 1; the target = the highest mode in ChaseConfig.Difficulties order that the count reaches
+ 	(Wanted.Hits) and that is not locked for the profile (ChaseConfig.locked). In a chase: ChaseService:escalate (it refuses a mode
+ 	with no more stars and every chase but a plain one). With no chase: a target above the pick becomes the pick (ChaseService:setMode,
+@@ -28,7 +29,7 @@
+ local Shared = ReplicatedStorage:WaitForChild("Shared")
+ local Net = require(Shared:WaitForChild("Net"))
+ local ChaseConfig = require(Shared:WaitForChild("ChaseConfig"))
+-local PedConfig = require(Shared:WaitForChild("PedConfig"))
++local Peds = require(Shared:WaitForChild("Peds")) -- PEDS EVERYWHERE 2026-11-24: which ped ids exist (every city's people)
+ local Traffic = require(Shared:WaitForChild("Traffic"))
+ 
+ local W = ChaseConfig.Wanted
+@@ -104,7 +105,8 @@
+ 		return
+ 	end
+ 	if kind == "ped" then
+-		if id < 1 or id > PedConfig.Count then
++		-- PEDS EVERYWHERE 2026-11-24: Downtown / Uptown's 1 .. Count, or a city's (PedWalks row id x 1000 + i)
++		if not Peds.groupOf(id) then
+ 			return
+ 		end
+ 	else

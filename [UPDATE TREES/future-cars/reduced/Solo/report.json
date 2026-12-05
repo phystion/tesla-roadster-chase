@@ -1,0 +1,1685 @@
+{
+ "roles": {
+  "p001": {
+   "was": "Color",
+   "role": "Paint",
+   "why": "the body colour"
+  },
+  "p002": {
+   "was": "Color2",
+   "role": "Accent",
+   "why": "orange accents: nose bar, lamp surrounds, side panels, exhaust frames, wing fins"
+  },
+  "p003": {
+   "was": "FrontGlass",
+   "role": "HeadLamp",
+   "why": "frosted cover over the head-lamp dots: its outline is the lamp's shape, so it is the lens; the dots under it are then hidden"
+  },
+  "p004": {
+   "was": "Detail",
+   "role": "Trim",
+   "why": "dark trim"
+  },
+  "p005": {
+   "was": "Detail",
+   "role": "Trim",
+   "why": "dark trim"
+  },
+  "p006": {
+   "was": "Interior",
+   "role": "Interior",
+   "why": "seat, tub, dash"
+  },
+  "p007": {
+   "was": "Interior",
+   "role": "Interior",
+   "why": "seat, tub, dash"
+  },
+  "p008": {
+   "was": "Lights",
+   "role": "HeadLamp",
+   "why": "white Neon dots"
+  },
+  "p009": {
+   "was": "Lights",
+   "role": "TailLamp",
+   "why": "red Neon dots: tail rows, centre lamp, roof and side markers"
+  },
+  "p010": {
+   "was": "RearGlass",
+   "role": "TailLamp",
+   "why": "frosted covers over the tail-lamp dots and the centre lamp: the lens, as in front"
+  },
+  "p011": {
+   "was": "Interior",
+   "role": "Interior",
+   "why": "seat, tub, dash"
+  },
+  "p012": {
+   "was": "Detail",
+   "role": null,
+   "why": "the light grey Detail mesh is only the nose shield badge and the rear maker lettering"
+  },
+  "p013": {
+   "was": "Color",
+   "role": "Paint",
+   "why": "the body colour"
+  },
+  "p014": {
+   "was": "Color",
+   "role": "Paint",
+   "why": "the body colour"
+  },
+  "p015": {
+   "was": "Color2",
+   "role": "Glass",
+   "why": "the orange Color2 at transparency 0.5 is the canopy"
+  },
+  "p016": {
+   "was": "Color2",
+   "role": "Accent",
+   "why": "orange accents: nose bar, lamp surrounds, side panels, exhaust frames, wing fins"
+  },
+  "p017": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p018": {
+   "was": "Rim",
+   "role": "Rim"
+  },
+  "p019": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p020": {
+   "was": "Rim",
+   "role": "Rim"
+  },
+  "p021": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p022": {
+   "was": "Rim",
+   "role": "Rim"
+  },
+  "p023": {
+   "was": "Tire",
+   "role": "Tyre"
+  },
+  "p024": {
+   "was": "Rim",
+   "role": "Rim"
+  }
+ },
+ "removal": {
+  "faces_welded": 22839,
+  "hidden_removed": 2959,
+  "interior_from_trim": 0,
+  "clutter_removed": 434,
+  "turned_outward": 55,
+  "parts_left_out": {
+   "p012": 220
+  },
+  "wheel_hidden_removed": 20,
+  "wheel_detail_removed": 0
+ },
+ "wheels": {
+  "FL": {
+   "centre": [
+    -2.8335,
+    1.23,
+    -4.455
+   ],
+   "radius": 1.2358,
+   "width": 1.0906,
+   "axle_tilt_deg": 0.58
+  },
+  "FR": {
+   "centre": [
+    2.7234,
+    1.23,
+    -4.4633
+   ],
+   "radius": 1.2371,
+   "width": 1.0906,
+   "axle_tilt_deg": 0.58
+  },
+  "RL": {
+   "centre": [
+    -2.8348,
+    1.23,
+    4.4789
+   ],
+   "radius": 1.2353,
+   "width": 1.0906,
+   "axle_tilt_deg": 0.58
+  },
+  "RR": {
+   "centre": [
+    2.7545,
+    1.23,
+    4.4797
+   ],
+   "radius": 1.2371,
+   "width": 1.0906,
+   "axle_tilt_deg": 0.58
+  },
+  "built_from": "FR"
+ },
+ "split": {
+  "body_budget": 9477,
+  "common_score": 0.000349,
+  "weights": {
+   "Accent": 0.5,
+   "HeadLamp": 0.5,
+   "TailLamp": 0.5
+  },
+  "wheel_weights": {
+   "Tyre": 0.5,
+   "Rim": 1.0
+  }
+ },
+ "meshes": {
+  "Paint": {
+   "tris_before": 10773,
+   "tris_after_removal": 10477,
+   "tris": 4276,
+   "deviation": {
+    "max": 0.00091,
+    "p99": 0.00035,
+    "mean": 6.4e-05,
+    "reduced_to_orig_max": 0.00047,
+    "reduced_to_orig_p99": 0.00027
+   },
+   "check": {
+    "tris": 4276,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00091,
+     "p99": 0.00035,
+     "mean": 6.4e-05,
+     "reduced_to_orig_max": 0.00047,
+     "reduced_to_orig_p99": 0.00027
+    },
+    "planar2_collapse": {
+     "max": 0.0009,
+     "p99": 0.00039,
+     "mean": 6.9e-05,
+     "reduced_to_orig_max": 0.00058,
+     "reduced_to_orig_p99": 0.0003
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      10477,
+      1e-05
+     ],
+     [
+      7333,
+      0.00014
+     ],
+     [
+      5237,
+      0.00023
+     ],
+     [
+      3666,
+      0.00044
+     ],
+     [
+      2618,
+      0.00072
+     ],
+     [
+      1886,
+      0.00108
+     ],
+     [
+      1257,
+      0.00211
+     ],
+     [
+      836,
+      0.004295
+     ],
+     [
+      514,
+      0.01129
+     ],
+     [
+      305,
+      0.02356
+     ],
+     [
+      198,
+      0.0409
+     ],
+     [
+      115,
+      0.07223
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      9450,
+      0.00019
+     ],
+     [
+      7334,
+      0.00019
+     ],
+     [
+      5238,
+      0.00027
+     ],
+     [
+      3666,
+      0.00046
+     ],
+     [
+      2618,
+      0.00074
+     ],
+     [
+      1886,
+      0.00107
+     ],
+     [
+      1257,
+      0.00227
+     ],
+     [
+      836,
+      0.004295
+     ],
+     [
+      515,
+      0.00897
+     ],
+     [
+      305,
+      0.02453
+     ],
+     [
+      198,
+      0.04263
+     ],
+     [
+      114,
+      0.07149
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     -0.0232,
+     2.4154,
+     -0.5569
+    ],
+    "size": [
+     6.7083,
+     3.6309,
+     15.8145
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.3773,
+     0.5999,
+     -8.4642
+    ],
+    "vertices_max": [
+     3.331,
+     4.2308,
+     7.3503
+    ],
+    "triangles": 4276,
+    "all_triangles": true
+   }
+  },
+  "Accent": {
+   "tris_before": 1278,
+   "tris_after_removal": 966,
+   "tris": 811,
+   "deviation": {
+    "max": 0.00025,
+    "p99": 0.00013,
+    "mean": 1.1e-05,
+    "reduced_to_orig_max": 0.00015,
+    "reduced_to_orig_p99": 0.0001
+   },
+   "check": {
+    "tris": 811,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00025,
+     "p99": 0.00013,
+     "mean": 1.1e-05,
+     "reduced_to_orig_max": 0.00015,
+     "reduced_to_orig_p99": 0.0001
+    },
+    "planar2_collapse": {
+     "max": 0.00025,
+     "p99": 0.00014,
+     "mean": 1.2e-05,
+     "reduced_to_orig_max": 0.00017,
+     "reduced_to_orig_p99": 0.00011
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      966,
+      0.0
+     ],
+     [
+      676,
+      0.00029
+     ],
+     [
+      483,
+      0.00055
+     ],
+     [
+      338,
+      0.00088
+     ],
+     [
+      242,
+      0.00193
+     ],
+     [
+      174,
+      0.22132
+     ],
+     [
+      126,
+      0.40155
+     ],
+     [
+      126,
+      0.40155
+     ],
+     [
+      126,
+      0.40155
+     ],
+     [
+      126,
+      0.40155
+     ],
+     [
+      126,
+      0.40155
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      940,
+      8e-05
+     ],
+     [
+      675,
+      0.0003
+     ],
+     [
+      482,
+      0.00056
+     ],
+     [
+      338,
+      0.00089
+     ],
+     [
+      241,
+      0.002
+     ],
+     [
+      173,
+      0.22141
+     ],
+     [
+      128,
+      0.40151
+     ],
+     [
+      128,
+      0.40151
+     ],
+     [
+      128,
+      0.40151
+     ],
+     [
+      128,
+      0.40151
+     ],
+     [
+      128,
+      0.40151
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     -0.0235,
+     2.43,
+     -0.0515
+    ],
+    "size": [
+     6.1626,
+     3.6,
+     15.1583
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.1048,
+     0.63,
+     -7.6307
+    ],
+    "vertices_max": [
+     3.0578,
+     4.23,
+     7.5277
+    ],
+    "triangles": 811,
+    "all_triangles": true
+   }
+  },
+  "HeadLamp": {
+   "tris_before": 1254,
+   "tris_after_removal": 760,
+   "tris": 424,
+   "deviation": {
+    "max": 0.00028,
+    "p99": 0.00019,
+    "mean": 3.3e-05,
+    "reduced_to_orig_max": 0.00018,
+    "reduced_to_orig_p99": 0.00014
+   },
+   "check": {
+    "tris": 424,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00028,
+     "p99": 0.00019,
+     "mean": 3.3e-05,
+     "reduced_to_orig_max": 0.00018,
+     "reduced_to_orig_p99": 0.00014
+    },
+    "planar2_collapse": {
+     "max": 0.00028,
+     "p99": 0.00019,
+     "mean": 3.4e-05,
+     "reduced_to_orig_max": 0.0002,
+     "reduced_to_orig_p99": 0.00015
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      760,
+      0.0
+     ],
+     [
+      532,
+      0.00011
+     ],
+     [
+      380,
+      0.00021
+     ],
+     [
+      265,
+      0.00053
+     ],
+     [
+      190,
+      0.00073
+     ],
+     [
+      137,
+      0.00097
+     ],
+     [
+      91,
+      0.27552
+     ],
+     [
+      61,
+      0.27552
+     ],
+     [
+      37,
+      0.27959
+     ],
+     [
+      23,
+      0.27992
+     ],
+     [
+      14,
+      0.27992
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      735,
+      2.5e-06
+     ],
+     [
+      532,
+      0.0001
+     ],
+     [
+      379,
+      0.00022
+     ],
+     [
+      265,
+      0.00055
+     ],
+     [
+      190,
+      0.00071
+     ],
+     [
+      137,
+      0.00097
+     ],
+     [
+      91,
+      0.27553
+     ],
+     [
+      61,
+      0.27553
+     ],
+     [
+      38,
+      0.27959
+     ],
+     [
+      23,
+      0.27992
+     ],
+     [
+      15,
+      0.27992
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     -0.321,
+     1.7302,
+     -5.1789
+    ],
+    "size": [
+     5.8869,
+     0.5004,
+     4.6575
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.2645,
+     1.48,
+     -7.5076
+    ],
+    "vertices_max": [
+     2.6224,
+     1.9803,
+     -2.8502
+    ],
+    "triangles": 424,
+    "all_triangles": true
+   }
+  },
+  "Trim": {
+   "tris_before": 5250,
+   "tris_after_removal": 5093,
+   "tris": 3703,
+   "deviation": {
+    "max": 0.00063,
+    "p99": 0.00027,
+    "mean": 2.2e-05,
+    "reduced_to_orig_max": 0.00045,
+    "reduced_to_orig_p99": 0.00016
+   },
+   "check": {
+    "tris": 3703,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 2
+   },
+   "method": "planar2_collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00152,
+     "p99": 0.00021,
+     "mean": 2.2e-05,
+     "reduced_to_orig_max": 0.00023,
+     "reduced_to_orig_p99": 0.00015
+    },
+    "planar2_collapse": {
+     "max": 0.00063,
+     "p99": 0.00027,
+     "mean": 2.2e-05,
+     "reduced_to_orig_max": 0.00045,
+     "reduced_to_orig_p99": 0.00016
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      5093,
+      2.5e-06
+     ],
+     [
+      3564,
+      0.00038
+     ],
+     [
+      2546,
+      0.00058
+     ],
+     [
+      1783,
+      0.00122
+     ],
+     [
+      1272,
+      0.00295
+     ],
+     [
+      916,
+      0.013625
+     ],
+     [
+      611,
+      0.013625
+     ],
+     [
+      401,
+      0.01366
+     ],
+     [
+      248,
+      0.0532175
+     ],
+     [
+      145,
+      0.0676
+     ],
+     [
+      121,
+      0.18178
+     ],
+     [
+      121,
+      0.18178
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      4347,
+      0.00022
+     ],
+     [
+      3564,
+      0.00038
+     ],
+     [
+      2546,
+      0.00055
+     ],
+     [
+      1783,
+      0.00118
+     ],
+     [
+      1273,
+      0.00257
+     ],
+     [
+      917,
+      0.00544
+     ],
+     [
+      609,
+      0.0136775
+     ],
+     [
+      401,
+      0.01435
+     ],
+     [
+      246,
+      0.05319
+     ],
+     [
+      144,
+      0.07529
+     ],
+     [
+      135,
+      0.18174
+     ],
+     [
+      135,
+      0.18174
+     ]
+    ]
+   },
+   "vertex_colours_srgb": [
+    [
+     17,
+     17,
+     17
+    ]
+   ],
+   "box": {
+    "centre": [
+     -0.0233,
+     2.345,
+     -0.4074
+    ],
+    "size": [
+     6.6709,
+     3.67,
+     15.8767
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.3588,
+     0.51,
+     -8.3458
+    ],
+    "vertices_max": [
+     3.3121,
+     4.18,
+     7.5309
+    ],
+    "triangles": 3703,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      17,
+      17,
+      17
+     ]
+    ]
+   }
+  },
+  "TailLamp": {
+   "tris_before": 1905,
+   "tris_after_removal": 221,
+   "tris": 177,
+   "deviation": {
+    "max": 0.00016,
+    "p99": 0.00015,
+    "mean": 1.8e-05,
+    "reduced_to_orig_max": 0.00014,
+    "reduced_to_orig_p99": 0.00012
+   },
+   "check": {
+    "tris": 177,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00016,
+     "p99": 0.00015,
+     "mean": 1.8e-05,
+     "reduced_to_orig_max": 0.00014,
+     "reduced_to_orig_p99": 0.00012
+    },
+    "planar2_collapse": {
+     "max": 0.00019,
+     "p99": 0.00015,
+     "mean": 1.9e-05,
+     "reduced_to_orig_max": 0.00015,
+     "reduced_to_orig_p99": 0.00012
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      221,
+      0.0
+     ],
+     [
+      155,
+      0.00025
+     ],
+     [
+      109,
+      0.00074
+     ],
+     [
+      77,
+      0.00262
+     ],
+     [
+      55,
+      0.00325
+     ],
+     [
+      40,
+      0.30692
+     ],
+     [
+      27,
+      0.60051
+     ],
+     [
+      18,
+      0.60051
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      209,
+      8e-05
+     ],
+     [
+      155,
+      0.00029
+     ],
+     [
+      110,
+      0.00074
+     ],
+     [
+      76,
+      0.00225
+     ],
+     [
+      55,
+      0.00325
+     ],
+     [
+      40,
+      0.30692
+     ],
+     [
+      27,
+      0.60043
+     ],
+     [
+      17,
+      0.60043
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     -0.3064,
+     3.07,
+     2.008
+    ],
+    "size": [
+     5.906,
+     2.36,
+     10.4557
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -3.2594,
+     1.89,
+     -3.2199
+    ],
+    "vertices_max": [
+     2.6466,
+     4.25,
+     7.2358
+    ],
+    "triangles": 177,
+    "all_triangles": true
+   }
+  },
+  "Interior": {
+   "tris_before": 2272,
+   "tris_after_removal": 1795,
+   "tris": 442,
+   "deviation": {
+    "max": 0.00947,
+    "p99": 0.00378,
+    "mean": 0.000716,
+    "reduced_to_orig_max": 0.00869,
+    "reduced_to_orig_p99": 0.00385
+   },
+   "check": {
+    "tris": 442,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "planar2_collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.00947,
+     "p99": 0.00357,
+     "mean": 0.000673,
+     "reduced_to_orig_max": 0.01088,
+     "reduced_to_orig_p99": 0.00392
+    },
+    "planar2_collapse": {
+     "max": 0.00947,
+     "p99": 0.00378,
+     "mean": 0.000716,
+     "reduced_to_orig_max": 0.00869,
+     "reduced_to_orig_p99": 0.00385
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      1795,
+      2.5e-06
+     ],
+     [
+      1255,
+      0.00034
+     ],
+     [
+      897,
+      0.0017475
+     ],
+     [
+      628,
+      0.0022075
+     ],
+     [
+      448,
+      0.00392
+     ],
+     [
+      322,
+      0.00796
+     ],
+     [
+      214,
+      0.02451
+     ],
+     [
+      143,
+      0.02697
+     ],
+     [
+      108,
+      0.04194
+     ],
+     [
+      108,
+      0.04194
+     ],
+     [
+      108,
+      0.04194
+     ],
+     [
+      108,
+      0.04194
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      1606,
+      0.0002
+     ],
+     [
+      1255,
+      0.00034
+     ],
+     [
+      898,
+      0.0016575
+     ],
+     [
+      628,
+      0.0022075
+     ],
+     [
+      448,
+      0.00384
+     ],
+     [
+      323,
+      0.0084
+     ],
+     [
+      214,
+      0.02462
+     ],
+     [
+      143,
+      0.02596
+     ],
+     [
+      100,
+      0.05491
+     ],
+     [
+      100,
+      0.05491
+     ],
+     [
+      100,
+      0.05491
+     ],
+     [
+      100,
+      0.05491
+     ]
+    ]
+   },
+   "vertex_colours_srgb": [
+    [
+     27,
+     41,
+     53
+    ]
+   ],
+   "box": {
+    "centre": [
+     -0.0289,
+     2.6626,
+     -2.3131
+    ],
+    "size": [
+     3.3246,
+     3.1465,
+     5.8466
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -1.6912,
+     1.0894,
+     -5.2364
+    ],
+    "vertices_max": [
+     1.6334,
+     4.2358,
+     0.6102
+    ],
+    "triangles": 442,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      27,
+      41,
+      53
+     ]
+    ]
+   }
+  },
+  "Glass": {
+   "tris_before": 268,
+   "tris_after_removal": 134,
+   "tris": 86,
+   "deviation": {
+    "max": 0.0003,
+    "p99": 0.00023,
+    "mean": 3.7e-05,
+    "reduced_to_orig_max": 0.00027,
+    "reduced_to_orig_p99": 0.00021
+   },
+   "check": {
+    "tris": 86,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "method": "collapse",
+   "candidates": {
+    "collapse": {
+     "max": 0.0003,
+     "p99": 0.00023,
+     "mean": 3.7e-05,
+     "reduced_to_orig_max": 0.00027,
+     "reduced_to_orig_p99": 0.00021
+    },
+    "planar2_collapse": {
+     "max": 0.00138,
+     "p99": 0.0013,
+     "mean": 0.000132,
+     "reduced_to_orig_max": 0.00042,
+     "reduced_to_orig_p99": 0.0004
+    }
+   },
+   "ladder": {
+    "collapse": [
+     [
+      134,
+      0.0
+     ],
+     [
+      94,
+      0.00022
+     ],
+     [
+      67,
+      0.00071
+     ],
+     [
+      47,
+      0.00143
+     ],
+     [
+      34,
+      0.00205
+     ],
+     [
+      24,
+      0.00332
+     ],
+     [
+      16,
+      0.00552
+     ]
+    ],
+    "planar2_collapse": [
+     [
+      80,
+      0.0013
+     ],
+     [
+      80,
+      0.0013
+     ],
+     [
+      66,
+      0.00127
+     ],
+     [
+      47,
+      0.00131
+     ],
+     [
+      34,
+      0.00212
+     ],
+     [
+      24,
+      0.00332
+     ],
+     [
+      16,
+      0.00552
+     ]
+    ]
+   },
+   "box": {
+    "centre": [
+     -0.0319,
+     3.605,
+     -2.5798
+    ],
+    "size": [
+     3.1865,
+     1.25,
+     5.0857
+    ]
+   },
+   "vertex_colours": false,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -1.6251,
+     2.98,
+     -5.1227
+    ],
+    "vertices_max": [
+     1.5613,
+     4.23,
+     -0.037
+    ],
+    "triangles": 86,
+    "all_triangles": true
+   }
+  },
+  "Tyre": {
+   "tris_before": 1212,
+   "tris_after_removal": 1212,
+   "tris": 265,
+   "deviation": {
+    "max": 0.00112,
+    "p99": 0.00078,
+    "mean": 0.000209,
+    "reduced_to_orig_max": 0.00077,
+    "reduced_to_orig_p99": 0.00067
+   },
+   "check": {
+    "tris": 265,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 1
+   },
+   "parts": {
+    "p019": {
+     "tris": 265,
+     "method": "collapse",
+     "candidates": {
+      "collapse": {
+       "max": 0.00112,
+       "p99": 0.00078,
+       "mean": 0.000209,
+       "reduced_to_orig_max": 0.00077,
+       "reduced_to_orig_p99": 0.00067
+      },
+      "planar2_collapse": {
+       "max": 0.00102,
+       "p99": 0.00078,
+       "mean": 0.000211,
+       "reduced_to_orig_max": 0.00082,
+       "reduced_to_orig_p99": 0.00068
+      },
+      "lathe": {
+       "max": 0.00192,
+       "p99": 0.00158,
+       "mean": 0.000607,
+       "reduced_to_orig_max": 0.00167,
+       "reduced_to_orig_p99": 0.00153
+      }
+     }
+    }
+   },
+   "vertex_colours_srgb": [
+    [
+     27,
+     26,
+     25
+    ]
+   ],
+   "box": {
+    "centre": [
+     -0.0005,
+     0.0023,
+     0.0011
+    ],
+    "size": [
+     1.1042,
+     2.4729,
+     2.4636
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     -0.5526,
+     -1.2342,
+     -1.2307
+    ],
+    "vertices_max": [
+     0.5516,
+     1.2388,
+     1.2329
+    ],
+    "triangles": 265,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      27,
+      26,
+      25
+     ]
+    ]
+   }
+  },
+  "Rim": {
+   "tris_before": 1158,
+   "tris_after_removal": 1138,
+   "tris": 254,
+   "deviation": {
+    "max": 0.00275,
+    "p99": 0.0017,
+    "mean": 0.000355,
+    "reduced_to_orig_max": 0.00195,
+    "reduced_to_orig_p99": 0.00159
+   },
+   "check": {
+    "tris": 254,
+    "non_triangles": 0,
+    "degenerate": 0,
+    "loose_verts": 0,
+    "doubled": 0,
+    "flipped": 0
+   },
+   "parts": {
+    "p020": {
+     "tris": 254,
+     "method": "planar2_collapse",
+     "candidates": {
+      "collapse": {
+       "max": 0.00248,
+       "p99": 0.00182,
+       "mean": 0.000322,
+       "reduced_to_orig_max": 0.00198,
+       "reduced_to_orig_p99": 0.00152
+      },
+      "planar2_collapse": {
+       "max": 0.00275,
+       "p99": 0.0017,
+       "mean": 0.000355,
+       "reduced_to_orig_max": 0.00195,
+       "reduced_to_orig_p99": 0.00159
+      }
+     }
+    }
+   },
+   "vertex_colours_srgb": [
+    [
+     218,
+     132,
+     65
+    ]
+   ],
+   "box": {
+    "centre": [
+     0.3408,
+     0.0006,
+     0.0032
+    ],
+    "size": [
+     0.4268,
+     1.7702,
+     1.7699
+    ]
+   },
+   "vertex_colours": true,
+   "fbx": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": 1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 100.0,
+    "Lcl Translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Lcl Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_min": [
+     0.1275,
+     -0.8845,
+     -0.8818
+    ],
+    "vertices_max": [
+     0.5542,
+     0.8857,
+     0.8881
+    ],
+    "triangles": 254,
+    "all_triangles": true,
+    "vertex_colours_srgb": [
+     [
+      218,
+      132,
+      65
+     ]
+    ]
+   }
+  }
+ },
+ "L": 15.995339393615723,
+ "tris_as_drawn": 11995,
+ "notes": {
+  "frame": "Roblox studs, +Y up, nose toward -Z, +X = the car's right; origin between the wheels, wheels' lowest points at about y = 0; Tyre and Rim at the origin, axle along X, outer face +X (left wheels: turn them 180 degrees about Y), built from the front-right wheel turned square to its own axle (axle_tilt_deg). Roblox places an imported MeshPart by its box centre: see each mesh's box.",
+  "hidden_faces": "Two id-buffer renders per camera (160 cameras on a sphere at 2.4 x a 10-stud radius, straight above down to 20 degrees below the horizon, 1024 px): with everything drawn, then without the glass and see-through parts (a see-through lamp cover stays: it is the lens). Faces no camera sees are removed, except small regions closed in by seen faces (missed slivers, pockets under details). One side drawn per face, as Roblox draws it, but both sides of see-through parts (turned to face away from the car's centre for the output) and of Orbit's double-sided shell. Wheels: the same with a full sphere round the lone wheel.",
+  "interior": "Trim islands seen mostly through the glass are Interior; interior islands under 1 stud^2 (steering wheels, levers) are left out.",
+  "reduction": "Each mesh (and the tyre and each rim part) is reduced by quadric edge collapse, with and without a 2-degree planar pre-pass, at a ladder of counts; a turned wheel piece (every cut through the axle alike: tyre, lip, barrel, disc, not spokes) is also rebuilt as a lathe (its own cross-section turned round the axle). The triangles are split so every mesh sits at the same deviation (lamps and accents, and the tyre, held to half of it), and at its count each mesh keeps the best method. Deviation = from the visible source's vertices and face centres to the reduced surface (and back: reduced_to_orig), as a fraction of the car's length; the split and the choice use the worse 99th percentile of the two, or a quarter of the largest miss.",
+  "normals": "Smooth, hard where faces meet at over 40 degrees (Solo's source, whose vertex splits follow its normals, draws most edges above 40 degrees hard and most below 30 smooth), then face-area weighted, for every role: the reduced meshes leave long thin triangles that the weighting keeps from shading crumpled."
+ },
+ "size": [
+  6.708,
+  3.74,
+  15.995
+ ],
+ "stills": [
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_original_front3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_reduced_front3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_original_rear3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_reduced_rear3q.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_original_side.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_reduced_side.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_original_top.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_reduced_top.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\Solo_reduced_wire.png",
+  "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\shots\\reduced\\lineup.png"
+ ]
+}

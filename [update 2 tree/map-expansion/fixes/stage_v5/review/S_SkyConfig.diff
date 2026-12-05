@@ -1,0 +1,101 @@
+diff --git a/pre/src/Shared/AdminAbuse/SkyConfig.lua b/src/Shared/AdminAbuse/SkyConfig.lua
+index f627aba..ef1897f 100644
+--- a/pre/src/Shared/AdminAbuse/SkyConfig.lua
++++ b/src/Shared/AdminAbuse/SkyConfig.lua
+@@ -25,2 +25,9 @@
+ --   SkyConfig.barSpec() -> spec                       what UI/AdminEventBar draws for this event (the shape: barSpec below)
++-- V5 2026-11-28 (GLIDERS; design reports/V5_design.md R8, G6): THE GOAL IS 20 RINGS (Goal; goal() returns it: GoalPerNeed is
++-- gone); the marks at 2, 4, .., 18 rings pay today's nine; THE TENTH MARK IS THE TARGET LANDING (Marks[10].land): an islet
++-- landing with 20+ rings counted gives the ADMIN GLIDER (Config.Cosmetics.Glider.Admin) and the SKY RING rims (the row's
++-- `rims`: delete it and the rims are no longer given). The parachute is no longer lent: RING RUN GIVES CLASSIC for good to
++-- anyone without a glider (SkydiveService:give).
++--   SkyConfig.ringMarks() -> n                        the marks a ring count can pay (the ones without `land`: 9)
++--   SkyConfig.landMark() -> i                         the landing's mark (10)
+ 
+@@ -58,10 +65,13 @@ SkyConfig.ResultsWait = 150
+ 
+--- X. Two and a half good dives (the contract's 2.3): a good dive is the quest's own bar (SkydiveConfig.Mission.Need, a
+--- majority of the course). At Need 23: 58.
+-SkyConfig.GoalPerNeed = 2.5
++-- X. V5 2026-11-28 (design R8): 20 rings across a player's dives in the event (was ceil(2.5 x Need) = 58). The same number
++-- as LEAP OF FAITH's Need (SkydiveConfig.Mission.Need).
++SkyConfig.Goal = 20
+ 
+ -- THE MARKS: ten, at every tenth of X (at = the share of goal()). Their rewards are MONEY RUN's own ladder in order
+--- (EventConfig.Own.Marks 1 .. 9, the same as RUN FROM THE CIA's Config.Run.Marks [CODE]), the tenth the SKY RING rims.
+--- In all: $56,000, 2 Street crates, 2 Pro crates and the rims. Never a Premium crate (the user's rule). Each paid once per
+--- event, written into the saved record before its reward is given.
++-- (EventConfig.Own.Marks 1 .. 9, the same as RUN FROM THE CIA's Config.Run.Marks [CODE]).
++-- In all: $56,000, 2 Street crates, 2 Pro crates. Never a Premium crate (the user's rule). Each paid once per event, written
++-- into the saved record before its reward is given.
++-- V5 2026-11-28: the tenth is THE TARGET LANDING (land = true): never paid by a ring count, only by an islet landing with
++-- goal() rings or more counted (Server/Lib/AdminSky "land"). It gives the ADMIN GLIDER (glider) and, while `rims = true` is in
++-- the row, the SKY RING rims: THE ONE ROW (delete `rims = true` and the rims are no longer given).
+ SkyConfig.Marks = {
+@@ -76,5 +86,10 @@ SkyConfig.Marks = {
+ 	{ at = 0.9, crate = "Pro" },
+-	{ at = 1.0, rims = true },
++	{ at = 1.0, land = true, glider = "Admin", rims = true },
+ }
+ 
++-- V5 2026-11-28: the landing's glider (Config.Cosmetics.Glider row; profile.owned.Glider[GliderId]); equipped only when the
++-- player has none equipped.
++SkyConfig.GliderSlot = "Glider"
++SkyConfig.GliderId = "Admin"
++
+ -- THE RARE ITEM: Shared/Config Cosmetics.Rims row "SkyRing" (event = "Ring Run event": shown only to its owners). Granted as
+@@ -124,4 +139,25 @@ SkyConfig.Icons = {
+ function SkyConfig.goal(): number
+-	local need = tonumber(SkydiveConfig.Mission and SkydiveConfig.Mission.Need) or 1
+-	return math.max(1, math.ceil(SkyConfig.GoalPerNeed * need - 1e-9))
++	-- V5 2026-11-28: the plain Goal (was ceil(GoalPerNeed x Need))
++	return math.max(1, math.floor(tonumber(SkyConfig.Goal) or 20))
++end
++
++-- V5 2026-11-28: the marks a ring count may pay (every mark before the first `land` one) and the landing's index
++function SkyConfig.ringMarks(): number
++	local n = 0
++	for i, m in SkyConfig.Marks do
++		if m.land == true then
++			break
++		end
++		n = i
++	end
++	return n
++end
++
++function SkyConfig.landMark(): number
++	for i, m in SkyConfig.Marks do
++		if m.land == true then
++			return i
++		end
++	end
++	return #SkyConfig.Marks + 1 -- (no landing mark: never reached)
+ end
+@@ -191,9 +227,10 @@ end
+ function SkyConfig.isPrize(mark: any): boolean
+-	return type(mark) == "table" and mark.rims == true
++	-- V5 2026-11-28: the prize is the landing's mark (was: the mark with the rims)
++	return type(mark) == "table" and mark.land == true
+ end
+ 
+--- What a mark gives, for the server's results and the client's words: { cash = $, crates = { [tier] = n }, rims = bool } of
+--- marks 1 .. n
++-- What a mark gives, for the server's results and the client's words: { cash = $, crates = { [tier] = n }, rims = bool,
++-- glider = id? (V5) } of marks 1 .. n
+ function SkyConfig.gifts(n: number): any
+-	local out = { cash = 0, crates = {}, rims = false }
++	local out: any = { cash = 0, crates = {}, rims = false, glider = nil }
+ 	for i = 1, math.min(n, #SkyConfig.Marks) do
+@@ -209,2 +246,5 @@ function SkyConfig.gifts(n: number): any
+ 		end
++		if m.glider then
++			out.glider = m.glider
++		end
+ 	end
+@@ -245,2 +285,5 @@ function SkyConfig.barSpec(): any
+ 		rimsSlot = SkyConfig.RimsSlot,
++		prizeGlider = SkyConfig.GliderId, -- V5 2026-11-28: the 10th circle = the ADMIN GLIDER (ItemPreview "Glider")
++		landMark = SkyConfig.landMark(), -- V5: the mark a landing pays (the bar pulses it while SkyRings >= goal)
++		ringMarks = SkyConfig.ringMarks(), -- V5
+ 	}

@@ -1,0 +1,70 @@
+== A: the layout against the built one
+chains as built 84; gone 18; new 25; the 66 that stay unchanged point for point with every option: 66
+slip rows: 18, unchanged: True
+junctions with lights: 19 -> 19, every standing one in its place (gone [], new []; the two lit junctions keep the gone crossings' names: MXC_5992_6050 (was MXC_FJ03, 29 studs from the old crossing), MXC_5506_6050 (was MXC_FJ14, 8 studs from the old crossing))
+places (W.Spots): 5 -> 8; the maps' road names: 7 -> 32
+== B: the new chains
+25 chains, 503 points, 13306 studs; chords 6.0 .. 155.0; widths {52: 1, 36: 18, 24: 6}
+chords on bows: 188, the longest 43.7
+give-way starts (tucked under the road they meet, 0.05 lower): 22; tucks 16.25 .. 24.25
+the spine: 52 wide, 36 at its ends (avenue 3's boxes as built: streets 1 and 3 met it 36 wide)
+== C: the decks and the junctions
+new deck pieces 478 against 604 decks round them: 102 overlapping pairs, all at a junction both chains use or one over the other (8 pairs, 15+ apart: 21.0 at the least): True
+the district's 19 junctions (3 crossings, 16 T's, 2 lit): every street meets the one it crosses at 88.5 degrees or more
+== D: the fixed things
+  the bank 'coral' (its door) at (7329, 6100): outside the district, the nearest new thing 878 away
+  the store 'coral1' (its door) at (7533, 5618): outside the district, the nearest new thing 1081 away
+  REEF (spot_coral_north) at (7426, 6208): outside the district, the nearest new thing 981 away
+  KAI (spot_coral_east) at (7783, 6083): outside the district, the nearest new thing 1331 away
+  FINN (spot_coral_ferry) at (7474, 5330): outside the district, the nearest new thing 1027 away
+  BEACH BALLS' balls: 23, none inside the district, the nearest new thing 548 away (each over the road it stood over: CSt2 east of avenue 3 / CRing, both unchanged)
+  ISLAND RECORD's gates: 12, none inside the district, the nearest new thing 85 away (each over the road it stood over: CSt2 east of avenue 3 / CRing, both unchanged)
+  OVER THE TOP's zone at (8337, 3088) on the Halo Bridge: the nearest new thing 2641 away
+  the slip lanes' parts by the district: the nearest new thing to a part's middle 37 (the decks' quads and the lots keep clear of their boxes by 4+)
+  the 4 road stunt pieces on the ring's outer side (south / north): new things in their boxes: 0 = True
+  MXCR_60 (a ring node: the rural joins PalmLoop / ReefLoop, the two sea bridges' landings): unchanged (tools/z3b_network.luau: 0 standing nodes moved, 79 slip sides unchanged)
+  MXCR_62 (a ring node: the rural joins PalmLoop / ReefLoop, the two sea bridges' landings): unchanged (tools/z3b_network.luau: 0 standing nodes moved, 79 slip sides unchanged)
+  MXCR_26 (a ring node: the rural joins PalmLoop / ReefLoop, the two sea bridges' landings): unchanged (tools/z3b_network.luau: 0 standing nodes moved, 79 slip sides unchanged)
+  MXCR_28 (a ring node: the rural joins PalmLoop / ReefLoop, the two sea bridges' landings): unchanged (tools/z3b_network.luau: 0 standing nodes moved, 79 slip sides unchanged)
+  MXCR_03 (a ring node: the rural joins PalmLoop / ReefLoop, the two sea bridges' landings): unchanged (tools/z3b_network.luau: 0 standing nodes moved, 79 slip sides unchanged)
+  MXCR_10 (a ring node: the rural joins PalmLoop / ReefLoop, the two sea bridges' landings): unchanged (tools/z3b_network.luau: 0 standing nodes moved, 79 slip sides unchanged)
+  57_fill.lua's TAKEN lots of Coral Key (the bank's, the store's): both outside the district (x > 7,300)
+== E: the buildings
+buildings 84: out of their lot 0 = True, on a deck 0, on a sidewalk 0, closer than 2.4 to another 0, at the lagoon 0; the nearest to a deck 9.0; heights 49 .. 128; parts 2894
+L / U / pair groups round courts: 8: B01 U round a paved court (15); B04 U round a paved court (4); B05 U round a garden (3); B07 U round a garden (7); B08 pairs round pool decks (7); B09 pair round a yard (4); B16 U round a paved court (3); B17 L round a pool court (7)
+proper scale: Pack 74 at x0.620 .. 0.717 (doors 6.2 .. 7.2); Prefab 10 at x0.903 .. 1.000 (doors 10.2 .. 11.3); under scale: 0
+== F: the sidewalks, pavings and blocks
+sidewalk pieces 896 (bridges' walks 62), on a deck at its level: 0, left out: 0, pulled back off a deck at a T: 8; pavings 7 (paved ground: no part), in the lagoon 0
+blocks 21: carpark 2, court 3, deco 2, garden 1, hotelrow 1, lagoonhead 2, lido 1, resort 1, square 1, terrace 1, verge 4, waterfront 1, yard 1; neighbouring blocks of one kind: 0
+neighbouring pairs 45, of one shape 0 needed; the closest pair B19 / B20: area 6.2 %, perimeter 0.2 % apart; blocks (not verges) 39509 .. 367099 square studs
+== G: the ground and THE LAGOON (every voxel column, as 72's "terrain" writes it)
+columns in the box 259966; the mask writes 246711; the ground changes in 204843, every one written: True; by a slip lane left alone 632
+the district's ground: -6.00 .. 24.80 (the relief: from the lagoon's bed to the ridge under Pearl Lane)
+water: 9812 columns (the lagoon's: all, 0 outside it); under the bridges (deck and walks) 1398; within 4 of any other deck: 0 (the nearest 14.0)
+columns under a deck with ground or water within 0.6 of its top: 0; a void under a deck that is not a bridge: 0; under the bridges' spans the water 5.0 under their undersides at the least (1.2 needed)
+== H: the poles 45_signals will stand (city2/45_signals.lua's spots)
+light poles 30, stop signs 18: on a deck 0, in a building 0, in the lagoon 0
+== J: the relief (contracts/G1_relief_rule.md), from the layout's own chains
+chords: the steepest 8.00 % (limits: the crescent 6 %, streets 8 %, the lane 10 %); the grade's change at a point at most 2.05 % (3 %: a vertical curve of 12-stud chords), the jump's crest apart
+the joins with what stands (avenue 3's nodes, the links' inner nodes): all at 0 and level for 40 studs or more: True
+junctions: 19, each a level plateau (every point within 20 at its height): True; heights MXC_FJ01 4, MXC_FJ02 9, MXC_5992_6050 12, MXC_FJ04 10, MXC_FJ05 6, MXC_FJ06 13, MXC_FJ07 17, MXC_FJ08 17, MXC_FJ09 14, MXC_FJ10 5, MXC_FJ11 8, MXC_FJ12 8, MXC_FJ13 6, MXC_5506_6050 4, MXC_FJ15 5, MXC_FJ16 8, MXC_FJ17 8, MXC_FJ18 6, MXC_FJ19 0
+the district's streets: 13306 studs, 7739 on a grade or a vertical curve = 58 % (40 % needed); their heights 0.0 .. 25.0 = 25.0 studs (24 needed)
+parallel neighbours, the most their profiles differ: Spine / Lane 13.0, Lane / Outer 21.0, Outer / Beach 8.0, Ibis / Pelican 5.0, Heron / Egret 4.0, Sandpiper / Marlin 4.3, Tarpon / Plover 3.7 (2+ each)
+relief pieces (4 needed, each on a through street): 9
+  HILL STREET Ibis: 4 up to a crest of 13 at Pearl Lane, down to 5 (7.2 % at the most)
+  HILL STREET Pelican: 9 up to a crest of 17 at Pearl Lane, down to 8 (6.8 % at the most)
+  HILL STREET Heron: 10 up to a crest of 17 at Pearl Lane, down to 8 (6.8 % at the most)
+  HILL STREET Egret: 6 up to a crest of 14 at Pearl Lane, down to 6 (6.1 % at the most)
+  UNDERPASS: Lagoon Way at 4.0 under Pearl Lane's bridge at 25.0, 19.0 clear over its deck and 18.6 over its sidewalks, no junction (no node shared); a cutting between retaining walls (47 pieces), 4 lamps
+  RAISED SQUARE: Sea Fan Square's plaza at 12 (the crescent's crest), reached from avenue 3 by its east path, a ramp of 9.4 % up 12.2 studs
+  HUMPED BRIDGE Lagoon Way over the lagoon: 10.5 at its top, 10.2 / 8.9 at the banks
+  HUMPED BRIDGE Tarpon Way over the lagoon: 6.0 at its top, 5.4 / 5.4 at the banks
+  JUMP CREST Marlin Way over the lagoon: 7.4 at its top, 3.5 / 3.5 at the banks (the grade turns from +8 % to -8 % at one point: a crest meant to lift a fast car; its run-out marked by 6 white bars 25 .. 55 past it each way)
+sidewalk joints 877: the largest step 0.000 (0.05 at most); pieces thicker than 2 (their own retaining walls where the lot falls away): 47, the thickest 5.04
+buildings: every base at its door's street level - 0.2: True (pads -0.2 .. 24.1); a front's ends at most 1.97 off the sidewalk beside them (2.0)
+the ground under every sidewalk inside its slab: True
+== I: parts and lights within 1,024
+what goes inside: FillC, PalmsC, SidewalksC, the 18 road folders, the poles; what comes: decks 1310 parts, 54 street lamps, sidewalks / parapets / pavings / pools / the square / piers, 84 buildings (2894 parts), 820 palms, 86 props
+the most within 1,024 (the place's copy of 11-22 21:02Z, less what goes, plus what comes and what was built since near it): 11362 parts at (6500, 6100), 133 lights at (6700, 6100) (the budget 12,500 and 165)
+  (today, the same measure on the place's copy alone: 11086 parts at (6400, 6000), 100 lights at (6500, 6000))
+RESULT: 0 failed

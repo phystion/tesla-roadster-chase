@@ -1,0 +1,8 @@
+Shared/Gliders.lua             35462 bytes compiles
+Shared/GliderHold.lua          18142 bytes compiles
+Shared/Config.lua              56903 bytes compiles
+Shared/DriverPose.lua          36082 bytes compiles
+Shared/Showroom.lua            37156 bytes compiles
+Client/UI/ItemVisual.lua       66624 bytes compiles
+Client/UI/ItemPreview.lua      17810 bytes compiles
+compile: 7 passed, 0 failed

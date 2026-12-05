@@ -1,0 +1,85 @@
+chain sides 684, edge length 424207, free under the band 381847 (90.0 %), edges taken out 154
+ROUND 4: bands kept 629 (pinned by round 3's survey blockers 11), moved 55 (freeing 27449 studs more than their kept band would)
+prep: round 3's proof legs kept 259 on 79 sides; dropped 16 on the 55 sides whose band moved (judged again)
+segments: 23211 walk pieces from 62796 trial routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/segments.json
+  noCorner passes both: kept closed (round 3's survey blockers / an earlier line)  101
+  noCross fails with true trunks                                                   37
+  noCross passes both: kept closed (round 3's survey blockers / an earlier line)   45
+segments: 22740 walk pieces from 61350 trial routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/segments.json
+crossings: 705 clear as they are, 48 moved along their leg, 1 with no clear line (the proof closes them)
+segments: 22738 walk pieces from 61350 trial routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/segments.json
+samples 1008247; coverage failures 854, height 903, on a carriageway 437; survey tests: {'blocker': 491, 'floor': 546, 'body': 24}
+  what: {'along floor:sidewalk': 420, 'kerb floor:sidewalk': 126, 'along blocker:Parapet': 111, 'along blocker:Bldg_B_Bot_c90o_Window_a_wall': 74, 'along blocker:w': 68, 'along blocker:Bldg_B_Bot_15_Door_a_trim': 55, 'along blocker:Bldg_B_Bot_15_Window_a_wall': 45, 'along blocker:Bldg_B_Bot_c90o_Window_a_trim': 30, 'along blocker:Bldg_B_Bot_15_Window_a_glass': 30, 'along blocker:Bldg_B_Bot_15_Window_a_trim': 29, 'cross body:Trunk': 24, 'turn blocker:Parapet': 18, 'along blocker:Bldg_B_Bot_c90o_Window_a_glass': 15, 'along blocker:Bldg_Door_A_frame': 10, 'kerb blocker:Parapet': 6}
+along legs sampled 3441, legs failing 30 ({'cov': 333, 'road': 29, 'blocker': 467, 'height': 777, 'floor': 420})
+other pieces (kerb walks, corner turns): samples 192728; failures {('kerb', 'cov'): 521, ('kerb', 'road'): 408, ('kerb', 'blocker'): 6, ('cross', 'body'): 24, ('kerb', 'height'): 126, ('kerb', 'floor'): 126, ('turn', 'blocker'): 18}; corners failing 3, crossings failing 13
+height error (part top - plan - 0.4): n 882580, min -2.08, 1% -0.27, median -0.00, 99% 0.25, max 2.08; |err| <= 0.25: 97.9 %, <= 0.5: 99.2 %
+worst height error (-2.0754665051778165, ('along', 'CZPlover|L|4', 5658.5, 8.2, 6658.0))
+segments: 22260 walk pieces from 59856 trial routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/segments.json
+crossings: 722 clear as they are, 0 moved along their leg, 0 with no clear line (the proof closes them)
+segments: 22260 walk pieces from 59856 trial routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/segments.json
+samples 983336; coverage failures 0, height 0, on a carriageway 0; survey tests: {}
+  what: {}
+along legs sampled 3395, legs failing 0 ({})
+other pieces (kerb walks, corner turns): samples 184265; failures {}; corners failing 0, crossings failing 0
+height error (part top - plan - 0.4): n 863731, min -1.16, 1% -0.25, median -0.00, 99% 0.23, max 1.16; |err| <= 0.25: 98.1 %, <= 0.5: 99.4 %
+worst height error (1.1553557092030835, ('along', 'TL9|R|18', -13602.2, -5.0, -683.1))
+proof clean after pass 2
+wrote C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\fixes\stage_peds\src\Shared\PedWalks.lua sides 684 edge offs (coverage) 263 band offs 154 proof offs 289 edges against their chain 0
+  Jackpot City  chains  56
+  Neon Harbor   chains 118
+  Coral Key     chains  68
+  Summit City   chains  50
+  Cloud Nine    chains  15
+  West Town     chains  11
+  North Town    chains  17
+  East Town     chains  11
+traffic wire from C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/wire_515963_89876_111839.json
+Traffic.inflate: 2527 cars, 78 tours, 1.44 s
+Peds.build (Downtown + Uptown only, as the client starts): 0.188 s CPU, 90 peds
+  Peds.grow Jackpot City  0.184 s CPU
+  Peds.grow Neon Harbor   0.539 s CPU
+  Peds.grow Coral Key     0.409 s CPU
+  Peds.grow Summit City   0.161 s CPU
+  Peds.grow Cloud Nine    0.062 s CPU
+  Peds.grow West Town     0.061 s CPU
+  Peds.grow North Town    0.105 s CPU
+  Peds.grow East Town     0.061 s CPU
+  a lap's schedule (kept per ped once it has been picked or drawn): 3.0 KB on average
+Peds.build: 1567 peds, 3951 corners, 798 crossings, 1.771 s CPU (Lune); plan 16996 KB by structure (70698 tables), Lune heap +7886 KB (with garbage)
+  group 0 density: 90 peds on 15952 studs of sidewalk side = 5.642 per 1,000 studs
+  group core           id 0: peds   90 (ids 1..90), walked   15952 studs ( 90.0 at core density), corners   83, crossings   76 open   71 (lights 44), CPU 0.188 s, 812 KB
+  group Jackpot City   id 1: peds  191 (ids 1001..1191), walked   33775 studs (190.6 at core density), corners  668, crossings   71 open   56 (lights 12), CPU 0.184 s, 2306 KB
+  group Neon Harbor    id 2: peds  470 (ids 2001..2470), walked   83230 studs (469.6 at core density), corners 1387, crossings  210 open  191 (lights 49), CPU 0.539 s, 5836 KB
+  group Coral Key      id 3: peds  369 (ids 3001..3369), walked   65384 studs (368.9 at core density), corners  887, crossings  223 open  208 (lights 48), CPU 0.409 s, 3758 KB
+  group Summit City    id 4: peds  210 (ids 4001..4210), walked   37151 studs (209.6 at core density), corners  705, crossings   57 open   55 (lights 6), CPU 0.161 s, 2373 KB
+  group Cloud Nine     id 5: peds   57 (ids 5001..5057), walked   10016 studs ( 56.5 at core density), corners   95, crossings   72 open   72 (lights 9), CPU 0.062 s, 506 KB
+  group West Town      id 6: peds   52 (ids 6001..6052), walked    9200 studs ( 51.9 at core density), corners   32, crossings   17 open   17 (lights 0), CPU 0.061 s, 292 KB
+  group North Town     id 7: peds   73 (ids 7001..7073), walked   12892 studs ( 72.7 at core density), corners   60, crossings   55 open   55 (lights 0), CPU 0.105 s, 531 KB
+  group East Town      id 8: peds   55 (ids 8001..8055), walked    9778 studs ( 55.2 at core density), corners   34, crossings   17 open   17 (lights 0), CPU 0.061 s, 288 KB
+  Peds.near at core's first ped: r 280 -> 13 peds, 105 us; r 200 (phone) -> 7, 81 us
+  Peds.near at Jackpot City's first ped: r 280 -> 4 peds, 105 us; r 200 (phone) -> 3, 99 us
+  Peds.near at Neon Harbor's first ped: r 280 -> 9 peds, 139 us; r 200 (phone) -> 5, 122 us
+  Peds.near at Coral Key's first ped: r 280 -> 6 peds, 108 us; r 200 (phone) -> 6, 94 us
+  Peds.near at Summit City's first ped: r 280 -> 3 peds, 94 us; r 200 (phone) -> 3, 117 us
+  Peds.near at Cloud Nine's first ped: r 280 -> 11 peds, 95 us; r 200 (phone) -> 6, 51 us
+  Peds.near at West Town's first ped: r 280 -> 4 peds, 55 us; r 200 (phone) -> 3, 52 us
+  Peds.near at North Town's first ped: r 280 -> 14 peds, 160 us; r 200 (phone) -> 5, 85 us
+  Peds.near at East Town's first ped: r 280 -> 11 peds, 74 us; r 200 (phone) -> 4, 50 us
+  Peds.near far from everyone: 4 us
+  Peds.at: 1.22 us a call (cached lap), 14 drawn = 0.017 ms a frame
+  Peds.lap: 0.139 ms a lap
+  routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/routes.json
+city           first     r3    now
+Neon Harbor      511    477    470
+Coral Key        428    346    369
+Summit City      393    123    210
+Jackpot City     213    191    191
+North Town        74     64     73
+Cloud Nine        59     57     57
+East Town         59     55     55
+West Town         52     52     52
+all             1789   1365   1477
+band edge sides off: round 3 295, now 154
+proof legs: round 3 275, now 289
+proof noCorner: round 3 101, now 104
+proof noCross: round 3 82, now 95

@@ -1,0 +1,32 @@
+samples 983336; coverage failures 0, height 0, on a carriageway 0; survey tests: {'body': 3358}
+  what: {'along body:Trunk': 3334, 'cross body:Trunk': 17, 'turn body:Trunk': 5, 'kerb body:Trunk': 2}
+along legs sampled 3395, legs failing 82 ({'body': 3334})
+other pieces (kerb walks, corner turns): samples 184265; failures {('cross', 'body'): 17, ('kerb', 'body'): 2, ('turn', 'body'): 5}; corners failing 4, crossings failing 7
+height error (part top - plan - 0.4): n 863731, min -1.16, 1% -0.25, median -0.00, 99% 0.23, max 1.16; |err| <= 0.25: 98.1 %, <= 0.5: 99.4 %
+worst height error (1.1553557092030835, ('along', 'TL9|R|18', -13602.2, -5.0, -683.1))
+worst coverage miss (0.0, None)
+   EEAv2|L|5 {'body': 89} of 1016
+   EWSt9_1|R|1 {'body': 89} of 1156
+   EESt4_1|L|1 {'body': 87} of 1158
+   EEAv2|R|3 {'body': 86} of 1056
+   EESt1_2|L|1 {'body': 81} of 1191
+   EEAv3|R|6 {'body': 81} of 1123
+   EEAv3|R|5 {'body': 80} of 1099
+   EWAv1|R|4 {'body': 80} of 1032
+   EWSt3_1|R|1 {'body': 79} of 1156
+   EWAv2|L|5 {'body': 79} of 1032
+   EWSt3_1|L|1 {'body': 78} of 1191
+   EESt5_2|R|1 {'body': 77} of 1176
+   EEAv3|L|8 {'body': 77} of 1056
+   EEAv3|L|5 {'body': 77} of 1032
+   EESt7_1|L|1 {'body': 76} of 1191
+   EEAv1|R|4 {'body': 75} of 1017
+   EEAv2|L|1 {'body': 75} of 1056
+   EWSt1_1|L|1 {'body': 74} of 1174
+   EESt7_2|R|1 {'body': 73} of 1191
+   EESt7_1|R|1 {'body': 72} of 1191
+   EEAv2|L|4 {'body': 72} of 1017
+   EWSt8_2|R|1 {'body': 72} of 1183
+   TNSt1_1|L|1 {'body': 72} of 609
+   EWSt2_2|L|1 {'body': 71} of 1183
+   EESt4_1|R|1 {'body': 70} of 1175

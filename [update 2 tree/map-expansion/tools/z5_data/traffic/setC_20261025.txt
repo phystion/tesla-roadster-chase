@@ -1,0 +1,1 @@
+setC seed 20261025: 2513 cars, 76 tours, 0 dropped, 0 forced, attempt 1, 25.5 s | helix: HelixAeroC1 1.0, HelixAeroC2 1.0, HelixAeroE 2.2, HelixAeroW 2.8

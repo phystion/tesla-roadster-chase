@@ -1,0 +1,694 @@
+{
+ "eye": [
+  -1.0,
+  3.35,
+  -1.4
+ ],
+ "eyePassenger": [
+  1.0,
+  3.35,
+  -1.4
+ ],
+ "yoke": {
+  "at": [
+   -1.0,
+   2.5,
+   -2.5
+  ],
+  "tilt": 20.0
+ },
+ "screen": {
+  "at": [
+   0.45,
+   2.34,
+   -3.3
+  ],
+  "yaw": 20.0,
+  "tilt": 18.0,
+  "width": 1.1,
+  "stalk": [
+   0.45,
+   2.72,
+   -3.98
+  ]
+ },
+ "seat": {
+  "hip": [
+   -1.0,
+   1.35,
+   -1.5
+  ],
+  "headTop": 3.55,
+  "elbow": [
+   -0.4,
+   -1,
+   0
+  ]
+ },
+ "lua": [
+  "eye = Vector3.new(-1, 3.35, -1.4),",
+  "eyePassenger = Vector3.new(1, 3.35, -1.4),",
+  "yoke = { at = Vector3.new(-1, 2.5, -2.5), tilt = 20 },",
+  "screen = { at = Vector3.new(0.45, 2.34, -3.3), yaw = 20, tilt = 18, width = 1.1, stalk = Vector3.new(0.45, 2.72, -3.98) },",
+  "seat = { hip = Vector3.new(-1, 1.35, -1.5), headTop = 3.55, elbow = Vector3.new(-0.4, -1, 0) },"
+ ],
+ "proof": {
+  "seated": {
+   "driver": {
+    "scale": 0.7454,
+    "head_top": 3.55,
+    "head_centre": [
+     -1.0,
+     3.109,
+     -1.05
+    ],
+    "eye_at_face": [
+     -1.0,
+     3.259,
+     -1.4
+    ],
+    "hip_mid": [
+     -1.0,
+     1.203,
+     -1.53
+    ],
+    "seat_of_pants": 0.83,
+    "head_box": {
+     "most_through_outside": -0.094,
+     "at": [
+      -1.43,
+      3.55,
+      -0.62
+     ],
+     "most_into_underside": 0.104,
+     "into_at": [
+      -1.43,
+      3.55,
+      -0.62
+     ]
+    },
+    "head_ellipsoid": {
+     "most_through_outside": -0.32,
+     "at": [
+      -1.1,
+      3.54,
+      -1.05
+     ],
+     "most_into_underside": -0.226,
+     "into_at": [
+      -1.3,
+      3.42,
+      -0.97
+     ]
+    },
+    "shoulders": {
+     "least_gap_to_side_inside": 0.002,
+     "at": [
+      "LeftUpperArm",
+      [
+       -2.09,
+       2.36,
+       -1.15
+      ]
+     ],
+     "most_past_outside": -0.432,
+     "past_at": [
+      "LeftLowerArm",
+      [
+       -1.94,
+       2.65,
+       -2.32
+      ]
+     ]
+    },
+    "seat_of_pants_into_what_is_under": {
+     "most": 0.005,
+     "at": [
+      -0.33,
+      0.93,
+      -2.05
+     ]
+    },
+    "feet_into_floor": {
+     "most": -0.109,
+     "at": [
+      -1.04,
+      0.77,
+      -2.77
+     ]
+    },
+    "parts_least_distance": {
+     "head": {
+      "to_shell": 0.001,
+      "shell_at": [
+       -1.37,
+       3.55,
+       -0.79
+      ],
+      "to_everything": 0.001,
+      "at": [
+       -1.37,
+       3.55,
+       -0.79
+      ]
+     },
+     "torso": {
+      "to_shell": 0.016,
+      "shell_at": [
+       -0.31,
+       1.28,
+       -1.11
+      ],
+      "to_everything": 0.228,
+      "at": [
+       -1.75,
+       2.62,
+       -0.86
+      ]
+     },
+     "upper arms": {
+      "to_shell": 0.001,
+      "shell_at": [
+       -2.1,
+       2.33,
+       -1.04
+      ],
+      "to_everything": 0.001,
+      "at": [
+       -2.1,
+       2.33,
+       -1.04
+      ]
+     },
+     "forearms": {
+      "to_shell": 0.04,
+      "shell_at": [
+       -2.04,
+       2.45,
+       -1.53
+      ],
+      "to_everything": 0.04,
+      "at": [
+       -2.04,
+       2.45,
+       -1.53
+      ]
+     },
+     "hands": {
+      "to_shell": 0.127,
+      "shell_at": [
+       -0.96,
+       2.37,
+       -2.47
+      ],
+      "to_everything": 0.127,
+      "at": [
+       -0.96,
+       2.37,
+       -2.47
+      ]
+     },
+     "thighs": {
+      "to_shell": 0.001,
+      "shell_at": [
+       -1.73,
+       0.92,
+       -2.0
+      ],
+      "to_everything": 0.286,
+      "at": [
+       -0.99,
+       0.81,
+       -1.45
+      ]
+     },
+     "shins": {
+      "to_shell": 0.0,
+      "shell_at": [
+       -0.81,
+       0.85,
+       -2.64
+      ],
+      "to_everything": 0.0,
+      "at": [
+       -0.81,
+       0.85,
+       -2.64
+      ]
+     },
+     "feet": {
+      "to_shell": 0.008,
+      "shell_at": [
+       -1.04,
+       0.88,
+       -2.63
+      ],
+      "to_everything": 0.008,
+      "at": [
+       -1.04,
+       0.88,
+       -2.63
+      ]
+     }
+    },
+    "hands": {
+     "Right": {
+      "off_grip": 0.006,
+      "shoulder_slid": 0.0
+     },
+     "Left": {
+      "off_grip": 0.006,
+      "shoulder_slid": 0.0
+     }
+    }
+   },
+   "passenger": {
+    "scale": 0.7454,
+    "head_top": 3.55,
+    "head_centre": [
+     1.0,
+     3.109,
+     -1.05
+    ],
+    "eye_at_face": [
+     1.0,
+     3.259,
+     -1.4
+    ],
+    "hip_mid": [
+     1.0,
+     1.203,
+     -1.53
+    ],
+    "seat_of_pants": 0.83,
+    "head_box": {
+     "most_through_outside": -0.081,
+     "at": [
+      1.43,
+      3.55,
+      -0.62
+     ],
+     "most_into_underside": 0.117,
+     "into_at": [
+      1.43,
+      3.55,
+      -0.62
+     ]
+    },
+    "head_ellipsoid": {
+     "most_through_outside": -0.318,
+     "at": [
+      1.1,
+      3.54,
+      -1.05
+     ],
+     "most_into_underside": -0.239,
+     "into_at": [
+      1.3,
+      3.42,
+      -0.97
+     ]
+    },
+    "shoulders": {
+     "least_gap_to_side_inside": -0.431,
+     "at": [
+      "RightUpperArm",
+      [
+       2.49,
+       2.67,
+       -1.47
+      ]
+     ],
+     "most_past_outside": 0.158,
+     "past_at": [
+      "RightUpperArm",
+      [
+       2.49,
+       2.67,
+       -1.47
+      ]
+     ]
+    },
+    "seat_of_pants_into_what_is_under": {
+     "most": 0.005,
+     "at": [
+      1.67,
+      0.93,
+      -2.05
+     ]
+    },
+    "feet_into_floor": {
+     "most": -0.109,
+     "at": [
+      0.96,
+      0.77,
+      -2.77
+     ]
+    },
+    "parts_least_distance": {
+     "head": {
+      "to_shell": 0.0,
+      "shell_at": [
+       1.43,
+       3.43,
+       -0.62
+      ],
+      "to_everything": 0.0,
+      "at": [
+       1.43,
+       3.43,
+       -0.62
+      ]
+     },
+     "torso": {
+      "to_shell": 0.014,
+      "shell_at": [
+       0.31,
+       1.28,
+       -1.11
+      ],
+      "to_everything": 0.237,
+      "at": [
+       1.75,
+       2.76,
+       -1.3
+      ]
+     },
+     "upper arms": {
+      "to_shell": 0.0,
+      "shell_at": [
+       2.17,
+       2.0,
+       -1.92
+      ],
+      "to_everything": 0.0,
+      "at": [
+       2.17,
+       2.0,
+       -1.92
+      ]
+     },
+     "forearms": {
+      "to_shell": 0.0,
+      "shell_at": [
+       2.17,
+       1.75,
+       -1.47
+      ],
+      "to_everything": 0.0,
+      "at": [
+       2.17,
+       1.75,
+       -1.47
+      ]
+     },
+     "hands": {
+      "to_shell": 0.003,
+      "shell_at": [
+       2.13,
+       2.3,
+       -2.35
+      ],
+      "to_everything": 0.003,
+      "at": [
+       2.13,
+       2.3,
+       -2.35
+      ]
+     },
+     "thighs": {
+      "to_shell": 0.0,
+      "shell_at": [
+       1.62,
+       0.93,
+       -2.05
+      ],
+      "to_everything": 0.286,
+      "at": [
+       1.01,
+       0.81,
+       -1.45
+      ]
+     },
+     "shins": {
+      "to_shell": 0.0,
+      "shell_at": [
+       1.19,
+       0.85,
+       -2.64
+      ],
+      "to_everything": 0.0,
+      "at": [
+       1.19,
+       0.85,
+       -2.64
+      ]
+     },
+     "feet": {
+      "to_shell": 0.008,
+      "shell_at": [
+       0.96,
+       0.88,
+       -2.63
+      ],
+      "to_everything": 0.008,
+      "at": [
+       0.96,
+       0.88,
+       -2.63
+      ]
+     }
+    }
+   }
+  },
+  "eye_room": {
+   "in_cabin_box": true,
+   "nearest_surface": 0.504,
+   "straight_up": 0.511
+  },
+  "eyePassenger_room": {
+   "in_cabin_box": true,
+   "nearest_surface": 0.502,
+   "straight_up": 0.509
+  },
+  "yoke": {
+   "points_tested": 63269,
+   "points_inside_swept_solid": 0,
+   "inside_at": [],
+   "least_gap": 0.495,
+   "swept_radius": 0.538,
+   "swept_depth": 0.13
+  },
+  "yoke_to_driver_body": [
+   0.326,
+   "driver LeftUpperLeg"
+  ],
+  "screen": {
+   "display_points": 50,
+   "hidden_from_eye": 0,
+   "hidden_at": [],
+   "deg_off_normal": 17.1,
+   "distance": 2.58,
+   "view": {
+    "16x9": {
+     "corners_reach": 0.956,
+     "centre": [
+      0.617,
+      -0.635
+     ],
+     "in_front": 1.0,
+     "corners": {
+      "top left": [
+       0.368,
+       -0.384
+      ],
+      "top right": [
+       0.905,
+       -0.487
+      ],
+      "bottom left": [
+       0.365,
+       -0.765
+      ],
+      "bottom right": [
+       0.935,
+       -0.956
+      ]
+     }
+    },
+    "19.5x9": {
+     "corners_reach": 1.165,
+     "centre": [
+      0.617,
+      -0.774
+     ],
+     "in_front": 1.0,
+     "corners": {
+      "top left": [
+       0.368,
+       -0.468
+      ],
+      "top right": [
+       0.905,
+       -0.594
+      ],
+      "bottom left": [
+       0.365,
+       -0.933
+      ],
+      "bottom right": [
+       0.935,
+       -1.165
+      ]
+     }
+    }
+   },
+   "rim_rise_deg": -7.3,
+   "roadster_yardstick": {
+    "reach_16x9": 1.2,
+    "rim_rise_deg": -4.2
+   },
+   "yoke_swept_points_inside": 0,
+   "yoke_swept_least_gap": 0.981,
+   "from_passenger_eye": {
+    "centre_seen": true,
+    "deg_off_normal": 34.8
+   },
+   "clear_of_seated_bodies": [
+    0.501,
+    "passenger LeftLowerLeg"
+   ],
+   "stalk_end_rays_meeting_the_car": "5 of 6",
+   "bezel_least_gap_to_car": 0.03
+  },
+  "road": {
+   "road_new_pitch8": 0.093,
+   "road_new_pitch5": 0.156,
+   "road_new_pitch8_one_sided": 0.094,
+   "road_old_row_eye_pitch8": 0.057,
+   "road_old_row_eye_pitch5": 0.103,
+   "road_new_passenger_pitch8": 0.09
+  },
+  "own_line": {
+   "new": {
+    "-20": {
+     "line_deg": 10.0,
+     "road_from_studs": null
+    },
+    "+0": {
+     "line_deg": -10.5,
+     "road_from_studs": 18.1
+    },
+    "+20": {
+     "line_deg": -8.5,
+     "road_from_studs": 22.4
+    }
+   },
+   "today_row_eye": {
+    "-20": {
+     "line_deg": -7.6,
+     "road_from_studs": 25.9
+    },
+    "+0": {
+     "line_deg": 10.0,
+     "road_from_studs": null
+    },
+    "+20": {
+     "line_deg": -11.0,
+     "road_from_studs": 17.7
+    }
+   }
+  },
+  "wheels": {
+   "wheels_new_pieces": {
+    "FL": 0.667,
+    "FR": 1.404,
+    "RL": null,
+    "RR": null
+   },
+   "wheels_new_pieces_at_arch_rise": {
+    "FL": 0.644,
+    "FR": null,
+    "RL": null,
+    "RR": null
+   },
+   "wheels_new_all": {
+    "FL": -0.363,
+    "FR": -0.344,
+    "RL": -0.033,
+    "RR": -0.033
+   },
+   "wheels_old_all": {
+    "FL": -0.363,
+    "FR": -0.344,
+    "RL": -0.033,
+    "RR": -0.033
+   }
+  },
+  "outline": {
+   "side": {
+    "samples": 322,
+    "moved": 0,
+    "largest": 0.0,
+    "where": [],
+    "examples": []
+   },
+   "front": {
+    "samples": 137,
+    "moved": 0,
+    "largest": 0.0,
+    "where": [],
+    "examples": []
+   },
+   "top": {
+    "samples": 322,
+    "moved": 0,
+    "largest": 0.0,
+    "where": [],
+    "examples": []
+   }
+  }
+ },
+ "how_measured": "tools\\checks_seat.py on this folder's OBJs; the seated bodies by tools\\r15.py (the default R15 seated as the staged seat code seats it: seat of the pants on hip.y - 0.52, scaled so the head's box tops out at headTop exactly)",
+ "notes": {
+  "eye": "the row eye stands 0.09 over the seated head's face line (head centre + (0, 0.15, -0.35) = (-1.0, 3.259, -1.40)): road share 0.093 against 0.054 at the face; it is inside the drawn head, which first person hides",
+  "elbow": "(-0.4, -1, 0) instead of the start (0, -1, 0): the elbows down and a little in; the driver's outer arm then clears the door trim (0.002, was 0.069 into it) and the hands stay on the grips (0.006)",
+  "yoke": "the start (-1.0, 2.6, -2.7) left the hands 0.10 off the grips (seats1 measured 0.07 with the real rig): at (-1.0, 2.50, -2.50) they are 0.006 off",
+  "hip_z": "-1.5 (start -1.6): with the shells 0.50 lower the driver's back then lies against the shell's backrest (0.009 gap at the closest point; at -1.6 it stood 0.10 off it)",
+  "passenger_arm": "not solved by meshes: the fixed lap pose puts the outer upper arm 0.43 into the door trim and its box corner 0.16 out of the side (seats1 with the real mesh: 0.067 out); the two occupants' inner arms overlap 0.36 (boxes)",
+  "lap_tuck_if_coded": {
+   "lapIn 22": {
+    "outer_arm_past_outside": 0.158,
+    "into_door_trim": -0.431,
+    "inner_arms_overlap_with_driver": 0.36
+   },
+   "lapIn 32": {
+    "outer_arm_past_outside": 0.045,
+    "into_door_trim": -0.375,
+    "inner_arms_overlap_with_driver": 0.327
+   },
+   "lapIn 40": {
+    "outer_arm_past_outside": -0.082,
+    "into_door_trim": -0.315,
+    "inner_arms_overlap_with_driver": 0.283
+   }
+  },
+  "outside_pixels_changed": {
+   "front3q": {
+    "pixels_changed": 1449,
+    "of": 614400,
+    "share": 0.00236
+   },
+   "side": {
+    "pixels_changed": 27,
+    "of": 614400,
+    "share": 4e-05
+   },
+   "rear3q": {
+    "pixels_changed": 114,
+    "of": 614400,
+    "share": 0.00019
+   }
+  }
+ }
+}

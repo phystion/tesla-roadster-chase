@@ -1,0 +1,2 @@
+src seed 24: 2499 cars, 81 tours (1 empty), 0 dropped, 0 forced, attempt 1, 26.8 s | EOver1 3.0, EOver2 9.1, EOver3 3.0, EWAv3 4.4
+src seed 25: 2518 cars, 75 tours (1 empty), 0 dropped, 0 forced, attempt 2, 49.2 s | EOver1 2.9, EOver2 8.1, EOver3 2.9, EWAv3 4.5

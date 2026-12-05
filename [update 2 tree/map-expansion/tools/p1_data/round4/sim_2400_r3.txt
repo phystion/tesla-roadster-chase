@@ -1,0 +1,56 @@
+traffic wire from C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/wire_515963_89876_111839.json
+Traffic.inflate: 2527 cars, 78 tours, 3.09 s
+  +0 s simulated (0 s CPU)
+  +60 s simulated (11 s CPU)
+  +120 s simulated (23 s CPU)
+  +180 s simulated (33 s CPU)
+  +240 s simulated (45 s CPU)
+  +300 s simulated (56 s CPU)
+  +360 s simulated (68 s CPU)
+  +420 s simulated (81 s CPU)
+  +480 s simulated (92 s CPU)
+  +540 s simulated (103 s CPU)
+  +600 s simulated (114 s CPU)
+  +660 s simulated (127 s CPU)
+  +720 s simulated (139 s CPU)
+  +780 s simulated (151 s CPU)
+  +840 s simulated (164 s CPU)
+  +900 s simulated (176 s CPU)
+  +960 s simulated (188 s CPU)
+  +1020 s simulated (199 s CPU)
+  +1080 s simulated (210 s CPU)
+  +1140 s simulated (221 s CPU)
+  +1200 s simulated (233 s CPU)
+  +1260 s simulated (245 s CPU)
+  +1320 s simulated (257 s CPU)
+  +1380 s simulated (268 s CPU)
+  +1440 s simulated (281 s CPU)
+  +1500 s simulated (291 s CPU)
+  +1560 s simulated (303 s CPU)
+  +1620 s simulated (315 s CPU)
+  +1680 s simulated (326 s CPU)
+  +1740 s simulated (336 s CPU)
+  +1800 s simulated (346 s CPU)
+  +1860 s simulated (355 s CPU)
+  +1920 s simulated (365 s CPU)
+  +1980 s simulated (373 s CPU)
+  +2040 s simulated (381 s CPU)
+  +2100 s simulated (390 s CPU)
+  +2160 s simulated (398 s CPU)
+  +2220 s simulated (405 s CPU)
+  +2280 s simulated (413 s CPU)
+  +2340 s simulated (420 s CPU)
+SIM [0, 2400) s at 0.1 s, 1455 peds: 34920000 ped steps; crossing moments 1715443, overlaps 0; sidewalk moments 3320821, overlaps 0; smallest gap to a car's centre while crossing 9.50 (ped 1075 at +262.5 s, car 1616, 0.0 studs/s)
+  lights: 10214 crossings at lights checked, 0 wrong; laps 29536, overrun 100 (0.34 %), stuck 0; jumps 88 (0 not at an overrun)
+  waits: at lights 10.5 s on average (62.4 most), without 2.3 s (54.7 most)
+  time by mode: cross 3.7 %, crossrun 1.2 %, rest 25.2 %, run 18.6 %, wait 4.0 %, walk 47.3 %
+  core          crossing moments  143471 overlaps 0 | sidewalk moments  201593 overlaps 0 | min gap 10.00 | lights 1900 wrong 0 | laps 1100 overrun 11 (1.00 %) stuck 0
+  Jackpot City  crossing moments  168525 overlaps 0 | sidewalk moments  441757 overlaps 0 | min gap 9.50 | lights 1242 wrong 0 | laps 4959 overrun 15 (0.30 %) stuck 0
+  Neon Harbor   crossing moments  566886 overlaps 0 | sidewalk moments 1088092 overlaps 0 | min gap 10.00 | lights 3350 wrong 0 | laps 10415 overrun 51 (0.49 %) stuck 0
+  Coral Key     crossing moments  455190 overlaps 0 | sidewalk moments  785116 overlaps 0 | min gap 10.00 | lights 3138 wrong 0 | laps 5537 overrun 20 (0.36 %) stuck 0
+  Summit City   crossing moments   25924 overlaps 0 | sidewalk moments  292605 overlaps 0 | min gap 12.50 | lights 0 wrong 0 | laps 4863 overrun 0 (0.00 %) stuck 0
+  Cloud Nine    crossing moments  140844 overlaps 0 | sidewalk moments  122738 overlaps 0 | min gap inf | lights 584 wrong 0 | laps 1022 overrun 2 (0.20 %) stuck 0
+  West Town     crossing moments   56911 overlaps 0 | sidewalk moments  119105 overlaps 0 | min gap 12.50 | lights 0 wrong 0 | laps 396 overrun 0 (0.00 %) stuck 0
+  North Town    crossing moments  104287 overlaps 0 | sidewalk moments  143152 overlaps 0 | min gap 11.50 | lights 0 wrong 0 | laps 746 overrun 1 (0.13 %) stuck 0
+  East Town     crossing moments   53405 overlaps 0 | sidewalk moments  126663 overlaps 0 | min gap 12.50 | lights 0 wrong 0 | laps 498 overrun 0 (0.00 %) stuck 0
+  426 s CPU

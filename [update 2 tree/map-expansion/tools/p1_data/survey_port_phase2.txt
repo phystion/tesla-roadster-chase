@@ -1,0 +1,10 @@
+5251 bad samples (the survey's own sampling, step 5 studs)
+Cloud Nine: 59 peds (12 with a bad sample), 4646 samples, 23 bad: floor off 0, something in the body 23
+Coral Key: 428 peds (240 with a bad sample), 46683 samples, 1040 bad: floor off 0, something in the body 1040
+East Town: 59 peds (31 with a bad sample), 6795 samples, 100 bad: floor off 0, something in the body 100
+Jackpot City: 213 peds (81 with a bad sample), 19286 samples, 522 bad: floor off 102, something in the body 482
+Neon Harbor: 511 peds (204 with a bad sample), 47052 samples, 606 bad: floor off 1, something in the body 605
+North Town: 74 peds (42 with a bad sample), 7385 samples, 106 bad: floor off 0, something in the body 106
+Summit City: 393 peds (247 with a bad sample), 39544 samples, 2755 bad: floor off 0, something in the body 2755
+West Town: 52 peds (23 with a bad sample), 6281 samples, 99 bad: floor off 0, something in the body 99
+  Summit City | Trunk (Pine2): 1640

@@ -1,0 +1,105 @@
+the fake world: 114 parts; the ground the city's paved level -0.2; RoadNetwork 502202 bytes
+
+=== 79_tunnels.lua "dry" (4.3 s) ===
+  DRY RUN (THE LOOP's VAULT LINE, contract T1b): nothing written
+    footprint the mouth on JAvEast: 0 things
+    footprint the open cutting LoopWestGate: 0 things
+    footprint the tube LoopWestTube (underground): 0 things
+    footprint the mouth on JAvWest: 3 things
+    footprint the east gate road: 3 things
+    footprint the tube LoopEastTube (underground): 0 things
+    footprint THE SPIRAL's shaft: 4 things
+    footprint THE VAULT (underground): 0 things
+  to take by name: 1 (2 parts)
+    TAKE Workspace.Map.MXBuildings.FillJ.J_030: the West Gate's cutting runs through its lot
+  to move (a movable kind where it stands): 8 (8 parts)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Bench (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Palm (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Bench (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.StructJ.SkywayPark.Palm (the open cutting LoopWestGate)
+    MOVE Workspace.Map.MXLand.PalmsJ.Palm (the east gate road)
+    MOVE Workspace.Map.Roads.MXMain.JAvEast.StreetLamp.Pole (the east gate road)
+    MOVE Workspace.Map.Roads.MXMain.JAvWest.StreetLamp.Pole (the mouth on JAvWest)
+    MOVE Workspace.Map.MXLand.PalmsJ.Palm (the mouth on JAvWest)
+  to cut (the part outside the footprint laid again): 12
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (115, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (77, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (39, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (-37, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (1, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.SkywayPark.Paving at (-75, -5725) 30 x 34, axis-aligned true (the open cutting LoopWestGate)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5812) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5852) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5772) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.StructJ.CarPark.Paving at (976, -5732) 48 x 40, axis-aligned true (THE SPIRAL's shaft)
+    CUT Workspace.Map.MXLand.SidewalksJ.Sidewalk at (1276, -5800) 12 x 600, axis-aligned true (the east gate road)
+    CUT Workspace.Map.MXLand.SidewalksJ.Sidewalk at (-276, -5800) 12 x 600, axis-aligned true (the mouth on JAvWest)
+  the ground over the covered columns as it stands: 3829 columns, the cell over the cleared top not full: 0; the least ground over the cleared top 7.80
+  THE BUILDER'S OWN COUNT: 374 parts (Cutting 44, Portal 1, Shaft 172, Tubes 87, Vault 70), 4 lights, 52 SurfaceGuis; the road layer will lay about 228 deck pieces (and paint) on 6 chains
+  within 1,024 of Starburst's densest (412, -5248) now: 111 parts, 6 lights (after: about 711 parts, 10 lights: + the pilot's, less what it takes)
+  within 1,024 of THE VAULT (T1b) now: 114 parts, 6 lights (after: about 714 parts, 10 lights: + the pilot's, less what it takes)
+  within 1,024 of THE SPIRAL (T1b) now: 76 parts, 4 lights (after: about 676 parts, 8 lights: + the pilot's, less what it takes)
+  the piece's chains laid already: 0 of 6; Map.MXLand.Tunnels stands: false
+
+=== 79_tunnels.lua "clear" (0.0 s) ===
+  moved to ServerStorage.MXRemoved.Tunnels: 9 things (by name 1, movable kinds 8); cut 12 parts into 33 pieces laid again (tag T1Cut)
+
+=== 79_tunnels.lua "terrain" (8.6 s) ===
+  the carve: 6433 columns claimed, 43197 cells cleared (that held ground or water), 8 tiles written; the ground before kept as 14 TerrainRegions in MXRemoved.Tunnels
+  next: wait a few seconds before anything measures it (rays and queries do not see voxels written in the same step)
+
+=== 79_tunnels.lua "roads" (2.6 s) ===
+  laid: 6 chains (40_roads.lua "apply" each; the underground ones into Map.Roads.MXTunnels); failed: none
+
+=== 79_tunnels.lua "apply" (0.1 s) ===
+  Map.MXLand.Tunnels: 374 parts (374 made), 4 lights, 52 SurfaceGuis (RideDoors on: never climbed); 1 street lamps' Range set to 30 (T1RangeWas); RoadNetwork 507332 -> 507868 bytes (the TUNNELS block in)
+  next: 75_map.lua for main, then the east's; 80_ridewalls.lua (no MORE row for the tunnels: never ride walls); breakables; 73_road_fixes; then this "check"
+
+=== 79_tunnels.lua "apply" (0.1 s) ===
+  Map.MXLand.Tunnels: 374 parts (374 made), 4 lights, 52 SurfaceGuis (RideDoors on: never climbed); 0 street lamps' Range set to 30 (T1RangeWas); RoadNetwork 507868 -> 507868 bytes (the TUNNELS block in)
+  next: 75_map.lua for main, then the east's; 80_ridewalls.lua (no MORE row for the tunnels: never ride walls); breakables; 73_road_fixes; then this "check"
+
+=== 79_tunnels.lua "check" (5.4 s) ===
+  chains laid: 6 of 6 (226 parts)
+  the shell: 374 parts of 374; RideDoors true
+  voxels read back: 6433 columns; ground in a cleared cell 0, water 0; the cell over a covered column not full 0
+  rays from inside the tubes and the hall: 392; meeting nothing 0, the ground 0, something not the shell's or a deck 0
+  car boxes along the lanes: 552, meeting the shell: 0
+  the decks' joints: the worst step over the grade between two rays 0.6 apart: 0.01 LoopSpiral's end at (1060, 0.00, -5720) (rule: 0.05; a tuck under a crossing deck is 0.05)
+  street lamps cut to Range 30: 1
+  RoadNetwork's TUNNELS block in: true
+    within 1,024 of Starburst's densest (412, -5248): 721 parts, 10 lights
+    within 1,024 of THE VAULT (T1b): 725 parts, 10 lights
+    within 1,024 of THE SPIRAL (T1b): 643 parts, 8 lights
+    within 1,024 of (-400, -5720): 346 parts, 9 lights
+    within 1,024 of (-100, -5720): 400 parts, 9 lights
+    within 1,024 of (200, -5720): 719 parts, 9 lights
+    within 1,024 of (500, -5720): 725 parts, 10 lights
+    within 1,024 of (800, -5720): 692 parts, 8 lights
+    within 1,024 of (1100, -5720): 643 parts, 8 lights
+    within 1,024 of (1400, -5720): 497 parts, 4 lights
+  the most within 1,024: 725 parts at THE VAULT (T1b), 10 lights at Starburst's densest (412, -5248) (Downtown's: 13,146 and 171)
+  RESULT: 0 things to look at
+
+=== the carve on the voxel model ===
+points inside the tubes, the hall, the cutting and the shaft (every 2 studs across, 1 up): 579110 in 18235 columns; ground (the rule, 2 past every solid cell) at 0
+covered columns: 3705; the cell over the cleared top not full: 0
+columns written: 6510; outside every piece's walls: 0; voxel writes in all 43550
+
+=== the shell in the fake world ===
+Map.MXLand.Tunnels: 374 parts, RideDoors true; "apply" again gives the same count: true
+car boxes along every lane of the six chains (every 4 studs): meeting the shell 0
+tube ceilings measured: 7, off by more than 0.3: 0
+rays sideways from the tubes' axes (every 4, three heights, both sides): 1116, not meeting a wall at 20: 0
+  (debug: rayPart on the core 0.6805556195707098; the core among 76 candidates: true)
+  (the ray north at x 1052: Core at lateral -20.42; the core: true, shape Enum.PartType.Cylinder, size 44.42, 104.4, 104.4, at 1060, -17.81, -5792)
+pairs of the shell's parts and the pilot's decks that touch or overlap: 1237; with a shared face plane facing the same way: 0
+rays down onto the pilot's floors, walkways, the spiral and the bridge: 6720, a hole (nothing, the ground, or a surface 0.65 off): 0
+
+=== 79_tunnels.lua "undo" (1.4 s) ===
+  undone: 1 shell folder gone, 6 road folders gone, 33 cut pieces gone, 21 things put back where they stood, 14 ground regions pasted back (last first), 1 lamps' Range back; RoadNetwork 507868 -> 507332 bytes (the TUNNELS block out)
+  next (reports/T1.md, undo): pre/T1b/layouts/main.lua back over layouts/main.lua; 60_world "net" / "slip" for main, the rural's "net"; the pole sync; 45_signals for main; 75_map for main, then the east's; the traffic gate
+after "undo": parts missing 0, extra 0, moved 0; voxels not as before 0; lamps not as before 0; the TUNNELS block left false
+waypoints set: 20
+
+RESULT: 0 failed

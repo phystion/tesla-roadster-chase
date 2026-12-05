@@ -1,0 +1,136 @@
+SCENARIOS (the real StuntService, pre = today's src, post = staged)
+  StuntPark loop (gated), foot 120                               pre  popups: LOOP                         LOOP=1 cash=75 loops=1 stunts=1
+  StuntPark loop (gated), foot 120                               post popups: LOOP                         LOOP=1 cash=75 loops=1 stunts=1
+  StuntPark loop twice within 12 s (gated)                       pre  popups: LOOP, LOOP                   LOOP=2
+  StuntPark loop twice within 12 s (gated)                       post popups: LOOP                         LOOP=1 loops=1
+  StuntPark loop twice 25 s apart (gated)                        pre  popups: LOOP, LOOP                   LOOP=2
+  StuntPark loop twice 25 s apart (gated)                        post popups: LOOP, LOOP                   LOOP=2 loops=2
+  StuntPark loop (gated), slow foot 88 (coasting)                pre  popups: -                            LOOP=0 loops=0
+  StuntPark loop (gated), slow foot 88 (coasting)                post popups: LOOP                         LOOP=1 loops=1
+  bay loop copy turned 90 (no gates, as 61 left it)              pre  popups: -                            LOOP=0 loops=0 stunts=0
+  bay loop copy turned 90 (no gates, as 61 left it)              post popups: LOOP                         LOOP=1 loops=1 stunts=1
+  bay loop copy after 74 (axes turned + the original's gates moved) pre  popups: LOOP                         LOOP=1 loops=1
+  bay loop copy after 74 (axes turned + the original's gates moved) post popups: LOOP                         LOOP=1 loops=1 stunts=1
+  bay loop: stalls past the top and slides back                  pre  popups: -                            LOOP=0
+  bay loop: stalls past the top and slides back                  post popups: -                            LOOP=0 stunts=0
+  bay loop: drops off the top                                    pre  popups: -                            LOOP=0
+  bay loop: drops off the top                                    post popups: -                            LOOP=0 stunts=0
+  StuntPark loop with the cash bucket empty                      pre  popups: -                            LOOP=0 cash=0 loops=0 stunts=0
+  StuntPark loop with the cash bucket empty                      post popups: LOOP(capped)                 LOOP=1 capped=1 cash=0 loops=1 stunts=1
+  bay kicker jump (Ramp), 20 deg at 110                          pre  popups: -                            JUMP=0 stunts=0
+  bay kicker jump (Ramp), 20 deg at 110                          post popups: JUMP                         JUMP=1 stunts=1
+  small hop off a 5 deg kicker at 60                             pre  popups: -                            JUMP=0
+  small hop off a 5 deg kicker at 60                             post popups: -                            JUMP=0 stunts=0
+  kicker jump with FLY on in the air                             pre  popups: -                            JUMP=0
+  kicker jump with FLY on in the air                             post popups: -                            JUMP=0 stunts=0
+  62's gap jump (its own GapJump gates)                          pre  popups: GAP JUMP                     GAP JUMP=1 JUMP=0 stunts=1
+  62's gap jump (its own GapJump gates)                          post popups: GAP JUMP                     GAP JUMP=1 JUMP=0 stunts=1
+  the canyon jump (NoPayStunts gates by its kicker)              pre  popups: -                            JUMP=0 stunts=0
+  the canyon jump (NoPayStunts gates by its kicker)              post popups: -                            JUMP=0 stunts=0
+  roof gap: building A's roof onto building B's (30 apart)       pre  popups: -                            ROOF GAP=0 stunts=0
+  roof gap: building A's roof onto building B's (30 apart)       post popups: ROOF GAP                     ROOF GAP=1 stunts=1
+  roof gap within one building (two wings of one model)          pre  popups: -                            ROOF GAP=0
+  roof gap within one building (two wings of one model)          post popups: -                            ROOF GAP=0 stunts=0
+  the bays' kicker (15.5 deg, 10 high) at 100                    pre  popups: -                            JUMP=0
+  the bays' kicker (15.5 deg, 10 high) at 100                    post popups: JUMP                         JUMP=1
+  the bays' kicker at 70                                         pre  popups: -                            JUMP=0
+  the bays' kicker at 70                                         post popups: JUMP                         JUMP=1
+  off a roof onto the street (no roof gap)                       pre  popups: -                            ROOF GAP=0
+  off a roof onto the street (no roof gap)                       post popups: -                            JUMP=0 ROOF GAP=0 stunts=0
+  StuntPark half pipe (its gates)                                pre  popups: HALF PIPE                    HALF PIPE=1
+  StuntPark half pipe (its gates)                                post popups: HALF PIPE                    HALF PIPE=1
+  bay half pipe copy (no gates, as 61 left it)                   pre  popups: -                            HALF PIPE=0
+  bay half pipe copy (no gates, as 61 left it)                   post popups: -                            HALF PIPE=0
+  bay half pipe copy after 74 (the original's gates moved)       pre  popups: HALF PIPE                    HALF PIPE=1
+  bay half pipe copy after 74 (the original's gates moved)       post popups: HALF PIPE                    HALF PIPE=1
+  62's long wall: riding along its upright face (any-surface WALL RIDE) pre  popups: WALL RIDE                    WALL RIDE=1 wallrides=1
+  62's long wall: riding along its upright face (any-surface WALL RIDE) post popups: WALL RIDE                    WALL RIDE=1 wallrides=1
+
+M1 GuideAxis of a StuntPark loop copy, per yaw (stale = as 61 left it; turned = 74's)
+  yaw   0: stale |axis.up| <= 0.00, axis.look >= 0.97, off the right axis by up to 0.03 deg; 0 of 72 segments fail the check rule; turned: |axis.up| <= 0.00, axis.look >= 0.97
+  yaw  90: stale |axis.up| <= 0.65, axis.look >= -0.22, off the right axis by up to 89.90 deg; 70 of 72 segments fail the check rule; turned: |axis.up| <= 0.00, axis.look >= 0.97
+  yaw 180: stale |axis.up| <= 0.97, axis.look >= -0.97, off the right axis by up to 175.13 deg; 72 of 72 segments fail the check rule; turned: |axis.up| <= 0.00, axis.look >= 0.97
+  yaw 270: stale |axis.up| <= 0.65, axis.look >= -0.22, off the right axis by up to 89.90 deg; 70 of 72 segments fail the check rule; turned: |axis.up| <= 0.00, axis.look >= 0.97
+
+M2 the loop guide on a copy (model): where the car meets a side rail
+  yaw   0: stale axes -> no rail, ends 0.0 off the line (guide active 0.0 s); turned axes -> no rail, ends 0.0 off the line
+  yaw  90: stale axes -> the rail at 152 deg round the loop (u -30.5) (guide active 0.9 s); turned axes -> no rail, ends 0.0 off the line
+  yaw 180: stale axes -> the rail at 119 deg round the loop (u -29.8) (guide active 0.3 s); turned axes -> no rail, ends 0.0 off the line
+  yaw 270: stale axes -> the rail at 142 deg round the loop (u 29.5) (guide active 0.9 s); turned axes -> no rail, ends 0.0 off the line
+
+M3 loop gate windows (coasting)
+  StuntPark loop (R 55, Window 5): rounds from 84.8 studs/s at the foot; gate 1 -> 3 takes 9.12 s there; within the window from 105.8 (4.1 s at 120)
+  city loops (R 36, Window 6; Industrial 26 wide, same R): rounds from 69.2 studs/s at the foot; gate 1 -> 3 takes 6.79 s there; within the window from 71.2 (2.5 s at 120)
+
+M4 the stunt cash bucket: share of stunts that registered before the change
+  loops (50): every  5s  22%, every 10s  43%, every 15s  63%, every 20s  83%, every 30s 100%
+  wall rides (40): every  5s  27%, every 10s  53%, every 15s  80%, every 20s 100%, every 30s 100%
+  half pipes (80 x 1/3 = 27): every  5s  40%, every 10s  80%, every 15s 100%, every 20s 100%, every 30s 100%
+
+B 74_stunt_register.lua on a fake place
+  check before: RESULT 3 problems
+  DRY: 2 copies in Map.MXLand.StuntBays*
+  - Workspace.Map.MXLand.StuntBaysmain.loop_01.Loop (Workspace.Map.StuntPark.Loop): pivots; 74 of 74 parts paired, worst 0.00
+      turned 90.0 degrees (yaw) from the original, moved to (5137.00, 0.00, -4260.00)
+      GuideAxis: 72 segments hold the original's world value (off the right one by up to 89.9 degrees); as they stand |axis.up| <= 0.65, axis.look >= -0.22; turned: |axis.up| <= 0.00, axis.look >= 0.97
+      gates: 3 of the original's (Loop) to make
+      LINE-UP: traffic meets the entry (entry . travel 1.00); that lane 40.00 right of the middle line, its runway from s -155.00; the other lane -40.00, its runway ends at s 155.00
+    PROBLEM: loop_01: no boost pad found in the bay
+      approach s -225.00 .. -156.00 on the lane's line, 90 samples over its width: 15 bare / not level with the apron's top
+      approach gap s -225.00 .. -217.00
+      onto the runway (Runway at s -153.00): its top 0.00 under the apron's top
+      start taper: no diagonal barrier found there: not paved
+      end taper (the run-out): no diagonal barrier found there: not paved
+      run-out: the other lane's line leaves its runway at s 155.00, 60.50 from the deck's edge; no bay barrier crosses it before s 225.00; paving under the line ends at s 217.00
+  - Workspace.Map.MXLand.StuntBaysmain.pipe_04.HalfPipe (Workspace.Map.StuntPark.HalfPipe): pivots; 2 of 2 parts paired, worst 0.00
+      turned -90.0 degrees (yaw) from the original, moved to (3339.00, 0.00, -6714.00)
+      gates: 6 of the original's (HalfPipe + HalfPipe2) to make
+  DRY: 0 GuideAxis values (dry: none written), 0 gates (dry: none made), 0 pad parts / models (dry: none moved), 0 paving slabs (dry: none laid); 1 problems
+  apply: APPLY: 2 copies in Map.MXLand.StuntBays*
+  check after: RESULT 0 problems
+  undo: 72 GuideAxis values back, 2 F1Gates folders gone, 0 pad parts / models back, 1 LineupPaving slabs gone
+
+C 74 round 2: the loop bay's line-up and the bay tunnels
+  DRY: 4 copies in Map.MXLand.StuntBays*
+  - Workspace.Map.MXLand.StuntBaysmain.loop_01.Loop (Workspace.Map.StuntPark.Loop): pivots; 74 of 74 parts paired, worst 0.00
+      turned -109.8 degrees (yaw) from the original, moved to (6012.07, 0.00, -6351.27)
+      GuideAxis: 72 segments hold the original's world value (off the right one by up to 109.7 degrees); as they stand |axis.up| <= 0.81, axis.look >= -0.54; turned: |axis.up| <= 0.00, axis.look >= 0.97
+      gates: 3 of the original's (Loop) to make
+      LINE-UP: traffic meets the entry (entry . travel 1.00); that lane 40.50 right of the middle line, its runway from s -135.00; the other lane -39.50, its runway ends at s 175.00
+      pad Workspace.Map.MXLand.StuntBaysmain.loop_01.BoostPad: 0.50 right of the middle line at s -179.00, 3 parts (the pad + 2 chevron / child parts); to move 40.00 across
+      approach s -205.00 .. -136.00 on the lane's line, 90 samples over its width: 0 bare / not level with the apron's top
+      onto the runway (Runway at s -133.00): its top 0.03 over the apron's top
+      start taper: a triangle 130.11 along x 199.66 across; 7 of 253 points in it bare (no paving level with the apron); terrain at or over the new paving's top at 0
+      end taper (the run-out): a triangle 130.11 along x 199.66 across; 7 of 253 points in it bare (no paving level with the apron); terrain at or over the new paving's top at 0
+      run-out: the other lane's line leaves its runway at s 175.00, 61.00 from the deck's edge; the bay's outer barrier crosses that line 128.00 further on (s 303.00) at 57.0 degrees to the road: back to the deck needs 25.5 degrees of turn over that run; paving under the line ends at s 295.00
+      (dry: the end taper's new paving covers that gap)
+  - Workspace.Map.MXLand.StuntBaysmain.tunnel_05.WallRideTunnel (Workspace.Map.StuntPark.WallRideTunnel): by pivots 35 of 64 parts unpaired; by the ride surfaces with the pivots: all 20 ride surfaces paired, 29 of 64 parts in all, worst 0.00; the rest: 35 unpaired (Part 35; 0 ride surfaces): 35 differ in size from the nearest original of their name (by up to 0.30), 0 the same size but moved / turned (by up to 0.00), 0 with no original of their name within 5; 35 of them carry OverlapWas
+      the tube from its own panels: radius 34.00 (the original 34.00), length 360.00 (360.00); its middle 0.00 from where the move puts the original's; axes parallel
+      turned 37.0 degrees (yaw) from the original, moved to (-530.59, 0.00, -2499.21) (proven by its ride surfaces)
+      gates: 6 of the original's (WallRide + WallRide2) to make
+  - Workspace.Map.MXLand.StuntBaysmain.tunnel_06.WallRideTunnel (Workspace.Map.StuntPark.WallRideTunnel): by pivots 64 of 64 parts unpaired; by the ride surfaces, frame from TunnelPanel: all 20 ride surfaces paired, 29 of 64 parts in all, worst 0.00; the rest: 35 unpaired (Part 35; 0 ride surfaces): 35 differ in size from the nearest original of their name (by up to 0.30), 0 the same size but moved / turned (by up to 0.00), 0 with no original of their name within 5; 35 of them carry OverlapWas
+      the tube from its own panels: radius 34.00 (the original 34.00), length 360.00 (360.00); its middle 0.00 from where the move puts the original's; axes parallel
+      turned -90.0 degrees (yaw) from the original, moved to (11177.00, 0.00, -1033.00) (proven by its ride surfaces)
+      gates: 6 of the original's (WallRide + WallRide2) to make
+  - Workspace.Map.MXLand.StuntBaysmain.tunnel_09.WallRideTunnel (Workspace.Map.StuntPark.WallRideTunnel): by pivots 64 of 64 parts unpaired; with the pivots 0 of 20 ride surfaces paired; unpaired by pivots: 64 unpaired (Part 44, TunnelPanel 20; 20 ride surfaces): 60 differ in size from the nearest original of their name (by up to 1.08), 4 the same size but moved / turned (by up to 3.40), 0 with no original of their name within 5; 0 of them carry OverlapWas
+      no move proven: the gates go by the tube measured from the copy's own 360.00-long panels, radius 37.40 (the original's 34.00)
+    PROBLEM: tunnel_09: the copy's tube is not the original's shape: gates not made
+    PROBLEM: tunnel_09: the copy could not be matched to its original: left alone
+  DRY: 0 GuideAxis values (dry: none written), 0 gates (dry: none made), 0 pad parts / models (dry: none moved), 0 paving slabs (dry: none laid); 2 problems
+  apply: APPLY: 72 GuideAxis values turned, 15 gates made, 3 pad parts / models moved, 2 paving slabs laid; 2 problems
+  taper slab: right angle at s -214.50 lat -100.50; along to s -344.61 lat -100.50; across to s -214.50 lat 99.16; top 0.050 under the apron's
+  taper slab: right angle at s 214.50 lat -100.50; along to s 344.61 lat -100.50; across to s 214.50 lat 99.16; top 0.050 under the apron's
+  check after: RESULT 1 problems
+     Workspace.Map.MXLand.StuntBaysmain.loop_01.Loop: 72 segments, |axis.up| <= 0.00, axis.look >= 0.97
+     loop_01 Loop: 3 gates (the original's folders hold 3)
+     loop_01 pad: 40.50 right of the middle line (its lane 40.50), LoopEntryPad true
+     loop_01 approach: 70 samples, 0 bare, 0 gaps
+     loop_01 start taper: 0 of 253 points bare, terrain through the paving at 0
+     loop_01 end taper: 0 of 253 points bare, terrain through the paving at 0
+     tunnel_05 WallRideTunnel: 6 gates (the original's folders hold 6)
+     tunnel_06 WallRideTunnel: 6 gates (the original's folders hold 6)
+     tunnel_09 WallRideTunnel: 0 gates (the original's folders hold 6)
+     PROBLEM: Workspace.Map.MXLand.StuntBaysmain.tunnel_09: gates 0 of 6
+  undo: 72 GuideAxis values back, 3 F1Gates folders gone, 3 pad parts / models back, 2 LineupPaving slabs gone
+
+RESULT 145 checks, 0 failed

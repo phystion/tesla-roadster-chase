@@ -1,0 +1,44 @@
+[
+ {
+  "key": "PassAurora",
+  "file": "build/upload/econ_PassAurora.b64",
+  "w": 1024,
+  "h": 1024,
+  "src": "assets/passes/Premium_Aurora.png"
+ },
+ {
+  "key": "BucketAurora",
+  "file": "build/upload/econ_BucketAurora.b64",
+  "w": 512,
+  "h": 512,
+  "src": "assets/icons/paintbucket/bucket_galaxy_aurora.png"
+ },
+ {
+  "key": "TileAuroraV4",
+  "file": "build/upload/econ_TileAuroraV4.b64",
+  "w": 1024,
+  "h": 1024,
+  "src": "assets/paint/galaxy_aurora_tile_v4.png"
+ },
+ {
+  "key": "PassCash2x",
+  "file": "build/upload/econ_PassCash2x.b64",
+  "w": 1024,
+  "h": 1024,
+  "src": "assets/passes/Cash2x.png"
+ },
+ {
+  "key": "PassVIP",
+  "file": "build/upload/econ_PassVIP.b64",
+  "w": 1024,
+  "h": 1024,
+  "src": "assets/passes/VIP.png"
+ },
+ {
+  "key": "ProductStarterPack",
+  "file": "build/upload/econ_ProductStarterPack.b64",
+  "w": 1024,
+  "h": 1024,
+  "src": "assets/products/StarterPack.png"
+ }
+]

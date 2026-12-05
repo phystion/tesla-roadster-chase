@@ -1,0 +1,1 @@
+paving columns with ground over them: 547 (worst 23.50); set 547; after: 235 (worst 16.40)

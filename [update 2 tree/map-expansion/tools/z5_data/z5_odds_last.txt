@@ -1,0 +1,28 @@
+| network | seeds | every tour | on attempt 1 | within 3 attempts | attempts (mean) | forced turns | cars (least .. most, mean) | tours (mean) | CPU s (mean) |
+|---|---|---|---|---|---|---|---|---|---|
+| today's network (src) | 30 | 27 | 9 | 22 | 2.47 | 0 | 2473 .. 2531, 2504 | 80.3 | 83.6 |
+| DOUBLE HELIX, set B (Cyan Way only; DELIVERED) | 30 | 29 | 9 | 20 | 3.00 | 0 | 2486 .. 2546, 2507 | 80.6 | 85.4 |
+| set A (both boulevards: the design's) | 30 | 19 | 4 | 9 | 3.67 | 0 | 2476 .. 2533, 2504 | 80.5 | 141.4 |
+| fallback C (no new boulevard) | 30 | 28 | 11 | 19 | 2.93 | 0 | 2474 .. 2524, 2495 | 79.5 | 73.7 |
+
+  dropped: today seed 20261023: 2510 cars, 79 tours, 2 dropped, 0 forced, attempt 3, 198.5 s | tour 66: turn at MXWX_S4 x48 | tour 65: closing at MXW_m12294_m2688 (signal) x16; closing at MXW_m12294_m912 (signal) x4; turn at MXWX_A7 x28 | helix:
+  dropped: today seed 20261037: 2473 cars, 79 tours, 1 dropped, 0 forced, attempt 3, 261.5 s | tour 30: turn at MXC_FSP_01 x48 | helix:
+  dropped: today seed 20261047: 2498 cars, 77 tours, 1 dropped, 0 forced, attempt 4, 253.3 s | tour 14: turn at C2S5_600 x48 | helix:
+  dropped: setA seed 20261020: 2512 cars, 83 tours, 1 dropped, 0 forced, attempt 1, 222.8 s | tour 16: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.4, HelixAeroC2 0.4, HelixAeroE 0.8, HelixAeroW 1.1, HelixCyanN 4.0, HelixCyanS 4.0, HelixMagentaN 1.7, HelixMagentaS 1.7
+  dropped: setA seed 20261022: 2496 cars, 86 tours, 1 dropped, 0 forced, attempt 4, 199.4 s | tour 16: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.4, HelixAeroC2 0.4, HelixAeroE 0.8, HelixAeroW 1.0, HelixCyanN 3.7, HelixCyanS 3.7, HelixMagentaN 1.5, HelixMagentaS 1.5
+  dropped: setA seed 20261023: 2506 cars, 81 tours, 1 dropped, 0 forced, attempt 4, 198.7 s | tour 45: closing at MXJ_SC13 (stop) x12; closing at MXJ_SC17 (turn) x14; turn at MXJ_SC17 x4; turn at MXJ_m300_m4840 x18 | helix: HelixAeroC1 0.7, HelixAeroC2 0.7, HelixAeroE 1.6, HelixAeroW 2.0, HelixCyanN 3.8, HelixCyanS 3.8, HelixMagentaN 3.1, HelixMagentaS 3.1
+  dropped: setA seed 20261024: 2476 cars, 77 tours, 1 dropped, 0 forced, attempt 4, 222.3 s | tour 27: turn at MXC_FSP_01 x48 | helix: HelixAeroC1 0.9, HelixAeroC2 0.9, HelixAeroE 1.9, HelixAeroW 2.4, HelixCyanN 4.3, HelixCyanS 4.3, HelixMagentaN 3.3, HelixMagentaS 3.3
+  dropped: setA seed 20261027: 2501 cars, 74 tours, 1 dropped, 0 forced, attempt 4, 227.7 s | tour 12: closing at C2O1 (signal) x16; turn at C2S2_600 x32 | helix: HelixAeroC1 0.8, HelixAeroC2 0.8, HelixAeroE 1.6, HelixAeroW 2.1, HelixCyanN 4.1, HelixCyanS 4.1, HelixMagentaN 3.2, HelixMagentaS 3.2
+  dropped: setA seed 20261029: 2498 cars, 82 tours, 1 dropped, 0 forced, attempt 2, 201.0 s | tour 16: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.4, HelixAeroC2 0.4, HelixAeroE 0.8, HelixAeroW 1.1, HelixCyanN 4.0, HelixCyanS 4.0, HelixMagentaN 1.6, HelixMagentaS 1.6
+  dropped: setA seed 20261034: 2491 cars, 77 tours, 1 dropped, 0 forced, attempt 2, 200.2 s | tour 16: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.5, HelixAeroC2 0.5, HelixAeroE 1.0, HelixAeroW 1.3, HelixCyanN 3.7, HelixCyanS 3.7, HelixMagentaN 1.2, HelixMagentaS 1.2
+  dropped: setA seed 20261037: 2499 cars, 80 tours, 1 dropped, 0 forced, attempt 6, 198.3 s | tour 66: turn at MXWT_L6_27 x16; turn at MXWT_VL6_19 x32 | helix: HelixAeroC1 0.9, HelixAeroC2 0.9, HelixAeroE 1.9, HelixAeroW 2.4, HelixCyanN 3.5, HelixCyanS 3.5, HelixMagentaN 2.4, HelixMagentaS 2.4
+  dropped: setA seed 20261038: 2495 cars, 83 tours, 1 dropped, 0 forced, attempt 1, 201.9 s | tour 16: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.3, HelixAeroC2 0.3, HelixAeroE 0.7, HelixAeroW 0.8, HelixCyanN 3.1, HelixCyanS 3.1, HelixMagentaN 1.3, HelixMagentaS 1.3
+  dropped: setA seed 20261041: 2495 cars, 76 tours, 1 dropped, 0 forced, attempt 2, 222.4 s | tour 41: turn at MXJ_SC00 x48 | helix: HelixAeroC1 0.7, HelixAeroC2 0.7, HelixAeroE 1.4, HelixAeroW 1.8, HelixCyanN 3.8, HelixCyanS 3.8, HelixMagentaN 2.8, HelixMagentaS 2.8
+  dropped: setA seed 20261048: 2504 cars, 75 tours, 1 dropped, 0 forced, attempt 6, 202.7 s | tour 10: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.4, HelixAeroC2 0.4, HelixAeroE 0.8, HelixAeroW 1.1, HelixCyanN 3.9, HelixCyanS 3.9, HelixMagentaN 1.6, HelixMagentaS 1.6
+  dropped: setB seed 20261037: 2504 cars, 83 tours, 1 dropped, 0 forced, attempt 1, 205.9 s | tour 63: turn at MXWT_C1_65 x48 | helix: HelixAeroC1 0.9, HelixAeroC2 0.9, HelixAeroE 1.8, HelixAeroW 2.3, HelixCyanN 6.8, HelixCyanS 6.7
+  dropped: setC seed 20261030: 2484 cars, 74 tours, 1 dropped, 0 forced, attempt 3, 180.7 s | tour 62: turn at MXW_m14980_m1208 x48 | helix: HelixAeroC1 1.1, HelixAeroC2 1.1, HelixAeroE 2.5, HelixAeroW 3.1
+  dropped: setC seed 20261032: 2492 cars, 84 tours, 1 dropped, 0 forced, attempt 4, 175.4 s | tour 47: turn at MXJ_SC00 x48 | helix: HelixAeroC1 0.9, HelixAeroC2 0.9, HelixAeroE 2.0, HelixAeroW 2.5
+  the config's seed 20261020, today: today seed 20261020: 2527 cars, 78 tours, 0 dropped, 0 forced, attempt 2, 47.8 s | helix:
+  the config's seed 20261020, setA: setA seed 20261020: 2512 cars, 83 tours, 1 dropped, 0 forced, attempt 1, 222.8 s | tour 16: turn at C2G9430_m550 x48 | helix: HelixAeroC1 0.4, HelixAeroC2 0.4, HelixAeroE 0.8, HelixAeroW 1.1, HelixCyanN 4.0, HelixCyanS 4.0, HelixMagentaN 1.7, HelixMagentaS 1.7
+  the config's seed 20261020, setB: setB seed 20261020: 2495 cars, 84 tours, 0 dropped, 0 forced, attempt 1, 28.1 s | helix: HelixAeroC1 0.8, HelixAeroC2 0.8, HelixAeroE 1.7, HelixAeroW 2.1, HelixCyanN 7.1, HelixCyanS 7.0
+  the config's seed 20261020, setC: setC seed 20261020: 2495 cars, 72 tours, 0 dropped, 0 forced, attempt 1, 23.7 s | helix: HelixAeroC1 1.1, HelixAeroC2 1.1, HelixAeroE 2.3, HelixAeroW 3.0

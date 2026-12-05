@@ -1,0 +1,2347 @@
+[
+ {
+  "path": "ReplicatedStorage.Shared.Activities",
+  "class": "ModuleScript",
+  "file": "src/Shared/Activities.lua",
+  "len": 36485,
+  "hash": 3963492651
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ActivityRules",
+  "class": "ModuleScript",
+  "file": "src/Shared/ActivityRules.lua",
+  "len": 9662,
+  "hash": 3847471645
+ },
+ {
+  "path": "ReplicatedStorage.Shared.BankClerk",
+  "class": "ModuleScript",
+  "file": "src/Shared/BankClerk.lua",
+  "len": 32160,
+  "hash": 3596259949
+ },
+ {
+  "path": "ReplicatedStorage.Shared.BankHeist",
+  "class": "ModuleScript",
+  "file": "src/Shared/BankHeist.lua",
+  "len": 83617,
+  "hash": 1056422032
+ },
+ {
+  "path": "ReplicatedStorage.Shared.BodyKits",
+  "class": "ModuleScript",
+  "file": "src/Shared/BodyKits.lua",
+  "len": 40098,
+  "hash": 368535275
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CarFeelConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/CarFeelConfig.lua",
+  "len": 41578,
+  "hash": 98436285
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CarPhysics",
+  "class": "ModuleScript",
+  "file": "src/Shared/CarPhysics.lua",
+  "len": 34205,
+  "hash": 3810789509
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CashBoost",
+  "class": "ModuleScript",
+  "file": "src/Shared/CashBoost.lua",
+  "len": 4086,
+  "hash": 399530843
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ChaseConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/ChaseConfig.lua",
+  "len": 111839,
+  "hash": 4247626299
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Cinematic",
+  "class": "ModuleScript",
+  "file": "src/Shared/Cinematic.lua",
+  "len": 152000,
+  "hash": 3502190775
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CodeConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/CodeConfig.lua",
+  "len": 1212,
+  "hash": 2724893581
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CoinConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/CoinConfig.lua",
+  "len": 3460,
+  "hash": 162673219
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Config",
+  "class": "ModuleScript",
+  "file": "src/Shared/Config.lua",
+  "len": 59235,
+  "hash": 4174405789
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CopView",
+  "class": "ModuleScript",
+  "file": "src/Shared/CopView.lua",
+  "len": 3076,
+  "hash": 417991673
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CosmeticTiers",
+  "class": "ModuleScript",
+  "file": "src/Shared/CosmeticTiers.lua",
+  "len": 16715,
+  "hash": 3020283250
+ },
+ {
+  "path": "ReplicatedStorage.Shared.CrewConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/CrewConfig.lua",
+  "len": 13373,
+  "hash": 482074848
+ },
+ {
+  "path": "ReplicatedStorage.Shared.DayNightConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/DayNightConfig.lua",
+  "len": 16045,
+  "hash": 1801629013
+ },
+ {
+  "path": "ReplicatedStorage.Shared.DoorConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/DoorConfig.lua",
+  "len": 5024,
+  "hash": 1614840640
+ },
+ {
+  "path": "ReplicatedStorage.Shared.DriveConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/DriveConfig.lua",
+  "len": 48135,
+  "hash": 1990709749
+ },
+ {
+  "path": "ReplicatedStorage.Shared.DriverPose",
+  "class": "ModuleScript",
+  "file": "src/Shared/DriverPose.lua",
+  "len": 36082,
+  "hash": 3449300946
+ },
+ {
+  "path": "ReplicatedStorage.Shared.EngineVoice",
+  "class": "ModuleScript",
+  "file": "src/Shared/EngineVoice.lua",
+  "len": 12142,
+  "hash": 3341013818
+ },
+ {
+  "path": "ReplicatedStorage.Shared.EventCosmetics",
+  "class": "ModuleScript",
+  "file": "src/Shared/EventCosmetics.lua",
+  "len": 23879,
+  "hash": 1393387594
+ },
+ {
+  "path": "ReplicatedStorage.Shared.FreeCamConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/FreeCamConfig.lua",
+  "len": 11374,
+  "hash": 3471592469
+ },
+ {
+  "path": "ReplicatedStorage.Shared.GalaxyTiles",
+  "class": "ModuleScript",
+  "file": "src/Shared/GalaxyTiles.lua",
+  "len": 7730,
+  "hash": 1706871669
+ },
+ {
+  "path": "ReplicatedStorage.Shared.GliderHold",
+  "class": "ModuleScript",
+  "file": "src/Shared/GliderHold.lua",
+  "len": 18142,
+  "hash": 476902258
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Gliders",
+  "class": "ModuleScript",
+  "file": "src/Shared/Gliders.lua",
+  "len": 35462,
+  "hash": 3504656371
+ },
+ {
+  "path": "ReplicatedStorage.Shared.HeliConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/HeliConfig.lua",
+  "len": 8813,
+  "hash": 4257810916
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroAudio",
+  "class": "ModuleScript",
+  "file": "src/Shared/IntroAudio.lua",
+  "len": 31585,
+  "hash": 1694147355
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroAudioConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/IntroAudioConfig.lua",
+  "len": 11348,
+  "hash": 2432084337
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroCast",
+  "class": "ModuleScript",
+  "file": "src/Shared/IntroCast.lua",
+  "len": 31836,
+  "hash": 2146766523
+ },
+ {
+  "path": "ReplicatedStorage.Shared.IntroTest",
+  "class": "ModuleScript",
+  "file": "src/Shared/IntroTest.lua",
+  "len": 3119,
+  "hash": 899945819
+ },
+ {
+  "path": "ReplicatedStorage.Shared.KitCar",
+  "class": "ModuleScript",
+  "file": "src/Shared/KitCar.lua",
+  "len": 18205,
+  "hash": 795318594
+ },
+ {
+  "path": "ReplicatedStorage.Shared.LobbyShowcase",
+  "class": "ModuleScript",
+  "file": "src/Shared/LobbyShowcase.lua",
+  "len": 23495,
+  "hash": 2886108726
+ },
+ {
+  "path": "ReplicatedStorage.Shared.LocalHide",
+  "class": "ModuleScript",
+  "file": "src/Shared/LocalHide.lua",
+  "len": 5238,
+  "hash": 3585713231
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Net",
+  "class": "ModuleScript",
+  "file": "src/Shared/Net.lua",
+  "len": 4905,
+  "hash": 661980962
+ },
+ {
+  "path": "ReplicatedStorage.Shared.NetDefs",
+  "class": "ModuleScript",
+  "file": "src/Shared/NetDefs.lua",
+  "len": 19672,
+  "hash": 2798726769
+ },
+ {
+  "path": "ReplicatedStorage.Shared.NoticeConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/NoticeConfig.lua",
+  "len": 6352,
+  "hash": 773233446
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PaintStars",
+  "class": "ModuleScript",
+  "file": "src/Shared/PaintStars.lua",
+  "len": 16851,
+  "hash": 395848683
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PedConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/PedConfig.lua",
+  "len": 11868,
+  "hash": 250730847
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PedGetUp",
+  "class": "ModuleScript",
+  "file": "src/Shared/PedGetUp.lua",
+  "len": 36175,
+  "hash": 3603637318
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PedWalks",
+  "class": "ModuleScript",
+  "file": "src/Shared/PedWalks.lua",
+  "len": 49777,
+  "hash": 70653920
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Peds",
+  "class": "ModuleScript",
+  "file": "src/Shared/Peds.lua",
+  "len": 48501,
+  "hash": 2019242037
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PoliceCar",
+  "class": "ModuleScript",
+  "file": "src/Shared/PoliceCar.lua",
+  "len": 28384,
+  "hash": 2807118707
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PoliceFlightConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/PoliceFlightConfig.lua",
+  "len": 10931,
+  "hash": 1823021252
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ProgressConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/ProgressConfig.lua",
+  "len": 79925,
+  "hash": 1920389854
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PropConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/PropConfig.lua",
+  "len": 8233,
+  "hash": 3716827332
+ },
+ {
+  "path": "ReplicatedStorage.Shared.PropIndex",
+  "class": "ModuleScript",
+  "file": "src/Shared/PropIndex.lua",
+  "len": 12428,
+  "hash": 2305598871
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Ragdoll",
+  "class": "ModuleScript",
+  "file": "src/Shared/Ragdoll.lua",
+  "len": 6444,
+  "hash": 1300955484
+ },
+ {
+  "path": "ReplicatedStorage.Shared.RoadNetwork",
+  "class": "ModuleScript",
+  "file": "src/Shared/RoadNetwork.lua",
+  "len": 540951,
+  "hash": 3347044485
+ },
+ {
+  "path": "ReplicatedStorage.Shared.RoadsterGeometry",
+  "class": "ModuleScript",
+  "file": "src/Shared/RoadsterGeometry.lua",
+  "len": 58349,
+  "hash": 1540704017
+ },
+ {
+  "path": "ReplicatedStorage.Shared.RoadsterGeometryV2",
+  "class": "ModuleScript",
+  "file": "src/Shared/RoadsterGeometryV2.lua",
+  "len": 123220,
+  "hash": 4028541145
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Roles",
+  "class": "ModuleScript",
+  "file": "src/Shared/Roles.lua",
+  "len": 5732,
+  "hash": 3557115799
+ },
+ {
+  "path": "ReplicatedStorage.Shared.SafeZone",
+  "class": "ModuleScript",
+  "file": "src/Shared/SafeZone.lua",
+  "len": 4956,
+  "hash": 1267202788
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ShowcaseConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/ShowcaseConfig.lua",
+  "len": 14686,
+  "hash": 1429020475
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ShowcaseEngine",
+  "class": "ModuleScript",
+  "file": "src/Shared/ShowcaseEngine.lua",
+  "len": 7347,
+  "hash": 2421232508
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Showroom",
+  "class": "ModuleScript",
+  "file": "src/Shared/Showroom.lua",
+  "len": 37156,
+  "hash": 1825820363
+ },
+ {
+  "path": "ReplicatedStorage.Shared.SkySfx",
+  "class": "ModuleScript",
+  "file": "src/Shared/SkySfx.lua",
+  "len": 6872,
+  "hash": 4020211820
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Skydive",
+  "class": "ModuleScript",
+  "file": "src/Shared/Skydive.lua",
+  "len": 34638,
+  "hash": 3770311525
+ },
+ {
+  "path": "ReplicatedStorage.Shared.SkydiveConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/SkydiveConfig.lua",
+  "len": 50359,
+  "hash": 57617714
+ },
+ {
+  "path": "ReplicatedStorage.Shared.SkydiveIntro",
+  "class": "ModuleScript",
+  "file": "src/Shared/SkydiveIntro.lua",
+  "len": 85718,
+  "hash": 483476676
+ },
+ {
+  "path": "ReplicatedStorage.Shared.SkydiveIntroClips",
+  "class": "ModuleScript",
+  "file": "src/Shared/SkydiveIntroClips.lua",
+  "len": 57941,
+  "hash": 3331586852
+ },
+ {
+  "path": "ReplicatedStorage.Shared.SkydiveView",
+  "class": "ModuleScript",
+  "file": "src/Shared/SkydiveView.lua",
+  "len": 31383,
+  "hash": 3797591664
+ },
+ {
+  "path": "ReplicatedStorage.Shared.StoreGuard",
+  "class": "ModuleScript",
+  "file": "src/Shared/StoreGuard.lua",
+  "len": 50467,
+  "hash": 2055148195
+ },
+ {
+  "path": "ReplicatedStorage.Shared.StoreShops",
+  "class": "ModuleScript",
+  "file": "src/Shared/StoreShops.lua",
+  "len": 29052,
+  "hash": 2818532200
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Traffic",
+  "class": "ModuleScript",
+  "file": "src/Shared/Traffic.lua",
+  "len": 89876,
+  "hash": 3487182002
+ },
+ {
+  "path": "ReplicatedStorage.Shared.TrafficAtlases",
+  "class": "ModuleScript",
+  "file": "src/Shared/TrafficAtlases.lua",
+  "len": 1721,
+  "hash": 3011107896
+ },
+ {
+  "path": "ReplicatedStorage.Shared.TrafficCars",
+  "class": "ModuleScript",
+  "file": "src/Shared/TrafficCars.lua",
+  "len": 16630,
+  "hash": 2446459720
+ },
+ {
+  "path": "ReplicatedStorage.Shared.TrafficHulls",
+  "class": "ModuleScript",
+  "file": "src/Shared/TrafficHulls.lua",
+  "len": 6178,
+  "hash": 3806656968
+ },
+ {
+  "path": "ReplicatedStorage.Shared.TrafficLowPoly",
+  "class": "ModuleScript",
+  "file": "src/Shared/TrafficLowPoly.lua",
+  "len": 1672,
+  "hash": 2915154914
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Train",
+  "class": "ModuleScript",
+  "file": "src/Shared/Train.lua",
+  "len": 21279,
+  "hash": 4240261735
+ },
+ {
+  "path": "ReplicatedStorage.Shared.TrainConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/TrainConfig.lua",
+  "len": 6954,
+  "hash": 3078204054
+ },
+ {
+  "path": "ReplicatedStorage.Shared.VfxTextures",
+  "class": "ModuleScript",
+  "file": "src/Shared/VfxTextures.lua",
+  "len": 2905,
+  "hash": 1522244726
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ViewCull",
+  "class": "ModuleScript",
+  "file": "src/Shared/ViewCull.lua",
+  "len": 2665,
+  "hash": 1508993477
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Visuals",
+  "class": "ModuleScript",
+  "file": "src/Shared/Visuals.lua",
+  "len": 175407,
+  "hash": 168371370
+ },
+ {
+  "path": "ReplicatedStorage.Shared.VisualsV2",
+  "class": "ModuleScript",
+  "file": "src/Shared/VisualsV2.lua",
+  "len": 191091,
+  "hash": 1654577016
+ },
+ {
+  "path": "ReplicatedStorage.Shared.WorldQuiet",
+  "class": "ModuleScript",
+  "file": "src/Shared/WorldQuiet.lua",
+  "len": 6373,
+  "hash": 774845421
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Arcade",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Arcade.lua",
+  "len": 56593,
+  "hash": 383178254
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Assist",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Assist.lua",
+  "len": 5728,
+  "hash": 1303075153
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Build",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Build.lua",
+  "len": 17369,
+  "hash": 2124884650
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Drive",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Drive.lua",
+  "len": 38830,
+  "hash": 1241898585
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Ledge",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Ledge.lua",
+  "len": 16518,
+  "hash": 4097803813
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Tires",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Tires.lua",
+  "len": 22091,
+  "hash": 1417822044
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Tune",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Tune.lua",
+  "len": 10413,
+  "hash": 2247241139
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.Units",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/Units.lua",
+  "len": 587,
+  "hash": 1164297316
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.WallFaces",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/WallFaces.lua",
+  "len": 39399,
+  "hash": 1449619505
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.WallRide",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/WallRide.lua",
+  "len": 38197,
+  "hash": 2075844560
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AChassis.WheelRay",
+  "class": "ModuleScript",
+  "file": "src/Shared/AChassis/WheelRay.lua",
+  "len": 2268,
+  "hash": 3389191105
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.BagGlow",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/BagGlow.lua",
+  "len": 6822,
+  "hash": 2070590302
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineAudio",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineAudio.lua",
+  "len": 15232,
+  "hash": 3648325255
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineCast",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineCast.lua",
+  "len": 11200,
+  "hash": 1694422429
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineClips",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineClips.lua",
+  "len": 34686,
+  "hash": 1055601846
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineDirector",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineDirector.lua",
+  "len": 64698,
+  "hash": 3715301749
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineFilms",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineFilms.lua",
+  "len": 7332,
+  "hash": 3720092664
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineFx",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineFx.lua",
+  "len": 10564,
+  "hash": 224378631
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineRig",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineRig.lua",
+  "len": 11465,
+  "hash": 4225976126
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineShots",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineShots.lua",
+  "len": 69575,
+  "hash": 2623471938
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.CineStage",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/CineStage.lua",
+  "len": 7672,
+  "hash": 2505747051
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.Config",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/Config.lua",
+  "len": 64908,
+  "hash": 1804962417
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.DropConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/DropConfig.lua",
+  "len": 9722,
+  "hash": 54324872
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.DropFilm",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/DropFilm.lua",
+  "len": 54413,
+  "hash": 3014761684
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.DropFilmClips",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/DropFilmClips.lua",
+  "len": 9272,
+  "hash": 2686657980
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.DropFilmProps",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/DropFilmProps.lua",
+  "len": 92712,
+  "hash": 3385881199
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.EventConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/EventConfig.lua",
+  "len": 36238,
+  "hash": 2985207964
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.EventRules",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/EventRules.lua",
+  "len": 5654,
+  "hash": 3351568285
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.LevelUpFx",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/LevelUpFx.lua",
+  "len": 19591,
+  "hash": 1148039562
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.RunMusic",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/RunMusic.lua",
+  "len": 6825,
+  "hash": 637123231
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.RunRules",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/RunRules.lua",
+  "len": 6156,
+  "hash": 3415381862
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.SkyConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/SkyConfig.lua",
+  "len": 14390,
+  "hash": 2885916974
+ },
+ {
+  "path": "ReplicatedStorage.Shared.AdminAbuse.State",
+  "class": "ModuleScript",
+  "file": "src/Shared/AdminAbuse/State.lua",
+  "len": 3162,
+  "hash": 2446266686
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Cast",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/Cast.lua",
+  "len": 25700,
+  "hash": 2632686534
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.ChaseRules",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/ChaseRules.lua",
+  "len": 10974,
+  "hash": 1935917546
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Config",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/Config.lua",
+  "len": 78479,
+  "hash": 3047213660
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Places",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/Places.lua",
+  "len": 56622,
+  "hash": 3664954092
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Reveal",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/Reveal.lua",
+  "len": 5636,
+  "hash": 1070749970
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.Rules",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/Rules.lua",
+  "len": 35729,
+  "hash": 1050273514
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Missions.TaskTrails",
+  "class": "ModuleScript",
+  "file": "src/Shared/Missions/TaskTrails.lua",
+  "len": 8271,
+  "hash": 1997371883
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.FeatureConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/FeatureConfig.lua",
+  "len": 9516,
+  "hash": 1665730781
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.RaceConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/RaceConfig.lua",
+  "len": 14470,
+  "hash": 213416155
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.RaceTracks",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/RaceTracks.lua",
+  "len": 1859,
+  "hash": 3319020914
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.RaceUIConfig",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/RaceUIConfig.lua",
+  "len": 13917,
+  "hash": 2577056172
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.RoutePaths",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/RoutePaths.lua",
+  "len": 9013,
+  "hash": 4113168301
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.TrackKit",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/TrackKit.lua",
+  "len": 16455,
+  "hash": 510280963
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.TrackKit.Catch",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/TrackKit/Catch.lua",
+  "len": 10866,
+  "hash": 729772509
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.TrackKit.Geo",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/TrackKit/Geo.lua",
+  "len": 10303,
+  "hash": 1459468515
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.TrackKit.Pieces",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/TrackKit/Pieces.lua",
+  "len": 26876,
+  "hash": 1602139045
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.TrackKit.Spine",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/TrackKit/Spine.lua",
+  "len": 24708,
+  "hash": 384544220
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.CityCoast",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/CityCoast.lua",
+  "len": 4609,
+  "hash": 2894908324
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.CityDowntown",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/CityDowntown.lua",
+  "len": 4100,
+  "hash": 1970234839
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.CityRing",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/CityRing.lua",
+  "len": 6197,
+  "hash": 1496992045
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.CityUptown",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/CityUptown.lua",
+  "len": 6503,
+  "hash": 2215940651
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.CityViaduct",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/CityViaduct.lua",
+  "len": 6467,
+  "hash": 1629068740
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkyCoaster",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkyCoaster.lua",
+  "len": 5307,
+  "hash": 2369962166
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkyForge",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkyForge.lua",
+  "len": 4599,
+  "hash": 4043189906
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkyHalo",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkyHalo.lua",
+  "len": 3395,
+  "hash": 2893820453
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkyLeap",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkyLeap.lua",
+  "len": 4515,
+  "hash": 506660452
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkyLoop",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkyLoop.lua",
+  "len": 4558,
+  "hash": 3597800930
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkySpiral",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkySpiral.lua",
+  "len": 5568,
+  "hash": 4229762880
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkyStratos",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkyStratos.lua",
+  "len": 5597,
+  "hash": 1728435697
+ },
+ {
+  "path": "ReplicatedStorage.Shared.Race.Tracks.SkySwitchback",
+  "class": "ModuleScript",
+  "file": "src/Shared/Race/Tracks/SkySwitchback.lua",
+  "len": 6770,
+  "hash": 3392255718
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ActivityKinds.Bowl",
+  "class": "ModuleScript",
+  "file": "src/Shared/ActivityKinds/Bowl.lua",
+  "len": 5560,
+  "hash": 253163218
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ActivityKinds.Golf",
+  "class": "ModuleScript",
+  "file": "src/Shared/ActivityKinds/Golf.lua",
+  "len": 6564,
+  "hash": 3371574210
+ },
+ {
+  "path": "ReplicatedStorage.Shared.ActivityKinds.Holo",
+  "class": "ModuleScript",
+  "file": "src/Shared/ActivityKinds/Holo.lua",
+  "len": 4475,
+  "hash": 1134201935
+ },
+ {
+  "path": "ServerScriptService.Services.ActivityService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/ActivityService.lua",
+  "len": 26814,
+  "hash": 2210430838
+ },
+ {
+  "path": "ServerScriptService.Services.AdminAbuseService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/AdminAbuseService.lua",
+  "len": 44863,
+  "hash": 96213019
+ },
+ {
+  "path": "ServerScriptService.Services.ArrestService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/ArrestService.lua",
+  "len": 32634,
+  "hash": 4105955260
+ },
+ {
+  "path": "ServerScriptService.Services.BankHeistService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/BankHeistService.lua",
+  "len": 19267,
+  "hash": 2932248843
+ },
+ {
+  "path": "ServerScriptService.Services.CarFxService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/CarFxService.lua",
+  "len": 2844,
+  "hash": 342266629
+ },
+ {
+  "path": "ServerScriptService.Services.CashBoostService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/CashBoostService.lua",
+  "len": 5399,
+  "hash": 478348102
+ },
+ {
+  "path": "ServerScriptService.Services.CharacterService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/CharacterService.lua",
+  "len": 40396,
+  "hash": 1480360524
+ },
+ {
+  "path": "ServerScriptService.Services.ChaseService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/ChaseService.lua",
+  "len": 57811,
+  "hash": 3648209629
+ },
+ {
+  "path": "ServerScriptService.Services.CodeService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/CodeService.lua",
+  "len": 10585,
+  "hash": 33455722
+ },
+ {
+  "path": "ServerScriptService.Services.CoinService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/CoinService.lua",
+  "len": 2758,
+  "hash": 3421806293
+ },
+ {
+  "path": "ServerScriptService.Services.CrewService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/CrewService.lua",
+  "len": 37801,
+  "hash": 2713315725
+ },
+ {
+  "path": "ServerScriptService.Services.DataService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/DataService.lua",
+  "len": 37148,
+  "hash": 1866726734
+ },
+ {
+  "path": "ServerScriptService.Services.GarageService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/GarageService.lua",
+  "len": 3878,
+  "hash": 1606945366
+ },
+ {
+  "path": "ServerScriptService.Services.HeliService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/HeliService.lua",
+  "len": 16521,
+  "hash": 2458548994
+ },
+ {
+  "path": "ServerScriptService.Services.IntroTestService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/IntroTestService.lua",
+  "len": 4685,
+  "hash": 1982079222
+ },
+ {
+  "path": "ServerScriptService.Services.LeaderboardService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/LeaderboardService.lua",
+  "len": 3973,
+  "hash": 122104021
+ },
+ {
+  "path": "ServerScriptService.Services.MissionService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/MissionService.lua",
+  "len": 94765,
+  "hash": 1580739353
+ },
+ {
+  "path": "ServerScriptService.Services.PoliceService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/PoliceService.lua",
+  "len": 109869,
+  "hash": 2261622175
+ },
+ {
+  "path": "ServerScriptService.Services.ProgressionService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/ProgressionService.lua",
+  "len": 24681,
+  "hash": 2354217895
+ },
+ {
+  "path": "ServerScriptService.Services.PropService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/PropService.lua",
+  "len": 11937,
+  "hash": 2706326994
+ },
+ {
+  "path": "ServerScriptService.Services.RaceService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/RaceService.lua",
+  "len": 13906,
+  "hash": 2932552072
+ },
+ {
+  "path": "ServerScriptService.Services.RadioService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/RadioService.lua",
+  "len": 18222,
+  "hash": 2677581368
+ },
+ {
+  "path": "ServerScriptService.Services.RagdollService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/RagdollService.lua",
+  "len": 5372,
+  "hash": 1545074459
+ },
+ {
+  "path": "ServerScriptService.Services.RingService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/RingService.lua",
+  "len": 7511,
+  "hash": 4184040479
+ },
+ {
+  "path": "ServerScriptService.Services.RoleService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/RoleService.lua",
+  "len": 2075,
+  "hash": 1765916344
+ },
+ {
+  "path": "ServerScriptService.Services.ShopService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/ShopService.lua",
+  "len": 29367,
+  "hash": 2256814368
+ },
+ {
+  "path": "ServerScriptService.Services.SkydiveService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/SkydiveService.lua",
+  "len": 80606,
+  "hash": 1443120362
+ },
+ {
+  "path": "ServerScriptService.Services.SoccerService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/SoccerService.lua",
+  "len": 13373,
+  "hash": 2974633334
+ },
+ {
+  "path": "ServerScriptService.Services.StoreGuardService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/StoreGuardService.lua",
+  "len": 25029,
+  "hash": 3430092303
+ },
+ {
+  "path": "ServerScriptService.Services.StuntService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/StuntService.lua",
+  "len": 26843,
+  "hash": 2852809769
+ },
+ {
+  "path": "ServerScriptService.Services.TrafficService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/TrafficService.lua",
+  "len": 18101,
+  "hash": 3974671691
+ },
+ {
+  "path": "ServerScriptService.Services.TrainService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/TrainService.lua",
+  "len": 6378,
+  "hash": 3767937052
+ },
+ {
+  "path": "ServerScriptService.Services.TrialService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/TrialService.lua",
+  "len": 8646,
+  "hash": 2233420144
+ },
+ {
+  "path": "ServerScriptService.Services.TutorialService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/TutorialService.lua",
+  "len": 15169,
+  "hash": 2961326445
+ },
+ {
+  "path": "ServerScriptService.Services.VehicleService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/VehicleService.lua",
+  "len": 55534,
+  "hash": 3538996307
+ },
+ {
+  "path": "ServerScriptService.Services.WantedService",
+  "class": "ModuleScript",
+  "file": "src/Server/Services/WantedService.lua",
+  "len": 6914,
+  "hash": 3978167860
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminAbuseSync",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminAbuseSync.lua",
+  "len": 9457,
+  "hash": 2338852666
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminDrop",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminDrop.lua",
+  "len": 16954,
+  "hash": 1940986100
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminEvent",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminEvent.lua",
+  "len": 31277,
+  "hash": 1622083919
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminFilmSet",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminFilmSet.lua",
+  "len": 4534,
+  "hash": 166492176
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminFreeze",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminFreeze.lua",
+  "len": 4015,
+  "hash": 1181622807
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminRun",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminRun.lua",
+  "len": 11920,
+  "hash": 1775900500
+ },
+ {
+  "path": "ServerScriptService.Lib.AdminSky",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AdminSky.lua",
+  "len": 23302,
+  "hash": 1779357723
+ },
+ {
+  "path": "ServerScriptService.Lib.AnyWall",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/AnyWall.lua",
+  "len": 5811,
+  "hash": 2993385851
+ },
+ {
+  "path": "ServerScriptService.Lib.CrewStore",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/CrewStore.lua",
+  "len": 6004,
+  "hash": 663987307
+ },
+ {
+  "path": "ServerScriptService.Lib.EventTally",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/EventTally.lua",
+  "len": 17859,
+  "hash": 3400952249
+ },
+ {
+  "path": "ServerScriptService.Lib.Notices",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Notices.lua",
+  "len": 1867,
+  "hash": 1922588794
+ },
+ {
+  "path": "ServerScriptService.Lib.OwnerGrants",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/OwnerGrants.lua",
+  "len": 703,
+  "hash": 587588472
+ },
+ {
+  "path": "ServerScriptService.Lib.PoliceOffroad",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/PoliceOffroad.lua",
+  "len": 15183,
+  "hash": 3031655591
+ },
+ {
+  "path": "ServerScriptService.Lib.PoliceRoof",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/PoliceRoof.lua",
+  "len": 50551,
+  "hash": 1384932474
+ },
+ {
+  "path": "ServerScriptService.Lib.RaceBoard",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RaceBoard.lua",
+  "len": 16604,
+  "hash": 3905409668
+ },
+ {
+  "path": "ServerScriptService.Lib.RaceFlow",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RaceFlow.lua",
+  "len": 18148,
+  "hash": 1135470473
+ },
+ {
+  "path": "ServerScriptService.Lib.RaceLobby",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RaceLobby.lua",
+  "len": 11284,
+  "hash": 1459577198
+ },
+ {
+  "path": "ServerScriptService.Lib.RaceReferee",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RaceReferee.lua",
+  "len": 18519,
+  "hash": 1735133219
+ },
+ {
+  "path": "ServerScriptService.Lib.RaceRig",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RaceRig.lua",
+  "len": 7717,
+  "hash": 290962159
+ },
+ {
+  "path": "ServerScriptService.Lib.RaceSchedule",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RaceSchedule.lua",
+  "len": 12409,
+  "hash": 2655696761
+ },
+ {
+  "path": "ServerScriptService.Lib.RewardCodes",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/RewardCodes.lua",
+  "len": 2693,
+  "hash": 2802591756
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.Bowl",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/Bowl.lua",
+  "len": 3580,
+  "hash": 1817280012
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.BowlPins",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/BowlPins.lua",
+  "len": 10587,
+  "hash": 3918340620
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.Golf",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/Golf.lua",
+  "len": 11720,
+  "hash": 3111217913
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.Orbs",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/Orbs.lua",
+  "len": 1656,
+  "hash": 3358397406
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.Pad",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/Pad.lua",
+  "len": 3210,
+  "hash": 966065420
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.Trial",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/Trial.lua",
+  "len": 3360,
+  "hash": 2551003433
+ },
+ {
+  "path": "ServerScriptService.Lib.Activity.Updraft",
+  "class": "ModuleScript",
+  "file": "src/Server/Lib/Activity/Updraft.lua",
+  "len": 3836,
+  "hash": 67290494
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.ActivityController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/ActivityController.lua",
+  "len": 23924,
+  "hash": 4265863660
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.AdminAbuseController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/AdminAbuseController.lua",
+  "len": 40843,
+  "hash": 1179279411
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.AirFlowFxController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/AirFlowFxController.lua",
+  "len": 10282,
+  "hash": 1690292710
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.AmbientVfxController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/AmbientVfxController.lua",
+  "len": 5041,
+  "hash": 3505676733
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.ArrestPoseController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/ArrestPoseController.lua",
+  "len": 10551,
+  "hash": 1786832374
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BalloonFerryController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/BalloonFerryController.lua",
+  "len": 5841,
+  "hash": 2659331736
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BankClerkController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/BankClerkController.lua",
+  "len": 31562,
+  "hash": 2432739833
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BankHeistController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/BankHeistController.lua",
+  "len": 62099,
+  "hash": 236831109
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BillboardController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/BillboardController.lua",
+  "len": 21081,
+  "hash": 98882350
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BlurController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/BlurController.lua",
+  "len": 5648,
+  "hash": 1427263726
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.BouncerController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/BouncerController.lua",
+  "len": 9195,
+  "hash": 2331936407
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CameraController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CameraController.lua",
+  "len": 29040,
+  "hash": 2191650221
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CarShakeController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CarShakeController.lua",
+  "len": 3442,
+  "hash": 938369625
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CarVisualController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CarVisualController.lua",
+  "len": 45618,
+  "hash": 885419019
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.ChatTagController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/ChatTagController.lua",
+  "len": 2315,
+  "hash": 1506808768
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CockpitScreenController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CockpitScreenController.lua",
+  "len": 60458,
+  "hash": 2887898589
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CoinController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CoinController.lua",
+  "len": 9037,
+  "hash": 424698937
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CosmeticFxController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CosmeticFxController.lua",
+  "len": 52267,
+  "hash": 1203067325
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.CrewNametagController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/CrewNametagController.lua",
+  "len": 14399,
+  "hash": 2222418383
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.DayNightController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/DayNightController.lua",
+  "len": 15459,
+  "hash": 509016837
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.DoorController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/DoorController.lua",
+  "len": 8759,
+  "hash": 1570447151
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.DriveController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/DriveController.lua",
+  "len": 41317,
+  "hash": 567576975
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.DriverPoseController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/DriverPoseController.lua",
+  "len": 25346,
+  "hash": 2407006384
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.EffectsController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/EffectsController.lua",
+  "len": 5444,
+  "hash": 703054557
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.EngineSoundController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/EngineSoundController.lua",
+  "len": 24529,
+  "hash": 1335645488
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.EventPromptController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/EventPromptController.lua",
+  "len": 5770,
+  "hash": 3126300244
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.ExhaustFxController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/ExhaustFxController.lua",
+  "len": 78761,
+  "hash": 3296837873
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.FreeCamController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/FreeCamController.lua",
+  "len": 25204,
+  "hash": 1299256121
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.HeliController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/HeliController.lua",
+  "len": 15551,
+  "hash": 3585676604
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.MenuController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/MenuController.lua",
+  "len": 56360,
+  "hash": 1128660810
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.MissionController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/MissionController.lua",
+  "len": 56125,
+  "hash": 3925237147
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.MoneyDropController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/MoneyDropController.lua",
+  "len": 15779,
+  "hash": 4152269563
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.NpcController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/NpcController.lua",
+  "len": 69486,
+  "hash": 331800200
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.OnFootController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/OnFootController.lua",
+  "len": 11955,
+  "hash": 213597982
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PadRumbleController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PadRumbleController.lua",
+  "len": 5061,
+  "hash": 483750033
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PassengerController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PassengerController.lua",
+  "len": 4318,
+  "hash": 2762052643
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PedController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PedController.lua",
+  "len": 39804,
+  "hash": 2297227911
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PedHitController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PedHitController.lua",
+  "len": 16631,
+  "hash": 820892535
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PoliceController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PoliceController.lua",
+  "len": 46015,
+  "hash": 755184303
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PoliceRadioController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PoliceRadioController.lua",
+  "len": 7517,
+  "hash": 3983634170
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.PropController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/PropController.lua",
+  "len": 23765,
+  "hash": 4274294598
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.QuestRevealController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/QuestRevealController.lua",
+  "len": 24066,
+  "hash": 2154123901
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.RaceController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/RaceController.lua",
+  "len": 34614,
+  "hash": 489358983
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.RaceFadeController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/RaceFadeController.lua",
+  "len": 5965,
+  "hash": 1582539733
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.RaceFeatureController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/RaceFeatureController.lua",
+  "len": 46196,
+  "hash": 137547656
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.RadioController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/RadioController.lua",
+  "len": 4823,
+  "hash": 3512938070
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.RingSoundController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/RingSoundController.lua",
+  "len": 7341,
+  "hash": 213016922
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SettingsController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SettingsController.lua",
+  "len": 14657,
+  "hash": 446825071
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SkydiveCamController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SkydiveCamController.lua",
+  "len": 9247,
+  "hash": 3380805320
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SkydiveController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SkydiveController.lua",
+  "len": 43491,
+  "hash": 1676120002
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SkydiveIntroController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SkydiveIntroController.lua",
+  "len": 82120,
+  "hash": 1387595728
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SkydiveSkyController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SkydiveSkyController.lua",
+  "len": 25806,
+  "hash": 1285352189
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SoccerController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SoccerController.lua",
+  "len": 24972,
+  "hash": 2028875694
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SpawnGuardController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SpawnGuardController.lua",
+  "len": 4546,
+  "hash": 2765081775
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SpinController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SpinController.lua",
+  "len": 4559,
+  "hash": 3734224465
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.SprintController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/SprintController.lua",
+  "len": 8279,
+  "hash": 2605894191
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.StoreGuardController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/StoreGuardController.lua",
+  "len": 26986,
+  "hash": 1684488545
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.StoreShelfController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/StoreShelfController.lua",
+  "len": 29507,
+  "hash": 1456167128
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TalkController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TalkController.lua",
+  "len": 72397,
+  "hash": 470671837
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TaskTrailController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TaskTrailController.lua",
+  "len": 44885,
+  "hash": 3982261451
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TireFxController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TireFxController.lua",
+  "len": 2943,
+  "hash": 984860900
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TrafficController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TrafficController.lua",
+  "len": 58326,
+  "hash": 1961626717
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TrafficSignalController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TrafficSignalController.lua",
+  "len": 5995,
+  "hash": 922455943
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TrainController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TrainController.lua",
+  "len": 38917,
+  "hash": 2459205151
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Controllers.TutorialController",
+  "class": "ModuleScript",
+  "file": "src/Client/Controllers/TutorialController.lua",
+  "len": 50589,
+  "hash": 3945915282
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.ActivityHud",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/ActivityHud.lua",
+  "len": 19218,
+  "hash": 95615575
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AdminAbusePanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/AdminAbusePanel.lua",
+  "len": 42289,
+  "hash": 2561942973
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AdminBanner",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/AdminBanner.lua",
+  "len": 26861,
+  "hash": 709651073
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AdminEventBar",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/AdminEventBar.lua",
+  "len": 38265,
+  "hash": 1051077513
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AdminRunBar",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/AdminRunBar.lua",
+  "len": 28059,
+  "hash": 2622528492
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AdminRunResults",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/AdminRunResults.lua",
+  "len": 42552,
+  "hash": 1961408096
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.AuroraTrial",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/AuroraTrial.lua",
+  "len": 14805,
+  "hash": 4124451152
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.BustedScreen",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/BustedScreen.lua",
+  "len": 11396,
+  "hash": 2967737291
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.CardArt",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/CardArt.lua",
+  "len": 21878,
+  "hash": 3942615108
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.CashChips",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/CashChips.lua",
+  "len": 6677,
+  "hash": 7232001
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.CashPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/CashPanel.lua",
+  "len": 10221,
+  "hash": 102013697
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.CrewPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/CrewPanel.lua",
+  "len": 78819,
+  "hash": 3618405986
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.DailyButton",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/DailyButton.lua",
+  "len": 823,
+  "hash": 2861962224
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.DailyPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/DailyPanel.lua",
+  "len": 13672,
+  "hash": 3968390482
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.DayNightBadge",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/DayNightBadge.lua",
+  "len": 8135,
+  "hash": 3745595257
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.DoorLoop",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/DoorLoop.lua",
+  "len": 7028,
+  "hash": 1115922980
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.FreeCamHud",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/FreeCamHud.lua",
+  "len": 38552,
+  "hash": 2103212680
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.FreeRewardPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/FreeRewardPanel.lua",
+  "len": 10084,
+  "hash": 3480513908
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.Garage",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/Garage.lua",
+  "len": 129350,
+  "hash": 1393144759
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.Hud",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/Hud.lua",
+  "len": 154733,
+  "hash": 1982057332
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.IntroLoading",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/IntroLoading.lua",
+  "len": 17530,
+  "hash": 1270462114
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.ItemPreview",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/ItemPreview.lua",
+  "len": 17810,
+  "hash": 4116194632
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.ItemVisual",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/ItemVisual.lua",
+  "len": 66624,
+  "hash": 69235751
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapData",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MapData.lua",
+  "len": 125063,
+  "hash": 1365416998
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapIcons",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MapIcons.lua",
+  "len": 55080,
+  "hash": 2201914246
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapLayers",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MapLayers.lua",
+  "len": 20820,
+  "hash": 2627267749
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapMarkers",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MapMarkers.lua",
+  "len": 5144,
+  "hash": 1108179813
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapPing",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MapPing.lua",
+  "len": 46539,
+  "hash": 3418597576
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MapRoadNames",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MapRoadNames.lua",
+  "len": 47801,
+  "hash": 3141693659
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MenuKit",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MenuKit.lua",
+  "len": 17112,
+  "hash": 3827191384
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.Minimap",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/Minimap.lua",
+  "len": 15879,
+  "hash": 2129103431
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MinimapPOI",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MinimapPOI.lua",
+  "len": 44942,
+  "hash": 499882892
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MissionChaseBar",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MissionChaseBar.lua",
+  "len": 28073,
+  "hash": 2828064511
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.MissionHud",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/MissionHud.lua",
+  "len": 31543,
+  "hash": 4170396250
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.Notice",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/Notice.lua",
+  "len": 9191,
+  "hash": 149199532
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.PanelHost",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/PanelHost.lua",
+  "len": 43244,
+  "hash": 400627792
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.PurchaseScreen",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/PurchaseScreen.lua",
+  "len": 18347,
+  "hash": 2804718237
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.QuestsPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/QuestsPanel.lua",
+  "len": 22105,
+  "hash": 1459337173
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RaceAlerts",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RaceAlerts.lua",
+  "len": 16125,
+  "hash": 166073719
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RaceHud",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RaceHud.lua",
+  "len": 20157,
+  "hash": 299742928
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RaceKit",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RaceKit.lua",
+  "len": 43544,
+  "hash": 1715928133
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RaceMoments",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RaceMoments.lua",
+  "len": 33355,
+  "hash": 407890729
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RacesPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RacesPanel.lua",
+  "len": 73409,
+  "hash": 1226130738
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RadioPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RadioPanel.lua",
+  "len": 12937,
+  "hash": 3499495225
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RingStreak",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RingStreak.lua",
+  "len": 2590,
+  "hash": 2107004550
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RoadButton",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RoadButton.lua",
+  "len": 14069,
+  "hash": 167496126
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RobuxPrices",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RobuxPrices.lua",
+  "len": 5422,
+  "hash": 3616730508
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.RoundButton",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/RoundButton.lua",
+  "len": 7422,
+  "hash": 1463578210
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.SettingsPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/SettingsPanel.lua",
+  "len": 27083,
+  "hash": 3283441438
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.ShopCrates",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/ShopCrates.lua",
+  "len": 30333,
+  "hash": 3385677585
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.ShopIcons",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/ShopIcons.lua",
+  "len": 29374,
+  "hash": 4292280766
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.SkydiveHud",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/SkydiveHud.lua",
+  "len": 54912,
+  "hash": 1171333059
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.Slider",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/Slider.lua",
+  "len": 4445,
+  "hash": 2200216727
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.TalkPanel",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/TalkPanel.lua",
+  "len": 83159,
+  "hash": 2009514063
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.TextField",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/TextField.lua",
+  "len": 2602,
+  "hash": 4073733890
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.TouchControls",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/TouchControls.lua",
+  "len": 18542,
+  "hash": 2200989003
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.TutorialOverlay",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/TutorialOverlay.lua",
+  "len": 41941,
+  "hash": 2577218581
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.UIController",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/UIController.lua",
+  "len": 60910,
+  "hash": 1868927941
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.UIKit",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/UIKit.lua",
+  "len": 39240,
+  "hash": 2638924311
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.UISounds",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/UISounds.lua",
+  "len": 4196,
+  "hash": 739733076
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.UI.WorldMap",
+  "class": "ModuleScript",
+  "file": "src/Client/UI/WorldMap.lua",
+  "len": 71337,
+  "hash": 3136017993
+ },
+ {
+  "path": "ServerScriptService.Bootstrap",
+  "class": "Script",
+  "file": "src/Server/Bootstrap.lua",
+  "len": 1380,
+  "hash": 3380201103
+ },
+ {
+  "path": "StarterPlayer.StarterPlayerScripts.Bootstrap",
+  "class": "LocalScript",
+  "file": "src/Client/Bootstrap.lua",
+  "len": 1379,
+  "hash": 771409407
+ },
+ {
+  "path": "ReplicatedFirst.LoadingScreen",
+  "class": "LocalScript",
+  "file": "src/ReplicatedFirst/LoadingScreen.lua",
+  "len": 16322,
+  "hash": 3792056013
+ }
+]

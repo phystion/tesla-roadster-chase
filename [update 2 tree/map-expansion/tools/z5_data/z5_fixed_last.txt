@@ -1,0 +1,6 @@
+points of the quests, activities, banks and stores within 60 of DOUBLE HELIX or on its streets: 0
+src/Shared/Missions/Places.lua: 370 positions
+src/Shared/Missions/Config.lua: 0 positions
+src/Shared/Activities.lua: 739 positions
+src/Shared/BankHeist.lua: 40 positions
+the nearest thing of the district's build to the beltway's centre line (AeroEast's own end at C2JE aside): 41.0 (sidewalk at (12857, -4518)); the beltway's deck half width 33 + barrier 2 = 35

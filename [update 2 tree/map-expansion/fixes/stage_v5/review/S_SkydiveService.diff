@@ -1,0 +1,505 @@
+diff --git a/pre/src/Server/Services/SkydiveService.lua b/src/Server/Services/SkydiveService.lua
+index 7b92249..976b5d7 100644
+--- a/pre/src/Server/Services/SkydiveService.lua
++++ b/src/Server/Services/SkydiveService.lua
+@@ -71,7 +71,29 @@
+ 	  * SkydiveService.introOf(player) -> from? ; SkydiveService.againCheck = AdminSky.againOk (set by AdminSky.bind).
++	V5 2026-11-28 (GLIDERS; design [update 2 tree/map-expansion/reports/V5_design.md, contract contracts/V5b_gliders_build.md;
++	report reports/V5_S.md):
++	  * THE PARACHUTE IS A GLIDER (Shared/Config Cosmetics.Glider, bought in the shop's GLIDER tab by GarageService). owns() =
++	    the profile owns at least one Glider row (the server never requires Shared/Gliders); gliderOf() = the equipped one when
++	    owned, else the first owned in catalogue order. THE MIGRATION (the sanitizer, every load, idempotent, nothing taken):
++	    profile.skydive.chute == true -> owned.Glider.Classic; nothing equipped and something owned -> the first owned equipped.
++	    `chute` is kept as stored (an older server still reads it).
++	  * NO SALE: buy / onBuy / the pad's "offer" and the "buy" word are GONE. A pad's arming without a glider ends in the notice
++	    "needGlider" (once per stop). The lent parachute (lend / lentTo / lent) is GONE: RING RUN gives CLASSIC for good
++	    (SkydiveService:give, Lib/AdminSky).
++	  * Every dive's start (startDive, bail, the free dive) sets the player attribute SkyGlider = gliderOf(player) beside
++	    SkyPaint; clearAttrs clears both (and SkyFree). Net "start" carries `glider`.
++	  * THE SWITCH at any height ("open" / "cut": the height tests gone; the debounce Canopy.Cooldown - Judge.SwitchSlack); a
++	    hand switch from a root at or under Canopy.AutoOpenY sets st.noAuto; the judge's fallback auto-open runs only when
++	    not st.noAuto and not st.free.
++	  * THE FREE DIVE (canBail outside JumpZone): a glider owned, blockedStart passes, no film (SkyIntro / AdminCine), not in
++	    MONEY RUN (AdminEvent) or the CIA run (AdminRun), the car in the air (nothing within Free.AirProbe under the chassis).
++	    bail: the body over the roof (Free.Out) at the car's speed + Free.Up, THE CAR KEPT (it flies on empty; the dive's own:
++	    st.car), attributes Skydive "Fall", SkyPaint, SkyGlider, SkyFree; no missionEvent ever. Judged for speed only (no rings,
++	    no Area: the Map's WorldMin / WorldMax; MaxTime; no server auto-open); every end (a touch-down, the judge, the bounds,
++	    the time) = endFree: the dive just stops where it is (no put-back), Net "end" { result = "free", where }.
+ 	API
+-	  SkydiveService:owns(player) -> boolean
+-	  SkydiveService:buy(player) -> (ok, why?)         why = "profile" | "owned" | "cash" | "off"
++	  SkydiveService:owns(player) -> boolean           (V5: owns a glider)
++	  SkydiveService.gliderOf(player) -> id?           (V5)
++	  SkydiveService:give(player, id, why) -> boolean  (V5: owned for good, equipped if none is, pushed, Net "AdminAbuse" "skyGlider")
+ 	  SkydiveService:intro(player, from, pad?, cut?) -> (ok, why?)   from = "talk" | "pad" | "event" | "again" (RING RUN 2026-11-27)
+-	  SkydiveService:lend(player, on) / SkydiveService.watch(fn) -> stop / SkydiveService.introOf(player) -> from?   (RING RUN)
++	  SkydiveService.watch(fn) -> stop / SkydiveService.introOf(player) -> from?   (RING RUN)
+ 	  SkydiveService:canBail(player, car) -> (ok, why?)
+@@ -92,2 +114,3 @@ local SkydiveConfig = require(Shared:WaitForChild("SkydiveConfig"))
+ local Skydive = require(Shared:WaitForChild("Skydive"))
++local Config = require(Shared:WaitForChild("Config")) -- V5 2026-11-28: the Glider rows (owns / gliderOf / the migration)
+ 
+@@ -124,2 +147,4 @@ type DiveState = {
+ 	over: boolean,
++	noAuto: boolean, -- V5 2026-11-28: a hand switch at or under Canopy.AutoOpenY: the judge never opens it by itself
++	free: boolean, -- V5 2026-11-28: THE FREE DIVE (EXIT in the air with a glider, anywhere): no rings, no quest, endFree
+ }
+@@ -149,3 +174,3 @@ local placing: { [Player]: boolean } = {} -- a put-back under way (no new start,
+ local focused: { [Player]: string } = {} -- SKYDIVE 2: ReplicationFocus is ours (RING RUN 2026-11-27: which: "hold" | "film")
+-local lent: { [Player]: boolean } = {} -- RING RUN 2026-11-27: a parachute lent by the event (AdminSky)
++-- (V5 2026-11-28: the `lent` table is gone: a glider is owned or not)
+ local watchers: { (Player, string, any?) -> () } = {} -- RING RUN 2026-11-27: SkydiveService.watch
+@@ -225,17 +250,95 @@ end
+ 
++-- V5 2026-11-28 (design G4): THE GLIDERS. The rows are Config.Cosmetics.Glider (catalogue order); the profile's
++-- owned.Glider[id] / equipped.Glider (GarageService buys and equips them, give() and the migration below too).
++local GLIDER = "Glider"
++local function gliderRows(): { any }
++	return (Config.Cosmetics :: any)[GLIDER] or {}
++end
++local function profileOf(player: Player): any
++	local DS = svc("DataService")
++	return DS and DS.get and DS:get(player) or nil
++end
++-- the first owned row of a profile in catalogue order (nil = none)
++local function firstOwned(profile: any): string?
++	local owned = type(profile) == "table" and type(profile.owned) == "table" and profile.owned[GLIDER] or nil
++	if type(owned) ~= "table" then
++		return nil
++	end
++	for _, row in gliderRows() do
++		if owned[row.id] == true then
++			return row.id
++		end
++	end
++	return nil
++end
++local function ownsIn(profile: any, id: any): boolean
++	local owned = type(profile) == "table" and type(profile.owned) == "table" and profile.owned[GLIDER] or nil
++	return type(id) == "string" and type(owned) == "table" and owned[id] == true and Config.findCosmetic(GLIDER, id) ~= nil
++end
++
++-- has a glider = the profile owns at least one Glider row (was: bought the parachute, or lent one by RING RUN)
+ function SkydiveService:owns(player: Player): boolean
+-	if lent[player] == true then -- RING RUN 2026-11-27: bought or lent
+-		return true
++	return firstOwned(profileOf(player)) ~= nil
++end
++
++-- the glider a dive opens: the equipped one when owned, else the first owned row, else nil
++function SkydiveService.gliderOf(player: Player): string?
++	local profile = profileOf(player)
++	local eq = type(profile) == "table" and type(profile.equipped) == "table" and profile.equipped[GLIDER] or nil
++	if ownsIn(profile, eq) then
++		return eq
+ 	end
+-	local r = record(player)
+-	return r ~= nil and r.chute == true
++	return firstOwned(profile)
+ end
+ 
+--- RING RUN 2026-11-27: the event's lent parachute (Server/Lib/AdminSky, while the player is in the event); nothing saved
+-function SkydiveService:lend(player: Player, on: boolean)
+-	lent[player] = if on then true else nil
++-- V5 2026-11-28 (design G6): a glider GIVEN for good (RING RUN's gift of CLASSIC to a player without one; why = "event"):
++-- owned, equipped when none is, the profile pushed, the player's client told (Net "AdminAbuse" "skyGlider" { id, why }).
++-- false = no profile, no such row, or owned already (nothing is said twice).
++function SkydiveService:give(player: Player, id: string, why: string?): boolean
++	local profile = profileOf(player)
++	if type(profile) ~= "table" or not Config.findCosmetic(GLIDER, id) then
++		return false
++	end
++	profile.owned = if type(profile.owned) == "table" then profile.owned else {}
++	profile.equipped = if type(profile.equipped) == "table" then profile.equipped else {}
++	local owned = profile.owned[GLIDER]
++	if type(owned) ~= "table" then
++		owned = {}
++		profile.owned[GLIDER] = owned
++	end
++	if owned[id] == true then
++		return false
++	end
++	owned[id] = true
++	if not ownsIn(profile, profile.equipped[GLIDER]) then
++		profile.equipped[GLIDER] = id
++	end
++	local DS = svc("DataService")
++	if DS and DS.push then
++		pcall(DS.push, DS, player)
++	end
++	pcall(Net.fire, player, "AdminAbuse", "skyGlider", { id = id, why = why or "event" })
++	return true
+ end
+-function SkydiveService.lentTo(player: Player): boolean -- (checks)
+-	return lent[player] == true
++
++-- V5 2026-11-28 (design G2): THE MIGRATION, run by the sanitizer after profile.skydive is cleaned (DataService's cosmetics pass
++-- ran before the sanitizers: profile.owned.Glider exists). Owning the old parachute = owning CLASSIC; nothing equipped and a
++-- glider owned = the first owned equipped. Every load, idempotent, nothing taken (`chute` stays as stored).
++local function migrate(profile: any)
++	if type(profile) ~= "table" then
++		return
++	end
++	profile.owned = if type(profile.owned) == "table" then profile.owned else {}
++	profile.equipped = if type(profile.equipped) == "table" then profile.equipped else {}
++	if type(profile.owned[GLIDER]) ~= "table" then
++		profile.owned[GLIDER] = {}
++	end
++	if type(profile.skydive) == "table" and profile.skydive.chute == true and Config.findCosmetic(GLIDER, "Classic") then
++		profile.owned[GLIDER].Classic = true
++	end
++	if not ownsIn(profile, profile.equipped[GLIDER]) then
++		profile.equipped[GLIDER] = firstOwned(profile)
++	end
+ end
++SkydiveService.migrate = migrate -- (checks)
+ 
+@@ -264,28 +367,3 @@ end
+ 
+--- Buy the parachute: the profile in, not owned yet, the cash there. The flag is set before the cash goes (spendCash pushes
+--- the profile, flag and all, to the client) and taken back if the spend fails.
+-function SkydiveService:buy(player: Player): (boolean, string?)
+-	if not K.Enabled then
+-		return false, "off"
+-	end
+-	local DS = svc("DataService")
+-	local profile = DS and DS.get and DS:get(player)
+-	local r = record(player)
+-	if not profile or not r then
+-		return false, "profile"
+-	end
+-	if r.chute then
+-		return false, "owned"
+-	end
+-	local price = K.Shop.Price
+-	if type(profile.cash) ~= "number" or profile.cash < price then
+-		return false, "cash"
+-	end
+-	r.chute = true
+-	if not DS:spendCash(player, price) then
+-		r.chute = false
+-		return false, "cash"
+-	end
+-	return true, nil
+-end
++-- (V5 2026-11-28: SkydiveService:buy is GONE: a glider is bought in the shop, GarageService)
+ 
+@@ -546,3 +624,26 @@ end
+ 
++-- V5 2026-11-28 (design D14): nothing solid within Free.AirProbe under the chassis's centre (water counts as nothing)
++local function airborneFree(ch: BasePart): boolean
++	local F: any = (K :: any).Free
++	local probe = if type(F) == "table" and type(F.AirProbe) == "number" then F.AirProbe else 16
++	local params = rayParams(nil)
++	params.IgnoreWater = true
++	local res = workspace:Raycast(ch.Position, Vector3.new(0, -probe, 0), params)
++	return res == nil
++end
++
++-- V5 2026-11-28 (design D14): the free dive's own refusals beyond blockedStart: a film on screen, MONEY RUN, the CIA run
++local function freeBlocked(player: Player): string?
++	if player:GetAttribute("SkyIntro") ~= nil or player:GetAttribute("AdminCine") ~= nil then
++		return "film"
++	end
++	if player:GetAttribute("AdminEvent") == true or player:GetAttribute("AdminRun") == true then
++		return "event"
++	end
++	return nil
++end
++
+ -- (ok, why): why = blockedStart's | "zone" | "chute" | "ground"
++-- V5 2026-11-28: + the free dive OUTSIDE the jump zone (ok, "free"); why = "zone" now = a free dive refused there: today's
++-- EXIT (the owns test comes first outside the zone: a player without a glider never reads more than owned.Glider)
+ function SkydiveService:canBail(player: Player, car: Model?): (boolean, string?)
+@@ -565,3 +666,13 @@ function SkydiveService:canBail(player: Player, car: Model?): (boolean, string?)
+ 	if not Skydive.inJumpZone(ch.Position) then
+-		return false, "zone"
++		-- V5 2026-11-28: THE FREE DIVE (outside the zone): a glider owned, every state free, no film / older event, in the air
++		if type((K :: any).Free) ~= "table" or not SkydiveService:owns(player) then
++			return false, "zone"
++		end
++		if blockedStart(player, car, true) or freeBlocked(player) then
++			return false, "zone"
++		end
++		if not airborneFree(ch) then
++			return false, "zone"
++		end
++		return true, "free"
+ 	end
+@@ -608,3 +719,3 @@ local function newDiveState(at: Vector3, vel: Vector3, now: number): DiveState
+ 		samples = { { t = now, y = at.Y } }, got = {}, count = 0, strikes = 0, switchT = -math.huge, ringT = nil, claimed = nil,
+-		car = nil, start = nil, intro = false, over = false,
++		car = nil, start = nil, intro = false, over = false, noAuto = false, free = false,
+ 	}
+@@ -612,2 +723,8 @@ end
+ 
++-- V5 2026-11-28: the attributes every dive's start sets beside Skydive: the car's paint and the glider to draw
++local function setLook(player: Player, paint: any)
++	setAttr(player, "SkyPaint", if type(paint) == "string" then paint else nil)
++	setAttr(player, "SkyGlider", SkydiveService.gliderOf(player))
++end
++
+ -- SKYDIVE 4 2026-11-27: the height under which the dive asks for the ground (the cloud deck's white-out's top)
+@@ -636,4 +753,59 @@ end
+ -- once). true = done.
++-- V5 2026-11-28 (design D14): THE FREE DIVE's start. The radio carried, out of the seat, the body over the roof (Free.Out in the
++-- chassis's frame) at the car's velocity + Free.Up up; THE CAR IS KEPT (it flies on empty: the dive's own car, so the judge's
++-- "another car" rule leaves it alone); never the far focus; the ground asked for at once; no missionEvent (the quest and RING
++-- RUN never hear a free dive).
++local function bailFree(player: Player, car: Model): boolean
++	local CS = svc("CharacterService")
++	local ch = car.PrimaryPart :: BasePart
++	local char = player.Character
++	local root = char and char:FindFirstChild("HumanoidRootPart")
++	if not char or not root or not root:IsA("BasePart") or not CS then
++		return false
++	end
++	local F: any = (K :: any).Free
++	local out = if typeof(F.Out) == "Vector3" then F.Out else Vector3.new(0, 4.7, -1)
++	local up = tonumber(F.Up) or 8
++	local vel = ch.AssemblyLinearVelocity + Vector3.new(0, up, 0)
++	local look = ch.CFrame.LookVector
++	local paint = car:GetAttribute("Paint")
++	local RS = svc("RadioService")
++	if RS and RS.carry then
++		pcall(RS.carry, RS, player)
++	end
++	CS:unseat(player, nil, true) -- (out of the seat where it is; the car flies on)
++	local h = Skydive.flat(look) or Skydive.flat(vel) or Vector3.new(0, 0, 1)
++	local at = (ch.CFrame * CFrame.new(out)).Position
++	char:PivotTo(CFrame.lookAt(at, at + h))
++	pcall(function()
++		root.AssemblyLinearVelocity = vel
++	end)
++	local now = os.clock()
++	local st = newDiveState(at, vel, now)
++	st.free = true
++	st.car = car
++	dives[player] = st
++	setLook(player, paint)
++	setAttr(player, "SkyFree", true)
++	setAttr(player, "Skydive", "Fall")
++	clearArm(player)
++	focus(player, false) -- (never the far focus on a flying body)
++	st.asked = true -- (a free dive is low: the ground under the body is asked for at once, not the islet's)
++	local under = Vector3.new(at.X, at.Y - 60, at.Z)
++	task.spawn(function()
++		pcall(function()
++			player:RequestStreamAroundAsync(under, 5)
++		end)
++	end)
++	vestOn(player)
++	local hint = countDive(player)
++	Net.fire(player, "Skydive", "start", {
++		pos = at, vel = vel, look = h, hint = hint, total = 0, need = 0, auto = false, free = true,
++		glider = SkydiveService.gliderOf(player),
++	})
++	return true
++end
++
+ function SkydiveService:bail(player: Player, car: Model, _auto: boolean?): boolean
+-	local ok = SkydiveService:canBail(player, car)
++	local ok, kind = SkydiveService:canBail(player, car)
+ 	if not ok then
+@@ -641,2 +813,5 @@ function SkydiveService:bail(player: Player, car: Model, _auto: boolean?): boole
+ 	end
++	if kind == "free" then -- V5 2026-11-28
++		return bailFree(player, car)
++	end
+ 	local CS = svc("CharacterService")
+@@ -668,3 +843,3 @@ function SkydiveService:bail(player: Player, car: Model, _auto: boolean?): boole
+ 	dives[player] = st
+-	setAttr(player, "SkyPaint", if type(paint) == "string" then paint else nil)
++	setLook(player, paint) -- V5 2026-11-28: SkyPaint + SkyGlider
+ 	setAttr(player, "Skydive", "Fall")
+@@ -681,3 +856,3 @@ function SkydiveService:bail(player: Player, car: Model, _auto: boolean?): boole
+ 	vestOn(player) -- SKYDIVE 3: the lifejacket for every dive (the old way in too)
+-	Net.fire(player, "Skydive", "start", { pos = at, vel = vel, look = h, hint = hint, total = #Skydive.rings(), need = K.Mission.Need, auto = false })
++	Net.fire(player, "Skydive", "start", { pos = at, vel = vel, look = h, hint = hint, total = #Skydive.rings(), need = K.Mission.Need, auto = false, glider = SkydiveService.gliderOf(player) })
+ 	missionEvent(player, "bail")
+@@ -689,3 +864,4 @@ end
+ ---------------------------------------------------------------------------------------------------------------------
+-local NOTICE = { chase = "chase", race = "racing", tutorial = "tutorial", arrest = "arrest", quest = "quest", busy = "busy", passenger = "busy" }
++local NOTICE = { chase = "chase", race = "racing", tutorial = "tutorial", arrest = "arrest", quest = "quest", busy = "busy", passenger = "busy",
++	chute = "needGlider" } -- V5 2026-11-28: an intro refused for want of a glider says so
+ 
+@@ -1009,3 +1185,3 @@ local function startDive(player: Player, st: IntroState)
+ 	dives[player] = d
+-	setAttr(player, "SkyPaint", st.paint)
++	setLook(player, st.paint) -- V5 2026-11-28: SkyPaint + SkyGlider
+ 	setAttr(player, "Skydive", "Fall")
+@@ -1020,3 +1196,3 @@ local function startDive(player: Player, st: IntroState)
+ 	vestOn(player)
+-	Net.fire(player, "Skydive", "start", { pos = pos, vel = vel, look = look, hint = hint, total = #Skydive.rings(), need = K.Mission.Need, auto = true, intro = true })
++	Net.fire(player, "Skydive", "start", { pos = pos, vel = vel, look = look, hint = hint, total = #Skydive.rings(), need = K.Mission.Need, auto = true, intro = true, glider = SkydiveService.gliderOf(player) })
+ 	missionEvent(player, "bail")
+@@ -1072,4 +1248,6 @@ local function tryLaunch(player: Player, car: Model, arm: ArmState)
+ 	if not SkydiveService:owns(player) then
++		-- V5 2026-11-28 (design G5): no sale on the pad (was Net "offer"): the notice YOU NEED A GLIDER, once per stop (the arm's
++		-- `done` keeps it from coming again until the car has left the pad), and nothing else
+ 		arm.offered = true
+-		Net.fire(player, "Skydive", "offer", { price = K.Shop.Price, pad = arm.pad })
++		tell(player, "needGlider")
+ 		return
+@@ -1079,27 +1257,3 @@ end
+ 
+--- the pad's card: BUY pressed (still standing on the pad the offer was made on)
+-local function onBuy(player: Player)
+-	local arm = arms[player]
+-	local VS = svc("VehicleService")
+-	local car = VS and VS.getCar and VS:getCar(player)
+-	if not arm or not arm.offered or not car then
+-		return
+-	end
+-	local ok, why = SkydiveService:canLaunch(player, car)
+-	if not ok then
+-		local key = why and NOTICE[why]
+-		if key then
+-			tell(player, key)
+-		end
+-		return
+-	end
+-	local bought, whyNot = SkydiveService:buy(player)
+-	if not bought and whyNot ~= "owned" then
+-		if whyNot == "cash" then
+-			tell(player, "cash")
+-		end
+-		return
+-	end
+-	SkydiveService:intro(player, "pad", arm.pad)
+-end
++-- (V5 2026-11-28: onBuy, the pad card's BUY, is GONE with the sale; the "buy" word is ignored)
+ 
+@@ -1177,2 +1331,37 @@ local function clearAttrs(player: Player)
+ 	setAttr(player, "SkyPaint", nil)
++	setAttr(player, "SkyGlider", nil) -- V5 2026-11-28
++	setAttr(player, "SkyFree", nil) -- V5 2026-11-28
++end
++
++-- V5 2026-11-28 (design D14): THE FREE DIVE'S END, whatever ends it (a touch-down: where = "islet" | "sea" | "ground" | "land";
++-- the judge: "judge" | "bounds" | "time"): the dive just stops where the body is (no put-back, no placing), nothing of it
++-- left on the player, the radio back, the client told. No missionEvent.
++local function endFree(player: Player, st: DiveState, where: string)
++	st.over = true
++	dives[player] = nil
++	clearAttrs(player)
++	vestOff(player)
++	radioBack(player)
++	focus(player, false)
++	if player.Parent then
++		Net.fire(player, "Skydive", "end", { result = "free", where = where })
++	end
++end
++SkydiveService.endFree = function(player: Player, where: string) -- (checks)
++	local st = dives[player]
++	if st and st.free then
++		endFree(player, st, where)
++	end
++end
++
++-- V5 2026-11-28: the free dive's world: the Map's WorldMin / WorldMax (x and z both ways, y only below), as
++-- VehicleService.worldBounds reads them; no attributes = no bounds
++local function inWorld(p: Vector3): boolean
++	local map = workspace:FindFirstChild("Map")
++	local mn = map and map:GetAttribute("WorldMin")
++	local mx = map and map:GetAttribute("WorldMax")
++	if typeof(mn) ~= "Vector3" or typeof(mx) ~= "Vector3" then
++		return true
++	end
++	return p.X >= mn.X and p.X <= mx.X and p.Z >= mn.Z and p.Z <= mx.Z and p.Y >= mn.Y
+ end
+@@ -1315,3 +1504,5 @@ local function drop(player: Player, why: string)
+ 		radioBack(player)
+-		missionEvent(player, "putback", { why = why })
++		if not st.free then -- V5 2026-11-28: nobody hears of a free dive
++			missionEvent(player, "putback", { why = why })
++		end
+ 	end
+@@ -1387,3 +1578,4 @@ local function judge(player: Player, st: DiveState, now: number)
+ 		-- SKYDIVE 4: judged at the samples' server times (a moving ring where it was)
+-		if ok then
++		-- V5 2026-11-28: a free dive counts no ring (speed plausibility only)
++		if ok and not st.free then
+ 			for _, i in Skydive.crossed(prev, pos, st.got, nowS, st.prevS) do
+@@ -1407,2 +1599,20 @@ local function judge(player: Player, st: DiveState, now: number)
+ 	st.prev, st.prevT, st.prevS = pos, now, nowS
++	-- V5 2026-11-28 (design D14): THE FREE DIVE: the judge, the world's bounds, the clock and any touch-down just end it there
++	if st.free then
++		if st.strikes >= K.Judge.Strikes then
++			endFree(player, st, "judge")
++		elseif not inWorld(pos) then
++			endFree(player, st, "bounds")
++		elseif now - st.bailT > K.Judge.MaxTime then
++			endFree(player, st, "time")
++		else
++			local w = Skydive.classify(pos, below(player, pos))
++			if w ~= nil then
++				endFree(player, st, w :: string)
++			elseif st.claimed and now - st.claimed > 1 then
++				endFree(player, st, "land")
++			end
++		end
++		return
++	end
+ 	if st.strikes >= K.Judge.Strikes then
+@@ -1422,3 +1632,4 @@ local function judge(player: Player, st: DiveState, now: number)
+ 	end
+-	if st.phase == "fall" and pos.Y <= K.Canopy.AutoOpenY then
++	-- V5 2026-11-28: the fallback auto-open only while no hand switch was made at or under the floor (st.noAuto)
++	if st.phase == "fall" and pos.Y <= K.Canopy.AutoOpenY and not st.noAuto then
+ 		open(player, st, now)
+@@ -1502,4 +1713,3 @@ local function onSkydive(player: Player, action: string)
+ 	end
+-	if action == "buy" then
+-		onBuy(player)
++	if action == "buy" then -- V5 2026-11-28: the sale is gone: ignored
+ 		return
+@@ -1519,12 +1729,19 @@ local function onSkydive(player: Player, action: string)
+ 	local now = os.clock()
+-	local SLACK = 0.4 -- s of the cooldown a message may be early by (the client counts from its own switch)
++	-- s of the cooldown a message may be early by (the client counts from its own switch). V5 2026-11-28: Judge.SwitchSlack 0.1
++	-- (was 0.4: it must stay under the 0.35 s Cooldown)
++	local SLACK = tonumber((K.Judge :: any).SwitchSlack) or 0.1
++	-- V5 2026-11-28: a hand switch from a root at or under AutoOpenY: the judge's fallback never opens it by itself again
++	local function marked(root: BasePart?)
++		if root and root.Position.Y <= K.Canopy.AutoOpenY then
++			st.noAuto = true
++		end
++	end
+ 	if action == "open" then
+-		-- SKYDIVE 4 2026-11-27: THE SWITCH is locked above Canopy.OpenMaxY (the sample may be a little behind the client:
+-		-- Judge.OpenSlack studs over it still count); the canopy opens by itself at AutoOpenY whatever happens here
++		-- V5 2026-11-28 (design D10): THE SWITCH opens AT ANY HEIGHT (the OpenMaxY test is gone); only the debounce
+ 		local root = rootOf(player)
+-		local maxY = (tonumber((K.Canopy :: any).OpenMaxY) or math.huge) + (tonumber((K.Judge :: any).OpenSlack) or 0)
+-		if not root or root.Position.Y > maxY then
++		if not root then
+ 			return
+ 		end
+-		if now - st.switchT >= K.Canopy.Cooldown - SLACK then
++		if st.phase == "fall" and now - st.switchT >= K.Canopy.Cooldown - SLACK then
++			marked(root)
+ 			open(player, st, now)
+@@ -1532,6 +1749,7 @@ local function onSkydive(player: Player, action: string)
+ 	elseif action == "cut" then
+-		-- THE SWITCH back: the canopy cut away (not under the floor, not inside the cooldown): free fall again, carrying the
++		-- THE SWITCH back: the canopy cut away (V5 2026-11-28: at any height, only the debounce): free fall again, carrying the
+ 		-- canopy's speed
+ 		local root = rootOf(player)
+-		if st.phase == "canopy" and root and root.Position.Y >= K.Canopy.CutMinY - 25 and now - st.switchT >= K.Canopy.Cooldown - SLACK then
++		if st.phase == "canopy" and root and now - st.switchT >= K.Canopy.Cooldown - SLACK then
++			marked(root)
+ 			st.phase = "fall"
+@@ -1562,3 +1780,2 @@ local function onLeave(player: Player)
+ 	focused[player] = nil
+-	lent[player] = nil -- RING RUN 2026-11-27
+ end
+@@ -1578,3 +1795,3 @@ function SkydiveService.debug(player: Player): any
+ 		return { phase = st.phase, count = st.count, got = table.clone(st.got), strikes = st.strikes, over = st.over, carry = st.carry, car = st.car, intro = st.intro,
+-			asked = st.asked }
++			asked = st.asked, free = st.free, noAuto = st.noAuto } -- (V5 2026-11-28: + free, noAuto)
+ 	end
+@@ -1610,2 +1827,3 @@ function SkydiveService:Init()
+ 			profile.skydive = sanitize(type(raw) == "table" and raw.skydive or nil)
++			migrate(profile) -- V5 2026-11-28 (design G2): the old parachute = CLASSIC; a glider equipped when one is owned
+ 		end, "SkydiveService")

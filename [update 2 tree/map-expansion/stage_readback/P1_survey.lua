@@ -1,0 +1,1 @@
+group	ped	step	kind	p0x	p0y	p0z	p1x	p1y	p1z	s	x	y	z	why	floor	floord	body	bodysize

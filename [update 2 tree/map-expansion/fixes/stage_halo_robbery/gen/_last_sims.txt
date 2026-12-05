@@ -1,0 +1,34 @@
+  the nine at a later take of 0.40 s: minimart    careful  19.8 (S2's 0.21:  18.2), quickest  12.9 ( 10.9), careless caught by the charge 1/8 (S3: 1)
+  the nine at a later take of 0.40 s: pawn        careful  24.7 (S2's 0.21:  23.5), quickest  14.1 ( 13.2), careless caught by the charge 2/8 (S3: 1)
+  the nine at a later take of 0.40 s: chips       careful  20.7 (S2's 0.21:  20.2), quickest  16.5 ( 14.3), careless caught by the charge 2/8 (S3: 1)
+  the nine at a later take of 0.40 s: surf        careful  25.8 (S2's 0.21:  25.8), quickest  11.6 (  9.8), careless caught by the charge 4/8 (S3: 4)
+  the nine at a later take of 0.40 s: fish        careful  23.7 (S2's 0.21:  21.9), quickest  13.6 ( 11.8), careless caught by the charge 2/8 (S3: 2)
+  the nine at a later take of 0.40 s: electronics careful  26.2 (S2's 0.21:  26.2), quickest  15.4 ( 14.3), careless caught by the charge 4/8 (S3: 2)
+  the nine at a later take of 0.40 s: ski         careful  26.8 (S2's 0.21:  26.8), quickest  12.3 ( 11.5), careless caught by the charge 1/8 (S3: 1)
+  the nine at a later take of 0.40 s: jeweler     careful  18.7 (S2's 0.21:  15.7), quickest  10.1 (  9.0), careless caught by the charge 1/8 (S3: 1)
+  the nine at a later take of 0.40 s: aviator     careful  26.2 (S2's 0.21:  23.4), quickest  17.3 ( 16.6), careless caught by the charge 2/8 (S3: 0)
+  the nine's ranges at 0.40 s: careful 18.7 .. 26.8, quickest 10.1 .. 17.3, careless caught 1 .. 4 of 8
+robots    ROBOT WORKS        room 41 x 38, N 8, 9 blocks (7 tall), props 22 parts -> the building 71 parts (70 .. 72); round 21.2 s / 103 studs, clear 2.31, lamps [49, 49, 39]: fits
+balloons  BALLOON OUTFITTER  room 41 x 38, N 8, 10 blocks (3 tall), props 17 parts -> the building 67 parts (66 .. 68); round 21.1 s / 106 studs, clear 1.86, lamps [54, 54, 49]: fits
+robots    careful 27.7 s (18.4 .. 37.0; design 27.7), quickest 14.3 (design 12.6), no way 0/8; careless: S2's chase 4/8, S3's CHARGE 3/8 caught (design 3); charge lines from 5869 spots land 88 % (design 87 %), dodged 58 % / 36 % (design 56 / 35); back on his round within 6.5 s (design 6.5)
+            careless start   0.0: caught        12.7 s  seen@12.1, charge@12.6, caught@12.7
+            careless start   2.7: out with 8    14.3 s  seen@12.6, charge@13.1, miss@13.5, out@14.3
+            careless start   5.3: out with 8    13.9 s  out@13.9
+            careless start   8.0: out with 1     5.5 s  seen@3.9, charge@4.4, miss@4.7, out@5.5
+            careless start  10.6: out with 8    13.9 s  out@13.9
+            careless start  13.3: caught         9.2 s  seen@8.3, charge@8.8, caught@9.2
+            careless start  15.9: caught         8.5 s  seen@7.8, charge@8.3, caught@8.5
+            careless start  18.6: out with 3     8.3 s  seen@5.8, charge@6.3, miss@7.5, out@8.3
+balloons  careful 34.2 s (25.0 .. 43.5; design 34.2), quickest 13.2 (design 11.9), no way 0/8; careless: S2's chase 3/8, S3's CHARGE 2/8 caught (design 2); charge lines from 6800 spots land 67 % (design 67 %), dodged 44 % / 27 % (design 44 / 27); back on his round within 3.5 s (design 3.5)
+            careless start   0.0: out with 8    14.3 s  out@14.3
+            careless start   2.6: out with 7    14.5 s  seen@12.8, charge@13.3, out@14.5
+            careless start   5.3: out with 3     7.8 s  seen@5.5, charge@6.0, miss@7.6, out@7.8
+            careless start   7.9: caught         5.7 s  seen@5.1, charge@5.6, caught@5.7
+            careless start  10.6: out with 4     9.2 s  seen@7.4, charge@7.9, out@9.2
+            careless start  13.2: out with 6    11.4 s  seen@9.9, charge@10.4, miss@11.3, out@11.4
+            careless start  15.8: caught        10.8 s  seen@10.1, charge@10.6, caught@10.8
+            careless start  18.5: out with 5    11.0 s  seen@8.9, charge@9.4, miss@9.8, rejoined@10.8, out@11.0
+THE STORE FARMER (S2's model) with S2's later take of 0.21 s, the nine: rotating 5 shops $199115
+THE STORE FARMER (S2's model) at a later take of 0.40 s: quickest rotating 5 shops $196936 -> with the two 5 shops $197051; careful $184275 -> $184275
+written gen/s4_sims.json and gen/data/ (s1_results, s2_results, s3_results, s1_fingerprint: the nine's rows + the two)
+RESULT: 0 problems

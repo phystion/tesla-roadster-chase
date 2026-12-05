@@ -1,0 +1,186 @@
+{
+ "variant": "C",
+ "of": "export_B",
+ "roles": {
+  "CabinTrim": {
+   "tris": 860,
+   "sha256": "aed3a2abe5ff2d5da4275563031737993641d51972755deb7148b323a3e35ba4",
+   "sha256_B": "342f647cedd6e62c5e93e550dca5845170ffa38f33862d664f002b4db33ab6f1",
+   "changed_from_B": true,
+   "verts": 1172,
+   "center": [
+    0.0,
+    2.235,
+    -1.25
+   ],
+   "size": [
+    5.9995,
+    3.0401,
+    7.57
+   ]
+  },
+  "Glass": {
+   "tris": 196,
+   "sha256": "ed360c56051356e48770306d61c28cccb54107900f64a7675dd1ff430e2fd688",
+   "sha256_B": "ed360c56051356e48770306d61c28cccb54107900f64a7675dd1ff430e2fd688",
+   "changed_from_B": false
+  },
+  "GlassRoof": {
+   "tris": 106,
+   "sha256": "41df606a34e88cf3705c34949a56d2fc50ae32e3d519adb332eaa88feee81e8c",
+   "sha256_B": "41df606a34e88cf3705c34949a56d2fc50ae32e3d519adb332eaa88feee81e8c",
+   "changed_from_B": false
+  },
+  "HeadLamp": {
+   "tris": 92,
+   "sha256": "835814f27e79bff7b9bde20b17503a1956811ad8f99634f77070a107feb487ef",
+   "sha256_B": "835814f27e79bff7b9bde20b17503a1956811ad8f99634f77070a107feb487ef",
+   "changed_from_B": false
+  },
+  "Interior": {
+   "tris": 494,
+   "sha256": "fbac25626a1c71853e90b2307efbc0fa346c29a47d231d7be1b6b4ef7aa8cc97",
+   "sha256_B": "677022812bf5519d5b204780c596f832e4931aadfc36c30bcadfb65cd55e7971",
+   "changed_from_B": true,
+   "verts": 639,
+   "center": [
+    0.0,
+    1.925,
+    -0.0736
+   ],
+   "size": [
+    5.8782,
+    2.39,
+    3.7528
+   ]
+  },
+  "Paint": {
+   "tris": 5058,
+   "sha256": "74369f0a444388941ed166f0471820fef363db713b932e8781cd1ba44930bf6e",
+   "sha256_B": "74369f0a444388941ed166f0471820fef363db713b932e8781cd1ba44930bf6e",
+   "changed_from_B": false
+  },
+  "Rim": {
+   "tris": 325,
+   "sha256": "62d1a308286e405ef5775d1072b38f7268ceaa20d43bbd61f43e17f8064d16e8",
+   "sha256_B": "62d1a308286e405ef5775d1072b38f7268ceaa20d43bbd61f43e17f8064d16e8",
+   "changed_from_B": false
+  },
+  "TailLamp": {
+   "tris": 102,
+   "sha256": "00b3ba66f9133b529d00170b3d4d2f8849a249f98b4bb2313ec2e1519867c6c0",
+   "sha256_B": "00b3ba66f9133b529d00170b3d4d2f8849a249f98b4bb2313ec2e1519867c6c0",
+   "changed_from_B": false
+  },
+  "Trim": {
+   "tris": 4438,
+   "sha256": "f6fc3accf66145f0134554226d296ca1487de016b92ff04a42af463cf5c41f2d",
+   "sha256_B": "f6fc3accf66145f0134554226d296ca1487de016b92ff04a42af463cf5c41f2d",
+   "changed_from_B": false
+  },
+  "Tyre": {
+   "tris": 191,
+   "sha256": "237732f810c48b35afffbcff4b674d6c5e8a54f272ef44229bdcbea06894996e",
+   "sha256_B": "237732f810c48b35afffbcff4b674d6c5e8a54f272ef44229bdcbea06894996e",
+   "changed_from_B": false
+  }
+ },
+ "moved_interior_faces": {
+  "count": 50,
+  "by_piece": {
+   "armrest": 12,
+   "seat0_L": 2,
+   "seat0_R": 2,
+   "seat1_L": 2,
+   "seat1_R": 2,
+   "seat2_L": 9,
+   "seat2_R": 9,
+   "seat3_L": 4,
+   "seat3_R": 4,
+   "seat4_L": 2,
+   "seat4_R": 2
+  },
+  "faces_of_B_interior": [
+   99,
+   100,
+   101,
+   103,
+   107,
+   111,
+   115,
+   116,
+   117,
+   119,
+   123,
+   127,
+   148,
+   149,
+   180,
+   181,
+   216,
+   217,
+   264,
+   265,
+   295,
+   297,
+   298,
+   299,
+   301,
+   312,
+   313,
+   314,
+   315,
+   343,
+   345,
+   346,
+   347,
+   349,
+   360,
+   361,
+   362,
+   363,
+   394,
+   395,
+   396,
+   397,
+   442,
+   443,
+   444,
+   445,
+   488,
+   489,
+   520,
+   521
+  ],
+  "mirror_twins_added": [
+   [
+    100,
+    117
+   ],
+   [
+    264,
+    216
+   ],
+   [
+    343,
+    295
+   ],
+   [
+    349,
+    301
+   ],
+   [
+    396,
+    444
+   ],
+   [
+    397,
+    445
+   ]
+  ],
+  "mirror_twins_kept_seen_from_a_seat": []
+ },
+ "study": "measure\\rear_glass_study_B.json",
+ "tris_body": 11346,
+ "tris_with_uploaded_wheel_meshes": 11862
+}

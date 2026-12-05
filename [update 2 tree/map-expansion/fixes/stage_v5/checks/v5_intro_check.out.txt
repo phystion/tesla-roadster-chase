@@ -1,0 +1,42 @@
+  event set: the copy moved 0.59 along the car (the car fixed at the runway's head)
+  TO SET: SkydiveConfig.Intro.Cuts.full = 23.00 (the staged file has 20.2; this check ran on 23.00)
+  TO SET: SkydiveConfig.Intro.Cuts.event = 28.60 (the staged file has 25.8; this check ran on 28.60)
+  cut jets    6.00 s: C2 1.60, D1 2.40, D2 2.00
+  cut event  28.60 s: E2 3.20, E4 2.40, A1 2.20, A2 2.00, A3 1.80, A4 2.00, G 6.00, B 2.60, C 2.00, D1 2.40, D2 2.00
+  cut bounce  7.00 s: Cb 2.60, D1 2.40, D2 2.00
+  cut full   23.00 s: A1 2.20, A2 2.00, A3 1.80, A4 2.00, G 6.00, B 2.60, C 2.00, D1 2.40, D2 2.00
+  cut run     9.00 s: B 2.60, C 2.00, D1 2.40, D2 2.00
+  cut jets   car: peak 4345 studs/s; steps at the cuts: C2>D1 0.23, D1>D2 14.59
+  cut event  car: peak 3740 studs/s; steps at the cuts: E2>E4 841.63, E4>A1 0.00, A1>A2 0.00, A2>A3 0.00, A3>A4 0.00, A4>G 0.00, G>B 0.00, B>C 0.50, C>D1 0.78, D1>D2 14.64
+  cut bounce car: peak 3740 studs/s; steps at the cuts: Cb>D1 0.76, D1>D2 14.61
+  cut full   car: peak 3740 studs/s; steps at the cuts: A1>A2 0.00, A2>A3 0.00, A3>A4 0.00, A4>G 0.00, G>B 440.87, B>C 0.50, C>D1 0.76, D1>D2 14.61
+  cut run    car: peak 3740 studs/s; steps at the cuts: B>C 0.50, C>D1 0.76, D1>D2 14.61
+  cut jets   the car's smallest per outside shot: C2 44.4 %; D1 46.2 %; D2 49.5 %
+  cut event  the car's smallest per outside shot: E2 10.6 %; E4 42.0 %; G 98.4 %; B 143.7 %; C 6.3 %; D1 46.2 %; D2 49.5 %
+  cut bounce the car's smallest per outside shot: Cb 6.4 %; D1 46.2 %; D2 49.5 %
+  cut full   the car's smallest per outside shot: G 98.4 %; B 143.7 %; C 6.4 %; D1 46.2 %; D2 49.5 %
+  cut run    the car's smallest per outside shot: B 143.7 %; C 6.4 %; D1 46.2 %; D2 49.5 %
+  full: the swap at 13.00 s, the worst part 0.0000 studs (RightHand)
+  event: the swap at 18.60 s, the worst part 0.0000 studs (LeftHand)
+  event E2: the car at least 10.6 % of the frame's height
+  event E4: the car at least 42.0 % of the frame's height
+  event G: the car at least 98.4 % of the frame's height
+  event streaming points: 6, the farthest 778 studs from FilmFocus
+  full G: the path 14.1 studs, cruise 4.69 studs/s (peak of the shot 6.03), 12 steps of 1.42 studs
+  event G: the path 14.1 studs, cruise 4.69 studs/s (peak of the shot 6.03), 12 steps of 1.42 studs
+  full: the cloud band's cue at 19.774 s (the deck at 19.97)
+  section 7 iPhone SE       s 0.790  SKY DIVE 202 x  51 px  SKIP 26 px tall
+  round 2 iPhone SE       hit areas: SKY DIVE 202 x 47 px (drawn 202 x 47), SKIP 53 x 44 px (drawn 26 tall)
+  section 7 iPhone 12-14    s 0.889  SKY DIVE 227 x  57 px  SKIP 30 px tall
+  round 2 iPhone 12-14    hit areas: SKY DIVE 227 x 53 px (drawn 227 x 53), SKIP 60 x 44 px (drawn 30 tall)
+  section 7 iPhone Pro Max  s 0.964  SKY DIVE 246 x  62 px  SKIP 32 px tall
+  round 2 iPhone Pro Max  hit areas: SKY DIVE 246 x 57 px (drawn 246 x 57), SKIP 65 x 44 px (drawn 32 tall)
+  section 7 Android         s 0.758  SKY DIVE 194 x  49 px  SKIP 25 px tall
+  round 2 Android         hit areas: SKY DIVE 194 x 45 px (drawn 194 x 45), SKIP 51 x 44 px (drawn 25 tall)
+  section 7 iPad            s 0.800  SKY DIVE 278 x  67 px  SKIP 32 px tall
+  round 2 iPad            hit areas: SKY DIVE 278 x 62 px (drawn 278 x 62), SKIP 64 x 44 px (drawn 32 tall)
+  section 7 iPad Pro        s 1.067  SKY DIVE 371 x  89 px  SKIP 42 px tall
+  round 2 iPad Pro        hit areas: SKY DIVE 371 x 83 px (drawn 371 x 83), SKIP 85 x 44 px (drawn 42 tall)
+  section 7 PC              s 1.419  SKY DIVE 493 x 119 px  SKIP 56 px tall
+  section 7 TV              s 1.632  SKY DIVE 568 x 137 px  SKIP 65 px tall
+v5_intro_check: 568 passed, 0 failed

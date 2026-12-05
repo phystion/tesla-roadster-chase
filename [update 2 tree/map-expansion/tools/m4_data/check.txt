@@ -1,0 +1,114 @@
+1 table
+2 names
+  RoadNetwork: 629 chains named, 0 on the no-name list; layouts: 522 chains; today's names changed: 0
+3 overlap
+  pc k 0.0251: 10 words, 2 labels; overlaps 0 / 0 / 0 / 0
+  pc k 0.0502: 17 words, 10 labels; overlaps 0 / 0 / 0 / 0
+  pc k 0.1000: 32 words, 26 labels; overlaps 0 / 0 / 0 / 0
+  pc k 0.2000: 51 words, 243 labels; overlaps 0 / 0 / 0 / 0
+  pc k 0.3000: 96 words, 364 labels; overlaps 0 / 0 / 0 / 0
+  pc k 0.5380: 96 words, 617 labels; overlaps 0 / 0 / 0 / 0
+  pc k 0.8500: 96 words, 976 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.0147: 9 words, 1 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.0294: 13 words, 6 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.1000: 34 words, 27 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.2000: 52 words, 258 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.3000: 96 words, 398 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.5380: 96 words, 661 labels; overlaps 0 / 0 / 0 / 0
+  phone k 0.8500: 96 words, 1003 labels; overlaps 0 / 0 / 0 / 0
+4 land
+5 caps
+  pc k 0.0251: cap 2, busiest window with a new label 0; labels 2 (today's 2 + new 0; 0 new dropped by the cap); today's map 2 labels
+  pc k 0.0276: cap 5, busiest window with a new label 0; labels 5 (today's 5 + new 0; 1 new dropped by the cap); today's map 5 labels
+  pc k 0.0304: cap 6, busiest window with a new label 0; labels 6 (today's 6 + new 0; 1 new dropped by the cap); today's map 6 labels
+  pc k 0.0334: cap 6, busiest window with a new label 0; labels 6 (today's 6 + new 0; 1 new dropped by the cap); today's map 6 labels
+  pc k 0.0367: cap 5, busiest window with a new label 0; labels 6 (today's 6 + new 0; 1 new dropped by the cap); today's map 6 labels
+  pc k 0.0404: cap 5, busiest window with a new label 0; labels 6 (today's 6 + new 0; 1 new dropped by the cap); today's map 6 labels
+  pc k 0.0444: cap 6, busiest window with a new label 0; labels 7 (today's 7 + new 0; 1 new dropped by the cap); today's map 7 labels
+  pc k 0.0489: cap 9, busiest window with a new label 8; labels 11 (today's 10 + new 1; 0 new dropped by the cap); today's map 10 labels
+  pc k 0.0538: cap 8, busiest window with a new label 6; labels 10 (today's 9 + new 1; 1 new dropped by the cap); today's map 9 labels
+  pc k 0.0591: cap 8, busiest window with a new label 8; labels 15 (today's 14 + new 1; 2 new dropped by the cap); today's map 13 labels
+  pc k 0.0651: cap 7, busiest window with a new label 0; labels 14 (today's 14 + new 0; 4 new dropped by the cap); today's map 13 labels
+  pc k 0.0716: cap 7, busiest window with a new label 6; labels 16 (today's 15 + new 1; 3 new dropped by the cap); today's map 15 labels
+  pc k 0.0787: cap 8, busiest window with a new label 8; labels 19 (today's 17 + new 2; 3 new dropped by the cap); today's map 17 labels
+  pc k 0.0866: cap 7, busiest window with a new label 6; labels 18 (today's 17 + new 1; 5 new dropped by the cap); today's map 17 labels
+  pc k 0.0953: cap 8, busiest window with a new label 7; labels 24 (today's 20 + new 4; 3 new dropped by the cap); today's map 20 labels
+  pc k 0.1048: cap 8, busiest window with a new label 6; labels 27 (today's 23 + new 4; 3 new dropped by the cap); today's map 23 labels
+  pc k 0.1153: cap 7, busiest window with a new label 5; labels 27 (today's 23 + new 4; 4 new dropped by the cap); today's map 23 labels
+  pc k 0.1268: cap 8, busiest window with a new label 6; labels 32 (today's 25 + new 7; 2 new dropped by the cap); today's map 25 labels
+  pc k 0.1395: cap 7, busiest window with a new label 5; labels 34 (today's 27 + new 7; 2 new dropped by the cap); today's map 27 labels
+  pc k 0.1534: cap 8, busiest window with a new label 4; labels 36 (today's 29 + new 7; 2 new dropped by the cap); today's map 29 labels
+  pc k 0.1688: cap 8, busiest window with a new label 6; labels 43 (today's 34 + new 9; 1 new dropped by the cap); today's map 34 labels
+  pc k 0.1699: cap 8, busiest window with a new label 6; labels 43 (today's 34 + new 9; 1 new dropped by the cap); today's map 34 labels
+  pc k 0.1700: cap 28, busiest window with a new label 27; labels 204 (today's 76 + new 128; 37 new dropped by the cap); today's map 78 labels
+  pc k 0.1856: cap 28, busiest window with a new label 27; labels 229 (today's 86 + new 143; 40 new dropped by the cap); today's map 84 labels
+  pc k 0.2042: cap 28, busiest window with a new label 26; labels 251 (today's 97 + new 154; 40 new dropped by the cap); today's map 95 labels
+  pc k 0.2246: cap 27, busiest window with a new label 26; labels 275 (today's 109 + new 166; 50 new dropped by the cap); today's map 105 labels
+  pc k 0.2399: cap 26, busiest window with a new label 24; labels 288 (today's 114 + new 174; 51 new dropped by the cap); today's map 113 labels
+  pc k 0.2400: cap 28, busiest window with a new label 27; labels 300 (today's 117 + new 183; 42 new dropped by the cap); today's map 116 labels
+  pc k 0.2471: cap 27, busiest window with a new label 25; labels 311 (today's 120 + new 191; 43 new dropped by the cap); today's map 120 labels
+  pc k 0.2718: cap 28, busiest window with a new label 26; labels 348 (today's 135 + new 213; 42 new dropped by the cap); today's map 133 labels
+  pc k 0.2990: cap 27, busiest window with a new label 24; labels 373 (today's 147 + new 226; 40 new dropped by the cap); today's map 144 labels
+  pc k 0.3289: cap 25, busiest window with a new label 22; labels 399 (today's 154 + new 245; 39 new dropped by the cap); today's map 154 labels
+  pc k 0.3617: cap 22, busiest window with a new label 20; labels 419 (today's 169 + new 250; 56 new dropped by the cap); today's map 171 labels
+  pc k 0.3979: cap 22, busiest window with a new label 20; labels 474 (today's 187 + new 287; 48 new dropped by the cap); today's map 187 labels
+  pc k 0.4377: cap 20, busiest window with a new label 19; labels 512 (today's 200 + new 312; 52 new dropped by the cap); today's map 200 labels
+  pc k 0.4815: cap 20, busiest window with a new label 18; labels 568 (today's 216 + new 352; 41 new dropped by the cap); today's map 219 labels
+  pc k 0.5296: cap 19, busiest window with a new label 17; labels 625 (today's 232 + new 393; 36 new dropped by the cap); today's map 236 labels
+  pc k 0.5826: cap 17, busiest window with a new label 16; labels 674 (today's 254 + new 420; 42 new dropped by the cap); today's map 257 labels
+  pc k 0.6409: cap 16, busiest window with a new label 15; labels 732 (today's 285 + new 447; 55 new dropped by the cap); today's map 286 labels
+  pc k 0.7049: cap 15, busiest window with a new label 14; labels 806 (today's 311 + new 495; 58 new dropped by the cap); today's map 311 labels
+  pc k 0.7754: cap 14, busiest window with a new label 13; labels 892 (today's 337 + new 555; 58 new dropped by the cap); today's map 338 labels
+  pc k 0.8500: cap 13, busiest window with a new label 12; labels 976 (today's 366 + new 610; 56 new dropped by the cap); today's map 367 labels
+  phone k 0.0147: cap 1, busiest window with a new label 0; labels 1 (today's 1 + new 0; 0 new dropped by the cap); today's map 1 labels
+  phone k 0.0162: cap 1, busiest window with a new label 0; labels 1 (today's 1 + new 0; 0 new dropped by the cap); today's map 1 labels
+  phone k 0.0178: cap 1, busiest window with a new label 0; labels 2 (today's 2 + new 0; 0 new dropped by the cap); today's map 1 labels
+  phone k 0.0196: cap 1, busiest window with a new label 0; labels 2 (today's 2 + new 0; 0 new dropped by the cap); today's map 1 labels
+  phone k 0.0215: cap 1, busiest window with a new label 0; labels 2 (today's 2 + new 0; 0 new dropped by the cap); today's map 1 labels
+  phone k 0.0237: cap 2, busiest window with a new label 0; labels 2 (today's 2 + new 0; 0 new dropped by the cap); today's map 2 labels
+  phone k 0.0260: cap 2, busiest window with a new label 0; labels 2 (today's 2 + new 0; 0 new dropped by the cap); today's map 2 labels
+  phone k 0.0287: cap 5, busiest window with a new label 0; labels 6 (today's 6 + new 0; 1 new dropped by the cap); today's map 6 labels
+  phone k 0.0315: cap 5, busiest window with a new label 0; labels 6 (today's 6 + new 0; 1 new dropped by the cap); today's map 6 labels
+  phone k 0.0347: cap 4, busiest window with a new label 3; labels 7 (today's 6 + new 1; 0 new dropped by the cap); today's map 6 labels
+  phone k 0.0381: cap 4, busiest window with a new label 3; labels 7 (today's 6 + new 1; 0 new dropped by the cap); today's map 6 labels
+  phone k 0.0419: cap 2, busiest window with a new label 0; labels 7 (today's 7 + new 0; 1 new dropped by the cap); today's map 7 labels
+  phone k 0.0461: cap 2, busiest window with a new label 0; labels 8 (today's 8 + new 0; 1 new dropped by the cap); today's map 8 labels
+  phone k 0.0508: cap 2, busiest window with a new label 0; labels 9 (today's 9 + new 0; 1 new dropped by the cap); today's map 8 labels
+  phone k 0.0558: cap 4, busiest window with a new label 3; labels 14 (today's 13 + new 1; 1 new dropped by the cap); today's map 12 labels
+  phone k 0.0614: cap 4, busiest window with a new label 4; labels 17 (today's 14 + new 3; 0 new dropped by the cap); today's map 13 labels
+  phone k 0.0676: cap 5, busiest window with a new label 3; labels 17 (today's 14 + new 3; 0 new dropped by the cap); today's map 14 labels
+  phone k 0.0743: cap 5, busiest window with a new label 4; labels 18 (today's 15 + new 3; 1 new dropped by the cap); today's map 15 labels
+  phone k 0.0817: cap 4, busiest window with a new label 3; labels 20 (today's 16 + new 4; 1 new dropped by the cap); today's map 16 labels
+  phone k 0.0899: cap 5, busiest window with a new label 4; labels 23 (today's 19 + new 4; 2 new dropped by the cap); today's map 19 labels
+  phone k 0.0989: cap 6, busiest window with a new label 4; labels 27 (today's 22 + new 5; 2 new dropped by the cap); today's map 22 labels
+  phone k 0.1088: cap 6, busiest window with a new label 4; labels 29 (today's 23 + new 6; 2 new dropped by the cap); today's map 23 labels
+  phone k 0.1197: cap 6, busiest window with a new label 3; labels 30 (today's 24 + new 6; 2 new dropped by the cap); today's map 24 labels
+  phone k 0.1317: cap 5, busiest window with a new label 3; labels 33 (today's 26 + new 7; 2 new dropped by the cap); today's map 26 labels
+  phone k 0.1448: cap 3, busiest window with a new label 3; labels 33 (today's 27 + new 6; 3 new dropped by the cap); today's map 27 labels
+  phone k 0.1593: cap 4, busiest window with a new label 3; labels 39 (today's 30 + new 9; 1 new dropped by the cap); today's map 30 labels
+  phone k 0.1699: cap 5, busiest window with a new label 4; labels 44 (today's 34 + new 10; 0 new dropped by the cap); today's map 34 labels
+  phone k 0.1700: cap 18, busiest window with a new label 17; labels 210 (today's 77 + new 133; 32 new dropped by the cap); today's map 78 labels
+  phone k 0.1752: cap 18, busiest window with a new label 17; labels 213 (today's 78 + new 135; 34 new dropped by the cap); today's map 79 labels
+  phone k 0.1928: cap 19, busiest window with a new label 17; labels 246 (today's 89 + new 157; 30 new dropped by the cap); today's map 88 labels
+  phone k 0.2120: cap 20, busiest window with a new label 18; labels 284 (today's 103 + new 181; 26 new dropped by the cap); today's map 101 labels
+  phone k 0.2332: cap 17, busiest window with a new label 16; labels 307 (today's 111 + new 196; 26 new dropped by the cap); today's map 108 labels
+  phone k 0.2399: cap 17, busiest window with a new label 15; labels 309 (today's 115 + new 194; 31 new dropped by the cap); today's map 113 labels
+  phone k 0.2400: cap 18, busiest window with a new label 16; labels 318 (today's 118 + new 200; 25 new dropped by the cap); today's map 116 labels
+  phone k 0.2566: cap 20, busiest window with a new label 18; labels 356 (today's 127 + new 229; 13 new dropped by the cap); today's map 126 labels
+  phone k 0.2822: cap 19, busiest window with a new label 17; labels 386 (today's 139 + new 247; 11 new dropped by the cap); today's map 137 labels
+  phone k 0.3104: cap 17, busiest window with a new label 15; labels 411 (today's 149 + new 262; 10 new dropped by the cap); today's map 147 labels
+  phone k 0.3415: cap 16, busiest window with a new label 14; labels 446 (today's 159 + new 287; 11 new dropped by the cap); today's map 160 labels
+  phone k 0.3756: cap 15, busiest window with a new label 13; labels 486 (today's 173 + new 313; 10 new dropped by the cap); today's map 174 labels
+  phone k 0.4132: cap 13, busiest window with a new label 12; labels 514 (today's 189 + new 325; 22 new dropped by the cap); today's map 190 labels
+  phone k 0.4545: cap 13, busiest window with a new label 11; labels 565 (today's 204 + new 361; 14 new dropped by the cap); today's map 206 labels
+  phone k 0.5000: cap 13, busiest window with a new label 12; labels 615 (today's 220 + new 395; 8 new dropped by the cap); today's map 224 labels
+  phone k 0.5500: cap 12, busiest window with a new label 10; labels 672 (today's 239 + new 433; 7 new dropped by the cap); today's map 244 labels
+  phone k 0.6050: cap 10, busiest window with a new label 10; labels 725 (today's 266 + new 459; 16 new dropped by the cap); today's map 268 labels
+  phone k 0.6655: cap 9, busiest window with a new label 9; labels 812 (today's 293 + new 519; 16 new dropped by the cap); today's map 294 labels
+  phone k 0.7320: cap 7, busiest window with a new label 7; labels 841 (today's 320 + new 521; 60 new dropped by the cap); today's map 319 labels
+  phone k 0.8052: cap 7, busiest window with a new label 7; labels 940 (today's 348 + new 592; 40 new dropped by the cap); today's map 349 labels
+  phone k 0.8500: cap 7, busiest window with a new label 7; labels 1003 (today's 366 + new 637; 29 new dropped by the cap); today's map 367 labels
+6 far
+7 minimap
+  minimap words today 19, staged 34; most in one window today 3, staged 3, round a new word 2
+m4_check: 846 passed, 0 failed

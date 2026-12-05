@@ -1,0 +1,1 @@
+setA seed 20261027: 2501 cars, 74 tours, 1 dropped, 0 forced, attempt 4, 227.7 s | tour 12: closing at C2O1 (signal) x16; turn at C2S2_600 x32 | helix: HelixAeroC1 0.8, HelixAeroC2 0.8, HelixAeroE 1.6, HelixAeroW 2.1, HelixCyanN 4.1, HelixCyanS 4.1, HelixMagentaN 3.2, HelixMagentaS 3.2

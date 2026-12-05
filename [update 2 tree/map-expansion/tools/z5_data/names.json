@@ -1,0 +1,307 @@
+{
+ "contract": "Z5 (Halo City, DOUBLE HELIX), phase 2, 2026-11-24",
+ "how": "W.Map.roads gets { chain, name } for every street below from the layout's Z5 block (layouts/main_z5.lua, ZH.names): 75_map.lua 'apply' for main writes them into UI/MapRoadNames' NAMES. The places are not written anywhere yet: yours to place.",
+ "streets": [
+  {
+   "chain": "HelixCyanN",
+   "name": "Cyan Way",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "AB",
+   "mid": [
+    11995.6,
+    -5089.8
+   ]
+  },
+  {
+   "chain": "HelixCyanS",
+   "name": "Cyan Way",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "AB",
+   "mid": [
+    11985.0,
+    -3981.7
+   ]
+  },
+  {
+   "chain": "HelixMagentaN",
+   "name": "Magenta Way",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "A",
+   "mid": [
+    12292.8,
+    -5214.8
+   ]
+  },
+  {
+   "chain": "HelixMagentaS",
+   "name": "Magenta Way",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "A",
+   "mid": [
+    12282.8,
+    -3850.1
+   ]
+  },
+  {
+   "chain": "HelixAeroW",
+   "name": "Aero East",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "ABC",
+   "mid": [
+    11708.0,
+    -4544.0
+   ],
+   "same_as_chain": "AeroEast",
+   "note": "AeroEast's line, in four pieces: show the name the map gives today's AeroEast (it has none today); 'Aero East' if none"
+  },
+  {
+   "chain": "HelixAeroC1",
+   "name": "Aero East",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "ABC",
+   "mid": [
+    12288.0,
+    -4544.0
+   ],
+   "same_as_chain": "AeroEast",
+   "note": "AeroEast's line, in four pieces: show the name the map gives today's AeroEast (it has none today); 'Aero East' if none"
+  },
+  {
+   "chain": "HelixAeroC2",
+   "name": "Aero East",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "ABC",
+   "mid": [
+    12288.0,
+    -4544.0
+   ],
+   "same_as_chain": "AeroEast",
+   "note": "AeroEast's line, in four pieces: show the name the map gives today's AeroEast (it has none today); 'Aero East' if none"
+  },
+  {
+   "chain": "HelixAeroE",
+   "name": "Aero East",
+   "rank": "boulevard",
+   "width": 52.0,
+   "traffic_sets": "ABC",
+   "mid": [
+    12748.0,
+    -4544.0
+   ],
+   "same_as_chain": "AeroEast",
+   "note": "AeroEast's line, in four pieces: show the name the map gives today's AeroEast (it has none today); 'Aero East' if none"
+  },
+  {
+   "chain": "HelixRungNa",
+   "name": "North Rung",
+   "rank": "street",
+   "width": 36.0,
+   "traffic_sets": "",
+   "mid": [
+    12090.2,
+    -5071.8
+   ]
+  },
+  {
+   "chain": "HelixRungNb",
+   "name": "North Rung",
+   "rank": "street",
+   "width": 36.0,
+   "traffic_sets": "",
+   "mid": [
+    12238.7,
+    -5140.4
+   ]
+  },
+  {
+   "chain": "HelixRungSa",
+   "name": "South Rung",
+   "rank": "street",
+   "width": 36.0,
+   "traffic_sets": "",
+   "mid": [
+    12080.5,
+    -3997.5
+   ]
+  },
+  {
+   "chain": "HelixRungSb",
+   "name": "South Rung",
+   "rank": "street",
+   "width": 36.0,
+   "traffic_sets": "",
+   "mid": [
+    12229.2,
+    -3925.7
+   ]
+  },
+  {
+   "chain": "HelixLaneLaba",
+   "name": "Lab Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    11884.2,
+    -4687.2
+   ]
+  },
+  {
+   "chain": "HelixLaneLabb",
+   "name": "Lab Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    11926.8,
+    -4895.1
+   ]
+  },
+  {
+   "chain": "HelixLaneCapea",
+   "name": "Cape Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    12647.4,
+    -4332.1
+   ]
+  },
+  {
+   "chain": "HelixLaneCapeb",
+   "name": "Cape Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    12499.0,
+    -4020.8
+   ]
+  },
+  {
+   "chain": "HelixLaneDocka",
+   "name": "Dock Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    12378.5,
+    -5348.5
+   ]
+  },
+  {
+   "chain": "HelixLaneDockb",
+   "name": "Dock Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    12205.8,
+    -5575.5
+   ]
+  },
+  {
+   "chain": "HelixLaneGardena",
+   "name": "Garden Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    11842.9,
+    -4033.6
+   ]
+  },
+  {
+   "chain": "HelixLaneGardenb",
+   "name": "Garden Lane",
+   "rank": "lane",
+   "width": 24.0,
+   "traffic_sets": "",
+   "mid": [
+    11731.9,
+    -3840.9
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "DOUBLE HELIX",
+   "rank": "quarter",
+   "x": 12288.0,
+   "z": -4964.0,
+   "note": "Halo City's east side, the re-laid district (as BOWLINE / STARBURST / SEA FAN / HIGHSTEP)"
+  },
+  {
+   "name": "HALO GREEN",
+   "rank": "landmark",
+   "x": 12288.0,
+   "z": -4544.0,
+   "note": "the square between the two lit crossings: the plaza, its fountain (a small double helix), the lawns"
+  },
+  {
+   "name": "THE RING",
+   "rank": "landmark",
+   "x": 12288.0,
+   "z": -4544.0,
+   "note": "an upright ring 110 across astride Aero East in HALO GREEN"
+  },
+  {
+   "name": "DOCK BRIDGE",
+   "rank": "small place",
+   "x": 12025.9,
+   "z": -5337.4,
+   "note": "HelixMagentaN over HelixCyanN, 22 clear"
+  },
+  {
+   "name": "LAB BRIDGE",
+   "rank": "small place",
+   "x": 12250.7,
+   "z": -4851.2,
+   "note": "HelixCyanN over HelixMagentaN, 22 clear"
+  },
+  {
+   "name": "CAPE BRIDGE",
+   "rank": "small place",
+   "x": 12245.9,
+   "z": -4217.4,
+   "note": "HelixMagentaS over HelixCyanS, 22 clear"
+  },
+  {
+   "name": "GARDEN BRIDGE",
+   "rank": "small place",
+   "x": 12010.8,
+   "z": -3730.5,
+   "note": "HelixCyanS over HelixMagentaS, 22 clear"
+  }
+ ],
+ "gone": {
+  "chains": [
+   "AeroEast",
+   "Av9800N",
+   "Av9800S",
+   "St0E",
+   "St1152E"
+  ],
+  "note": "City 2 chains taken out of the road data (and of the map's roads): AeroEast's line goes on as HelixAeroW / C1 / C2 / E"
+ },
+ "shortened": {
+  "OuterN": "now ends at C2G9430_m550 (the Outer Avenue's east part is Cyan Way)",
+  "OuterS": "now starts at C2G9430_1702"
+ },
+ "not_named": {
+  "lots": [
+   "HALO CITY BANK",
+   "ROBOT WORKS",
+   "BALLOON OUTFITTER"
+  ],
+  "note": "the bank's and two shops' lots are plain squares for a later job: NO name or sign on the map until they are built"
+ }
+}

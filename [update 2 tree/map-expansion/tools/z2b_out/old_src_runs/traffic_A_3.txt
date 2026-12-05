@@ -1,0 +1,6 @@
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 11: 2476 cars, 83 tours (4 empty), 0 dropped, 0 forced, attempt 1, 27.6 s | JStarN 1.3, JStarS 1.6, JStarCircus 1.3, JStarFeedE 0.6, JStarFeedW 0.3, JStrip 6.4, JSt0_0 1.2, JSt2_0 2.0
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 12: 2488 cars, 83 tours (2 empty), 0 dropped, 0 forced, attempt 1, 26.4 s | JStarN 1.6, JStarS 1.8, JStarCircus 1.5, JStarFeedE 0.8, JStarFeedW 0.4, JStrip 7.0, JSt0_0 1.3, JSt2_0 2.3
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 13: 2475 cars, 80 tours (4 empty), 0 dropped, 0 forced, attempt 2, 64.2 s | JStarN 1.4, JStarS 1.8, JStarCircus 1.4, JStarFeedE 0.8, JStarFeedW 0.4, JStrip 6.7, JSt0_0 1.1, JSt2_0 2.7
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 14: 2502 cars, 83 tours (2 empty), 0 dropped, 0 forced, attempt 3, 93.8 s | JStarN 1.3, JStarS 1.9, JStarCircus 1.4, JStarFeedE 0.8, JStarFeedW 0.3, JStrip 6.5, JSt0_0 1.2, JSt2_0 2.2
+tools/z2b_out/RoadNetwork_z2b_A.lua.txt seed 15: 2498 cars, 76 tours (4 empty), 0 dropped, 0 forced, attempt 5, 152.4 s | JStarN 1.2, JStarS 1.5, JStarCircus 1.2, JStarFeedE 0.5, JStarFeedW 0.3, JStrip 6.0, JSt0_0 1.1, JSt2_0 1.9
+SUMMARY tools/z2b_out/RoadNetwork_z2b_A.lua.txt seeds 11 .. 15: every tour scheduled in 5 of 5, within 3 attempts in 4

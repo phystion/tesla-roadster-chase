@@ -1,0 +1,29 @@
+src  seeds 30 (0..29): every tour scheduled 29 of 30 (97 %), within 3 attempts 21 (70 %); forced turns 0; cars 2483 .. 2527 (mean 2507); tours mean 84.0; CPU mean 121 s; seeds with drops: 20 (1)
+       Coral Key's grid streets: 47.1 cars on 24300 studs = 1.94 per 1,000
+       Coral Key's avenues: 40.3 cars on 20460 studs = 1.97 per 1,000
+       Coral Key's links: 12.1 cars on 5120 studs = 2.36 per 1,000
+B    seeds 30 (0..29): every tour scheduled 27 of 30 (90 %), within 3 attempts 12 (40 %); forced turns 0; cars 2475 .. 2525 (mean 2502); tours mean 79.6; CPU mean 159 s; seeds with drops: 11 (1), 18 (1), 20 (1)
+       Sea Fan's spine: 5.5 cars on 1561 studs = 3.51 per 1,000
+       the outer crescent: 4.9 cars on 3022 studs = 1.63 per 1,000
+       Beach Drive: 4.0 cars on 2596 studs = 1.53 per 1,000
+       Coral Key's grid streets: 34.5 cars on 17010 studs = 2.03 per 1,000
+       Coral Key's avenues: 31.9 cars on 14880 studs = 2.14 per 1,000
+       Coral Key's links: 11.9 cars on 5120 studs = 2.33 per 1,000
+C    seeds 30 (0..29): every tour scheduled 30 of 30 (100 %), within 3 attempts 19 (63 %); forced turns 0; cars 2476 .. 2522 (mean 2496); tours mean 79.9; CPU mean 122 s; seeds with drops: none
+       Sea Fan's spine: 5.5 cars on 1561 studs = 3.50 per 1,000
+       Beach Drive: 4.0 cars on 2596 studs = 1.52 per 1,000
+       Coral Key's grid streets: 35.1 cars on 17010 studs = 2.06 per 1,000
+       Coral Key's avenues: 32.2 cars on 14880 studs = 2.16 per 1,000
+       Coral Key's links: 11.9 cars on 5120 studs = 2.33 per 1,000
+D    seeds 30 (0..29): every tour scheduled 29 of 30 (97 %), within 3 attempts 19 (63 %); forced turns 0; cars 2469 .. 2515 (mean 2490); tours mean 78.7; CPU mean 102 s; seeds with drops: 28 (1)
+       Beach Drive: 3.9 cars on 2596 studs = 1.49 per 1,000
+       Coral Key's grid streets: 34.5 cars on 17010 studs = 2.03 per 1,000
+       Coral Key's avenues: 31.9 cars on 14880 studs = 2.14 per 1,000
+       Coral Key's links: 11.7 cars on 5120 studs = 2.29 per 1,000
+flatB seeds 30 (0..29): every tour scheduled 27 of 30 (90 %), within 3 attempts 12 (40 %); forced turns 0; cars 2475 .. 2525 (mean 2502); tours mean 79.6; CPU mean 154 s; seeds with drops: 11 (1), 18 (1), 20 (1)
+       Sea Fan's spine: 5.5 cars on 1561 studs = 3.51 per 1,000
+       the outer crescent: 4.9 cars on 3021 studs = 1.63 per 1,000
+       Beach Drive: 4.0 cars on 2596 studs = 1.53 per 1,000
+       Coral Key's grid streets: 34.5 cars on 17010 studs = 2.03 per 1,000
+       Coral Key's avenues: 31.9 cars on 14880 studs = 2.14 per 1,000
+       Coral Key's links: 11.9 cars on 5120 studs = 2.33 per 1,000

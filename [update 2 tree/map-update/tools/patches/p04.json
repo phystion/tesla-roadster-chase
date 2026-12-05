@@ -1,0 +1,11 @@
+[
+  {
+    "file": "build/22_features.lua",
+    "edits": [
+      {
+        "old": "\t\t-- lit lane marker over the island's nose (no Neon)\n\t\tfor _, e in { -1, 1 } do\n\t\t\tL.sign({ Name = \"IslandNose\", Size = V3(3, 1.4, 0.4), CFrame = CFrame.lookAt(ic + V3(0, 1.6, 0) + f.along * (e * 17.2), ic + V3(0, 1.6, 0) + f.along * (e * 20)), Color = C.LineYellow, Parent = folder, Light = false })\n\t\tend",
+        "new": "\t\t-- a yellow nose plate on each end of the island (matte: no Neon, no gui)\n\t\tfor _, e in { -1, 1 } do\n\t\t\tL.neon({ Name = \"IslandNose\", Size = V3(3, 1.4, 0.4), CFrame = CFrame.lookAt(ic + V3(0, 1.6, 0) + f.along * (e * 17.2), ic + V3(0, 1.6, 0) + f.along * (e * 20)), Color = C.LineYellow, Parent = folder })\n\t\tend"
+      }
+    ]
+  }
+]

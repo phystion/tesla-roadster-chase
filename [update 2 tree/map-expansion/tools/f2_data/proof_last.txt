@@ -1,0 +1,38 @@
+MOUTHS (the staged slip builder, open, on the dump's barriers):
+  noses: 79 standing -> 0 (kept in ServerStorage.MXRemoved.RoadFixes)
+  barrier pieces inside a join's interior (between its two lanes): 170 -> not laid again / moved away
+  barrier ends at a ramp's corridor: 152 flared (16 studs turned 2 out, 1 in 8), 1 pieces shifted 2 out (too short), traffic side unclear 0
+  interior pieces by line: WRing 46, CRing 44, ERing 26, NorthSpur 14, BeltS 8, BeltN 6, Eastway 6, Westway 4, HaloBridgeNorth 2, HaloSpurStub0 2, HaloSpurStub1 2, NorthSpurStub0 2, CoastBridgeStub1 2, HaloBridgeStub1 2, WestwayBridgeStub1 2, EastwayBridgeStub1 2
+  the North Spur piece across JSkyLink's mouth (x -666, z -5932 .. -5906): inside MXNS_32's interior: goes with the mouth
+  every flare: end face's least distance to a slip lane's deck 1.16 (0.3 wanted at least); flares nearer than 0.3: 0; flares steeper than 1 in 8 or under 12 long: 0
+FLOORS (73's own corner polygons, tools/f2_data/corners.json; the slip pieces as laid from today's road data: 1677, of which the dump holds 1620)
+  158 corner polygons, 156 laid (526 triangles = 1052 wedges, 27427 studs^2), 2 left by the live test (the slip lane not where the road data puts it): C133|MXSKY_001 exit, C133|MXSKY_001 merge
+  corner paving over a slip piece's top face: worst corner 0.0181 studs^2, all corners 0.5194 studs^2 (butted to the lanes' edges)
+  roads whose deck starts past the highway's edge: 0 (73 measures it in the place: a strip tucked under both decks where one does)
+  each join's interior beyond the highway's deck, every 1.0 studs: 204004 points; BEFORE (as dumped) 26263 lower than 0.3 under the deck or with no floor; AFTER 0 (worst 0.00)
+  steps from the paving to a deck or slip piece beside it: 12128 boundary points, worst 0.050 (0.05 at most wanted)
+ENDS (every barrier line but a slip join's; the dump's barriers + the bays', stops' and road stunts' own):
+  4734 ends: 46 in a slip join's zone (the slip builder's), 4528 held (joints), 12 paired across a corner, 67 no floor in front, 0 covered, 32 traffic side unclear
+  to change: 8 gaps under 14 from a free end along its line to another barrier's end or side, floor in front (closed: one piece each), 6 collinear steps over 0.3 (a taper), 21 corners where two lines end in each other (the notch filled: two wedges), 45 free ends met along the line (flared), 2 free ends of pieces too short for a flare (turned whole)
+  by line: corner Eastway 4, corner HaloBridgeNorth 1, corner HaloSpur 4, corner MesaRoad 6, corner NorthSpur 4, corner Westway 2, free Bayline 1, free BeltN 6, free BeltS 6, free CoastBridgeStub0 1, free EastViaduct 2, free MesaRoadStub0 2, free MesaRoadStub1 2, free SkyIsletSpur 2, free SkyRoadStub1 2, free Skyway 2, free SouthLink 2, free WestwayStub0 1, free halftube_1 2, free halftube_2 2, free kickwall_1 2, free kickwall_2 1, free longwall_1 3, free longwall_2 2, free wave_1 3, free wave_2 1, gap BeltN 1, gap BeltS 1, gap Halo0 1, gap Halo1 1, gap Halo2 1, gap Halo3 1, gap Halo4 1, gap Halo5 1, step Halo0 1, step Halo1 1, step Halo2 1, step Halo3 1, step Halo4 1, step Halo5 1, turn Bayline 1, turn ZHarborLine 1
+  of the gaps, 6 across a corner (two free ends of lines meeting at 20+ degrees, the corner's inside their traffic side; flares would open it wider):
+    City2.Halo0 end (10557, 41.5, -4752) + City2.Skyway0 end (10553, 41.5, -4750): 4.51 apart
+    City2.Halo1 end (10573, 41.5, -4779) + City2.Skyway0 end (10572, 41.5, -4783): 4.55 apart
+    City2.Halo2 end (11323, 41.5, -4779) + City2.Skyway2 end (11324, 41.5, -4783): 4.55 apart
+    City2.Halo3 end (11339, 41.5, -4752) + City2.Skyway2 end (11343, 41.5, -4750): 4.51 apart
+    City2.Halo4 end (10963, 41.5, -4102) + City2.Skyway4 end (10967, 41.5, -4099): 4.51 apart
+    City2.Halo5 end (10933, 41.5, -4102) + City2.Skyway4 end (10929, 41.5, -4099): 4.51 apart
+  parts the ends add: about 148 (73 caps it at 500)
+PADS (the dump's plates; the four-lane highways of today):
+  boost plates dumped: 157 (12 with chevrons: the game's own six at Map.LoopBoosts, the glide rows' own three; left); bare: 145
+  -> 99: 46 pairs on a 28-wide side road merged onto its middle (in the place 68_rural_places.lua has since laid these as 46 game pads: "pads" leaves them), 40 highway pads on the dashed line between their carriageway's two lanes (16: a 20-wide pad spans both lanes, 6 .. 26), 11 on a bay's or stop's apron, 2 loop entry pads given their chevrons where they stand
+  footprint over a deck at the middle and all four corners: 99 of 99 (none off); the deck about the plate's fitted plane: worst 0.005 (the plate's top 0.07 over that plane: 0.03 .. 0.1 holds up to 0.03)
+  highway pads moved across onto 16: 40 of 40 (59_fun.lua laid them at 16.5, the old six-lane middle); over the centre strip or the edge line after: 0
+LANES:
+  JTowerRing: 60 lane boxes; 19 meet the island's bounding square (what the lane scan's GetPartBoundsInBox saw), 0 meet the island itself (radius 34): its lanes are clear
+  JWelcomeRing: 60 lane boxes; 19 meet the island's bounding square (what the lane scan's GetPartBoundsInBox saw), 0 meet the island itself (radius 34): its lanes are clear
+  the stop signs, the signal pole and the trees are not in the dump: 73 "lanes" finds them by the same lane boxes in the place, and "check" counts them
+BUDGET (parts added; 2,500 at most):
+  mouths 153 (flare pieces; the trimmed copies replace the slip builder's own copies one for one), floors 1052, ends about 148, pads 369 in the place today (691 on the dump's plates: the side roads' pairs since rebuilt by 68), lanes: a few replacement trees
+  removed from the map (kept): 79 noses, 170 barrier pieces inside mouths, 145 bare plates (92 of them since replaced by 68 in the place)
+  total added: about 1722

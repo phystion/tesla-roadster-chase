@@ -1,0 +1,93 @@
+ROADS_LOADER = """----------------------------------------------------------------------------------------
+-- ([MAPS] Testing Server) THIS map's roads, in place of the main game's own (everything between here and the lookup tables is
+-- cut by maps-server/tools/patches.py). ReplicatedStorage.MapsRoads (made per map by maps-server/tools/mapscan.lua from its
+-- scan of the drivable ground): return { speed, nodes = "x,y,z;...", edges = "a,b,width,k;..." }, nodes on the road surface,
+-- k = r a road the street cars drive, x a dead end (no street cars; the police may use it). No such module in the place: no
+-- roads at all (Shared/MapsServer then keeps "roads" and "traffic" off). kind = "road" (street cars, one lane each way) or
+-- "highway" (the express traffic: dense, never stops; two lanes each way where the road is 40+ wide).
+----------------------------------------------------------------------------------------
+do
+	local src = game:GetService("ReplicatedStorage"):FindFirstChild("MapsRoads")
+	local okData, data = pcall(function(): any
+		return if src and src:IsA("ModuleScript") then require(src) else nil
+	end)
+	-- (the text is in child modules N1, N2 .. and E1, E2 .., each a piece: joined before reading)
+	local function gather(prefix: string): string
+		local t = {}
+		local i = 1
+		while src do
+			local c = src:FindFirstChild(prefix .. i)
+			if not c or not c:IsA("ModuleScript") then
+				break
+			end
+			table.insert(t, require(c) :: any)
+			i += 1
+		end
+		return table.concat(t)
+	end
+	if okData and type(data) == "table" then
+		if type(data.nodes) ~= "string" then
+			data.nodes = gather("N")
+		end
+		if type(data.edges) ~= "string" then
+			data.edges = gather("E")
+		end
+		local speed = tonumber(data.speed) or 60
+		local kind = if data.kind == "highway" then "highway" else "road"
+		local count = 0
+		for x, y, z in string.gmatch(data.nodes, "(-?[%d%.]+),(-?[%d%.]+),(-?[%d%.]+)") do
+			count += 1
+			node("M" .. count, tonumber(x) :: number, (tonumber(y) :: number) - RoadNetwork.ROAD_TOP, tonumber(z) :: number)
+		end
+		for a, b, w, k in string.gmatch(if type(data.edges) == "string" then data.edges else "", "(%d+),(%d+),(%d+),(%a)") do
+			if Nodes["M" .. a] and Nodes["M" .. b] then
+				-- (a highway 40+ wide: two lanes each way. The express traffic never puts two single cars behind each other in one
+				-- lane, so with one lane each way a whole route holds ONE car)
+				local width = tonumber(w) :: number
+				addEdge("M" .. a, "M" .. b, {
+					kind = kind, lanes = if kind == "highway" and width >= 40 then 4 else 2, width = width, speed = speed, traffic = k == "r", road = "Road",
+				})
+			end
+		end
+	end
+	local map = workspace:FindFirstChild("Map")
+	local mn, mx = map and map:GetAttribute("WorldMin"), map and map:GetAttribute("WorldMax")
+	RoadNetwork.WorldBounds = {
+		min = if typeof(mn) == "Vector3" then mn else V(-100000, -2000, -100000),
+		max = if typeof(mx) == "Vector3" then mx else V(100000, 4000, 100000),
+	}
+	RoadNetwork.SeaLevel = -100000
+end
+
+"""
+
+
+def road_network(text):
+    """Shared/RoadNetwork for the testing server: its header (constants, node / addEdge / chain), THIS map's roads loaded from
+    ReplicatedStorage.MapsRoads, then the main file's own helpers from "Lookup tables" on, with no lights and no slip roads."""
+    lines = text.split(chr(10))
+    h_end = next(i for i, l in enumerate(lines) if l.startswith("-- City grid")) - 1
+    t_start = next(i for i, l in enumerate(lines) if l.startswith("-- Lookup tables")) - 1
+    tail = lines[t_start:]
+    out, skip = [], False
+    done = {"signals": 0, "slip": 0}
+    for l in tail:
+        if skip:
+            if l == "}":
+                skip = False
+            continue
+        if l.startswith("RoadNetwork.Signals = {"):
+            out.append("RoadNetwork.Signals = {} -- ([MAPS] Testing Server: no lights known for this map)")
+            done["signals"] += 1
+        elif l.startswith("local SLIP_ROADS_BUILT = {"):
+            out.append("local SLIP_ROADS_BUILT = {} -- ([MAPS] Testing Server: none)")
+            done["slip"] += 1
+            skip = not l.rstrip().endswith("}")
+        else:
+            out.append(l)
+    if done != {"signals": 1, "slip": 1}:
+        raise SystemExit("RoadNetwork transform: the main file changed shape: %r" % done)
+    return chr(10).join(lines[:h_end]) + chr(10) + ROADS_LOADER + chr(10).join(out)
+
+
+TRANSFORMS = {"src/Shared/RoadNetwork.lua": road_network}

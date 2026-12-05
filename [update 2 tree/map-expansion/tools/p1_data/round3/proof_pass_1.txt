@@ -1,0 +1,33 @@
+samples 990633; coverage failures 8489, height 6733, on a carriageway 3532; survey tests: {'blocker': 456, 'body': 11, 'floor': 4988}
+  what: {'along floor:sidewalk': 3594, 'kerb floor:sidewalk': 1374, 'along blocker:Court': 205, 'along blocker:CarPark': 92, 'along blocker:Bldg_B_Bot_c90o_Window_a_trim': 24, 'along blocker:Bldg_B_Bot_15_Door_a_trim': 24, 'along blocker:Bldg_B_Bot_15_Window_a_trim': 24, 'along blocker:Bldg_A_Bot_15_Wall_a_wall': 20, 'turn floor:sidewalk': 20, 'kerb blocker:w': 18, 'turn blocker:Court': 14, 'along blocker:w': 12, 'along blocker:Quarterdeck': 9, 'along blocker:Bldg_B_Bot_c90o_Window_a_wall': 9, 'turn blocker:CarPark': 5, 'along body:Pole': 4}
+along legs sampled 3662, legs failing 275 ({'cov': 5078, 'road': 881, 'blocker': 419, 'body': 4, 'height': 4743, 'floor': 3594})
+other pieces (kerb walks, corner turns): samples 191254; failures {('kerb', 'cov'): 2774, ('kerb', 'road'): 2426, ('kerb', 'height'): 1968, ('kerb', 'floor'): 1374, ('kerb', 'body'): 3, ('kerb', 'blocker'): 18, ('turn', 'road'): 225, ('turn', 'blocker'): 19, ('turn', 'body'): 4, ('turn', 'height'): 22, ('turn', 'floor'): 20, ('turn', 'cov'): 637}; corners failing 101, crossings failing 82
+height error (part top - plan - 0.4): n 864061, min -3.98, 1% -0.48, median -0.00, 99% 0.40, max 3.97; |err| <= 0.25: 96.6 %, <= 0.5: 98.2 %
+worst height error (-3.984619891826922, ('along', 'TL6|L|51', -14555.4, 17.5, -1545.4))
+worst coverage miss (43.307557942587444, ('along', 'TC1e|R|21', -14110.7, -957.9))
+wrote C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\tools\p1_data\proof_off.json 275 leg offs, 101 corners, 82 crossings (all passes)
+   TC1e|R|4 {'height': 135, 'floor': 135} of 135
+   TC1e|L|4 {'height': 135, 'floor': 135} of 135
+   TC1e|R|10 {'height': 132, 'floor': 132} of 135
+   TC1e|L|10 {'height': 129, 'floor': 129} of 135
+   TL6|R|52 {'height': 120, 'floor': 120} of 120
+   TL6|L|52 {'height': 120, 'floor': 120} of 120
+   TL6|R|56 {'height': 120, 'floor': 120} of 120
+   TL6|L|56 {'height': 120, 'floor': 120} of 120
+   TL7|R|46 {'height': 117, 'floor': 117} of 117
+   TL7|L|46 {'height': 117, 'floor': 117} of 117
+   TL7|L|47 {'height': 117, 'floor': 117} of 117
+   TL7|L|40 {'height': 114, 'floor': 114} of 117
+   TL6|R|57 {'height': 102, 'floor': 102, 'cov': 18} of 120
+   TL6|L|57 {'height': 102, 'floor': 102, 'cov': 18} of 120
+   TL7|R|40 {'height': 111, 'floor': 111} of 117
+   TC1e|R|9 {'height': 135, 'floor': 81} of 135
+   TC1e|L|9 {'height': 135, 'floor': 81} of 135
+   TL7|R|41 {'height': 117, 'floor': 99} of 117
+   CZPlover|L|5 {'height': 108, 'floor': 108} of 330
+   CZSandpiper|R|5 {'height': 108, 'floor': 108} of 330
+   CZPlover|R|5 {'height': 102, 'floor': 102} of 330
+   TC1e|L|3 {'height': 94, 'floor': 94} of 105
+   TC1e|R|3 {'height': 90, 'floor': 90} of 105
+   TL6|L|51 {'cov': 63, 'height': 48, 'floor': 48} of 120
+   TC2Nc1|R|7 {'height': 78, 'floor': 78} of 129

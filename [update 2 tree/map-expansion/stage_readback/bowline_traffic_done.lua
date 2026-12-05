@@ -1,0 +1,4 @@
+west net: RoadNetwork (net): 407349 -> 407059 bytes, 912 new nodes, 157 chains, WorldBounds max x 15412
+rural net: RoadNetwork (net): 407059 -> 407060 bytes, 1797 new nodes, 27 chains, WorldBounds max x 24212
+G1 (switch ON): finished true error nil; cars 2567 tours 86 dropped 2 forcedTurns 0 cpu 23.18444830000226 attempt 3 nodes 5210 edges 5535 emptyTours 4
+cars on the district's and the avenues' roads: WAv6 10, WAv3 7, WAv8 5, EWAv1 5, EWAv3 5, WAv1 5, WAv7 5, EWAv2 4, WAv4 4, TL6 2, TL9 2, TC1f 2, WAv2 2, WAv5S 1, WAv5N 1, WDiagT3 1, WDiagT5 1, WDiagT1 1, WDiagT2 1, WDiagT4 1, WDiag7W 1, WDiag8W 1, WDiag7E 1, WDiag6E 1, TC1a 1, TC1e2 0, TC1e1 0, TC1b2 0, TC1b1 0, TC1c2 0, TC1c1 0, TC1d2 0, TC1d1 0

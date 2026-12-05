@@ -1,0 +1,8 @@
+samples 895242; coverage failures 0, height 0, on a carriageway 0; survey tests: {}
+  what: {}
+along legs sampled 3217, legs failing 0 ({})
+other pieces (kerb walks, corner turns): samples 155889; failures {}; corners failing 0, crossings failing 0
+height error (part top - plan - 0.4): n 796514, min -1.16, 1% -0.27, median -0.00, 99% 0.24, max 1.16; |err| <= 0.25: 97.9 %, <= 0.5: 99.4 %
+worst height error (1.1553557092030835, ('along', 'TL9|R|18', -13602.2, -5.0, -683.1))
+worst coverage miss (0.0, None)
+wrote C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\tools\p1_data\proof_off.json 275 leg offs, 101 corners, 82 crossings (all passes)

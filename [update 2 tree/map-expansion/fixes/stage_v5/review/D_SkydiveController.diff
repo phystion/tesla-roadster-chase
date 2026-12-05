@@ -1,0 +1,436 @@
+diff --git a/pre/src/Client/Controllers/SkydiveController.lua b/src/Client/Controllers/SkydiveController.lua
+index 8d3e4a1..e99f232 100644
+--- a/pre/src/Client/Controllers/SkydiveController.lua
++++ b/src/Client/Controllers/SkydiveController.lua
+@@ -33,3 +33,3 @@
+ --   SkydiveController.switch()             THE SWITCH
+---   SkydiveController.buy()                the launch pad's card: buy the parachute (the server then starts the intro)
++--   (V5 2026-11-28: SkydiveController.buy() and the pad's card are gone: no sale outside the shop)
+ -- SKYDIVE 4 2026-11-27 (contract V4: [update 2 tree/map-expansion/contracts/V4_skydive_high_varied.md, report reports/V4_C.md):
+@@ -39,2 +39,12 @@
+ -- canopy there; the server refuses it too). The flight itself is unchanged: Skydive.step's numbers are S's.
++-- V5 2026-11-28 (design reports/V5_design.md G4, G5, D10, D13, D14; job D): THE GLIDER. (1) The canopy is the diver's
++-- equipped glider (player attribute SkyGlider; none = Classic), built, posed and taken away by Shared/Gliders (one module for
++-- every style, the dive's and the shop's); the open (Look.Canopy.Open) and the sway (Look.Canopy.Sway) are as before. (2) THE
++-- SWITCH works at any height, any time (S's Skydive.canOpen / canCut: only the 0.35 s debounce); every hand switch calls
++-- Skydive.markSwitch first. (3) THE FLOOR: every frame one ray down (Canopy.Ray studs) sets d.floor: a course dive
++-- max(AutoOpenY, the ground under the body + AutoOpenH), a free dive the ground + AutoOpenH (nothing under the ray: the
++-- course's AutoOpenY / the free dive's last floor). (4) THE FREE DIVE (Net "start" with free = true; attribute SkyFree): the
++-- same rig, camera and glider; no ring count, no target (view.free). (5) THE SOUND (Shared/SkySfx, SkydiveConfig.Sfx: a row
++-- with id 0 plays nothing): windFall / windCanopy / flutter loops on the body, gliderOpen / gliderClose, a ring's own row by
++-- its kind (the old boost sound while that row's id is 0), landSoft / landThud. view.locked / view.low / view.offer are gone.
+ local Players = game:GetService("Players")
+@@ -52,2 +62,4 @@ local SkydiveView = require(Shared:WaitForChild("SkydiveView"))
+ local Config = require(Shared:WaitForChild("Config"))
++local Gliders = require(Shared:WaitForChild("Gliders")) -- V5 2026-11-28
++local SkySfx = require(Shared:WaitForChild("SkySfx")) -- V5 2026-11-28
+ 
+@@ -68,4 +80,10 @@ local TEARDOWN_FLAT, TEARDOWN_DOWN = 16, 20
+ local BEGIN_WAIT = 2.0
+--- SKYDIVE 4: no canopy above this (S's Canopy.OpenMaxY; nil in an older config = no ceiling)
+-local OPEN_MAX_Y: number? = KA.Canopy and tonumber(KA.Canopy.OpenMaxY) or nil
++-- V5 2026-11-28: THE FLOOR's ray (studs down) and its two heights; the sound's loops ease to their levels over LOOP_TAU s
++local FLOOR_RAY = (KA.Canopy and tonumber(KA.Canopy.Ray)) or 300
++local AUTO_Y = (KA.Canopy and tonumber(KA.Canopy.AutoOpenY)) or 220
++local AUTO_H = (KA.Canopy and tonumber(KA.Canopy.AutoOpenH)) or 60
++local NO_FLOOR = -1e6 -- (a free dive with nothing under the ray yet: no auto-open until the ground is in reach)
++local LOOP_TAU = 0.12
++local WIND_IN = 0.4 -- s the dive's wind takes to come up from the hold's level (V5_sounds.md rule 5)
++local WIND_FROM = 0.25
+ 
+@@ -75,2 +93,4 @@ type Rig = {
+ 	slowFor: number, switchAt: number, over: boolean, mass: number,
++	-- V5 2026-11-28: the free dive; the sound's three loops and their eased levels; the chain's pass count
++	free: boolean, t0: number, loops: { any }, lv3: { number }, chain: number,
+ }
+@@ -85,4 +105,5 @@ local view = {
+ 	first = false, -- the first dive ever (a word beside each glyph)
+-	canSwitch = false, low = false, -- THE SWITCH would act now / the canopy is under the cut-away's floor
+-	offer = nil :: any, -- { price, pad } the pad's card (armed without a parachute)
++	canSwitch = false, -- THE SWITCH would act now (V5: only the 0.35 s debounce holds it)
++	free = false, -- V5 2026-11-28: a free dive (EXIT in the air with a glider): no rings, no target
++	glider = "Classic", -- V5 2026-11-28: the glider this dive opens
+ 	boostAt = -math.huge, -- os.clock of the last ring's boost
+@@ -92,4 +113,4 @@ local view = {
+ 	-- SKYDIVE 4: the rings the server counted this dive (index -> true; the sky stage's rings go, the HUD's marker skips
+-	-- them), how many (a change = read again), and THE SWITCH locked (free fall above Canopy.OpenMaxY)
+-	passed = {} :: { [number]: boolean }, passedN = 0, locked = false,
++	-- them), how many (a change = read again)
++	passed = {} :: { [number]: boolean }, passedN = 0,
+ }
+@@ -230,2 +251,6 @@ local function teardown(sendLand: boolean)
+ 	bindSwitch(false)
++	-- V5 2026-11-28: the wind loops fade out under the landing's one-shot
++	for _, l in r.loops do
++		l.stop(0.3)
++	end
+ 	pcall(function()
+@@ -264,6 +289,7 @@ local function teardown(sendLand: boolean)
+ 	view.phase = nil
+-	view.canSwitch, view.low = false, false
+-	view.locked = false
++	view.canSwitch = false
+ 	if sendLand then
+ 		Net.send("Skydive", "land")
++		-- V5 2026-11-28: the touch-down's sound (under a glider / a free-fall landing)
++		SkySfx.play(if r.d.phase == "canopy" then "landSoft" else "landThud", if r.root.Parent then r.root else r.root.Position)
+ 		-- the landing: the camera's low sweep; under the canopy the body runs out a few steps the way it flew
+@@ -347,3 +373,12 @@ local function begin(data: any)
+ 	ao.CFrame = Skydive.orient(d, rootPart.Position).Rotation
+-	rig = { char = character, hum = humanoid, root = rootPart, att = att, lv = lv, ao = ao, d = d, slowFor = 0, switchAt = -math.huge, over = false, mass = mass }
++	-- V5 2026-11-28: a free dive's floor waits for the ground to be in the ray's reach; the sound's loops on the body
++	local free = data.free == true or player:GetAttribute("SkyFree") == true
++	if free then
++		d.floor = NO_FLOOR
++	end
++	local loops = { SkySfx.loop("windFall", rootPart), SkySfx.loop("windCanopy", rootPart), SkySfx.loop("flutter", rootPart) }
++	rig = {
++		char = character, hum = humanoid, root = rootPart, att = att, lv = lv, ao = ao, d = d, slowFor = 0, switchAt = -math.huge, over = false, mass = mass,
++		free = free, t0 = os.clock(), loops = loops, lv3 = { WIND_FROM, 0, 0 }, chain = 0,
++	}
+ 	view.diving = true
+@@ -351,4 +386,6 @@ local function begin(data: any)
+ 	view.rings = 0
+-	view.total = tonumber(data.total) or #Skydive.rings()
+-	view.need = tonumber(data.need) or (KA.Mission and KA.Mission.Need) or 10
++	view.free = free
++	view.glider = if type(data.glider) == "string" then data.glider else (player:GetAttribute("SkyGlider") or "Classic")
++	view.total = if free then 0 else (tonumber(data.total) or #Skydive.rings())
++	view.need = if free then 0 else (tonumber(data.need) or (KA.Mission and KA.Mission.Need) or 20)
+ 	view.quest = inQuest()
+@@ -361,2 +398,10 @@ end
+ 
++-- V5 2026-11-28: S's Skydive.markSwitch (an older Skydive without it: nothing)
++local function markSwitch(d: any)
++	local f = (Skydive :: any).markSwitch
++	if type(f) == "function" then
++		f(d)
++	end
++end
++
+ -- THE SWITCH: open the canopy / cut it away (the rules say whether it may; the server checks the same)
+@@ -370,2 +415,3 @@ function SkydiveController.switch()
+ 		if Skydive.canOpen(d) then
++			markSwitch(d) -- V5 2026-11-28 (a hand switch at or below the floor: no auto-open again this dive)
+ 			Skydive.open(d)
+@@ -374,4 +420,6 @@ function SkydiveController.switch()
+ 			Net.send("Skydive", "open")
++			SkySfx.play("gliderOpen", r.root)
+ 		end
+ 	elseif Skydive.canCut(d) then
++		markSwitch(d)
+ 		Skydive.cut(d)
+@@ -380,8 +428,3 @@ function SkydiveController.switch()
+ 		Net.send("Skydive", "cut")
+-	end
+-end
+-
+-function SkydiveController.buy()
+-	if view.offer then
+-		Net.send("Skydive", "buy")
++		SkySfx.play("gliderClose", r.root)
+ 	end
+@@ -418,2 +461,51 @@ local groundList: { Instance } = {}
+ 
++-- what the body's rays ignore: itself, the canopies, cars, local effects (filled once a frame)
++local GROUND_SKIP = { "Cars", "LocalTraffic", "LocalEffects", "MissionLocal" }
++local function fillGroundList(r: Rig)
++	table.clear(groundList)
++	table.insert(groundList, r.char)
++	table.insert(groundList, folder())
++	for _, name in GROUND_SKIP do
++		local f = workspace:FindFirstChild(name)
++		if f then
++			table.insert(groundList, f)
++		end
++	end
++	groundParams.FilterDescendantsInstances = groundList
++end
++
++-- V5 2026-11-28: THE DIVE'S WIND (V5_sounds.md): free fall = windFall 0.25 + 0.75 x the speed's share of the top dive speed
++-- (pitch 0.8 + 0.4 x it; a flare x 0.6), its first WIND_IN s coming up from the hold's level; under the glider windCanopy
++-- 0.15 + 0.35 x the forward share and flutter 0.3 + 0.5 x it. Each loop eases to its level (LOOP_TAU); SkySfx writes a value
++-- only when it moved by 0.02. No table, no Instance per frame.
++local function soundStep(r: Rig, dt: number)
++	local d = r.d
++	local loops, lv3 = r.loops, r.lv3
++	local a, b, c = 0, 0, 0
++	local pitch = 1
++	if d.phase == "fall" then
++		local top = K.Fall.Down * K.Fall.DiveMul
++		local share = math.clamp(d.v.Magnitude / math.max(top, 1), 0, 1)
++		a = 0.25 + 0.75 * share
++		if (tonumber(d.lean) or 0) < -0.5 then
++			a *= 0.6
++		end
++		local k = math.clamp((os.clock() - r.t0) / WIND_IN, 0, 1)
++		a = WIND_FROM + (a - WIND_FROM) * k
++		pitch = 0.8 + 0.4 * share
++	else
++		local fwd = (KA.Canopy and tonumber(KA.Canopy.SpeedForward)) or 110
++		local share = math.clamp(V3(d.v.X, 0, d.v.Z).Magnitude / math.max(fwd, 1), 0, 1)
++		b = 0.15 + 0.35 * share
++		c = 0.3 + 0.5 * share
++	end
++	local e = 1 - math.exp(-dt / LOOP_TAU)
++	lv3[1] += (a - lv3[1]) * e
++	lv3[2] += (b - lv3[2]) * e
++	lv3[3] += (c - lv3[3]) * e
++	loops[1].set(lv3[1], pitch)
++	loops[2].set(lv3[2], 1)
++	loops[3].set(lv3[3], 1)
++end
++
+ local function stepRig(dt: number)
+@@ -446,2 +538,11 @@ local function stepRig(dt: number)
+ 	d.p = pos
++	-- V5 2026-11-28: THE FLOOR from one ray down (the list of what the body ignores is the touch-down's, below)
++	fillGroundList(r)
++	local below = workspace:Raycast(pos, V3(0, -FLOOR_RAY, 0), groundParams)
++	if below then
++		local ground = below.Position.Y
++		d.floor = if r.free then ground + AUTO_H else math.max(AUTO_Y, ground + AUTO_H)
++	elseif not r.free then
++		d.floor = AUTO_Y
++	end
+ 	local wasFall = d.phase == "fall"
+@@ -451,2 +552,3 @@ local function stepRig(dt: number)
+ 		Net.send("Skydive", "open") -- (opened by itself at the floor)
++		SkySfx.play("gliderOpen", r.root)
+ 	end
+@@ -459,15 +561,4 @@ local function stepRig(dt: number)
+ 	view.canSwitch = if d.phase == "fall" then Skydive.canOpen(d) else Skydive.canCut(d)
+-	view.low = d.phase == "canopy" and pos.Y < K.Canopy.CutMinY
+-	view.locked = d.phase == "fall" and OPEN_MAX_Y ~= nil and pos.Y > (OPEN_MAX_Y :: number)
+-	-- touched something under the feet (ground, sand, water)?
+-	table.clear(groundList)
+-	table.insert(groundList, r.char)
+-	table.insert(groundList, folder())
+-	for _, name in { "Cars", "LocalTraffic", "LocalEffects", "MissionLocal" } do
+-		local f = workspace:FindFirstChild(name)
+-		if f then
+-			table.insert(groundList, f)
+-		end
+-	end
+-	groundParams.FilterDescendantsInstances = groundList
++	soundStep(r, dt)
++	-- touched something under the feet (ground, sand, water)? (the ignore list was filled for the floor's ray above)
+ 	local reach = r.hum.HipHeight + r.root.Size.Y / 2 + 0.6 + math.max(0, -r.root.AssemblyLinearVelocity.Y) * dt * 2
+@@ -493,4 +584,5 @@ end
+ type Look = {
+-	canopy: Model?, cells: { BasePart }, openT: number, openAt: number, joints: { [string]: any }, jointN: number, rescanAt: number,
+-	char: Model?, phase: string?, pose: any, trails: { Trail }, ribbons: { Trail }, extra: { Instance }, lines: { Instance },
++	glider: any?, -- V5 2026-11-28: a Shared/Gliders Rig (was: canopy Model + cells)
++	openT: number, openAt: number, joints: { [string]: any }, jointN: number, rescanAt: number,
++	char: Model?, phase: string?, pose: any, trails: { Trail }, extra: { Instance },
+ 	seed: number, sway: number,
+@@ -505,2 +597,10 @@ end
+ 
++local warned: { [string]: boolean } = {}
++local function warnOnce(key: string, ...: any)
++	if not warned[key] then
++		warned[key] = true
++		warn("[SkydiveController]", ...)
++	end
++end
++
+ local function paintColor(id: any): Color3
+@@ -576,59 +676,16 @@ end
+ 
++-- V5 2026-11-28 (design G4): THE GLIDER: the diver's equipped style (attribute SkyGlider; none = Classic) in the car's
++-- paint where the style takes it (Classic), built by Shared/Gliders (its two tip ribbons with it); its lines from the upper
++-- torso's top corners (SKYDIVE 3: they ride the Waist pose and clear the lifejacket's shoulders), the root when there is none
+ local function buildCanopy(p: Player, look: Look, root: BasePart)
+-	local L = K.Look.Canopy
+-	local m = Instance.new("Model")
+-	m.Name = "Canopy_" .. p.UserId
+-	local main = paintColor(p:GetAttribute("SkyPaint"))
+-	local cells = {}
+-	for k = 1, L.Cells do
+-		local c = Instance.new("Part")
+-		c.Name = "Cell"
+-		c.Size = V3(L.Chord, L.Thick, L.Depth)
+-		c.Anchored = true
+-		c.CanCollide, c.CanQuery, c.CanTouch = false, false, false
+-		c.CastShadow = false
+-		c.Material = Enum.Material.Fabric
+-		c.Color = if k % 2 == 1 then main else K.Look.White
+-		c.TopSurface, c.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+-		c.CFrame = root.CFrame
+-		c.Parent = m
+-		table.insert(cells, c)
+-	end
+-	-- lines from the outer cells and the middle to the shoulders (beams: no parts). SKYDIVE 3: from the upper torso's top
+-	-- corners (they ride the Waist pose and clear the lifejacket's shoulders), the root's shoulder height when there is none
++	local id = p:GetAttribute("SkyGlider")
++	local ok, g = pcall(Gliders.build, if type(id) == "string" then id else "Classic", paintColor(p:GetAttribute("SkyPaint")), folder())
++	if not ok then
++		warnOnce("glider", "the glider could not be built:", g)
++		return
++	end
+ 	local torso = look.char and look.char:FindFirstChild("UpperTorso")
+ 	local base: BasePart = if torso and torso:IsA("BasePart") then torso :: BasePart else root
+-	local sx = if base == root then 0.9 else base.Size.X * 0.42
+-	local sy = if base == root then 1.2 else base.Size.Y * 0.48
+-	local R = K.Look.Trails.Ribbon
+-	for _, row in { { 1, -1 }, { #cells, 1 }, { math.ceil(#cells / 2), -0.45 }, { math.ceil(#cells / 2), 0.45 } } do
+-		local cell = cells[row[1]]
+-		local a0 = Instance.new("Attachment")
+-		a0.Name = "SkydiveLine"
+-		a0.Position = V3(row[2] * sx, sy, 0)
+-		a0.Parent = base
+-		table.insert(look.lines, a0)
+-		local a1 = Instance.new("Attachment")
+-		a1.Position = V3(0, -L.Thick / 2, 0)
+-		a1.Parent = cell
+-		local b = Instance.new("Beam")
+-		b.Attachment0, b.Attachment1 = a0, a1
+-		b.Width0, b.Width1 = 0.08, 0.08
+-		b.Color = ColorSequence.new(K.Look.Line)
+-		b.FaceCamera = true
+-		b.Segments = 1
+-		b.Parent = cell
+-	end
+-	for _, k in { 1, #cells } do
+-		local cell = cells[k]
+-		local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+-		a0.Position, a1.Position = V3(0, 0, L.Depth / 2 - R.Width), V3(0, 0, L.Depth / 2)
+-		a0.Parent, a1.Parent = cell, cell
+-		local t = ribbon(a0, a1, R.Life, R.Transparency, cell)
+-		t.Enabled = true
+-		table.insert(look.ribbons, t)
+-	end
+-	m.Parent = folder()
+-	look.canopy = m
+-	look.cells = cells
++	Gliders.lines(g, base)
++	look.glider = g
+ 	look.openT = 0
+@@ -638,12 +695,7 @@ end
+ local function dropCanopy(look: Look)
+-	if look.canopy then
+-		look.canopy:Destroy()
+-		look.canopy = nil
++	local g = look.glider
++	if g then
++		look.glider = nil
++		pcall(Gliders.destroy, g)
+ 	end
+-	table.clear(look.cells)
+-	table.clear(look.ribbons)
+-	for _, a in look.lines do
+-		a:Destroy()
+-	end
+-	table.clear(look.lines)
+ end
+@@ -725,2 +777,6 @@ end
+ 
++-- the frame's one BulkMoveTo list (V5 2026-11-28: kept, cleared each frame: no table made per frame)
++local moveParts: { BasePart } = {}
++local moveCFs: { CFrame } = {}
++
+ local function poseAll(dt: number)
+@@ -728,3 +784,5 @@ local function poseAll(dt: number)
+ 	local camPos = cam and cam.CFrame.Position or Vector3.zero
+-	local parts, cfs = {}, {}
++	local parts, cfs = moveParts, moveCFs
++	table.clear(parts)
++	table.clear(cfs)
+ 	local now = os.clock()
+@@ -759,4 +817,4 @@ local function poseAll(dt: number)
+ 			look = {
+-				canopy = nil, cells = {}, openT = 0, openAt = now, joints = joints, jointN = n, rescanAt = now + 1, char = char,
+-				phase = nil, pose = {}, trails = {}, ribbons = {}, extra = {}, lines = {}, seed = (p.UserId % 97) / 9, sway = 0,
++				glider = nil, openT = 0, openAt = now, joints = joints, jointN = n, rescanAt = now + 1, char = char,
++				phase = nil, pose = {}, trails = {}, extra = {}, seed = (p.UserId % 97) / 9, sway = 0,
+ 			}
+@@ -804,3 +862,3 @@ local function poseAll(dt: number)
+ 		if key == "canopy" then
+-			if not lk.canopy then
++			if not lk.glider then
+ 				buildCanopy(p, lk, rootPart)
+@@ -809,4 +867,4 @@ local function poseAll(dt: number)
+ 			lk.openT = math.min(L.Open, lk.openT + dt)
+-			local grow = 0.25 + 0.75 * (lk.openT / L.Open)
+-			-- over the body on a level frame along its facing, rolled a little into the turn (it lags the body: a sway)
++			-- over the body on a level frame along its facing, rolled a little into the turn (it lags the body: a sway);
++			-- V5 2026-11-28: the style's parts placed by Gliders.place (the opening's share, the sway; appended to the list)
+ 			local turn = math.clamp(s.turn or 0, -1, 1)
+@@ -814,11 +872,7 @@ local function poseAll(dt: number)
+ 			local f = Skydive.flat(rootPart.CFrame.LookVector) or V3(0, 0, -1)
+-			local base = CFrame.lookAt(rootPart.Position, rootPart.Position + f) * CFrame.Angles(0, 0, -math.rad(L.Sway) * lk.sway)
+-			local span = math.rad(L.Span) * grow
+-			for k, c in lk.cells do
+-				local a = -span / 2 + span * (k - 0.5) / #lk.cells
+-				local local_ = CFrame.new(L.ArcR * math.sin(a), L.Up - L.ArcR + L.ArcR * math.cos(a), 0) * CFrame.Angles(0, 0, -a)
+-				table.insert(parts, c)
+-				table.insert(cfs, base * local_)
++			local g = lk.glider
++			if g then
++				Gliders.place(g, CFrame.lookAt(rootPart.Position, rootPart.Position + f), lk.openT / L.Open, lk.sway, now, parts, cfs)
+ 			end
+-		elseif lk.canopy then
++		elseif lk.glider then
+ 			dropCanopy(lk)
+@@ -838,5 +892,31 @@ end
+ ---------------------------------------------------------------------------------------------------------------------
++-- V5 2026-11-28 (design D13): a ring's pass sound: its kind's `sfx` row at its `pitch` (the chain's climb by `pitchStep` a
++-- ring passed in a row); while that row has no id, the game's boost sound (as before)
++local function ringSound(r: Rig, index: number?)
++	local kind: any = nil
++	if index then
++		local row = Skydive.rings()[index]
++		kind = row and row.kind
++	end
++	local kinds = KA.Rings and KA.Rings.Kinds
++	local K2 = type(kinds) == "table" and kind and kinds[kind]
++	if kind == "chain" then
++		r.chain += 1
++	else
++		r.chain = 0
++	end
++	local name = type(K2) == "table" and K2.sfx
++	if type(name) == "string" and SkySfx.row(name) then
++		local pitch = tonumber(K2.pitch) or 1
++		if kind == "chain" then
++			pitch += (tonumber(K2.pitchStep) or 0.06) * math.max(0, r.chain - 1)
++		end
++		SkySfx.play(name, r.root, { pitch = pitch })
++	else
++		boostSound()
++	end
++end
++
+ local function onSkydive(kind: string, data: any)
+ 	if kind == "start" then
+-		view.offer = nil
+ 		-- (a new dive: nothing passed yet; cleared here, before the rig waits, so no "ring" of this dive is lost)
+@@ -846,10 +926,8 @@ local function onSkydive(kind: string, data: any)
+ 	elseif kind == "intro" then
+-		-- the film begins (SkydiveIntroController plays it): the pad's card and the last dive's readout go
+-		view.offer = nil
++		-- the film begins (SkydiveIntroController plays it): the last dive's readout goes
+ 		view.last = nil
+ 		view.landUntil = -math.huge
+-	elseif kind == "offer" then
+-		view.offer = if type(data) == "table" then { price = tonumber(data.price) or K.Shop.Price, pad = data.pad } else nil
+ 	elseif kind == "ring" then
+-		-- a ring the server counted: its boost (a ring pays nothing), the burst, the game's boost sound
++		-- a ring the server counted: its boost (a ring pays nothing), the burst, its kind's sound (V5 2026-11-28; the game's
++		-- boost sound while that row has no id)
+ 		local r = rig
+@@ -859,3 +937,3 @@ local function onSkydive(kind: string, data: any)
+ 			burst(r.root.Position)
+-			boostSound()
++			ringSound(r, if type(data) == "table" then tonumber(data.index) else nil)
+ 		end
+@@ -914,8 +992,3 @@ function SkydiveController:Start()
+ 			Skydive.open(r.d)
+-		end
+-	end)
+-	-- off the pad (or the intro began): the card goes
+-	player:GetAttributeChangedSignal("SkyArm"):Connect(function()
+-		if player:GetAttribute("SkyArm") == nil then
+-			view.offer = nil
++			SkySfx.play("gliderOpen", r.root)
+ 		end

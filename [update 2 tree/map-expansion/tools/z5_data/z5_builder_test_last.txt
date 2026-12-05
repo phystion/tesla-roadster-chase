@@ -1,0 +1,220 @@
+(the two layouts loaded in 11.3 s; the Z5 block's own checks passed at load)
+(the fake place: 574 measured units (260 inside the edge), 195 City 2 buildings)
+== dry (6.3 s)
+DRY RUN (Halo City, DOUBLE HELIX, contract Z5): nothing written; the layout NOT copied yet (read from layouts/main_z5.lua)
+to move: 5 of City 2's road folders (AeroEast Av9800N Av9800S St0E St1152E), 110 pieces of OuterN / OuterS east of x 11478, 8 light poles of the two old crossings (expect 8), 6 stop signs of the junctions that go (expect 6), 41 grove trees inside (expect 41), 46 of 46 standing buildings; 84 lights in all
+AeroEast's stop sign at C2JE (it stays): found
+unplanned things inside the district: none
+within 40 of the forks (1 north, 2 south):
+  1 Game.Workspace.Map.Roads.City2.OuterN Deck x1
+  1 Game.Workspace.Map.Roads.City2.OuterN StreetLamp x1
+  1 Game.Workspace.Map.Roads.City2.OuterN.StreetLamp Body x1
+  1 Game.Workspace.Map.Roads.City2.OuterN.StreetLamp Piece x2
+  2 Game.Workspace.Map.Roads.City2.OuterS Deck x1
+  2 Game.Workspace.Map.Roads.City2.OuterS StreetLamp x1
+  2 Game.Workspace.Map.Roads.City2.OuterS.StreetLamp Body x1
+  2 Game.Workspace.Map.Roads.City2.OuterS.StreetLamp Piece x2
+within 60 of the beltway's inner barrier (inside the edge):
+  Game.Workspace.Map.City2Land.StopSigns StopSign x1
+  Game.Workspace.Map.City2Land.StopSigns.StopSign Body x1
+  Game.Workspace.Map.City2Land.StopSigns.StopSign Piece x1
+  Game.Workspace.Map.City2Land.Woods Tree1 x4
+  Game.Workspace.Map.City2Land.Woods.Tree1 Body x4
+  Game.Workspace.Map.City2Land.Woods.Tree1 Piece x4
+  Game.Workspace.Map.Roads.City2.AeroEast Deck x1
+  Game.Workspace.Map.Roads.RoadFixes.Ends Barrier x4
+in a new deck's way: nothing
+to lay: 20 chains at their heights, 732 sidewalk pieces (612 whole, 120 cut), 111 wall pieces, 56 parapets, 9 pavings, 74 buildings (0 Pack missing ; the kit with its look "halo": found), 96 trees (Fall Tree1 / Tree3), 20 benches, THE RING (24 segments), the plaza and fountain
+THE BUDGET (forecast; the caps 12,500 parts and 165 lights within 1,024; apply keeps 100 parts of margin and drops what does not fit):
+  THE RING       (12288, -4544): now without what goes 3191 parts / 33 lights -> after 13204 / 114
+  DOCK BRIDGE    (12026, -5337): now without what goes 3310 parts / 42 lights -> after 9160 / 99
+  LAB BRIDGE     (12251, -4851): now without what goes 3199 parts / 36 lights -> after 12575 / 114
+  CAPE BRIDGE    (12246, -4217): now without what goes 3174 parts / 36 lights -> after 12200 / 112
+  GARDEN BRIDGE  (12011, -3730): now without what goes 847 parts / 37 lights -> after 6894 / 94
+  the north fork (11674, -5670): now without what goes 2107 parts / 30 lights -> after 6765 / 64
+  the south fork (11674, -3418): now without what goes 795 parts / 25 lights -> after 4678 / 57
+  the most over the district's grid: 14035 parts, 116 lights
+chains of these names standing now: 0 of 20; RoadNetwork's CITY2 block cut: false
+   ok: dry says the layout is not copied
+   ok: dry: nothing in a new deck's way
+== netcut (5.9 s)
+RoadNetwork: 515963 -> 517010 bytes; City 2's chains commented out AeroEast Av9800N Av9800S St0E St1152E; shortened OuterN 43 -> 26 nodes, OuterS 43 -> 26 nodes; node lines commented out 58 (kept 693). Next: 60_world.lua "net" (main), then the rural's "net" again
+   ok: netcut changed RoadNetwork
+== netcut (6.0 s)
+RoadNetwork's CITY2 block is cut already (nothing written)
+== netuncut (6.1 s)
+RoadNetwork: 517010 -> 515963 bytes; every City 2 line back as it was
+   ok: netuncut gives today's RoadNetwork byte for byte
+== netcut (6.2 s)
+RoadNetwork: 515963 -> 517010 bytes; City 2's chains commented out AeroEast Av9800N Av9800S St0E St1152E; shortened OuterN 43 -> 26 nodes, OuterS 43 -> 26 nodes; node lines commented out 58 (kept 693). Next: 60_world.lua "net" (main), then the rural's "net" again
+   ok: netcut again gives the same text
+== mapcut (5.9 s)
+MapData: 124919 -> 123492 chars (46 footprints out)
+MapOriginalsMapData: 124919 -> 123492 chars (46 footprints out)
+   ok: mapcut changed MapData and its stored copy
+== mapcut (5.9 s)
+MapData: cut already (its piece is kept: nothing written)
+MapOriginalsMapData: cut already (its piece is kept: nothing written)
+== mapuncut (6.1 s)
+MapData: 123492 -> 124919 chars (0 footprints out)
+MapOriginalsMapData: 123492 -> 124919 chars (0 footprints out)
+   ok: mapuncut gives MapData and its stored copy back byte for byte
+== mapcut (6.0 s)
+MapData: 124919 -> 123492 chars (46 footprints out)
+MapOriginalsMapData: 124919 -> 123492 chars (46 footprints out)
+== apply (0.0 s)
+not applied: the new roads are not laid ("roads" first): HelixCyanN HelixCyanS HelixMagentaN HelixMagentaS HelixAeroW HelixAeroC1 HelixAeroC2 HelixAeroE HelixRungNa HelixRungNb HelixRungSa HelixRungSb HelixLaneLaba HelixLaneLabb HelixLaneCapea HelixLaneCapeb HelixLaneDocka HelixLaneDockb HelixLaneGardena HelixLaneGardenb
+== clear (0.1 s)
+moved to ServerStorage.MXRemoved.DistrictH: 5 road folders, 110 pieces of OuterN / OuterS, 8 light poles, 6 stop signs, 41 grove trees, 46 buildings: 216 in all; their lights 84
+== dry (0.4 s)
+DRY RUN (Halo City, DOUBLE HELIX, contract Z5): nothing written; the layout copied (layouts/main.lua holds the Z5 block)
+to move: 0 of City 2's road folders (AeroEast Av9800N Av9800S St0E St1152E), 0 pieces of OuterN / OuterS east of x 11478, 0 light poles of the two old crossings (expect 8), 0 stop signs of the junctions that go (expect 6), 0 grove trees inside (expect 41), 0 of 46 standing buildings; 0 lights in all
+AeroEast's stop sign at C2JE (it stays): found
+  missing (moved or renamed since the measure?): Map.Roads.City2.AeroEast
+  missing (moved or renamed since the measure?): Map.Roads.City2.Av9800N
+  missing (moved or renamed since the measure?): Map.Roads.City2.Av9800S
+  missing (moved or renamed since the measure?): Map.Roads.City2.St0E
+  missing (moved or renamed since the measure?): Map.Roads.City2.St1152E
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_b8
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_b4
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_a8
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_a7
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_a5
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_b6
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_b5
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_b8
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_b11
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_b7
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_a37
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_a36
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_a14
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_a20
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_a23
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_b12
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_b1
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_a7
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_a9
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_a2
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_b2
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_b3
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_a4
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_b9
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_b15
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_AeroEast_b14
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_a8
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterS_a13
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b25
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b23
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b24
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b21
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b22
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_a28
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_a24
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b20
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_OuterN_b19
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_St1152E_b1
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800N_b5
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_b5
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_b2
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_b4
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_b1
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_a2
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_a3
+  missing (moved or renamed since the measure?): Map.City2Buildings.Outer.Outer_Av9800S_a1
+unplanned things inside the district: none
+within 40 of the forks (1 north, 2 south):
+within 60 of the beltway's inner barrier (inside the edge):
+  Game.Workspace.Map.City2Land.StopSigns StopSign x1
+  Game.Workspace.Map.City2Land.StopSigns.StopSign Body x1
+  Game.Workspace.Map.City2Land.StopSigns.StopSign Piece x1
+  Game.Workspace.Map.Roads.RoadFixes.Ends Barrier x4
+in a new deck's way: nothing
+to lay: 20 chains at their heights, 732 sidewalk pieces (612 whole, 120 cut), 111 wall pieces, 56 parapets, 9 pavings, 74 buildings (0 Pack missing ; the kit with its look "halo": found), 96 trees (Fall Tree1 / Tree3), 20 benches, THE RING (24 segments), the plaza and fountain
+THE BUDGET (forecast; the caps 12,500 parts and 165 lights within 1,024; apply keeps 100 parts of margin and drops what does not fit):
+  THE RING       (12288, -4544): now without what goes 3191 parts / 33 lights -> after 13204 / 114
+  DOCK BRIDGE    (12026, -5337): now without what goes 3310 parts / 
+   ...
+== terrain (26.6 s)
+the ground before kept: MXRemoved.DistrictH.Ground (x 11452 .. 12908, z -6180 .. -3060, y -40 .. 32)
+ground written: 189391 columns in 62 tiles (the district's; every other column of each tile written back as it was), from -10.4 to 14.8
+   (terrain: 62 tiles written, 1 kept, 189391 columns held, 0 not full under their top)
+== roads (0.1 s)
+laid: 20 chains (40_roads.lua "apply" each, at their heights, into Map.Roads.MXMain); failed: none
+next: "netcut", then 60_world.lua "net" (main), then the rural's "net" again (trap 1), the pole sync (tools/z5_sync_poles.lua), then "apply"
+   (roads: 20 chains laid, 352 deck parts, 39 lamps)
+== apply (0.1 s)
+not applied: the road data has not the district's network ("netcut", then 60_world.lua "net" for main first)
+== apply (1.1 s)
+DOUBLE HELIX: sidewalks 2555 parts (120 cut pieces, 40 on the bridges), retaining walls 10 runs (161 parts), parapets 56, pavings 9, the plaza 3 parts, the fountain 30, THE RING 48
+buildings 74 stood of 74 (37 lights taken out; the kit's 4513 parts), trees 96, benches 20
+THE BUDGET: after the drops the most within 1,024 is 19 under 12400 (100 of margin kept) at (11884, -4664); drops: 18
+  DROP H01: the kit's own cap 144 (the circle at (11884, -4664) 594 over)
+  DROP H02: the kit's own cap 117 (the circle at (11884, -4664) 594 over)
+  DROP H03: the kit's own cap 99 (the circle at (11884, -4664) 542 over)
+  DROP H04: the kit's own cap 144 (the circle at (11884, -4664) 504 over)
+  DROP H05: the kit's own cap 117 (the circle at (11884, -4664) 490 over)
+  DROP H06: the kit's own cap 99 (the circle at (11884, -4664) 430 over)
+  DROP H07: the kit's own cap 144 (the circle at (11884, -4664) 396 over)
+  DROP H08: the kit's own cap 117 (the circle at (11884, -4664) 396 over)
+  DROP H09: the kit's own cap 99 (the circle at (11884, -4664) 396 over)
+  DROP H10: the kit's own cap 144 (the circle at (11884, -4664) 357 over)
+  DROP H11: the kit's own cap 117 (the circle at (11884, -4664) 341 over)
+  DROP H12: the kit's own cap 99 (the circle at (11884, -4664) 261 over)
+  DROP H13: the kit's own cap 144 (the circle at (11884, -4664) 217 over)
+  DROP H14: the kit's own cap 117 (the circle at (11884, -4664) 217 over)
+  DROP H15: the kit's own cap 99 (the circle at (11884, -4664) 217 over)
+  DROP H16: the kit's own cap 144 (the circle at (11884, -4664) 160 over)
+  DROP H17: the kit's own cap 117 (the circle at (11884, -4664) 89 over)
+  DROP H18: the kit's own cap 99 (the circle at (11884, -4664) 7 over)
+lights and stop signs: stub: 45_signals (lights at 2, stop signs at 9 junctions)
+next: "mapcut"; 75_map.lua "apply" (main), then the east's again (trap 2); 80_ridewalls.lua (its MORE list must name { "MXBuildings", "DistrictH" }), then build/map/breakables.lua; then "check"
+   (after apply: 8699 parts and 0 lights of this builder in the fake place; 880 triangles; matte strips 40; the kit built 37 buildings, 4513 parts; 45_signals run 1)
+   ok: the builder's own folders hold no light (the Pack designs' lights taken out)
+   ok: the dense block made the budget short: 18 drops listed
+   ok: no part of apply failed
+   parts by name: Back 20, Core 37, Court 6, Deck 352, FountainRim 12, FountainWater 1, Glow 39, Head 39, HelixBead 16, HelixPole 1, Legs 20, Lot 3, Parapet 56, Path 2, Plaza 1, Pole 39, RetainingWall 161, RingLine 24, RingSegment 24, Seat 20, Sidewalk 2555, WallPiece 4476
+== apply (0.2 s)
+not applied: Map.MXBuildings.DistrictH stands already ("undo" first)
+== clear (0.2 s)
+moved to ServerStorage.MXRemoved.DistrictH: 0 road folders, 0 pieces of OuterN / OuterS, 0 light poles, 0 stop signs, 0 grove trees, 0 buildings: 0 in all; their lights 0
+== check (18.7 s)
+new chains laid: 20 of 20 (547 instances)
+pieces of this builder on a new deck: 0
+terrain over a new deck: 0 of 953 samples (the ground nearest under a deck's top: 1.66)
+DOCK BRIDGE: HelixMagentaN over HelixCyanN, clear at the least 22.00 (18 at least), the upper deck at the crossing 15.40
+LAB BRIDGE: HelixCyanN over HelixMagentaN, clear at the least 22.00 (18 at least), the upper deck at the crossing 15.40
+CAPE BRIDGE: HelixMagentaS over HelixCyanS, clear at the least 22.00 (18 at least), the upper deck at the crossing 15.40
+GARDEN BRIDGE: HelixCyanS over HelixMagentaS, clear at the least 22.00 (18 at least), the upper deck at the crossing 15.40
+retaining walls: 10 runs, 161 parts of 161 (0 not solid)
+props: 116 units, 0 not crashable
+on the ground: 116 props judged, 0 floating, 0 sunk; buildings 0 floating, 0 sunk
+buildings: Pack 37 (x0.62 and more), the kit's 37 (x1, doors 7.5); under the scale rule: 0
+the fork FN: over Magenta Way's start face: HelixCyanN, HelixCyanN, HelixCyanN
+the fork FS: over Magenta Way's start face: HelixCyanS, HelixCyanS, HelixCyanS
+light poles: C2G9800_576 4, C2G10250_576 4 (4 each)
+AeroEast's stop sign at C2JE: stands
+lights of the district: 39 (what it took: 84)
+  within 1,024 of THE RING       11567 parts, 64 lights
+  within 1,024 of DOCK BRIDGE    8253 parts, 65 lights
+  within 1,024 of LAB BRIDGE     11105 parts, 66 lights
+  within 1,024 of CAPE BRIDGE    10670 parts, 65 lights
+  within 1,024 of GARDEN BRIDGE  5829 parts, 58 lights
+  within 1,024 of the north fork 6168 parts, 45 lights
+  within 1,024 of the south fork 3933 parts, 37 lights
+the most within 1,024 over the district: 12395 parts at (11756, -4664), 69 lights at (12012, -4152) (the budget: 12,500 and 165)
+RESULT: 0 things to look at
+== undo (0.1 s)
+undone: 4 folders of this builder gone, 20 road folders gone, 216 things of City 2 put back where they stood, the ground pasted back: true
+next (reports/Z5.md, Undo): pre/Z5/layouts/main.lua back over layouts/main.lua; 60_world "net" (main), then "netuncut", then the rural's "net" again; the pole sync; "mapuncut"; 75_map for main, then the east's again; ride walls; breakables
+   ok: undo: every folder the clear took from back as it was
+   ok: undo: this builder's folders gone
+   ok: undo: the 20 road folders gone
+== netuncut (6.0 s)
+RoadNetwork: 517010 -> 515963 bytes; every City 2 line back as it was
+   ok: after undo, netuncut: today's RoadNetwork
+== mapuncut (6.0 s)
+MapData: 123492 -> 124919 chars (0 footprints out)
+MapOriginalsMapData: 123492 -> 124919 chars (0 footprints out)
+   ok: after undo, mapuncut: today's MapData
+parts laid by the fake library in all: 7904 (decks 352); chains laid: 20; rays 162; bounds queries 704; script updates 8; terrain pastes 1
+RESULT: 0 failed

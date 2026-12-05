@@ -1,0 +1,16 @@
+frozen groups (not changed by this run), failures by group: {}
+samples 1014559; coverage failures 81, height 0, on a carriageway 156; survey tests: {'floor': 206}
+  what: {'cross floor:Deck': 206}
+along legs sampled 639, legs failing 7 ({'cov': 17, 'road': 19})
+other pieces (kerb walks, corner turns): samples 20727; failures {('kerb', 'road'): 119, ('kerb', 'cov'): 63, ('cross', 'floor'): 206, ('turn', 'road'): 18, ('turn', 'cov'): 1}; corners failing 4, crossings failing 18
+height error (part top - plan - 0.4): n 895206, min -1.16, 1% -0.37, median -0.00, 99% 0.34, max 1.16; |err| <= 0.25: 96.8 %, <= 0.5: 99.0 %
+worst height error (1.1553557092030835, ('along', 'TL9|R|18', -13602.2, -5.0, -683.1))
+worst coverage miss (7.099733696973198, ('kerb', 'MXDH_RMN>MXDH_LDockA01', 12319.4, -5205.6))
+wrote C:\Users\physt\Desktop\Roblox Games\Fast Games\Roadster Escape\[update 2 tree\map-expansion\tools\p1_data\proof_off.json 271 leg offs, 12 corners, 70 crossings (all passes)
+   HelixMagentaS|R|11 {'road': 11, 'cov': 1} of 26
+   HelixAeroW|L|3 {'cov': 8} of 358
+   HelixAeroW|R|3 {'cov': 8} of 358
+   HelixCyanN|R|2 {'road': 3} of 42
+   HelixMagentaN|R|52 {'road': 3} of 39
+   HelixMagentaN|R|29 {'road': 1} of 15
+   HelixMagentaS|L|33 {'road': 1} of 123

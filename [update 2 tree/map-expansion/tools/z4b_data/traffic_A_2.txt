@@ -1,0 +1,8 @@
+layout seed 10: 2579 cars, 86 tours (6 empty), 0 dropped, 0 forced, attempt 6, 221.2 s | EOver1 2.9, EOver2 8.6, EOver3 2.9, Z4Foot 4.5, Z4T1a 1.6, Z4T1b 1.6, Z4T2a 1.6, Z4T2b 1.6
+layout seed 11: 2549 cars, 86 tours (1 empty), 1 dropped, 0 forced, attempt 2, 271.7 s | EOver1 3.1, EOver2 4.3, EOver3 3.1, Z4Foot 4.5, Z4T1a 1.7, Z4T1b 1.7, Z4T2a 1.7, Z4T2b 1.7
+    DROP tour 80 len 7346 express false blockers 44: turn at MXE_T_O2_16 x8; turn at MXE_T_O2_17 x35; turn at MXE_T_O2_35 x5
+layout seed 12: 2576 cars, 80 tours (2 empty), 0 dropped, 0 forced, attempt 1, 24.7 s | EOver1 3.1, EOver2 7.2, EOver3 3.1, Z4Foot 4.5, Z4T1a 2.1, Z4T1b 2.1, Z4T2a 2.1, Z4T2b 2.1
+layout seed 13: 2579 cars, 92 tours (4 empty), 1 dropped, 0 forced, attempt 7, 250.1 s | EOver1 3.3, EOver2 4.3, EOver3 3.1, Z4Foot 5.0, Z4T1a 1.8, Z4T1b 1.8, Z4T2a 2.3, Z4T2b 2.3
+    DROP tour 88 len 7346 express false blockers 44: turn at MXE_T_O2_17 x1; turn at MXE_T_O2_35 x47
+layout seed 14: 2567 cars, 73 tours (6 empty), 1 dropped, 0 forced, attempt 5, 253.1 s | EOver1 3.4, EOver2 3.4, EOver3 3.4, Z4Foot 4.9, Z4T1a 1.9, Z4T1b 1.9, Z4T2a 1.8, Z4T2b 1.8
+    DROP tour 67 len 7346 express false blockers 44: turn at MXE_T_O2_16 x7; turn at MXE_T_O2_17 x36; turn at MXE_T_O2_35 x5

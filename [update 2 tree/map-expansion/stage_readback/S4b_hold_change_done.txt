@@ -1,0 +1,1 @@
+STORES 5 is in src and Studio since 2026-11-25T02:33Z: src/Shared/StoreShops.lua 23333 bytes (Take.LaterHold 0.4, Take.LaterGapShare 0.5, holdFor returns LaterHold when anything is held), src/Server/Services/BankHeistService.lua 19267 bytes. tools/s1_data/s1_emit.py has LATER_HOLD / LATER_GAP_SHARE. Re-take your pre copies of these two from src now.

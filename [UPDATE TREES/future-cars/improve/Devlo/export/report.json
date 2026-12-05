@@ -1,0 +1,583 @@
+{
+ "car": "Devlo",
+ "roles": {
+  "Paint": {
+   "triangles": 2695,
+   "triangles_uploaded": 2695,
+   "sha256": "c88557b523b702e18883f72132267b9245eac740a474689ad5171d408242cb9c",
+   "sha256_uploaded": "c88557b523b702e18883f72132267b9245eac740a474689ad5171d408242cb9c",
+   "changed": false
+  },
+  "Trim": {
+   "triangles": 5626,
+   "triangles_uploaded": 5626,
+   "sha256": "2a5ff3168b7c862bfb5a71801754a5382a881db64773215eeef8ba09452add9d",
+   "sha256_uploaded": "2a5ff3168b7c862bfb5a71801754a5382a881db64773215eeef8ba09452add9d",
+   "changed": false
+  },
+  "Accent": {
+   "triangles": 1141,
+   "triangles_uploaded": 1141,
+   "sha256": "83848611d91ff3829e2e65579227af4ea5af9d828adac8c8130737f6654b8f98",
+   "sha256_uploaded": "83848611d91ff3829e2e65579227af4ea5af9d828adac8c8130737f6654b8f98",
+   "changed": false
+  },
+  "HeadLamp": {
+   "triangles": 93,
+   "triangles_uploaded": 93,
+   "sha256": "54f90b2c1be8e040ba8d72a01c4b70f7ca357da7dfa86a4405bb7b18b74d7569",
+   "sha256_uploaded": "54f90b2c1be8e040ba8d72a01c4b70f7ca357da7dfa86a4405bb7b18b74d7569",
+   "changed": false
+  },
+  "TailLamp": {
+   "triangles": 170,
+   "triangles_uploaded": 170,
+   "sha256": "51dfc841acd71e2237e124a7f08420fe4afa5d2382f88bc85ec2b3e3044cf7cb",
+   "sha256_uploaded": "51dfc841acd71e2237e124a7f08420fe4afa5d2382f88bc85ec2b3e3044cf7cb",
+   "changed": false
+  },
+  "Glass": {
+   "triangles": 164,
+   "triangles_uploaded": 164,
+   "sha256": "355556db83940bf415eb1cc63559579e773683619baf19d4a21338f21ddf16c3",
+   "sha256_uploaded": "355556db83940bf415eb1cc63559579e773683619baf19d4a21338f21ddf16c3",
+   "changed": false
+  },
+  "Interior": {
+   "triangles": 152,
+   "triangles_uploaded": 28,
+   "sha256": "4a208c562b1b4c9712b8f92db35e5c403a30c5af505c19e09f8dbe1a43847558",
+   "sha256_uploaded": "a0b74bab3648eec8ce272c9f0a20aa6a28fec5bec66bbb69c37ff135fc923607",
+   "changed": true
+  },
+  "Rim": {
+   "triangles": 361,
+   "triangles_uploaded": 361,
+   "sha256": "6e5781649ed09b4cf54fa341cee205cbf3ff43917bdbb45b98ed3de976fe82c2",
+   "sha256_uploaded": "6e5781649ed09b4cf54fa341cee205cbf3ff43917bdbb45b98ed3de976fe82c2",
+   "changed": false
+  },
+  "Tyre": {
+   "triangles": 156,
+   "triangles_uploaded": 156,
+   "sha256": "effb6cd96eacf41e609d3018b4f450fdc3689b306d5385165bd29f97f50a2fd3",
+   "sha256_uploaded": "effb6cd96eacf41e609d3018b4f450fdc3689b306d5385165bd29f97f50a2fd3",
+   "changed": false
+  }
+ },
+ "changed_roles": [
+  "Interior"
+ ],
+ "unchanged_roles_byte_identical": [
+  "Paint",
+  "Trim",
+  "Accent",
+  "HeadLamp",
+  "TailLamp",
+  "Glass",
+  "Rim",
+  "Tyre"
+ ],
+ "triangles_car": 10041,
+ "triangles_car_uploaded": 9917,
+ "triangles_with_unused_rim_tyre": 10558,
+ "budget": {
+  "car_max": 12000,
+  "mesh_max": 10000,
+  "car_ok": true,
+  "largest_mesh": 5626,
+  "mesh_ok": true
+ },
+ "note_rim_tyre": "Rim / Tyre are the uploaded source wheel's meshes; the game draws the Roadster's wheel at the row's corners, so they are not part of the car in game (copied byte for byte).",
+ "row": {
+  "eye": [
+   -1.1,
+   3.5,
+   -0.6
+  ],
+  "eyePassenger": [
+   1.1,
+   3.5,
+   -0.6
+  ],
+  "old_eye": [
+   -0.02,
+   3.45,
+   -1.44
+  ],
+  "yoke": {
+   "at": [
+    -1.1,
+    2.62,
+    -1.95
+   ],
+   "tilt": 20.0
+  },
+  "screen": {
+   "at": [
+    0.35,
+    2.4,
+    -2.8
+   ],
+   "yaw": 22.0,
+   "tilt": 24.0,
+   "width": 1.2,
+   "stalk": [
+    0.15,
+    1.8,
+    -3.05
+   ]
+  },
+  "old_screen": {
+   "at": [
+    0.4,
+    2.465,
+    -3.553
+   ],
+   "yaw": 0.0,
+   "tilt": 21.8,
+   "width": 1.2,
+   "stalk": [
+    0.4,
+    2.22,
+    -3.86
+   ]
+  },
+  "game_seat_eye": [
+   -1.3,
+   3.45,
+   1.05
+  ],
+  "wheels": [
+   [
+    [
+     -2.7867,
+     1.2625,
+     -5.1743
+    ],
+    1.2625
+   ],
+   [
+    [
+     2.7986,
+     1.2625,
+     -5.1743
+    ],
+    1.2625
+   ],
+   [
+    [
+     -2.9196,
+     1.2625,
+     5.0582
+    ],
+    1.2625
+   ],
+   [
+    [
+     2.9094,
+     1.2625,
+     5.0582
+    ],
+    1.2625
+   ]
+  ],
+  "arch_rise": 0.0875
+ },
+ "proof": {
+  "eye": [
+   -1.1,
+   3.5,
+   -0.6
+  ],
+  "seats_new": {
+   "driver": {
+    "head_least_distance": 0.0,
+    "shoulders_least_distance": 0.001,
+    "roof_over_head_lowest_y": null,
+    "rays_up_from_head_top_meeting_nothing": 40,
+    "legs_least_distance": {
+     "thighs": 0.001,
+     "shins": 0.0,
+     "feet": 0.0
+    }
+   },
+   "passenger": {
+    "head_least_distance": 0.0,
+    "shoulders_least_distance": 0.001,
+    "roof_over_head_lowest_y": null,
+    "rays_up_from_head_top_meeting_nothing": 40,
+    "legs_least_distance": {
+     "thighs": 0.002,
+     "shins": 0.001,
+     "feet": 0.0
+    }
+   }
+  },
+  "seats_old": {
+   "driver": {
+    "head_least_distance": 0.0,
+    "shoulders_least_distance": 0.001,
+    "roof_over_head_lowest_y": null,
+    "rays_up_from_head_top_meeting_nothing": 40,
+    "legs_least_distance": {
+     "thighs": 0.001,
+     "shins": 0.0,
+     "feet": 0.0
+    }
+   },
+   "passenger": {
+    "head_least_distance": 0.0,
+    "shoulders_least_distance": 0.001,
+    "roof_over_head_lowest_y": null,
+    "rays_up_from_head_top_meeting_nothing": 40,
+    "legs_least_distance": {
+     "thighs": 0.002,
+     "shins": 0.001,
+     "feet": 0.0
+    }
+   }
+  },
+  "yoke": {
+   "points_tested": 75459,
+   "points_inside_swept_solid": 0,
+   "inside_at": [],
+   "least_gap": 0.427,
+   "swept_radius": 0.538,
+   "swept_depth": 0.13
+  },
+  "screen": {
+   "display_points": 50,
+   "hidden_from_eye": 0,
+   "hidden_at": [],
+   "deg_off_normal": 10.6,
+   "distance": 2.84,
+   "view": {
+    "16x9": {
+     "corners_reach": 0.899,
+     "centre": [
+      0.533,
+      -0.59
+     ],
+     "in_front": 1.0,
+     "corners": {
+      "top left": [
+       0.307,
+       -0.354
+      ],
+      "top right": [
+       0.799,
+       -0.453
+      ],
+      "bottom left": [
+       0.298,
+       -0.711
+      ],
+      "bottom right": [
+       0.83,
+       -0.899
+      ]
+     }
+    },
+    "19.5x9": {
+     "corners_reach": 1.096,
+     "centre": [
+      0.533,
+      -0.719
+     ],
+     "in_front": 1.0,
+     "corners": {
+      "top left": [
+       0.307,
+       -0.431
+      ],
+      "top right": [
+       0.799,
+       -0.552
+      ],
+      "bottom left": [
+       0.298,
+       -0.867
+      ],
+      "bottom right": [
+       0.83,
+       -1.096
+      ]
+     }
+    }
+   },
+   "rim_rise_deg": -6.6,
+   "roadster_yardstick": {
+    "reach_16x9": 1.2,
+    "rim_rise_deg": -4.2
+   },
+   "yoke_swept_points_inside": 0,
+   "yoke_swept_least_gap": 1.037,
+   "capsules_least_gap": 0.688,
+   "capsules_nearest": "driver forearm",
+   "from_passenger_eye": {
+    "centre_seen": true,
+    "deg_off_normal": 37.3
+   }
+  },
+  "road_new_pitch8": {
+   "road": 0.086,
+   "road_rays": 224,
+   "rays": 2592
+  },
+  "road_new_pitch5": {
+   "road": 0.136,
+   "road_rays": 353,
+   "rays": 2592
+  },
+  "road_new_pitch8_one_sided": {
+   "road": 0.088,
+   "road_rays": 229,
+   "rays": 2592
+  },
+  "road_old_row_eye_pitch8": {
+   "road": 0.057,
+   "road_rays": 148,
+   "rays": 2592
+  },
+  "road_old_row_eye_pitch8_one_sided": {
+   "road": 0.057,
+   "road_rays": 148,
+   "rays": 2592
+  },
+  "road_new_passenger_pitch8": {
+   "road": 0.086,
+   "road_rays": 223,
+   "rays": 2592
+  },
+  "own_line_new": {
+   "-20": {
+    "line_deg": -8.4,
+    "road_from_studs": 23.7
+   },
+   "+0": {
+    "line_deg": -10.5,
+    "road_from_studs": 18.9
+   },
+   "+20": {
+    "line_deg": -9.4,
+    "road_from_studs": 21.1
+   }
+  },
+  "own_line_old_row_eye": {
+   "-20": {
+    "line_deg": -7.6,
+    "road_from_studs": 25.9
+   },
+   "+0": {
+    "line_deg": 10.0,
+    "road_from_studs": null
+   },
+   "+20": {
+    "line_deg": -11.0,
+    "road_from_studs": 17.7
+   }
+  },
+  "wheels_new_cabin": {
+   "FL": 0.571,
+   "FR": null,
+   "RL": null,
+   "RR": null
+  },
+  "wheels_new_pieces": {
+   "FL": 0.571,
+   "FR": null,
+   "RL": null,
+   "RR": null
+  },
+  "wheels_new_pieces_at_arch_rise": {
+   "FL": 0.549,
+   "FR": null,
+   "RL": null,
+   "RR": null
+  },
+  "wheels_new_all": {
+   "FL": -0.363,
+   "FR": -0.344,
+   "RL": -0.033,
+   "RR": -0.033
+  },
+  "wheels_old_all": {
+   "FL": -0.363,
+   "FR": -0.344,
+   "RL": -0.033,
+   "RR": -0.033
+  },
+  "outline": {
+   "side": {
+    "samples": 322,
+    "moved": 0,
+    "largest": 0.0,
+    "where": [],
+    "examples": []
+   },
+   "front": {
+    "samples": 137,
+    "moved": 0,
+    "largest": 0.0,
+    "where": [],
+    "examples": []
+   },
+   "top": {
+    "samples": 322,
+    "moved": 0,
+    "largest": 0.0,
+    "where": [],
+    "examples": []
+   }
+  }
+ },
+ "build": {
+  "column": {
+   "dash_face_along_axis": 2.263,
+   "dash_hit": [
+    -1.100000023841858,
+    1.8459999561309814,
+    -4.077000141143799
+   ],
+   "tris": 152
+  }
+ },
+ "notes": {
+  "game seat": {
+   "x": -1.3,
+   "z": 1.12,
+   "by_top": {
+    "3.83": {
+     "clear": 0.001,
+     "points_open_above": 624
+    },
+    "3.70": {
+     "clear": 0.001,
+     "points_open_above": 539
+    },
+    "3.60": {
+     "clear": 0.001,
+     "points_open_above": 478
+    },
+    "3.50": {
+     "clear": 0.001,
+     "points_open_above": 421
+    },
+    "3.40": {
+     "clear": 0.002,
+     "points_open_above": 361
+    },
+    "highest_top_clearing_0.05": null
+   }
+  },
+  "game seat (DriverPose head)": {
+   "x": -1.3,
+   "z": 1.38,
+   "by_top": {
+    "3.83": {
+     "clear": 0.0,
+     "points_open_above": 687
+    },
+    "3.70": {
+     "clear": 0.0,
+     "points_open_above": 598
+    },
+    "3.60": {
+     "clear": 0.0,
+     "points_open_above": 528
+    },
+    "3.50": {
+     "clear": 0.0,
+     "points_open_above": 467
+    },
+    "3.40": {
+     "clear": 0.0,
+     "points_open_above": 411
+    },
+    "highest_top_clearing_0.05": null
+   }
+  },
+  "own seat": {
+   "x": -1.1,
+   "z": -0.35,
+   "by_top": {
+    "3.83": {
+     "clear": 0.0,
+     "points_open_above": 259
+    },
+    "3.70": {
+     "clear": 0.0,
+     "points_open_above": 138
+    },
+    "3.60": {
+     "clear": 0.0,
+     "points_open_above": 79
+    },
+    "3.50": {
+     "clear": 0.0,
+     "points_open_above": 28
+    },
+    "3.40": {
+     "clear": 0.0,
+     "points_open_above": 1
+    },
+    "highest_top_clearing_0.05": null
+   }
+  },
+  "own seat, inboard": {
+   "x": -0.9,
+   "z": -0.35,
+   "by_top": {
+    "3.83": {
+     "clear": 0.0,
+     "points_open_above": 161
+    },
+    "3.70": {
+     "clear": 0.001,
+     "points_open_above": 38
+    },
+    "3.60": {
+     "clear": 0.0,
+     "points_open_above": 4
+    },
+    "3.50": {
+     "clear": 0.0,
+     "points_open_above": 0
+    },
+    "3.40": {
+     "clear": 0.002,
+     "points_open_above": 0
+    },
+    "highest_top_clearing_0.05": null
+   }
+  },
+  "centre line": {
+   "x": 0.0,
+   "z": -0.9,
+   "by_top": {
+    "3.83": {
+     "clear": 0.008,
+     "points_open_above": 17
+    },
+    "3.70": {
+     "clear": 0.069,
+     "points_open_above": 17
+    },
+    "3.60": {
+     "clear": 0.031,
+     "points_open_above": 17
+    },
+    "3.50": {
+     "clear": 0.002,
+     "points_open_above": 17
+    },
+    "3.40": {
+     "clear": 0.001,
+     "points_open_above": 17
+    },
+    "highest_top_clearing_0.05": null
+   }
+  }
+ }
+}

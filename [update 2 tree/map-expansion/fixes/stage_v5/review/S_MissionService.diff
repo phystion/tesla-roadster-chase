@@ -1,0 +1,86 @@
+diff --git a/pre/src/Server/Services/MissionService.lua b/src/Server/Services/MissionService.lua
+index 1dc2049..e4814d5 100644
+--- a/pre/src/Server/Services/MissionService.lua
++++ b/src/Server/Services/MissionService.lua
+@@ -66,2 +66,4 @@
+ --     marked `needs = "parachute"` can't start without it.
++--     V5 2026-11-28 (GLIDERS, design reports/V5_design.md G5): NO SALE AT JETT ANY MORE: he offers LEAP OF FAITH as any giver
++--     does; "parachute" = a glider owned (SkydiveService:owns); an ACCEPT without one = the notice "needGlider".
+ -- Missions keep running in a police chase; nobody can be TALKED to in a chase or during the tutorial.
+@@ -2059,16 +2061,4 @@ local function onTalk(player: Player, npc: string): any
+ 	end
+-	-- SKYDIVE 2026-11-22: a person who sells something (SkydiveConfig.Shop: JETT's parachute) offers it first while the player
+-	-- doesn't own it: a card with its price (TalkController / TalkPanel `price`); its ACCEPT buys it and starts their quest
+-	-- (onAccept), so it is one conversation
+-	local K = sky()
+-	if K and K.Enabled and K.Shop.Npc == npc then
+-		local SD = svc("SkydiveService")
+-		if SD and SD.owns and not SD:owns(player) then
+-			st.offer = { id = K.Shop.OfferId, npc = npc, at = os.clock(), extra = nil }
+-			return {
+-				ok = true, npc = npc, convo = K.Shop.Convo, offer = K.Shop.OfferId, price = K.Shop.Price, title = K.Shop.Title,
+-				icon = K.Shop.Icon,
+-			}
+-		end
+-	end
++	-- V5 2026-11-28 (design G5): THE SALE IS GONE. JETT no longer sells a parachute on his card (a glider is bought in the shop's
++	-- GLIDER tab only); he offers LEAP OF FAITH as any giver does (below). An ACCEPT without a glider = "needGlider" (onAccept).
+ 	-- an offer
+@@ -2110,40 +2100,13 @@ end
+ 
+--- SKYDIVE 2026-11-22: ACCEPT on the parachute's card (SkydiveConfig.Shop.OfferId: not a mission): the same checks as a quest's
+--- ACCEPT (the last talk's offer, not run out, still by the person), then SkydiveService:buy (the cash, once), then the seller's
+--- quest starts when it can (Shop.StartsQuest)
+-local function acceptSale(player: Player, K: any)
+-	local st = stateOf(player)
+-	local offer = st.offer
+-	if not offer or offer.id ~= K.Shop.OfferId or os.clock() - offer.at > Rules.Offer.Expire + (offer.extra or 0) then
+-		notice(player, "talkAgain")
+-		return
+-	end
+-	local canTalk, whyNot = talkCheck(player, offer.npc)
+-	if not canTalk then
+-		notice(player, if whyNot == "far" then "closer" elseif whyNot == "busy" then "busy" else whyNot or "busy")
+-		return
+-	end
+-	local SD = svc("SkydiveService")
+-	if not SD or not SD.buy then
+-		return
+-	end
+-	local ok, why = SD:buy(player)
+-	if not ok then
+-		notice(player, if why == "cash" then "cash" else "busy")
+-		return
+-	end
+-	st.offer = nil
+-	local qid = K.Mission.Id
+-	local rec = record(player)
+-	if K.Shop.StartsQuest and Config.Missions[qid] and rec and Rules.canStart(qid, rec.done, rec.last, os.time()) then
+-		if start(player, st, qid) then
+-			skyIntro(player) -- SKYDIVE 3 2026-11-26: the intro right after the accept
+-		end
+-	end
+-end
++-- V5 2026-11-28 (design G5): acceptSale (the parachute's card's ACCEPT -> SkydiveService:buy) is REMOVED with the sale.
+ 
+ local function onAccept(player: Player, id: string)
+-	local K = sky() -- (SKYDIVE 2026-11-22: the parachute's card)
++	local K = sky()
++	-- V5 2026-11-28: an ACCEPT still carrying the old sale card's id (a client holding a card from before): "needGlider" when no
++	-- glider is owned, else nothing (no sale, no quest from it)
+ 	if K and K.Enabled and id == K.Shop.OfferId then
+-		acceptSale(player, K)
++		local SD = svc("SkydiveService")
++		if not (SD and SD.owns and SD:owns(player)) then
++			notice(player, "needGlider")
++		end
+ 		return
+@@ -2171,5 +2134,7 @@ local function onAccept(player: Player, id: string)
+ 	if m.needs == "parachute" then -- SKYDIVE 2026-11-22: LEAP OF FAITH needs the parachute (a stale card can't start it without)
++		-- V5 2026-11-28 (design G5): "parachute" (the internal id kept) = a GLIDER owned (SkydiveService:owns); without one the
++		-- notice YOU NEED A GLIDER and nothing else (was "buyFirst")
+ 		local SD = svc("SkydiveService")
+ 		if not (SD and SD.owns and SD:owns(player)) then
+-			notice(player, "buyFirst")
++			notice(player, "needGlider")
+ 			return

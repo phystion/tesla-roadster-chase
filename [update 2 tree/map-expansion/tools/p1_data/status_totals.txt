@@ -1,0 +1,47 @@
+Cloud Nine
+   walked                                                                                                  13043
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)           409
+   sidewalk: walking line leaves the sidewalk parts                                                          164
+   sidewalk: sidewalk covers < 90 % of the edge                                                               81
+Coral Key
+   walked                                                                                                  84552
+   none                                                                                                    10278
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          3408
+   sidewalk: sidewalk top off the street's grade by > 1.5                                                    916
+   sidewalk: sidewalk covers < 90 % of the edge                                                              857
+   sidewalk: walking line leaves the sidewalk parts                                                          621
+East Town
+   walked                                                                                                  11200
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          2400
+   sidewalk: sidewalk covers < 90 % of the edge                                                              448
+   none                                                                                                      353
+Jackpot City
+   walked                                                                                                  42571
+   none                                                                                                     8921
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          8558
+   sidewalk: walking line leaves the sidewalk parts                                                         3311
+   sidewalk: sidewalk covers < 90 % of the edge                                                             2502
+   sidewalk: walking line meets a carriageway                                                                678
+   sidewalk: not at kerb level (a walk over / under the street) or the chain's sidewalk too broken           302
+Neon Harbor
+   walked                                                                                                 102083
+   none                                                                                                    17645
+   sidewalk: sidewalk covers < 90 % of the edge                                                             9538
+   sidewalk: walking line leaves the sidewalk parts                                                         7370
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          5970
+   sidewalk: sidewalk top off the street's grade by > 1.5                                                   1769
+   sidewalk: walking line meets a carriageway                                                               1470
+North Town
+   walked                                                                                                  15200
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          2400
+   sidewalk: sidewalk covers < 90 % of the edge                                                             1480
+Summit City
+   walked                                                                                                  77585
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          6318
+   none                                                                                                     6110
+   sidewalk: not at kerb level (a walk over / under the street) or the chain's sidewalk too broken          1782
+   sidewalk: sidewalk covers < 90 % of the edge                                                               36
+West Town
+   walked                                                                                                  10000
+   sidewalk: no corner at an end (a highway junction's slip lanes, or a corner the proof took out)          3600
+   none                                                                                                      952

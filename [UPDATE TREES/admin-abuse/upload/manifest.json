@@ -1,0 +1,18 @@
+[
+ {
+  "key": "tile",
+  "file": "upload/tile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_AdminBlue",
+  "description": "Tesla Roadster Chase: Admin Blue moving paint tile"
+ },
+ {
+  "key": "bucket",
+  "file": "upload/bucket.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_PaintBucket_GalaxyAdminBlue",
+  "description": "Tesla Roadster Chase: paint bucket, Admin Blue paint layer"
+ }
+]

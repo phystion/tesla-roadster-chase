@@ -1,0 +1,23 @@
+src seed 0: 2505 cars, 88 tours (4 empty), 2 dropped, 0 forced, attempt 7, 231.4 s | 
+    density: Coral Key's grid streets 45.1 cars / 24300 studs = 1.86 per 1,000; Coral Key's avenues 40.1 cars / 20460 studs = 1.96 per 1,000; Coral Key's links 11.8 cars / 5120 studs = 2.30 per 1,000
+    DROP tour 84 len 7536 express false blockers 22: turn at MXE_R_18370_200 x48
+    DROP tour 85 len 7516 express false blockers 22: turn at MXE_R_18370_200 x48
+src seed 1: 2498 cars, 81 tours (1 empty), 0 dropped, 0 forced, attempt 3, 83.2 s | 
+    density: Coral Key's grid streets 47.8 cars / 24300 studs = 1.97 per 1,000; Coral Key's avenues 39.9 cars / 20460 studs = 1.95 per 1,000; Coral Key's links 12.3 cars / 5120 studs = 2.41 per 1,000
+src seed 2: 2492 cars, 84 tours (4 empty), 0 dropped, 0 forced, attempt 1, 30.5 s | 
+    density: Coral Key's grid streets 47.0 cars / 24300 studs = 1.94 per 1,000; Coral Key's avenues 39.6 cars / 20460 studs = 1.93 per 1,000; Coral Key's links 11.4 cars / 5120 studs = 2.23 per 1,000
+src seed 3: 2519 cars, 74 tours (4 empty), 0 dropped, 0 forced, attempt 4, 123.7 s | 
+    density: Coral Key's grid streets 48.7 cars / 24300 studs = 2.00 per 1,000; Coral Key's avenues 39.0 cars / 20460 studs = 1.91 per 1,000; Coral Key's links 12.3 cars / 5120 studs = 2.41 per 1,000
+src seed 4: 2531 cars, 78 tours (2 empty), 0 dropped, 0 forced, attempt 5, 156.6 s | 
+    density: Coral Key's grid streets 45.9 cars / 24300 studs = 1.89 per 1,000; Coral Key's avenues 41.8 cars / 20460 studs = 2.04 per 1,000; Coral Key's links 12.3 cars / 5120 studs = 2.41 per 1,000
+src seed 5: 2497 cars, 77 tours (4 empty), 0 dropped, 0 forced, attempt 3, 89.0 s | 
+    density: Coral Key's grid streets 47.7 cars / 24300 studs = 1.96 per 1,000; Coral Key's avenues 42.0 cars / 20460 studs = 2.05 per 1,000; Coral Key's links 12.3 cars / 5120 studs = 2.41 per 1,000
+src seed 6: 2522 cars, 79 tours (2 empty), 0 dropped, 0 forced, attempt 2, 62.4 s | 
+    density: Coral Key's grid streets 46.8 cars / 24300 studs = 1.93 per 1,000; Coral Key's avenues 38.3 cars / 20460 studs = 1.87 per 1,000; Coral Key's links 11.9 cars / 5120 studs = 2.32 per 1,000
+src seed 7: 2507 cars, 89 tours (5 empty), 0 dropped, 0 forced, attempt 5, 135.9 s | 
+    density: Coral Key's grid streets 47.0 cars / 24300 studs = 1.93 per 1,000; Coral Key's avenues 39.2 cars / 20460 studs = 1.92 per 1,000; Coral Key's links 11.8 cars / 5120 studs = 2.30 per 1,000
+src seed 8: 2500 cars, 84 tours (4 empty), 1 dropped, 0 forced, attempt 8, 214.1 s | 
+    density: Coral Key's grid streets 45.3 cars / 24300 studs = 1.87 per 1,000; Coral Key's avenues 39.2 cars / 20460 studs = 1.92 per 1,000; Coral Key's links 12.5 cars / 5120 studs = 2.43 per 1,000
+    DROP tour 67 len 11165 express false blockers 35: turn at MXWT_J05 x48
+src seed 9: 2520 cars, 82 tours (3 empty), 0 dropped, 0 forced, attempt 8, 206.9 s | 
+    density: Coral Key's grid streets 47.3 cars / 24300 studs = 1.95 per 1,000; Coral Key's avenues 39.3 cars / 20460 studs = 1.92 per 1,000; Coral Key's links 12.4 cars / 5120 studs = 2.42 per 1,000

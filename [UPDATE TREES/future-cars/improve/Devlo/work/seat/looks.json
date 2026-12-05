@@ -1,0 +1,8 @@
+{
+ "Trim": "as today: SmoothPlastic, Color WHITE, no KitRole (its vertex colours give the tones; the moved seat shells and the new column are (27, 27, 27), the seats' own tone). Swap the MeshId only.",
+ "Paint": "unchanged (KitRole Paint)",
+ "Accent": "unchanged (KitRole Accent, Neon)",
+ "Glass": "unchanged (Material Glass, hidden in first person by KitCar.setInteriorView)",
+ "HeadLamp": "unchanged", "TailLamp": "unchanged", "Rim": "unchanged", "Tyre": "unchanged",
+ "Interior": "REMOVED: delete the template's Interior part (its mesh is the model's own lumpy wheel; the yoke column is in Trim now). No part of this car has KitRole Interior, as today: the shop's cabin colour does not show on the Devlo. No new role (no CabinTrim) is needed."
+}

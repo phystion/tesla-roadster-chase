@@ -1,0 +1,1 @@
+setB seed 20261037: 2504 cars, 83 tours, 1 dropped, 0 forced, attempt 1, 205.9 s | tour 63: turn at MXWT_C1_65 x48 | helix: HelixAeroC1 0.9, HelixAeroC2 0.9, HelixAeroE 1.8, HelixAeroW 2.3, HelixCyanN 6.8, HelixCyanS 6.7

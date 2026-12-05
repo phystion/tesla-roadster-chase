@@ -1,0 +1,7 @@
+{
+ "_note": "2026-11-28 ~18:4xZ, North & Co. Games (427251353). One CreateAssetAsync each from the main place's Studio (build/tools/glider_art_upload.lua with apr_checksums.json), result Success, 0 anomalies, 0 retries; the next sent only after the previous one's clean read-back; a last sweep: 4 of 4 pixels equal the local files, names whole, type 1 (Image), creator the group. The user: 'Upload them' (a reply button).",
+ "AdminPurplePaintIcon": {"asset": "NC_TRC_Icon_AdminPurplePaint", "id": 108658962378435, "file": "assets/event/admin_purple/paint_icon_512.png"},
+ "AdminPurpleBucket": {"asset": "NC_TRC_Icon_PaintBucket_GalaxyAdminPurple", "id": 128605276111470, "file": "assets/icons/paintbucket/bucket_galaxy_adminpurple.png"},
+ "AdminPurpleTile": {"asset": "NC_TRL_Galaxy_AdminPurple", "id": 118256234658334, "file": "assets/paint/galaxy_adminpurple_tile.png"},
+ "AdminRedTrailIcon": {"asset": "NC_TRC_Icon_AdminRedTrail", "id": 105270515690314, "file": "assets/event/admin_red/trail_red_512.png"}
+}

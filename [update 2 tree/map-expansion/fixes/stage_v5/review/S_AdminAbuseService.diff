@@ -1,0 +1,81 @@
+diff --git a/pre/src/Server/Services/AdminAbuseService.lua b/src/Server/Services/AdminAbuseService.lua
+index 585904d..a760322 100644
+--- a/pre/src/Server/Services/AdminAbuseService.lua
++++ b/src/Server/Services/AdminAbuseService.lua
+@@ -47,2 +47,5 @@
+ --     EventReady goes to both events. State attributes: SkyId, SkyFrom, SkyUntil, SkyCut, SkyGoal, SkyPress, SkyBy.
++--   * V5 2026-11-28 (design A19; reports/V5_design.md): the command word "panel" { ax, ay, k, h, order } (the admin panel's
++--     layout, sent by UI/AdminAbusePanel at a drag's end / an arrow press, at most once a second) cleans the layout and keeps it
++--     in the admin's profile (profile.adminPanel; no push). Behind isAdmin; it does not use up CommandGap. No other command changes.
+ -- Test hooks: AdminAbuseService.debug (Studio only).
+@@ -777,2 +780,63 @@ end
+ 
++-- V5 2026-11-28 (design A19): THE PANEL'S LAYOUT, kept in the admin's own profile: profile.adminPanel = { ax, ay, k, h, order }
++-- (ax / ay = the panel's centre as a share of the screen 0 .. 1; k = its size multiplier 0.6 .. 1.6; h = its height in units,
++-- 0 = every row, else 120 .. 4000; order = the sections' ids). Behind onCommand's isAdmin like every command. Finite numbers
++-- clamped (a bad one = its default), order = known Config.Panel ids only, no duplicate, at most 40. No push: the client holds
++-- the layout; DataService saves the field as stored.
++local PANEL_DEFAULT = { ax = 0.5, ay = 0.5, k = 1, h = 0 }
++local function panelLayout(data: any): any?
++	if type(data) ~= "table" then
++		return nil
++	end
++	local function num(v: any, lo: number, hi: number, d: number): number
++		if type(v) ~= "number" or v ~= v or v == math.huge or v == -math.huge then
++			return d
++		end
++		return math.clamp(v, lo, hi)
++	end
++	local h = num(data.h, 0, 4000, PANEL_DEFAULT.h)
++	if h > 0 and h < 120 then
++		h = 120
++	end
++	local known: { [string]: boolean } = {}
++	for _, row in Config.Panel do
++		if type(row) == "table" and type(row.id) == "string" then
++			known[row.id] = true
++		end
++	end
++	local order: { string } = {}
++	local seenIds: { [string]: boolean } = {}
++	if type(data.order) == "table" then
++		for _, id in data.order do
++			if #order >= 40 then
++				break
++			end
++			if type(id) == "string" and known[id] and not seenIds[id] then
++				seenIds[id] = true
++				table.insert(order, id)
++			end
++		end
++	end
++	return {
++		ax = num(data.ax, 0, 1, PANEL_DEFAULT.ax),
++		ay = num(data.ay, 0, 1, PANEL_DEFAULT.ay),
++		k = num(data.k, 0.6, 1.6, PANEL_DEFAULT.k),
++		h = h,
++		order = order,
++	}
++end
++Service.panelLayout = panelLayout -- (checks)
++
++commands.panel = function(player, data)
++	local clean = panelLayout(data)
++	if not clean then
++		return
++	end
++	local ds = svc("DataService")
++	local profile = ds and ds:get(player)
++	if type(profile) == "table" then
++		profile.adminPanel = clean
++	end
++end
++
+ local function onCommand(player: Player, cmd: string, ...: any)
+@@ -788,2 +852,6 @@ local function onCommand(player: Player, cmd: string, ...: any)
+ 	end
++	if cmd == "panel" then -- V5 2026-11-28: the layout's save never uses up the commands' CommandGap (a press right after a drag works)
++		fn(player, ...)
++		return
++	end
+ 	local t = os.clock()

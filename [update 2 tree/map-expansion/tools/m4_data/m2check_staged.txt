@@ -1,0 +1,81 @@
+m2_check: 1493 passed, 52 failed
+  data     429 passed, 1 failed
+  lit      112 passed, 4 failed
+  icons    341 passed, 0 failed
+  minimap  314 passed, 23 failed
+  world    248 passed, 23 failed
+  off      16 passed, 0 failed
+  names    33 passed, 1 failed
+[data] badges by icon: store 9, act_trial 4, act_golf 1, act_bowl 1, act_pad 10, act_updraft 5, act_orbs 0, act_labs 1
+FAIL [data] ... and is drawn as a badge with the plain dot (UI/MapIcons' rule for a name it does not know), no error
+[data] the nearest two new badges: 739 studs (Store_jackpot1 / Store_jackpot2); the nearest new badge to a standing one: 302 studs (Bank / Store_downtown1)
+[data] PLACES 38 rows: 7 standing + 9 stores + 22 things to do
+FAIL [lit] sizeOf at a map's 18 / 15: a store and a thing to do as a bank (lit 18, grey 15)
+FAIL [lit] sizeOf at a map's 17 / 14: a store and a thing to do as a bank (lit 17, grey 14)
+FAIL [lit] sizeOf at a map's 22 / 18: a store and a thing to do as a bank (lit 22, grey 18)
+FAIL [lit] sizeOf at a map's 19 / 16: a store and a thing to do as a bank (lit 19, grey 16)
+[icons] icon store: 11 pieces, 30 instances at 12 px
+[icons] icon act_trial: 14 pieces, 28 instances at 12 px
+[icons] icon act_golf: 5 pieces, 12 instances at 12 px
+[icons] icon act_bowl: 4 pieces, 9 instances at 12 px
+[icons] icon act_pad: 6 pieces, 12 instances at 12 px
+[icons] icon act_updraft: 6 pieces, 18 instances at 12 px
+[icons] icon act_orbs: 3 pieces, 6 instances at 12 px
+[icons] icon act_labs: 11 pieces, 26 instances at 12 px
+[minimap] minimap: 38 badges; 1008 instances under the marks layer
+FAIL [minimap] minimap: Act_TT_MUDLARK is a badge like a lit bank's (18 across) in its colour with act_trial  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_ROADJUMP is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_LABS is a badge like a lit bank's (18 across) in its colour with act_labs  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_TT_SKYCLIMB is a badge like a lit bank's (18 across) in its colour with act_trial  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_FARMDARTS is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_MESA is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_TT_FROSTBITE is a badge like a lit bank's (18 across) in its colour with act_trial  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_UP_WATERSPOUT is a badge like a lit bank's (18 across) in its colour with act_updraft  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_SEADARTS is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_UP_GULLLIFT is a badge like a lit bank's (18 across) in its colour with act_updraft  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_UP_WINDFALL is a badge like a lit bank's (18 across) in its colour with act_updraft  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_UP_DUSTDEVIL is a badge like a lit bank's (18 across) in its colour with act_updraft  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_LAGOON is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_DUNEHOP is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_RIDGEHOP is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_FROSTDARTS is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_SALTHOP is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_TT_DOCKSIDE is a badge like a lit bank's (18 across) in its colour with act_trial  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_PAD_RINGTOSS is a badge like a lit bank's (18 across) in its colour with act_pad  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_GOLF_UPLAND is a badge like a lit bank's (18 across) in its colour with act_golf  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_UP_SNOWSPOUT is a badge like a lit bank's (18 across) in its colour with act_updraft  (size 0, 15, 0, 15)
+FAIL [minimap] minimap: Act_BOWL_ICE is a badge like a lit bank's (18 across) in its colour with act_bowl  (size 0, 15, 0, 15)
+[minimap] minimap: standing at each new badge, the new badges in the window: at most 1 (at Act_TT_MUDLARK), 1.00 on average
+FAIL [minimap] minimap (phone): a thing to do 17, a bank 17
+FAIL [world] world map: Act_TT_MUDLARK is a badge like a lit bank's (22 across) in its colour with act_trial  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_ROADJUMP is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_LABS is a badge like a lit bank's (22 across) in its colour with act_labs  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_TT_SKYCLIMB is a badge like a lit bank's (22 across) in its colour with act_trial  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_FARMDARTS is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_MESA is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_TT_FROSTBITE is a badge like a lit bank's (22 across) in its colour with act_trial  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_UP_WATERSPOUT is a badge like a lit bank's (22 across) in its colour with act_updraft  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_SEADARTS is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_UP_GULLLIFT is a badge like a lit bank's (22 across) in its colour with act_updraft  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_UP_WINDFALL is a badge like a lit bank's (22 across) in its colour with act_updraft  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_UP_DUSTDEVIL is a badge like a lit bank's (22 across) in its colour with act_updraft  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_LAGOON is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_DUNEHOP is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_RIDGEHOP is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_FROSTDARTS is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_SALTHOP is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_TT_DOCKSIDE is a badge like a lit bank's (22 across) in its colour with act_trial  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_PAD_RINGTOSS is a badge like a lit bank's (22 across) in its colour with act_pad  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_GOLF_UPLAND is a badge like a lit bank's (22 across) in its colour with act_golf  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_UP_SNOWSPOUT is a badge like a lit bank's (22 across) in its colour with act_updraft  (size 0, 19, 0, 19)
+FAIL [world] world map: Act_BOWL_ICE is a badge like a lit bank's (22 across) in its colour with act_bowl  (size 0, 19, 0, 19)
+FAIL [world] world map (phone): a new badge 19 across (a lit bank's there)  (19)
+FAIL [names] the same 19 district names exist  (19 / 41)
+[names] zoom open: district names shown today 19 of 19, now 41; changed row: CloudNine; with a new badge on its letters: 23 if none moved, 0 now
+[names] zoom x1: district names shown today 10 of 19, now 10; changed row: CloudNine, SummitCity; with a new badge on its letters: 27 if none moved, 3 now
+[names] zoom x1.5: district names shown today 15 of 19, now 15; changed row: CloudNine, SummitCity; with a new badge on its letters: 26 if none moved, 2 now
+[names] zoom x2: district names shown today 17 of 19, now 17; changed row: CloudNine; with a new badge on its letters: 27 if none moved, 4 now
+[names] zoom x3: district names shown today 18 of 19, now 18; changed row: CloudNine; with a new badge on its letters: 25 if none moved, 2 now
+[names] zoom x4: district names shown today 18 of 19, now 18; changed row: CloudNine; with a new badge on its letters: 25 if none moved, 2 now
+[names] zoom x6: district names shown today 19 of 19, now 19; changed row: CloudNine; with a new badge on its letters: 23 if none moved, 0 now
+[names] zoom x8: district names shown today 19 of 19, now 19; changed row: CloudNine; with a new badge on its letters: 23 if none moved, 0 now

@@ -1,0 +1,244 @@
+{
+  "about": "Contract P: building exteriors taken from the user's two reference maps, stripped to script-free shells. 27 models: 16 South Philly, 11 New Hampshire. Written 2026-11-21.",
+  "units": "studs. width = along the FRONT, depth = front to back, height = above the source map's sidewalk level.",
+  "conventions": {
+    "pivot": "Each .rbxm holds ONE flat Model (parts directly under it, no scripts, no welds). Its pivot is at the footprint's centre at sidewalk level and LOOKS OUT OF THE FRONT: the pivot's LookVector (local -Z) points at the street. Place it with model:PivotTo(CFrame.lookAt(spot, spot + towardStreet)).",
+    "sides": "left = pivot -X, right = pivot +X, as for someone standing in the building looking out of the front (seen from the street the right side is on the viewer's left).",
+    "below": "how far the model reaches under its pivot (foundations, basements: the source maps bury them in the ground). Sink that much into the ground or leave it: it is under the pivot plane.",
+    "attributes": "Width, Depth, Height, Below, Kind, Source are set on every model (numbers = the ones here).",
+    "pitch": "for row units: the centre-to-centre spacing measured in the source row. Where it is smaller than width, cornices / bays of neighbours overlap by the difference: lay rows at the pitch, not the width.",
+    "footprint": "width / depth come from a top-down ray silhouette of the stripped model (0.25 to 0.5 stud grid), not from part boxes (union boxes are often far larger than their shape).",
+    "cover": "side closedness after stripping, per side F / B / L / R: 'near/any' = % of straight rays into that side of the model's box that meet the shell within 4 studs of the box face / at all. A low 'near' with a high 'any' = the wall stands back from the box face (stoops, porches, cornices stick out). A low 'any' = the box is not filled (lower wings, yards).",
+    "partsSettings": "every part Anchored, CanTouch false, CastShadow false when its longest side is under 10 studs; CanCollide left as in the source (nonColliding = how many parts do not collide); unions and meshes untouched; textures / decals kept on the parts kept, except on faces of plain blocks that no outside ray met.",
+    "howFrontWasFound": "South Philly: the side whose bounding face lies 1 to 14 studs from a sidewalk and road slab (ray / point tests against the map's road and sidewalk parts), checked on a screenshot for all but rowhouse_07 and rowhouse_08. New Hampshire: the nearest road part of the map's Roads folder along the building's own axes (the town grid is turned 5 degrees), checked on a screenshot where the look line says so."
+  },
+  "buildings": [
+    {
+      "file": "philly_rowhouse_01.rbxm", "source": "South Philly", "sourceModel": "Workspace child #11 'Model' (27 copies of this design in the map)", "stoodAt": {"x": -269, "z": -205}, "frontWorld": "+X",
+      "kind": "rowhouse", "width": 16.3, "depth": 40.8, "height": 22.9, "below": 4.9, "pitch": 16,
+      "parts": 190, "meshParts": 29, "unions": 22, "decalsTextures": 286, "surfaceGuis": 0, "nonColliding": 13, "sourceParts": 238, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 stud from that face; seen in a screenshot (porch and steps on that side)",
+      "inRow": true, "bareSideWalls": "left and right: its own plain side walls (no windows), meant to be hidden by neighbours", "cover": {"F": "4/88", "B": "79/88", "L": "63/64", "R": "61/64"},
+      "look": "two-storey red brick rowhouse, covered front porch with white roof and railings, white bracketed cornice, brick textures (286 textures: the heaviest in textures)"
+    },
+    {
+      "file": "philly_rowhouse_02.rbxm", "source": "South Philly", "sourceModel": "Workspace.Map child #786 'Model' (40 copies)", "stoodAt": {"x": 860, "z": -933}, "frontWorld": "-X",
+      "kind": "rowhouse", "width": 31.5, "depth": 49.3, "height": 27.5, "below": 1.1, "pitch": 31,
+      "parts": 148, "meshParts": 2, "unions": 2, "decalsTextures": 4, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 173, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 stud from that face; seen in a screenshot (two doors, two stoops)",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "99/99", "B": "95/99", "L": "88/90", "R": "84/90"},
+      "look": "a TWIN: two mirrored two-storey houses in one model, charcoal painted brick, white windows, paired doors with black iron stoop railings, flat roof"
+    },
+    {
+      "file": "philly_rowhouse_03.rbxm", "source": "South Philly", "sourceModel": "Workspace.Map child #3857 'Model' (28 copies)", "stoodAt": {"x": 1263, "z": -147}, "frontWorld": "+Z",
+      "kind": "rowhouse", "width": 25.5, "depth": 50.8, "height": 27.8, "below": 3.4, "pitch": 25,
+      "parts": 93, "meshParts": 1, "unions": 2, "decalsTextures": 5, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 109, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 stud from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "6/100", "B": "100/100", "L": "89/90", "R": "90/90"},
+      "look": "a TWIN: two two-storey houses, grey brick, white window frames, one orange and one white door, pale concrete stoops, white roof edge"
+    },
+    {
+      "file": "philly_rowhouse_04.rbxm", "source": "South Philly", "sourceModel": "Workspace.Map child #3435 'Model' (a brown twin of it, #3433, stands beside it and was not exported)", "stoodAt": {"x": 361, "z": -52}, "frontWorld": "-Z",
+      "kind": "rowhouse", "width": 19.3, "depth": 50.5, "height": 34.1, "below": 2.2, "pitch": 19,
+      "parts": 79, "meshParts": 17, "unions": 1, "decalsTextures": 124, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 206, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 stud from that face, a door model on that side; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "2/90", "B": "79/90", "L": "75/76", "R": "75/76"},
+      "look": "single two-storey house, tan stucco, white cornice with end brackets, shuttered windows, door with a red lintel, brick stoop"
+    },
+    {
+      "file": "philly_rowhouse_05.rbxm", "source": "South Philly", "sourceModel": "Workspace child #845 'Model' (17 copies, some painted grey / red / other colours)", "stoodAt": {"x": -83, "z": 43}, "frontWorld": "+Z",
+      "kind": "rowhouse", "width": 40.5, "depth": 43.5, "height": 28.4, "below": 1.3, "pitch": 40,
+      "parts": 96, "meshParts": 0, "unions": 12, "decalsTextures": 15, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 96, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 to 3 studs from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "13/93", "B": "85/93", "L": "78/79", "R": "77/79"},
+      "look": "a TWIN: two two-storey houses, light brown brick, wooden bay windows on the upper floor, white doors side by side, black stoops, pale corrugated roof edge"
+    },
+    {
+      "file": "philly_rowhouse_06.rbxm", "source": "South Philly", "sourceModel": "Workspace child #930 'Model' (16 copies in one row)", "stoodAt": {"x": -523, "z": -463}, "frontWorld": "+X",
+      "kind": "rowhouse", "width": 27.3, "depth": 55.3, "height": 32.3, "below": 4.8, "pitch": 25,
+      "parts": 171, "meshParts": 5, "unions": 13, "decalsTextures": 14, "surfaceGuis": 0, "nonColliding": 3, "sourceParts": 186, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 stud from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "3/97", "B": "91/97", "L": "77/83", "R": "80/83"},
+      "look": "THREE-storey limestone rowhouse with a full-height angled bay, thin red brick bands, recessed porch door; neighbours overlap by about 2 studs"
+    },
+    {
+      "file": "philly_rowhouse_07.rbxm", "source": "South Philly", "sourceModel": "Workspace.Map child #4171 'Model' (5 copies)", "stoodAt": {"x": 192, "z": 558}, "frontWorld": "+X",
+      "kind": "rowhouse", "width": 17.0, "depth": 50.5, "height": 28.8, "below": 2.0, "pitch": 17,
+      "parts": 52, "meshParts": 1, "unions": 5, "decalsTextures": 9, "surfaceGuis": 0, "nonColliding": 1, "sourceParts": 54, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 to 3 studs from that face; NOT looked at in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "11/90", "B": "82/90", "L": "82/84", "R": "84/84"},
+      "look": "single two-storey house, peach brick (234,184,146), white trim, black details; the lightest model (52 parts). Look read from its part colours, not seen"
+    },
+    {
+      "file": "philly_rowhouse_08.rbxm", "source": "South Philly", "sourceModel": "Workspace child #655 'Model' (22 copies)", "stoodAt": {"x": 176, "z": -261}, "frontWorld": "-Z",
+      "kind": "rowhouse", "width": 13.3, "depth": 30.8, "height": 20.3, "below": 7.0, "pitch": 13,
+      "parts": 122, "meshParts": 18, "unions": 11, "decalsTextures": 29, "surfaceGuis": 0, "nonColliding": 1, "sourceParts": 164, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road 1 stud from that face; NOT looked at in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "4/87", "B": "78/87", "L": "67/68", "R": "60/68"},
+      "look": "the narrowest and shallowest unit: two-storey rose-red brick (150,85,85) with grey concrete, 7 studs of basement under the walk. Look read from its part colours, not seen"
+    },
+    {
+      "file": "philly_rowhouse_09.rbxm", "source": "South Philly", "sourceModel": "Workspace child #1017 'Model' (20 copies in two variants), cut to one house by a world box x -936.6 .. -913.4", "stoodAt": {"x": -926, "z": -146}, "frontWorld": "+Z",
+      "kind": "rowhouse", "width": 25.0, "depth": 52.8, "height": 26.8, "below": 8.3, "pitch": 22.5,
+      "parts": 201, "meshParts": 8, "unions": 31, "decalsTextures": 142, "surfaceGuis": 2, "nonColliding": 4, "sourceParts": 473, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road + sidewalk 1 stud from that face; seen in a screenshot (wooden stoops on that side)",
+      "inRow": true, "bareSideWalls": "left and right: plain brick; in the source the row's END house shows this side wall to the cross street with four small windows", "cover": {"F": "2/28", "B": "2/28", "L": "0/51", "R": "0/51"},
+      "coverNote": "the low numbers are the ray box, which was inflated by turned union boxes; the silhouette footprint above is right",
+      "look": "two-storey pink brick house, wooden stoop with a white awning roof over the door, bay window, shuttered upper windows; overlaps its neighbours by about 2.5"
+    },
+    {
+      "file": "philly_cornerstore_01.rbxm", "source": "South Philly", "sourceModel": "Workspace child #736 'Model' (the shop floor, 24 scripts) + the part of Workspace child #220 above and beside it, world box x -530.5 .. -501, z -76 .. -11.5", "stoodAt": {"x": -515, "z": -43}, "frontWorld": "+X",
+      "kind": "corner store", "width": 63.3, "depth": 29.5, "height": 27.7, "below": 1.4,
+      "parts": 300, "meshParts": 74, "unions": 44, "decalsTextures": 72, "surfaceGuis": 0, "nonColliding": 73, "sourceParts": 1071, "sourceScripts": 24, "leastSeenPartsDropped": 43,
+      "front": "pivot -Z = the LONG street face (63 wide); found: roads on two sides (6 and 8 studs), seen in a screenshot. The SECOND street face is the LEFT side (pivot -X, 29.5 wide); the shop door is on the chamfered corner between them",
+      "inRow": true, "bareSideWalls": "right (pivot +X): against the next building; back: against the block", "cover": {"F": "90/92", "B": "90/92", "L": "77/86", "R": "79/86"},
+      "look": "two-storey corner building: ground floor a mini market with a red sign band round both street faces ('Mini Market #3'), tan wall with red / white / blue stripes over a brick base, door on the cut corner; upper floor pale grey brick with a red cornice and corner finials"
+    },
+    {
+      "file": "philly_cornerstore_02.rbxm", "source": "South Philly", "sourceModel": "Workspace child #767 'Model'", "stoodAt": {"x": 280, "z": -399}, "frontWorld": "-X",
+      "kind": "corner store", "width": 27.5, "depth": 33.0, "height": 16.3, "below": 0.8,
+      "parts": 116, "meshParts": 0, "unions": 0, "decalsTextures": 0, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 119, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z (awning, door, shop windows); found: road 1 stud from that face, seen in a screenshot. The SECOND street side is the RIGHT side (pivot +X): a blank brick wall that stood 14 studs back from the cross street's kerb",
+      "inRow": false, "bareSideWalls": "left and back touch the ends of two rows that meet at this corner", "cover": {"F": "96/100", "B": "96/100", "L": "86/91", "R": "91/91"},
+      "look": "low two-storey grey brick corner shop, cut corner, green awning over the door, large dark shop windows on two levels, flat roof; plain parts only (no textures)"
+    },
+    {
+      "file": "philly_shop_01.rbxm", "source": "South Philly", "sourceModel": "Workspace child #126 'hoodstore no interior' (3 scripts)", "stoodAt": {"x": -133, "z": 1418}, "frontWorld": "-Z",
+      "kind": "shop", "width": 43.5, "depth": 72.3, "height": 17.6, "below": 1.5,
+      "parts": 66, "meshParts": 7, "unions": 7, "decalsTextures": 33, "surfaceGuis": 0, "nonColliding": 1, "sourceParts": 136, "sourceScripts": 3, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z = the short glazed end; found: seen in a screenshot (shop windows on that end); roads on two sides (3 and 12 studs)",
+      "inRow": false, "bareSideWalls": "none: free-standing, long blank brick sides", "cover": {"F": "86/89", "B": "86/89", "L": "97/97", "R": "2/97"},
+      "look": "one-storey convenience store: dark grey brick, cream band, brown ribbed mansard round the roof, glass shop front with posters on the short end"
+    },
+    {
+      "file": "philly_shop_02.rbxm", "source": "South Philly", "sourceModel": "Workspace child #185 'Model'", "stoodAt": {"x": 886, "z": 306}, "frontWorld": "+Z",
+      "kind": "shop", "width": 84.0, "depth": 74.0, "height": 16.3, "below": 0.8,
+      "parts": 277, "meshParts": 12, "unions": 8, "decalsTextures": 67, "surfaceGuis": 0, "nonColliding": 9, "sourceParts": 373, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: sidewalk 1 / road 5 studs from that face (a second road 9 studs off the RIGHT side, pivot +X); seen in a screenshot",
+      "inRow": false, "bareSideWalls": "none: free-standing on a corner lot", "cover": {"F": "0/80", "B": "47/80", "L": "1/73", "R": "71/73"},
+      "look": "one-storey white commercial corner building (a bar / restaurant): big dark storefront windows, wood-clad recessed entrance with a round hanging sign, flat roof with a parapet; an irregular footprint"
+    },
+    {
+      "file": "philly_apartment_01.rbxm", "source": "South Philly", "sourceModel": "Workspace child #885 'Model' (12 copies in one row)", "stoodAt": {"x": 197, "z": -656}, "frontWorld": "+X",
+      "kind": "apartment block", "width": 26.0, "depth": 40.8, "height": 38.5, "below": 1.3, "pitch": 25.5,
+      "parts": 179, "meshParts": 0, "unions": 23, "decalsTextures": 10, "surfaceGuis": 0, "nonColliding": 8, "sourceParts": 277, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: road 1 stud from that face; seen in a screenshot (stoop on that side)",
+      "inRow": true, "bareSideWalls": "left and right: plain. ONE unit of a block: the source lays 3 to 12 side by side", "cover": {"F": "0/44", "B": "0/44", "L": "0/64", "R": "0/64"},
+      "coverNote": "ray box inflated by two 40-stud union boxes turned 45 degrees; the silhouette footprint above is right",
+      "look": "THREE-storey brownstone walk-up unit: brown brick with pale stone bands and lintels, stepped stone stoop, flat roof"
+    },
+    {
+      "file": "philly_apartment_02.rbxm", "source": "South Philly", "sourceModel": "Workspace child #973 'Model' (8 copies; each holds the one-line script 'WelderPart' = require(5677592870))", "stoodAt": {"x": -1018, "z": -225}, "frontWorld": "-Z",
+      "kind": "apartment block", "width": 71.5, "depth": 96.0, "height": 31.2, "below": 0.8,
+      "parts": 400, "meshParts": 0, "unions": 15, "decalsTextures": 0, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 1405, "sourceScripts": 1, "leastSeenPartsDropped": 496,
+      "front": "pivot -Z; found: sidewalk 1 / road 7 studs from that face; NOT looked at from that side (seen only from behind in one screenshot)",
+      "inRow": false, "bareSideWalls": "none: free-standing", "cover": {"F": "7/100", "B": "97/100", "L": "88/97", "R": "88/97"},
+      "look": "three-storey brown brick housing block, rows of small dark windows, flat roof. AT THE 400-PART LIMIT: 897 parts were visible from outside; the 496 least-seen (every part under 2 studs, small trims and frames) were dropped; the shell stays closed on all sides. The heaviest model here: use sparingly"
+    },
+    {
+      "file": "philly_house_01.rbxm", "source": "South Philly", "sourceModel": "Workspace child #706 'Model'", "stoodAt": {"x": 89, "z": -248}, "frontWorld": "-Z",
+      "kind": "house", "width": 29.3, "depth": 50.0, "height": 20.7, "below": 1.2,
+      "parts": 225, "meshParts": 14, "unions": 18, "decalsTextures": 157, "surfaceGuis": 0, "nonColliding": 21, "sourceParts": 312, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: sidewalk 1 / road 6 studs from that face; seen in a screenshot (porch on that side)",
+      "inRow": false, "bareSideWalls": "none: detached, windows on all sides", "cover": {"F": "15/88", "B": "84/88", "L": "62/69", "R": "46/69"},
+      "look": "detached two-storey house standing alone in a block's open middle: dirty cream walls, dark hip roof, front porch, boarded door (a derelict house)"
+    },
+    {
+      "file": "nh_commercial_01.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Map Props.Building[1] 'Building'", "stoodAt": {"x": -1518, "z": -2055}, "frontWorld": "(0.09, 1.00): the town grid is turned 5 degrees",
+      "kind": "town commercial", "width": 33.0, "depth": 45.8, "height": 34.2, "below": 0.7,
+      "parts": 82, "meshParts": 1, "unions": 1, "decalsTextures": 1, "surfaceGuis": 0, "nonColliding": 8, "sourceParts": 137, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 10 studs from that face; seen in a screenshot (shop front facing the town green)",
+      "inRow": true, "bareSideWalls": "left and right: plain brick, hidden by the attached neighbours (nh_commercial_02 on one side, nh_commercial_03 on the other in the source)", "cover": {"F": "1/97", "B": "97/97", "L": "79/80", "R": "80/80"},
+      "look": "two-storey main-street shop: brown brick with a grey brick upper front, arched upper windows, shop front with a dark awning, flat roof"
+    },
+    {
+      "file": "nh_commercial_02.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Map Props.Building[3] 'Building'", "stoodAt": {"x": -1552, "z": -2062}, "frontWorld": "(0.09, 1.00)",
+      "kind": "town commercial", "width": 35.8, "depth": 72.0, "height": 31.6, "below": 3.9,
+      "parts": 118, "meshParts": 0, "unions": 3, "decalsTextures": 1, "surfaceGuis": 0, "nonColliding": 10, "sourceParts": 161, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 8 studs from that face; seen in a screenshot. It ends the row: a second road ran 8 studs off its RIGHT side (pivot +X)",
+      "inRow": true, "bareSideWalls": "left (pivot -X): against nh_commercial_01 in the source", "cover": {"F": "0/82", "B": "78/82", "L": "91/91", "R": "0/91"},
+      "look": "two-storey dark brown brick shop building, red awning over the shop front, long (72 deep) side with windows on the cross street"
+    },
+    {
+      "file": "nh_commercial_03.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Map Props.Lodge 777[1] 'Lodge 777'", "stoodAt": {"x": -1472, "z": -2062}, "frontWorld": "(0.09, 1.00)",
+      "kind": "town commercial", "width": 61.3, "depth": 42.3, "height": 30.8, "below": 1.6,
+      "parts": 130, "meshParts": 5, "unions": 2, "decalsTextures": 4, "surfaceGuis": 0, "nonColliding": 3, "sourceParts": 662, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 10 studs from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain, hidden by neighbours in the source", "cover": {"F": "92/93", "B": "84/93", "L": "87/90", "R": "89/90"},
+      "look": "wide two-storey lodge hall: grey-pink brick, '777' on a stone parapet, a row of upper windows, big shop windows and a centre door; 532 interior parts (bar, seats) removed"
+    },
+    {
+      "file": "nh_commercial_04.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[210] 'LanderFiller'", "stoodAt": {"x": -1106, "z": -2574}, "frontWorld": "(0.09, 1.00)",
+      "kind": "town commercial", "width": 36.5, "depth": 88.5, "height": 69.7, "below": -0.2,
+      "parts": 101, "meshParts": 0, "unions": 0, "decalsTextures": 0, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 101, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 10 studs from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain brown brick above the lower neighbours", "cover": {"F": "85/100", "B": "81/100", "L": "97/97", "R": "97/97"},
+      "look": "SIX-storey narrow downtown block: yellow-tan front with a grid of windows, brown brick sides, shop floor at the street; plain parts only, a filler shell (no interior in the source)"
+    },
+    {
+      "file": "nh_commercial_05.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[214] 'Filler'", "stoodAt": {"x": -1071, "z": -2559}, "frontWorld": "(0.09, 1.00)",
+      "kind": "town commercial", "width": 32.8, "depth": 55.0, "height": 46.1, "below": 1.9,
+      "parts": 59, "meshParts": 0, "unions": 0, "decalsTextures": 0, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 59, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 8 studs from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "83/94", "B": "23/94", "L": "16/94", "R": "94/94"},
+      "look": "three-storey pale grey brick block with white bands, wide windows on each floor, glazed shop front; a filler shell"
+    },
+    {
+      "file": "nh_commercial_06.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Map Props.Filler[3] 'Filler'", "stoodAt": {"x": -1641, "z": -1997}, "frontWorld": "(1.00, -0.09)",
+      "kind": "town commercial", "width": 40.8, "depth": 62.5, "height": 30.8, "below": 8.5,
+      "parts": 45, "meshParts": 0, "unions": 0, "decalsTextures": 0, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 45, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 14 studs from that face (the only road near it); NOT looked at in a screenshot",
+      "inRow": false, "bareSideWalls": "not known: its sides were not looked at", "cover": {"F": "97/100", "B": "94/100", "L": "95/95", "R": "85/95"},
+      "look": "two-storey sage-green and grey brick block with dark windows; the lightest model (45 parts); 8.5 studs of it lie under the walk. Look read from its part colours, not seen"
+    },
+    {
+      "file": "nh_commercial_07.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[216] 'Marshall city building'", "stoodAt": {"x": -1039, "z": -2551}, "frontWorld": "(0.09, 1.00)",
+      "kind": "town commercial", "width": 33.8, "depth": 44.8, "height": 34.8, "below": 2.5,
+      "parts": 221, "meshParts": 8, "unions": 0, "decalsTextures": 0, "surfaceGuis": 0, "nonColliding": 29, "sourceParts": 227, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z; found: nearest road 2 studs from that face; seen in a screenshot",
+      "inRow": true, "bareSideWalls": "left and right: plain", "cover": {"F": "3/89", "B": "87/89", "L": "80/84", "R": "83/84"},
+      "look": "small two-storey yellow brick shop with a black 'PHARMACY' sign of 3D letters, stone base, round awning over the door, grey flat roof"
+    },
+    {
+      "file": "nh_civic_01.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[47] 'Church'", "stoodAt": {"x": 3699, "z": -1333}, "frontWorld": "+Z",
+      "kind": "civic", "width": 100.0, "depth": 28.8, "height": 60.9, "below": 0.9,
+      "parts": 300, "meshParts": 0, "unions": 6, "decalsTextures": 6, "surfaceGuis": 0, "nonColliding": 5, "sourceParts": 450, "sourceScripts": 0, "leastSeenPartsDropped": 17,
+      "front": "pivot -Z = its LONG side (100 wide), the side the road passes (16 studs); the doors' end was not found (no screenshot of it): turn it if the entrance should face the street",
+      "inRow": false, "bareSideWalls": "none: free-standing on its own lot", "cover": {"F": "18/37", "B": "18/37", "L": "35/49", "R": "1/49"},
+      "look": "red-brown brick church with wooden trim, a long nave under a pitched roof and a steeple 61 studs high"
+    },
+    {
+      "file": "nh_house_01.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[93] 'Model' (about 30 copies of this two-storey house)", "stoodAt": {"x": -153, "z": -1974}, "frontWorld": "(1.00, -0.09)",
+      "kind": "house", "width": 60.5, "depth": 75.0, "height": 25.4, "below": 0.7,
+      "parts": 300, "meshParts": 0, "unions": 0, "decalsTextures": 119, "surfaceGuis": 0, "nonColliding": 0, "sourceParts": 875, "sourceScripts": 0, "leastSeenPartsDropped": 3,
+      "front": "pivot -Z; found: nearest road 16 studs from that face; NOT looked at in a screenshot",
+      "inRow": false, "bareSideWalls": "none: detached", "cover": {"F": "0/100", "B": "48/100", "L": "39/42", "R": "35/42"},
+      "look": "detached two-storey house, pale grey clapboard, grey shingle roof, textured walls (119 textures); a different design from 1SG_House1. Look read from its part colours, not seen"
+    },
+    {
+      "file": "nh_house_02.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[22] 'Single 1 story Trailer Home V1' (34 copies)", "stoodAt": {"x": 4382, "z": -2797}, "frontWorld": "(1.00, 0.09)",
+      "kind": "house", "width": 29.5, "depth": 62.8, "height": 16.0, "below": 0.3,
+      "parts": 162, "meshParts": 25, "unions": 0, "decalsTextures": 98, "surfaceGuis": 0, "nonColliding": 1, "sourceParts": 272, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z = its SHORT end, the end nearest the road (14 studs); NOT looked at in a screenshot",
+      "inRow": false, "bareSideWalls": "none: detached", "cover": {"F": "56/62", "B": "0/62", "L": "69/82", "R": "3/82"},
+      "look": "one-storey trailer home, brown-grey panel walls, grey skirt, small windows. Look read from its part colours, not seen"
+    },
+    {
+      "file": "nh_shop_01.rbxm", "source": "New Hampshire", "sourceModel": "New Hampshire.Stream[56] 'Shop center'", "stoodAt": {"x": 3490, "z": -1348}, "frontWorld": "+Z",
+      "kind": "shop", "width": 72.5, "depth": 40.5, "height": 16.5, "below": 0.0,
+      "parts": 163, "meshParts": 50, "unions": 14, "decalsTextures": 29, "surfaceGuis": 0, "nonColliding": 51, "sourceParts": 558, "sourceScripts": 0, "leastSeenPartsDropped": 0,
+      "front": "pivot -Z = the shop fronts facing its parking lot; found: seen in a screenshot",
+      "inRow": false, "bareSideWalls": "none: free-standing behind a parking lot", "cover": {"F": "27/94", "B": "84/94", "L": "75/81", "R": "76/81"},
+      "look": "one-storey strip of two shops: grey-brown wall with white 3D lettering ('Northern Computer Outlet', a fried chicken shop), boarded and glazed fronts, gravel flat roof"
+    }
+  ],
+  "leftOut": [
+    {"what": "South Philly gas station (Workspace.GasStation 'Allso's', 3,405 parts)", "why": "its stone base and red band are laid brick by brick: 3,008 parts under 2 studs, 2,026 parts visible from outside. Cutting to 400 dropped 1,626 visible parts (holes in the walls), so it cannot be stripped to under 400. In the map it is a convenience store beside a parking lot; no pumps were seen"},
+    {"what": "South Philly shopping plaza, Burger King, McDonald's, Pizza Hut", "why": "real brand signs (Subway, RadioShack, Burger King, McDonald's, Pizza Hut) on their fronts"},
+    {"what": "South Philly hospital (4,392 parts), police station (1,992), towers and 'Apartment Complex' fillers (155 to 580 studs tall)", "why": "far over the part limit or not a block type the contract asked for; not tried"},
+    {"what": "New Hampshire Stream[212] 'LanderFiller' (brown brick block with fire escapes, 1,303 parts)", "why": "1,275 of its parts are visible outside detail; the cut to 350 dropped 925 of them"},
+    {"what": "New Hampshire courthouse (Map Props.Courthouse, 2,113 parts)", "why": "884 parts visible from outside; the cut to 400 dropped 484 of them, each a part met by 47 or more rays (real pieces of the outside)"},
+    {"what": "New Hampshire rounded corner building at the green, towers, hospital shell", "why": "the corner building is loose parts in Map Props.Map Parts, not a model; the towers are 140 to 340 studs tall"},
+    {"what": "New Hampshire 1SG_House1", "why": "already in the game's kit (kit_intake\\nh_house.rbxm)"}
+  ]
+}

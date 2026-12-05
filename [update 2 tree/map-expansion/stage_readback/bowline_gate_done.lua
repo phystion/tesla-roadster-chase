@@ -1,0 +1,2 @@
+G1: finished true error nil; cars 2564 tours 75 dropped 0 forcedTurns 0 cpu 24.44537620029587 attempt 8 nodes 5210 edges 5535 emptyTours 4
+301 scripts: 301 same, 0 differ (0 with no matching backup), 0 not in Studio | differ:  | Workspace parts 216899, lights 3522

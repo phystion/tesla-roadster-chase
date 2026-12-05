@@ -1,0 +1,11 @@
+{
+ "eyes": 34,
+ "directions_each": 22282,
+ "rays": 757588,
+ "same_role_and_point": 757588,
+ "different": 0,
+ "first_differences": [],
+ "rays_on_Interior_B": 84453,
+ "rays_on_Interior_C": 84453,
+ "moved_faces_met_from_the_seats": 0
+}

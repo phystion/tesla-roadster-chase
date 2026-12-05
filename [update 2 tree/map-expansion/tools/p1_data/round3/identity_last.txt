@@ -1,0 +1,7 @@
+EMPTY PedWalks: IDENTICAL; peds 90 / 90, corners 83 / 83, crossings 76 / 76; build 0.450 / 0.443 s
+  identical: 5138 lines
+  open crossings 71 / 71
+FULL PedWalks, group 0 (ids 1..90): IDENTICAL; whole plan 1455 peds in 9 groups
+  identical: 5138 lines
+CITIES BUILT IN THE OPPOSITE ORDER: IDENTICAL (every one of 1455 peds: route, timing, 6 moments)
+  identical: 32644 lines

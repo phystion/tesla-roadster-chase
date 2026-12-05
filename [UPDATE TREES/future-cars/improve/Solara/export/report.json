@@ -1,0 +1,987 @@
+{
+ "car": "Solara",
+ "round": "10",
+ "front": "R10",
+ "frame": "game: studs, +Y up, nose -Z, +X right, wheels on y = 0",
+ "tris": {
+  "Paint": 4341,
+  "Trim": 3682,
+  "Accent": 563,
+  "HeadLamp": 84,
+  "TailLamp": 146,
+  "Glass": 204,
+  "Interior": 1472
+ },
+ "tris_total": 10492,
+ "lowest_y": 0.31,
+ "seat_fit": {
+  "driver": {
+   "head_least_distance": 0.256,
+   "shoulders_least_distance": 0.26,
+   "canopy_inner_over_seat_least_y": 4.082,
+   "head_top_y": 3.83,
+   "shoulder_outer_x": 2.3
+  },
+  "passenger": {
+   "head_least_distance": 0.256,
+   "shoulders_least_distance": 0.26,
+   "canopy_inner_over_seat_least_y": 4.082,
+   "head_top_y": 3.83,
+   "shoulder_outer_x": 2.3
+  }
+ },
+ "wheel_clearance": {
+  "FL": {
+   "at_rest": 0.188,
+   "least_over_steering": 0.185,
+   "touch_rise": 0.26
+  },
+  "FR": {
+   "at_rest": 0.188,
+   "least_over_steering": 0.185,
+   "touch_rise": 0.26
+  },
+  "RL": {
+   "at_rest": 0.141,
+   "least_over_steering": 0.141,
+   "touch_rise": 0.26
+  },
+  "RR": {
+   "at_rest": 0.141,
+   "least_over_steering": 0.141,
+   "touch_rise": 0.26
+  },
+  "arch": 1.59
+ },
+ "dash_top_at_z_-1.0": 2.55,
+ "yoke_clear": {
+  "points": 5580,
+  "points_inside_the_car": 0,
+  "least_distance": 0.022
+ },
+ "wing_pad": {
+  "at": [
+   0.0,
+   2.68,
+   7.0
+  ],
+  "normal": [
+   0,
+   1,
+   0
+  ],
+  "width": 4.6,
+  "deck_highest_under_stowed_blade": -0.0032,
+  "posts_x": 1.1,
+  "posts_deck_offset": [
+   -0.1263,
+   -0.1052
+  ],
+  "endplates_x": [
+   2.35,
+   2.55
+  ],
+  "endplate_foot_y": 2.575,
+  "deck_highest_under_endplates": 2.429,
+  "air_under_endplates": 0.146,
+  "lid_half_width_at_at": 0.0
+ },
+ "first_person": {
+  "fenders": 0.029,
+  "bonnet": 0.04,
+  "cabin": 0.833,
+  "road": 0.098,
+  "road_rays": 255,
+  "rays": 2592,
+  "upper_header": 0.0,
+  "upper_pillars_and_rails": 0.116,
+  "upper_clear": 0.884
+ },
+ "first_person_against_now": {
+  "road_rays": 255,
+  "now_road_rays": 254,
+  "aim_met": true
+ },
+ "fender_holes": {
+  "rays": 6088,
+  "not_paint": 0,
+  "at": []
+ },
+ "mirror": {
+  "Paint": [
+   3,
+   0.00701
+  ],
+  "Trim": [
+   146,
+   0.48951
+  ],
+  "Accent": [
+   21,
+   0.31163
+  ],
+  "HeadLamp": [
+   0,
+   0.0
+  ],
+  "TailLamp": [
+   0,
+   0.0
+  ],
+  "Glass": [
+   0,
+   0.0
+  ],
+  "Interior": [
+   0,
+   0.0
+  ]
+ },
+ "quality": {
+  "Paint": {
+   "tris": 4341,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 1227,
+   "non_manifold_edges": 0
+  },
+  "Trim": {
+   "tris": 3682,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 1372,
+   "non_manifold_edges": 0
+  },
+  "Accent": {
+   "tris": 563,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 439,
+   "non_manifold_edges": 0
+  },
+  "HeadLamp": {
+   "tris": 84,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 64,
+   "non_manifold_edges": 0
+  },
+  "TailLamp": {
+   "tris": 146,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 94,
+   "non_manifold_edges": 0
+  },
+  "Glass": {
+   "tris": 204,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 38,
+   "non_manifold_edges": 0
+  },
+  "Interior": {
+   "tris": 1472,
+   "degenerate": 0,
+   "doubled": 0,
+   "unused_vertices": 0,
+   "open_edges": 268,
+   "non_manifold_edges": 0
+  }
+ },
+ "light_gaps": {
+  "across_tested": 3936,
+  "across_through": 5,
+  "across_at": [
+   [
+    2.8,
+    6.0
+   ],
+   [
+    2.7,
+    6.3
+   ],
+   [
+    0.9,
+    8.1
+   ],
+   [
+    1.0,
+    8.1
+   ],
+   [
+    1.7,
+    8.3
+   ]
+  ],
+  "up_tested": 7527,
+  "up_through": 0,
+  "up_at": []
+ },
+ "meshes": {
+  "Paint": {
+   "tris": 4341,
+   "verts": 3402,
+   "center": [
+    0.0,
+    2.1732,
+    -0.125
+   ],
+   "size": [
+    6.8233,
+    2.445,
+    16.95
+   ],
+   "faces_agreeing_with_normals": 1.0
+  },
+  "Trim": {
+   "tris": 3682,
+   "verts": 3628,
+   "center": [
+    0.0,
+    2.31,
+    -0.1405
+   ],
+   "size": [
+    6.8233,
+    3.9999,
+    16.9184
+   ],
+   "faces_agreeing_with_normals": 0.9995
+  },
+  "Accent": {
+   "tris": 563,
+   "verts": 664,
+   "center": [
+    0.0,
+    1.6186,
+    -0.125
+   ],
+   "size": [
+    6.28,
+    1.7229,
+    16.95
+   ],
+   "faces_agreeing_with_normals": 0.9982
+  },
+  "HeadLamp": {
+   "tris": 84,
+   "verts": 100,
+   "center": [
+    0.0,
+    1.5345,
+    -7.8201
+   ],
+   "size": [
+    3.86,
+    0.329,
+    0.4597
+   ],
+   "faces_agreeing_with_normals": 1.0
+  },
+  "TailLamp": {
+   "tris": 146,
+   "verts": 166,
+   "center": [
+    0.0,
+    2.03038,
+    8.15001
+   ],
+   "size": [
+    4.04,
+    0.25432,
+    0.2766
+   ],
+   "file": "round 8's (export_round8_uploaded), byte for byte"
+  },
+  "Glass": {
+   "tris": 204,
+   "verts": 158,
+   "center": [
+    0.0,
+    3.362915,
+    1.675
+   ],
+   "size": [
+    5.44,
+    1.79417,
+    9.55
+   ],
+   "file": "round 8's (export_round8_uploaded), byte for byte"
+  },
+  "Interior": {
+   "tris": 1464,
+   "verts": 1616,
+   "center": [
+    0.0,
+    2.076815,
+    0.7
+   ],
+   "size": [
+    5.12,
+    2.65363,
+    3.0
+   ],
+   "file": "round 8's (export_round8_uploaded), byte for byte"
+  }
+ },
+ "meshes_vs_round8": {
+  "Paint": "changed",
+  "Trim": "changed",
+  "Accent": "changed",
+  "HeadLamp": "changed",
+  "TailLamp": "unchanged (the same triangles): round 8's uploaded file kept byte for byte",
+  "Glass": "unchanged (the same triangles): round 8's uploaded file kept byte for byte",
+  "Interior": "unchanged surface (25 / 17 triangles split along other diagonals): round 8's uploaded file kept byte for byte"
+ },
+ "byte_identical_to_round8": {
+  "TailLamp": {
+   "sha256": "59f7eab2bf234a6b2372e654d1e939909a96c064f827ee7665ed6a344555098c",
+   "same": true
+  },
+  "Glass": {
+   "sha256": "f35631b443689c1380dfcccabe0391353823fa5dcd41cec9eb74a81e16a72a7f",
+   "same": true
+  },
+  "Interior": {
+   "sha256": "73a9ebc6f4dbb54399dbb6cd8b035ad724801621af644e3e36975b79eea0a29b",
+   "same": true
+  }
+ },
+ "normals": {
+  "folder": "C:\\Users\\physt\\Desktop\\Roblox Games\\Fast Games\\Roadster Escape\\[UPDATE TREES\\future-cars\\improve\\Solara\\export",
+  "front": "R10",
+  "triangles": {
+   "Paint": 4341,
+   "Trim": 3682,
+   "Accent": 563,
+   "HeadLamp": 84,
+   "TailLamp": 146,
+   "Glass": 204,
+   "Interior": 1464
+  },
+  "triangles_total": 10484,
+  "hard_means_degrees_apart_at_both_ends": 2.0,
+  "creases": {
+   "floor edge (F)": {
+    "designed_length": 32.314,
+    "from_z": -8.6,
+    "to_z": 8.35,
+    "edges": 62,
+    "length_found": 22.1,
+    "hard_edges": 62,
+    "hard_length": 22.1,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     31.18,
+     37.95,
+     71.08
+    ],
+    "faces_apart_deg_min_median_max": [
+     31.18,
+     40.1,
+     71.08
+    ],
+    "between": [
+     "Trim|Trim"
+    ],
+    "smooth_where": []
+   },
+   "sill line (W)": {
+    "designed_length": 33.373,
+    "from_z": -8.6,
+    "to_z": 8.35,
+    "edges": 46,
+    "length_found": 19.807,
+    "hard_edges": 46,
+    "hard_length": 19.807,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     21.63,
+     36.35,
+     51.68
+    ],
+    "faces_apart_deg_min_median_max": [
+     21.22,
+     38.22,
+     51.42
+    ],
+    "between": [
+     "Paint|Trim"
+    ],
+    "smooth_where": []
+   },
+   "crest (B)": {
+    "designed_length": 30.034,
+    "from_z": -6.0,
+    "to_z": 8.35,
+    "edges": 68,
+    "length_found": 30.034,
+    "hard_edges": 66,
+    "hard_length": 29.514,
+    "fading_edges": 2,
+    "fading_length": 0.52,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     2.95,
+     11.92,
+     40.25
+    ],
+    "faces_apart_deg_min_median_max": [
+     1.08,
+     14.93,
+     32.46
+    ],
+    "between": [
+     "Paint|Paint"
+    ],
+    "smooth_where": []
+   },
+   "keel (T)": {
+    "designed_length": 4.574,
+    "from_z": -8.6,
+    "to_z": -4.15,
+    "edges": 20,
+    "length_found": 4.574,
+    "hard_edges": 19,
+    "hard_length": 4.317,
+    "fading_edges": 1,
+    "fading_length": 0.257,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     7.17,
+     17.69,
+     17.69
+    ],
+    "faces_apart_deg_min_median_max": [
+     6.68,
+     17.67,
+     17.69
+    ],
+    "between": [
+     "Paint|Paint"
+    ],
+    "smooth_where": []
+   },
+   "arrow edge (E)": {
+    "designed_length": 11.93,
+    "from_z": -8.6,
+    "to_z": -3.17,
+    "edges": 48,
+    "length_found": 11.93,
+    "hard_edges": 48,
+    "hard_length": 11.93,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     50.62,
+     56.89,
+     72.88
+    ],
+    "faces_apart_deg_min_median_max": [
+     50.62,
+     56.88,
+     69.6
+    ],
+    "between": [
+     "Paint|Paint"
+    ],
+    "smooth_where": []
+   },
+   "fender top inner edge (S)": {
+    "designed_length": 13.426,
+    "from_z": -8.6,
+    "to_z": -3.17,
+    "edges": 48,
+    "length_found": 13.426,
+    "hard_edges": 48,
+    "hard_length": 13.426,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     38.88,
+     46.34,
+     59.61
+    ],
+    "faces_apart_deg_min_median_max": [
+     38.74,
+     49.96,
+     58.92
+    ],
+    "between": [
+     "Paint|Paint"
+    ],
+    "smooth_where": []
+   },
+   "shoulder top edge (B0)": {
+    "designed_length": 10.721,
+    "from_z": -8.6,
+    "to_z": -3.17,
+    "edges": 48,
+    "length_found": 10.721,
+    "hard_edges": 48,
+    "hard_length": 10.721,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     57.01,
+     66.73,
+     78.96
+    ],
+    "faces_apart_deg_min_median_max": [
+     60.52,
+     66.72,
+     79.59
+    ],
+    "between": [
+     "Paint|Paint"
+    ],
+    "smooth_where": []
+   },
+   "nose face outline": {
+    "designed_length": 10.967,
+    "from_z": -8.6,
+    "to_z": -8.6,
+    "edges": 14,
+    "length_found": 7.491,
+    "hard_edges": 14,
+    "hard_length": 7.491,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     2.38,
+     13.24,
+     62.6
+    ],
+    "faces_apart_deg_min_median_max": [
+     3.27,
+     13.24,
+     62.6
+    ],
+    "between": [
+     "Paint|Paint",
+     "Trim|Trim"
+    ],
+    "smooth_where": []
+   },
+   "prow stem (the nose face's centre line)": {
+    "designed_length": 0.841,
+    "from_z": -8.6,
+    "to_z": -8.6,
+    "edges": 8,
+    "length_found": 0.556,
+    "hard_edges": 8,
+    "hard_length": 0.556,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     48.3,
+     53.13,
+     64.49
+    ],
+    "faces_apart_deg_min_median_max": [
+     47.43,
+     53.13,
+     60.26
+    ],
+    "between": [
+     "Paint|Paint",
+     "Trim|Trim"
+    ],
+    "smooth_where": []
+   },
+   "inner slope's fold at the arrow's corner": {
+    "designed_length": 2.851,
+    "from_z": -6.4,
+    "to_z": -6.4,
+    "edges": 8,
+    "length_found": 2.851,
+    "hard_edges": 8,
+    "hard_length": 2.851,
+    "fading_edges": 0,
+    "fading_length": 0.0,
+    "smooth_edges": 0,
+    "smooth_length": 0.0,
+    "normals_apart_deg_min_median_max": [
+     21.46,
+     26.06,
+     33.82
+    ],
+    "faces_apart_deg_min_median_max": [
+     21.46,
+     26.89,
+     32.08
+    ],
+    "between": [
+     "Paint|Paint"
+    ],
+    "smooth_where": []
+   }
+  },
+  "front_paint_edges_hard_but_not_designed": {
+   "count": 0,
+   "length": 0,
+   "at_xyz_normals_faces_length": []
+  },
+  "front_paint_folds_over_25_deg_shaded_smooth": {
+   "count": 0,
+   "length": 0,
+   "at_xyz_faces_length": []
+  },
+  "front_paint_corner_normal_off_face_deg": {
+   "faces": 1630,
+   "area": 40.95,
+   "area_share_within_1_deg": 0.4266,
+   "area_share_within_5_deg": 0.8684,
+   "area_share_over_15_deg": 0.0,
+   "median_by_area": 1.55,
+   "p95_by_area": 7.05,
+   "max": 14.62
+  },
+  "flipped": {
+   "faces_whose_normals_point_against_them": 0,
+   "least_dot_of_a_face_and_its_corner_normal": 0.6767,
+   "two_sided_edges_run_the_same_way_by_both_faces": 18,
+   "those_edges_at": [
+    [
+     -0.616,
+     2.968,
+     -2.075,
+     "Glass",
+     "Glass"
+    ],
+    [
+     0.616,
+     2.968,
+     -2.075,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -1.224,
+     3.433,
+     -1.475,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -1.728,
+     3.631,
+     -1.475,
+     "Glass",
+     "Glass"
+    ],
+    [
+     1.224,
+     3.433,
+     -1.475,
+     "Glass",
+     "Glass"
+    ],
+    [
+     1.728,
+     3.631,
+     -1.475,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -1.89,
+     2.937,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -1.43,
+     2.955,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -0.93,
+     2.975,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -0.33,
+     2.996,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     0.33,
+     2.996,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     0.93,
+     2.975,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     1.43,
+     2.955,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     1.89,
+     2.937,
+     5.2,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -2.36,
+     3.377,
+     -2.575,
+     "Glass",
+     "Glass"
+    ],
+    [
+     2.36,
+     3.377,
+     -2.575,
+     "Glass",
+     "Glass"
+    ],
+    [
+     -2.27,
+     3.496,
+     -2.075,
+     "Glass",
+     "Glass"
+    ],
+    [
+     2.27,
+     3.496,
+     -2.075,
+     "Glass",
+     "Glass"
+    ]
+   ],
+   "signed_volume_without_glass": 137.23
+  }
+ },
+ "game": {
+  "size": [
+   6.823,
+   4.31,
+   16.95
+  ],
+  "wheels": [
+   {
+    "corner": "FL",
+    "at": [
+     -2.83,
+     1.35,
+     -4.9
+    ],
+    "radius": 1.35,
+    "steer": true
+   },
+   {
+    "corner": "FR",
+    "at": [
+     2.83,
+     1.35,
+     -4.9
+    ],
+    "radius": 1.35,
+    "steer": true
+   },
+   {
+    "corner": "RL",
+    "at": [
+     -2.83,
+     1.35,
+     5.0
+    ],
+    "radius": 1.35,
+    "steer": false
+   },
+   {
+    "corner": "RR",
+    "at": [
+     2.83,
+     1.35,
+     5.0
+    ],
+    "radius": 1.35,
+    "steer": false
+   }
+  ],
+  "arch": 1.59,
+  "jets": [
+   [
+    -1.3,
+    0.36,
+    -4.9
+   ],
+   [
+    1.3,
+    0.36,
+    -4.9
+   ],
+   [
+    -1.85,
+    0.36,
+    5.0
+   ],
+   [
+    1.85,
+    0.36,
+    5.0
+   ]
+  ],
+  "thrusters": [
+   [
+    -0.41600000858306885,
+    0.8270000219345093,
+    7.96999979019165
+   ],
+   [
+    -1.2100000381469727,
+    0.8270000219345093,
+    7.923999786376953
+   ],
+   [
+    0.41600000858306885,
+    0.8270000219345093,
+    7.96999979019165
+   ],
+   [
+    1.2100000381469727,
+    0.8270000219345093,
+    7.923999786376953
+   ]
+  ],
+  "thruster_normal": [
+   -0.03400000184774399,
+   -0.22300000488758087,
+   0.9739999771118164
+  ],
+  "eye": [
+   -1.3,
+   3.45,
+   1.05
+  ],
+  "eyePassenger": [
+   1.3,
+   3.45,
+   1.05
+  ],
+  "hit": [
+   3.14,
+   7.73
+  ],
+  "glow": {
+   "halfX": 3.46,
+   "front": -8.55,
+   "back": 8.35,
+   "corner": 0.5,
+   "sillX": 2.26,
+   "sillY": 0.38,
+   "endY": 0.26,
+   "noseW": 2.0,
+   "tailW": 4.29,
+   "tailZ": 7.95,
+   "sideZ0": -3.19,
+   "sideZ1": 3.37,
+   "trailX": 2.83,
+   "trailZ": 5.55
+  },
+  "accent": [
+   255,
+   128,
+   24
+  ],
+  "trim": [
+   30,
+   31,
+   35
+  ],
+  "wingMount": {
+   "at": [
+    0.0,
+    2.68,
+    7.0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "width": 4.6
+  },
+  "yoke": {
+   "hub": [
+    -1.3,
+    2.6,
+    -0.36
+   ],
+   "tilt_deg": 20.0,
+   "frame": "CFrame.new(hub) * CFrame.Angles(math.rad(-20), 0, 0)",
+   "column_axis": [
+    0.0,
+    -0.342,
+    -0.9397
+   ],
+   "clear_disc": {
+    "diameter": 0.92,
+    "depth": 0.55
+   }
+  },
+  "plate": {
+   "centre": [
+    0.0,
+    1.5,
+    8.214
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    1.7,
+    0.52
+   ]
+  }
+ },
+ "renders": []
+}

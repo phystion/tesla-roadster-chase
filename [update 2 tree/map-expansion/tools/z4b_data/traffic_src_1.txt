@@ -1,0 +1,6 @@
+src seed 5: 2564 cars, 77 tours (1 empty), 0 dropped, 0 forced, attempt 3, 76.8 s | EOver1 3.3, EOver2 7.1, EOver3 3.3, EWAv3 3.8
+src seed 6: 2570 cars, 79 tours (4 empty), 0 dropped, 0 forced, attempt 2, 46.7 s | EOver1 3.2, EOver2 8.6, EOver3 3.2, EWAv3 4.4
+src seed 7: 2570 cars, 89 tours (4 empty), 0 dropped, 0 forced, attempt 5, 105.0 s | EOver1 3.2, EOver2 6.6, EOver3 3.4, EWAv3 4.3
+src seed 8: 2556 cars, 84 tours (1 empty), 1 dropped, 0 forced, attempt 8, 174.6 s | EOver1 2.9, EOver2 8.6, EOver3 3.0, EWAv3 4.8
+    DROP tour 67 len 11165 express false blockers 35: turn at MXWT_J05 x48
+src seed 9: 2591 cars, 82 tours (3 empty), 0 dropped, 0 forced, attempt 8, 183.3 s | EOver1 2.8, EOver2 7.6, EOver3 3.1, EWAv3 5.1

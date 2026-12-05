@@ -1,0 +1,85 @@
+A. THE LAYOUT AGAINST THE BUILT ONE
+  60 chains as built; 5 gone (EWAv3, EWSt3_2, EWSt4_2, EWSt6_2, EWSt7_2); 3 laid again whole; 52 unchanged point for point with every option; 0 changed; 23 new
+  EOver1: east of the crest 43 nodes the same: True; options the same: True; west half 58 nodes (built 43)
+  EOver2: east of the crest 43 nodes the same: True; options the same: True; west half 58 nodes (built 43)
+  EOver3: east of the crest 43 nodes the same: True; options the same: True; west half 58 nodes (built 43)
+  slip rows unchanged: True (9); lit junctions 7 -> 7
+B. THE NEW CHAINS
+  23 chains, 17,476 studs; widths: 24: 8; 28: 4; 36: 11
+  the longest chord next to a bend of any new street: 44.001 (at most 44; the written points' rounding is 0.001)
+  the switchbacks and bends: steepest 6.50 % (Z4BendS); every other new street level: True
+  EOver1's west half: steepest 10.42 % (built 12.26 %), level through both terrace crossings
+  EOver2's west half: steepest 10.52 % (built 12.26 %), level through both terrace crossings
+  EOver3's west half: steepest 10.27 % (built 12.26 %), level through both terrace crossings
+  the hierarchy: the spine (Grand Stair) 52; streets 36: 11 chains; switchbacks 28: 4; lanes 24: 8
+C. THE DECKS AND THE GROUND (the layout's W.height on its 4-stud grid = the voxels' columns "terrain" writes)
+  the ground under the district's decks (every grid point 1+ inside a deck, its height there along the deck): 38,253 points, within 0.55 under the deck's top or over it: 0 (the highest: -1.19 under, EOver1 at (16392, -1000))
+  the sidewalks: the ground at 3,025 points (each piece's corners and middle) through a slab's top: 0; pieces the builder lays thicker than 2 to reach the ground under them: 5 (the thickest 2.48, (16838, -1312, 'Z4BendN2W'))
+  the terrace walls: 101 stretches, 115 piers (28 at free ends); stretch ends 202: at a joint 174, free 28, without a pier 0
+  the ground 10 off each face between the wall's foot and its top: 303 of 303 samples; on the two shelves' own levels (0.6): 302 (the rest where a bend's climb or a road's slope meets the wall: (16791, 1533) 30.8 / 59.8)
+D. THE FIXED THINGS
+  the nearest new thing to the bank 'summit' (15611.5, 160): 200.8; inside the district: False
+  the nearest new thing to store summit1 (15350, 522.5): 444.0; inside the district: False
+  the nearest new thing to store summit2 (18430, 509): 1163.5; inside the district: False
+  the nearest new thing to BRAM (15784, 400): 25.1; inside the district: True
+  the nearest new thing to ELKE (18424, -400): 1157.5; inside the district: False
+  the nearest new thing to HIGH PASS's zone on the crest road (17300, -325.5): 33.5; inside the district: False
+  BRAM's sidewalk (avenue 2's east strip, x 15,778 .. 15,790): kept as it stands, no new piece over it: True
+  the ring (with MXER_19 / 126 / 30 / 34, the rural joins), the crest road, the switchback, avenue 2 and streets 1, 2, 5, 8, 9: unchanged point for point
+  the nearest new thing to the ring's deck edge: 61 (SNOWDRIFT's lights stand over the ring in the cutting)
+  kerb pines standing outside the district: 250 (never moved); inside its outline: 78, of them on the seam's kept sidewalk strips (they stay): 32, the rest go (46)
+E. THE BUILDINGS
+  384: barn 3, chalet 344, hall 1, inn 1, pack 35
+  closer than 8 to another: 0; within 8 of a deck: 0; on a sidewalk: 0; on ground not level: 0
+  within 3 of a terrace wall: 0; heights 30 .. 117
+  the scale rule: 35 catalogue designs (Pack) at x0.62 .. x0.70, under x0.62: 0; Prefabs: 0; part-built houses 349 (of them 6 town houses where no design fits a lower town lot): doors 8 tall (barns 15), storeys 11 and 10; none under 6.2
+  groups round a court: 6 + the town hall and the inn facing each other across Bell Square: S0a U, U1a U, U2b U, R3b L, C1 U, C6 pair
+F. SIDEWALKS AND PAVINGS
+  605 pieces (1594 parts), on a deck (0.3): 0; overlapping another (0.3): 0
+  pavings 15 (courts, car parks, yards, Bell Square), on a deck: 0; car park bays painted: 48
+G. PARTS AND LIGHTS WITHIN 1,024
+  the most within 1,024 anywhere in Summit City (a grid every 100): 8,706 parts at (16300, 100), 122 lights at (16100, 600) (the budget: 12,500 and 165)
+  at Highstep's middle (16500, 200): 8,278 parts, 111 lights; the district's own lamps about 132 (+4 in the square and at the lookouts)
+  (today's place dump of 11-22 21:02Z with the bank and the two stores added: the parts the district takes out 4,370)
+H. THE PROPS AND TREES (every one crashable, standing on the ground)
+  props: bench 19 (Bench), crate 15 (Crate), fence 106 (Fence), lamp 4 (Lamp), planter 5 (Crate), stall 8 (Umbrella), woodpile 9 (Crate); trees 311 (Pine1 / Pine2: Tree)
+  structures (not props): the fountain's basin (a stone ring, solid: its column and ibex one crashable unit, Kind Pole), the bell tower (a building, RideWall)
+  props meant for a paving (courts' crates, yards' woodpiles, the square's furniture) not wholly on one: 0
+  props or pines in a building, a wall or a pier: 0; pines on (or within 1 of) a sidewalk, within 2 of a fence's line or 2.5 of another prop: 0
+  props, trees and the square's structures on a deck or within 0.5 of one: 0; the square's benches, lamps, stalls and planters off its paving: 0 (its middle (16561, 795): the fountain, its 8 benches round it)
+  trees planned off the ground (0.6): 0 (the builder stands each on the ground the build wrote: W.height)
+I. THE BLOCKS (the land between streets, sidewalks and terrace walls, on a 4-stud grid)
+  24 blocks of 600 sq studs or more (46,144 .. 481,632), lengths 381 .. 1146, mean depths 53 .. 434; 1 scraps under 600 (the largest 16: corners between a kerb, a sidewalk's end and a wall)
+  neighbouring blocks of one shape (length, mean depth and bow within 8, area within 8 %): 0; blocks more than one building deep (70+) with no court, car park, yard, garden, square, market or lookout: 0
+    K01 at (15972, -1184): 123,376 sq, 381 long, 324 deep, bow 14; neighbours 2; chalet 4, court 1, court U 1, pack 4, tree 1
+    K02 at (15981, -743): 153,392 sq, 585 long, 262 deep, bow 179; neighbours 3; carpark 1, pack 6, tree 4
+    K03 at (15930, -335): 81,088 sq, 510 long, 159 deep, bow 156; neighbours 3; bench 1, chalet 2, garden fence 4, pack 3, tree 5
+    K04 at (15966, 13): 109,312 sq, 460 long, 238 deep, bow 130; neighbours 3; carpark 1, pack 5, tree 2
+    K05 at (15974, 444): 144,608 sq, 564 long, 256 deep, bow 158; neighbours 3; market stall 4, pack 6, tree 1
+    K06 at (15923, 859): 77,328 sq, 525 long, 147 deep, bow 163; neighbours 3; chalet 3, court 1, court pair 1, pack 2, tree 4
+    K07 at (15961, 1211): 106,752 sq, 480 long, 222 deep, bow 149; neighbours 3; carpark 1, chalet 1, pack 4, tree 2
+    K08 at (15969, 1582): 120,240 sq, 385 long, 313 deep, bow 25; neighbours 2; barn 1, chalet 1, pack 5, tree 2, yard 1
+    K09 at (16328, -663): 164,272 sq, 822 long, 200 deep, bow 115; neighbours 5; chalet 19, court 1, court U 1, tree 16
+    K10 at (16356, -59): 129,232 sq, 614 long, 210 deep, bow 111; neighbours 6; bench 5, chalet 13, garden fence 4, tree 13
+    K11 at (16343, 463): 135,408 sq, 653 long, 207 deep, bow 133; neighbours 5; bench 1, chalet 15, garden fence 4, tree 14
+    K12 at (16321, 1061): 170,512 sq, 826 long, 206 deep, bow 113; neighbours 6; barn 1, carpark 1, chalet 17, tree 11, yard 1
+    K13 at (16549, -400): 46,720 sq, 864 long, 54 deep, bow 103; neighbours 3; chalet 18
+    K14 at (16581, 801): 118,848 sq, 864 long, 138 deep, bow 51; neighbours 3; belltower 1, chalet 11, fountain 1, hall 1, inn 1, market stall 3, square 1, tree 9
+    K15 at (16767, -1341): 481,632 sq, 1109 long, 434 deep, bow 191; neighbours 4; barn 1, chalet 16, tree 45, yard 1
+    K16 at (16721, -1213): 113,696 sq, 483 long, 236 deep, bow 77; neighbours 2; bench 1, chalet 10, garden fence 4, tree 16
+    K17 at (16732, -397): 294,384 sq, 1143 long, 257 deep, bow 94; neighbours 7; chalet 40, court 1, court U 1, tree 27
+    K18 at (16758, 792): 212,832 sq, 1146 long, 186 deep, bow 130; neighbours 7; bench 1, chalet 39, garden fence 4, tree 14
+    K19 at (16721, 1567): 86,528 sq, 406 long, 213 deep, bow 92; neighbours 2; bench 1, chalet 6, garden fence 4, tree 12
+    K20 at (16765, 1693): 426,592 sq, 1110 long, 384 deep, bow 147; neighbours 4; carpark 1, chalet 11, tree 52
+    K21 at (16951, -400): 46,144 sq, 872 long, 53 deep, bow 56; neighbours 2; chalet 18
+    K22 at (16935, 800): 46,544 sq, 868 long, 54 deep, bow 80; neighbours 2; chalet 19
+    K23 at (17129, -402): 296,208 sq, 1142 long, 259 deep, bow 53; neighbours 4; bench 1, chalet 39, garden fence 4, tree 34
+    K24 at (17123, 799): 310,656 sq, 1145 long, 271 deep, bow 50; neighbours 4; chalet 42, court 2, court L 1, court U 1, tree 27
+J. THE SHARE OF THE CITY (the built east: its land between decks, on an 8-stud grid inside the ring road)
+  Summit City as built: 32 grid blocks (EE 16, EW 16) and 7 blocks on the ridge between the two grids (its land between the streets over it, the crest road, the switchback and the ring)
+  Highstep takes 8 grid blocks (the west grid's east column, x 15,760 .. 16,200: 8 of 32, 25 %) and 2 of the ridge's (its west flank): 10 of 39 (26 %)
+    a ridge block of 1,217,216 sq at (16748, -396), 100 % inside
+    a ridge block of 1,217,216 sq at (16748, 796), 100 % inside
+  (the land between the grids' outer streets and the ring road, 38 more pieces of 20,000+ sq on the same raster, is no block of a grid: none of it is taken)
+  contiguous and at the grid's edge: the west grid's east column and the ridge's west flank behind it, up to the crest road: the west grid's east edge, where the ridge rises
+RESULT: 0 failed

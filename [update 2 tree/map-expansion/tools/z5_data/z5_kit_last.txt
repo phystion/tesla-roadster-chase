@@ -1,0 +1,11 @@
+look "halo": 37 of 37 kit buildings built in the fake world; their parts 5126 at the district's caps (1.6 x the kit's own), 3668 at the kit's own caps
+  plans: L 1, box 10, notch 9, setback 17; roofs: flat 21, terrace 16; upper styles: C 27, D 10
+sample { look = "halo" }: 1 row (halo), 11 items; the whole sheet as before: 7 rows (alpine highstep casino coast harbor town sky)
+  sample 1 H01 60x37.5 5 st: 144 parts (box, flat, style C)
+  sample 2 H02 52.5x37.5 4 st: 165 parts (L, flat, style C)
+  sample 3 H03 52.5x37.5 3 st: 136 parts (box, flat, style C)
+  sample 4 H53 45x45 5 st: 135 parts (setback, flat, style C)
+  sample 5 H54 45x37.5 4 st: 166 parts (notch, flat, style D)
+  sample 6 H55 37.5x37.5 3 st: 115 parts (box, terrace, style D)
+  sample 7 H59 30x37.5 3 st: 101 parts (box, flat, style D)
+RESULT: 0 failed

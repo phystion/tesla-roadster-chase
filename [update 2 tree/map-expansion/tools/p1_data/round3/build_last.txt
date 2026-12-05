@@ -1,0 +1,36 @@
+traffic wire from C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/wire_515963_89876_111839.json
+Traffic.inflate: 2527 cars, 78 tours, 1.91 s
+Peds.build (Downtown + Uptown only, as the client starts): 0.231 s CPU, 90 peds
+  Peds.grow Jackpot City  0.206 s CPU
+  Peds.grow Neon Harbor   0.637 s CPU
+  Peds.grow Coral Key     0.456 s CPU
+  Peds.grow Summit City   0.131 s CPU
+  Peds.grow Cloud Nine    0.075 s CPU
+  Peds.grow West Town     0.082 s CPU
+  Peds.grow North Town    0.118 s CPU
+  Peds.grow East Town     0.074 s CPU
+  a lap's schedule (kept per ped once it has been picked or drawn): 3.0 KB on average
+Peds.build: 1455 peds, 3770 corners, 730 crossings, 2.012 s CPU (Lune); plan 16036 KB by structure (66657 tables), Lune heap +502 KB (with garbage)
+  group 0 density: 90 peds on 15952 studs of sidewalk side = 5.642 per 1,000 studs
+  group core           id 0: peds   90 (ids 1..90), walked   15952 studs ( 90.0 at core density), corners   83, crossings   76 open   71 (lights 44), CPU 0.231 s, 812 KB
+  group Jackpot City   id 1: peds  191 (ids 1001..1191), walked   33767 studs (190.5 at core density), corners  668, crossings   71 open   56 (lights 12), CPU 0.206 s, 2306 KB
+  group Neon Harbor    id 2: peds  477 (ids 2001..2477), walked   84551 studs (477.0 at core density), corners 1385, crossings  210 open  191 (lights 49), CPU 0.637 s, 5884 KB
+  group Coral Key      id 3: peds  346 (ids 3001..3346), walked   61340 studs (346.1 at core density), corners  785, crossings  193 open  179 (lights 45), CPU 0.456 s, 3431 KB
+  group Summit City    id 4: peds  123 (ids 4001..4123), walked   21768 studs (122.8 at core density), corners  632, crossings   24 open   24 (lights 1), CPU 0.131 s, 1765 KB
+  group Cloud Nine     id 5: peds   57 (ids 5001..5057), walked   10016 studs ( 56.5 at core density), corners   95, crossings   72 open   72 (lights 9), CPU 0.075 s, 506 KB
+  group West Town      id 6: peds   52 (ids 6001..6052), walked    9200 studs ( 51.9 at core density), corners   32, crossings   17 open   17 (lights 0), CPU 0.082 s, 292 KB
+  group North Town     id 7: peds   64 (ids 7001..7064), walked   11367 studs ( 64.1 at core density), corners   56, crossings   50 open   50 (lights 0), CPU 0.118 s, 460 KB
+  group East Town      id 8: peds   55 (ids 8001..8055), walked    9778 studs ( 55.2 at core density), corners   34, crossings   17 open   17 (lights 0), CPU 0.074 s, 288 KB
+  Peds.near at core's first ped: r 280 -> 13 peds, 152 us; r 200 (phone) -> 7, 105 us
+  Peds.near at Jackpot City's first ped: r 280 -> 4 peds, 128 us; r 200 (phone) -> 3, 147 us
+  Peds.near at Neon Harbor's first ped: r 280 -> 8 peds, 198 us; r 200 (phone) -> 5, 159 us
+  Peds.near at Coral Key's first ped: r 280 -> 4 peds, 126 us; r 200 (phone) -> 4, 100 us
+  Peds.near at Summit City's first ped: r 280 -> 1 peds, 64 us; r 200 (phone) -> 1, 69 us
+  Peds.near at Cloud Nine's first ped: r 280 -> 11 peds, 105 us; r 200 (phone) -> 6, 64 us
+  Peds.near at West Town's first ped: r 280 -> 4 peds, 52 us; r 200 (phone) -> 3, 53 us
+  Peds.near at North Town's first ped: r 280 -> 8 peds, 102 us; r 200 (phone) -> 5, 70 us
+  Peds.near at East Town's first ped: r 280 -> 11 peds, 55 us; r 200 (phone) -> 4, 43 us
+  Peds.near far from everyone: 3 us
+  Peds.at: 1.32 us a call (cached lap), 14 drawn = 0.018 ms a frame
+  Peds.lap: 0.096 ms a lap
+  routes -> C:/Users/physt/Desktop/Roblox Games/Fast Games/Roadster Escape/[update 2 tree/map-expansion/tools/p1_data/routes.json

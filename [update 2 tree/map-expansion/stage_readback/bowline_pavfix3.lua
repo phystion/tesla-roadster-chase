@@ -1,0 +1,1 @@
+buried paving columns 549; lowered (next to open paving, ground up to 8 over): 319; left as they stand (under the bluff / embankment or deeper): 230; of the lowered still over: 251 (worst 6.40)

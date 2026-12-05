@@ -1,0 +1,274 @@
+A. standing chains: 116 (old dump 116); new chains: 24
+   standing chains identical in every field and point: True (116 of 116)
+   signals: identical True
+   grids: identical True
+   existing: identical True
+   profiles: identical True
+   bounds: identical True
+   land: identical True
+   slips: the first 18 identical True; added 2
+   spots: the first 6 identical True; added 4
+   mapRoads: the first 3 identical True; added 24
+B. the new chains
+   ZHarborLine      road  w  52 lanes 4  68 pts    2258 studs  steepest  9.0 %  top y  26.0  barriers
+   ZCircus          road  w  40 lanes 2  25 pts     439 studs  steepest  0.0 %  top y   0.0
+   ZParkW           road  w  52 lanes 4   2 pts     468 studs  steepest  0.0 %  top y   0.0
+   ZParkE           road  w  52 lanes 4   2 pts     467 studs  steepest  0.0 %  top y   0.0
+   ZParkNE          road  w  36 lanes 2   7 pts     525 studs  steepest  0.0 %  top y   0.0
+   ZParkSW          road  w  36 lanes 2   7 pts     648 studs  steepest  0.0 %  top y   0.0
+   ZCrescentNWN     road  w  36 lanes 2   7 pts     241 studs  steepest  0.0 %  top y   0.0
+   ZCrescentNWS     road  w  36 lanes 2   7 pts     241 studs  steepest  0.0 %  top y   0.0
+   ZCrescentSWN     road  w  36 lanes 2   7 pts     241 studs  steepest  0.0 %  top y   0.0
+   ZCrescentSWS     road  w  36 lanes 2   7 pts     241 studs  steepest  0.0 %  top y   0.0
+   ZCourtW5         road  w  30 lanes 2   2 pts     170 studs  steepest  0.0 %  top y   0.0  endPad 32
+   ZCourtW7         road  w  30 lanes 2   2 pts     170 studs  steepest  0.0 %  top y   0.0  endPad 32
+   ZCourtN4         road  w  30 lanes 2   2 pts     170 studs  steepest  0.0 %  top y   0.0  endPad 32
+   ZCourtN7         road  w  30 lanes 2   2 pts     170 studs  steepest  0.0 %  top y   0.0  endPad 32
+   ZCourtS4         road  w  30 lanes 2   2 pts     170 studs  steepest  0.0 %  top y   0.0  endPad 32
+   ZCourtS7         road  w  30 lanes 2   2 pts     170 studs  steepest  0.0 %  top y   0.0  endPad 32
+   ZLaneVA          road  w  24 lanes 2   2 pts     307 studs  steepest  0.0 %  top y   0.0
+   ZLaneVB          road  w  24 lanes 2   2 pts     307 studs  steepest  0.0 %  top y   0.0
+   ZLaneUA          road  w  24 lanes 2   2 pts     307 studs  steepest  0.0 %  top y   0.0
+   ZLaneUB          road  w  24 lanes 2   2 pts     307 studs  steepest  0.0 %  top y   0.0
+   ZLaneEA          road  w  24 lanes 2   2 pts     307 studs  steepest  0.0 %  top y   0.0
+   ZLaneEB          road  w  24 lanes 2   2 pts     307 studs  steepest  0.0 %  top y   0.0
+   ZPier1           road  w  36 lanes 2   6 pts     402 studs  steepest  0.0 %  top y   0.0  raised  piers  barriers  endPad 40
+   ZPier3           road  w  36 lanes 2   5 pts     334 studs  steepest  0.0 %  top y   0.0  raised  piers  barriers  endPad 34
+   new road: 9364 studs in 24 chains; joints at standing nodes: 20
+     joint ZParkW           at MXWZ_CC_13         tuck  14.50  box   4.00
+     joint ZParkE           at MXWZ_CC_01         tuck  14.50  box   4.00
+     joint ZParkNE          at MXWZ_CC_22         tuck  16.50  box   2.00
+     joint ZParkSW          at MXWZ_CC_10         tuck  16.50  box   2.00
+     joint ZCrescentNWN     at MXW_m14980_m2984   tuck   9.00  box  20.50
+     joint ZCrescentNWS     at MXW_m14980_m2688   tuck   9.00  box  20.50
+     joint ZCrescentSWN     at MXW_m14980_m912    tuck   9.00  box  20.50
+     joint ZCrescentSWS     at MXW_m14980_m616    tuck   9.00  box  20.50
+     joint ZCourtW5         at MXW_m14980_m2096   tuck  10.00  box  20.75
+     joint ZCourtW7         at MXW_m14980_m1504   tuck  10.00  box  20.75
+     joint ZCourtN4         at MXW_m13369_m3280   tuck  10.75  box  17.00
+     joint ZCourtN7         at MXW_m11757_m3280   tuck  10.75  box  17.00
+     joint ZCourtS4         at MXW_m13369_m320    tuck  10.75  box  17.00
+     joint ZCourtS7         at MXW_m11757_m320    tuck  10.75  box  17.00
+     joint ZLaneVA          at MXW_m14980_m1208   tuck  24.00  box  33.25
+     joint ZLaneVB          at MXW_m14443_m1504   tuck  24.00  box  33.25
+     joint ZLaneUA          at MXW_m13369_m2984   tuck  24.00  box  33.25
+     joint ZLaneUB          at MXW_m12831_m3280   tuck  24.00  box  33.25
+     joint ZLaneEA          at MXW_m11757_m912    tuck  24.00  box  33.25
+     joint ZLaneEB          at MXW_m11220_m616    tuck  24.00  box  33.25
+C. decks over and beside each other (sampled every 0.5 stud over and round every new deck)
+   sample points: 1579632
+   overlap WSt8_1 / ZLaneVA: least gap between the tops 0.041
+   overlap WSt7_1 / ZLaneVB: least gap between the tops 0.041
+   overlap WSt9_7 / ZLaneEA: least gap between the tops 0.041
+   overlap WSt10_7 / ZLaneEB: least gap between the tops 0.041
+   overlap WSt2_4 / ZLaneUA: least gap between the tops 0.041
+   overlap WSt1_4 / ZLaneUB: least gap between the tops 0.041
+   overlap ZCircus / ZParkNE: least gap between the tops 0.041
+   overlap WAv1 / ZCourtW7: least gap between the tops 0.041
+   overlap WAv1 / ZCourtW5: least gap between the tops 0.041
+   overlap WAv1 / ZCrescentNWS: least gap between the tops 0.041
+   overlap WAv1 / ZCrescentSWS: least gap between the tops 0.041
+   overlap WAv1 / ZCrescentNWN: least gap between the tops 0.041
+   overlap WAv1 / ZCrescentSWN: least gap between the tops 0.041
+   overlap WSt11_7 / ZCourtS7: least gap between the tops 0.042
+   overlap WSt11_3 / ZCourtS4: least gap between the tops 0.042
+   overlap WSt1_7 / ZCourtN7: least gap between the tops 0.042
+   overlap WSt1_3 / ZCourtN4: least gap between the tops 0.042
+   overlap WAv4 / ZCourtS4: least gap between the tops 0.043
+   overlap WAv7 / ZCourtS7: least gap between the tops 0.043
+   overlap WAv7 / ZCourtN7: least gap between the tops 0.043
+   overlap WAv4 / ZCourtN4: least gap between the tops 0.043
+   overlap WAv7 / ZLaneEA: least gap between the tops 0.046
+   overlap WAv8 / ZLaneEB: least gap between the tops 0.046
+   overlap WAv1 / ZLaneVA: least gap between the tops 0.046
+   overlap WAv2 / ZLaneVB: least gap between the tops 0.046
+   overlap WAv4 / ZLaneUA: least gap between the tops 0.046
+   overlap WAv5N / ZLaneUB: least gap between the tops 0.046
+   overlap ZCircus / ZParkE: least gap between the tops 0.048
+   overlap ZCircus / ZParkW: least gap between the tops 0.048
+   overlap ZCircus / ZParkSW: least gap between the tops 0.048
+   overpass WLinkE4 / ZHarborLine: tops 26.00 apart at least (deck 2 thick: 24.00 clear)
+   overpass WLinkE6 / ZHarborLine: tops 26.00 apart at least (deck 2 thick: 24.00 clear)
+   overpass WLinkE8 / ZHarborLine: tops 19.56 apart at least (deck 2 thick: 17.56 clear)
+   steps where a car drives from one deck onto another: 41 pairs, the largest 0.048
+     ZCircus / ZParkW: 0.048
+     ZCircus / ZParkE: 0.048
+     ZCircus / ZParkSW: 0.048
+     WAv1 / ZCrescentNWN: 0.047
+     WAv1 / ZCrescentSWN: 0.047
+     WAv1 / ZCrescentSWS: 0.047
+     WAv1 / ZCrescentNWS: 0.047
+     WAv1 / ZCourtW7: 0.046
+     WAv1 / ZCourtW5: 0.046
+     WAv4 / ZCourtN4: 0.046
+     WAv7 / ZCourtN7: 0.046
+     WAv7 / ZCourtS7: 0.046
+D. clearances
+   NIKO (-11196, -1060): nearest new deck 60.0 studs (ZHarborLine); a new deck over the spot: False
+   OPAL (-13345, -1950): nearest new deck 124.0 studs (ZParkW); a new deck over the spot: False
+   BROADWAY's ten rings (radius 18, centre 7.38 up): the nearest new deck 163.6 studs from a ring's centre
+   CARGO SPILL's twelve crates (3.9 over the dock roads): the nearest new deck 66.0 studs
+   kept lot NH_166 (bank): nearest new deck corner distance 406.9; a new deck within 10: False
+   kept lot NH_208 (store): nearest new deck corner distance 548.2; a new deck within 10: False
+   kept lot NH_256 (store): nearest new deck corner distance 451.5; a new deck within 10: False
+   stunt piece MXLand.RoadStuntswest.wave_1 (48 parts): a new deck within 20 of any of its parts: none
+   stunt piece MXLand.RoadStuntswest.longwall_1 (38 parts): a new deck within 20 of any of its parts: none
+   the ring's exit and merge lanes: 20 sides' corridors in the region
+E. what stands in the new roads' and places' way (71_structure_NH.lua 'clear')
+   fill buildings to move: 37, 3328 parts, 35 lights
+     NH_008: building CourtyardVN1 (42 parts, 0 lights)
+     NH_009: building CourtyardVN2 (39 parts, 0 lights)
+     NH_010: building CourtyardVN3 (461 parts, 6 lights)
+     NH_011: building CourtyardVW (44 parts, 0 lights)
+     NH_012: paving CourtyardV (37 parts, 0 lights)
+     NH_013: paving CourtyardV (26 parts, 0 lights)
+     NH_014: building CourtyardVE (42 parts, 0 lights)
+     NH_046: road ZLaneVB (40 parts, 0 lights)
+     NH_047: road ZLaneVA (44 parts, 0 lights)
+     NH_048: road ZLaneVA (42 parts, 0 lights)
+     NH_155: building MarketS1 (40 parts, 0 lights)
+     NH_156: building MarketS2 (293 parts, 0 lights)
+     NH_157: building MarketS4 (461 parts, 6 lights)
+     NH_158: building MarketS5 (220 parts, 0 lights)
+     NH_159: building MarketN1 (33 parts, 0 lights)
+     NH_160: building MarketN2 (26 parts, 0 lights)
+     NH_161: building MarketN4 (26 parts, 0 lights)
+     NH_191: road ZLaneUB (26 parts, 0 lights)
+     NH_192: road ZLaneUB (40 parts, 0 lights)
+     NH_193: road ZLaneUA (33 parts, 0 lights)
+     NH_194: road ZLaneUA (37 parts, 0 lights)
+     NH_232: building CourtyardUE (33 parts, 0 lights)
+     NH_233: building CourtyardUS3 (33 parts, 0 lights)
+     NH_234: building CourtyardUW (44 parts, 0 lights)
+     NH_235: building CourtyardUS1 (44 parts, 0 lights)
+     NH_236: building CourtyardUS1 (44 parts, 0 lights)
+     NH_237: building CourtyardUS2 (32 parts, 0 lights)
+     NH_238: paving CourtyardU (32 parts, 0 lights)
+     NH_302: podium Podium (40 parts, 0 lights)
+     NH_303: podium Podium (40 parts, 0 lights)
+     NH_304: paving PodiumForecourtN (285 parts, 17 lights)
+     NH_305: podium Podium (37 parts, 0 lights)
+     NH_306: podium Podium (40 parts, 0 lights)
+     NH_307: podium Podium (37 parts, 0 lights)
+     NH_391: road ZLaneEA (37 parts, 0 lights)
+     NH_392: road ZLaneEA (461 parts, 6 lights)
+     NH_397: road ZLaneEB (37 parts, 0 lights)
+   trees to move: 39 ({'PalmsNH': 3, 'Roadsidewest': 36})
+   standing lamps to move: 6
+     Roads.MXWest.WDock3.StreetLamp at (-9907, -861): paving Wharf
+     Roads.MXWest.WDock3.StreetLamp at (-10147, -861): paving Wharf
+     Roads.MXWest.WDock2.StreetLamp at (-10027, -1187): paving Wharf
+     Roads.MXWest.WLinkE8.StreetLamp at (-11082, -1187): ZHarborLine
+     Roads.MXWest.WSt10_7.StreetLamp at (-11259, -637): ZLaneEB
+     Roads.MXWest.WSt3_1.StreetLamp at (-14722, -2709): paving-cut CourtyardVGate
+   signals / stop signs in the way: 0
+   sidewalk pieces to cut: 28
+     piece at (-11735, -296) 1066 x 12: ZCourtS7
+     piece at (-13364, -296) 1031 x 12: ZCourtS4
+     piece at (-11488, -640) 477 x 12: ZLaneEB
+     piece at (-11488, -888) 477 x 12: ZLaneEA
+     piece at (-14712, -1232) 477 x 12: ZLaneVA
+     piece at (-14712, -1480) 477 x 12: ZLaneVB
+     piece at (-14712, -2712) 477 x 12: CourtyardVGate
+     piece at (-13100, -3008) 478 x 12: ZLaneUA
+     piece at (-12568, -3256) 467 x 12: CourtyardUGate
+     piece at (-13100, -3256) 478 x 12: ZLaneUB
+     piece at (-11735, -3304) 1066 x 12: ZCourtN7
+     piece at (-12566, -3304) 493 x 12: ParkingDrive
+     piece at (-13364, -3304) 1031 x 12: ZCourtN4
+     piece at (-11244, -764) 12 x 260: ZLaneEB
+     piece at (-11733, -764) 12 x 260: ZLaneEA
+     piece at (-11781, -1648) 12 x 252: PodiumDrive
+     piece at (-12327, -1800) 14 x 1148: ZParkE, ZParkNE
+     piece at (-12855, -3132) 12 x 260: ZLaneUB
+     piece at (-13345, -1800) 12 x 1148: ZParkSW, ZParkW
+     piece at (-13345, -3132) 12 x 260: ZLaneUA
+     piece at (-13393, -1952) 12 x 252: MarketLane
+     piece at (-13873, -1952) 14 x 252: MarketLane
+     piece at (-14467, -1356) 12 x 260: ZLaneVB
+     piece at (-14956, -1356) 12 x 260: ZLaneVA
+     piece at (-15004, -740) 12 x 900: ZCrescentSWN, ZCrescentSWS
+     piece at (-15004, -1500) 12 x 548: ZCourtW7
+     piece at (-15004, -2100) 12 x 548: ZCourtW5
+     piece at (-15004, -2860) 12 x 900: ZCrescentNWN, ZCrescentNWS
+   OPAL's sidewalk piece is cut elsewhere along it; OPAL stands 124.0 from the nearest cut
+   other standing parts over a new deck: 0 
+F. the places
+   places checked: 244 footprints (49 lots, 16 pavings, 5 landmarks, 19 bents, 152 props); problems: 0
+G. parts and lights within 1,024 studs
+   today (the download): the most parts within 1,024: 11717 at (-14000, -2400) (189 lights there); the most lights: 190 at (-14100, -2300)
+   after Z1 (estimate: removed and added counted where they stand): the most parts: 10468 at (-14000, -2400) (159 lights); the most lights: 160 at (-14100, -2300) (10299 parts)
+   added in all (estimate): 2936 parts, 18 lights; removed: 3709 parts, 58 lights
+   the park's middle (-12831, -1800): 7172 parts / 126 lights today -> 6548 / 103
+   the market (-13633, -1953): 10074 parts / 164 lights today -> 9512 / 141
+   the Village (-14700, -2200): 7944 parts / 137 lights today -> 7583 / 113
+   the Harbor Line (-11110, -1800): 5825 parts / 120 lights today -> 5734 / 109
+   the docks (-10300, -1700): 1100 parts / 40 lights today -> 1396 / 42
+   swaps of lit fill buildings for unlit ones (Z1.swaps): 1 ['NH_097']
+   probes (every 100) still over 165 lights after Z1: 0
+I. the new sidewalks (71_structure_NH.lua 'apply', Z1.walks)
+   ZCrescentNWN   side +1: from   15.5 to  231.7 along it (216.2 long, 6 pieces)
+   ZCrescentNWS   side -1: from   15.5 to  231.7 along it (216.2 long, 6 pieces)
+   ZCrescentSWN   side +1: from   15.5 to  231.7 along it (216.2 long, 6 pieces)
+   ZCrescentSWS   side -1: from   15.5 to  231.7 along it (216.2 long, 6 pieces)
+   ZCourtW5       side +1: from   16.5 to  128.0 along it (111.5 long, 1 pieces)
+   ZCourtW5       side -1: from   44.5 to  128.0 along it ( 83.5 long, 1 pieces)
+   ZCourtW7       side +1: from   44.5 to  128.0 along it ( 83.5 long, 1 pieces)
+   ZCourtW7       side -1: from   16.5 to  128.0 along it (111.5 long, 1 pieces)
+   ZCourtN4       side +1: from   16.0 to  127.3 along it (111.3 long, 1 pieces)
+   ZCourtN4       side -1: from   39.0 to  127.3 along it ( 88.3 long, 1 pieces)
+   ZCourtN7       side +1: from   39.0 to  127.3 along it ( 88.3 long, 1 pieces)
+   ZCourtN7       side -1: from   16.0 to  127.3 along it (111.3 long, 1 pieces)
+   ZCourtS4       side +1: from   39.0 to  127.3 along it ( 88.3 long, 1 pieces)
+   ZCourtS4       side -1: from   16.0 to  127.3 along it (111.3 long, 1 pieces)
+   ZCourtS7       side +1: from   16.0 to  127.3 along it (111.3 long, 1 pieces)
+   ZCourtS7       side -1: from   39.0 to  127.3 along it ( 88.3 long, 1 pieces)
+   new sidewalk strips: 16, 36 pieces, 2053 studs; problems: 0
+J. the catalogue's buildings on the lots (71_structure_NH.lua's choose(), its chance left out)
+   catalogue: 20 buildings; MapProps.Fall holds ['Bush', 'Grass1', 'Grass2', 'Grass3', 'Grass4', 'Palm', 'Tree1', 'Tree3']
+   PodiumTower1   Midtown     70 x   70: building_08  x0.43 (58 x 70, 120 tall, 32 parts); 15 fit
+   PodiumTower2   Midtown     70 x   70: building_08  x0.43 (58 x 70, 120 tall, 32 parts); 15 fit
+   PodiumTower3   Midtown     70 x   70: building_01  x0.49 (70 x 70, 57 tall, 40 parts); 15 fit
+   MarketN1       Village     80 x   79: building_02  x0.57 (79 x 79, 45 tall, 11 parts); 7 fit
+   MarketS1       Village     80 x   79: building_02  x0.57 (79 x 79, 45 tall, 11 parts); 7 fit
+   MarketN2       Village     80 x   79: building_02  x0.57 (79 x 79, 45 tall, 11 parts); 7 fit
+   MarketS2       Village     80 x   79: building_01  x0.51 (74 x 74, 60 tall, 40 parts); 7 fit
+   MarketN3       Village     80 x   79: building_04  x0.38 (80 x 51, 51 tall, 35 parts); 7 fit
+   MarketS3       Village     80 x   79: building_02  x0.57 (79 x 79, 45 tall, 11 parts); 7 fit
+   MarketN4       Village     80 x   79: building_01  x0.51 (74 x 74, 60 tall, 40 parts); 7 fit
+   MarketS4       Village     80 x   79: building_03  x0.44 (80 x 48, 34 tall, 22 parts); 7 fit
+   MarketN5       Village     80 x   79: building_09  x0.31 (80 x 43, 32 tall, 33 parts); 7 fit
+   MarketS5       Village     80 x   79: building_12  x0.33 (80 x 43, 35 tall, 38 parts); 7 fit
+   CourtyardVN1   Village    149 x   74: building_12  x0.56 (137 x 74, 59 tall, 38 parts); 8 fit
+   CourtyardVN2   Village    149 x   74: building_09  x0.52 (137 x 74, 54 tall, 33 parts); 8 fit
+   CourtyardVN3   Village    149 x   74: building_03  x0.68 (125 x 74, 54 tall, 22 parts); 8 fit
+   CourtyardVW    Village    140 x   68: building_12  x0.52 (126 x 68, 54 tall, 38 parts); 8 fit
+   CourtyardVE    Village    140 x   68: building_09  x0.48 (125 x 68, 50 tall, 33 parts); 8 fit
+   CourtyardUS1   Uptown     146 x   74: building_04  x0.55 (117 x 74, 75 tall, 35 parts); 11 fit
+   CourtyardUS2   Uptown     146 x   74: building_03  x0.68 (125 x 74, 54 tall, 22 parts); 11 fit
+   CourtyardUS3   Uptown     146 x   74: building_05  x0.48 (102 x 65, 140 tall, 35 parts); 11 fit
+   CourtyardUW    Uptown     140 x   68: building_05  x0.48 (102 x 65, 140 tall, 35 parts); 11 fit
+   CourtyardUE    Uptown     140 x   68: building_12  x0.52 (126 x 68, 54 tall, 38 parts); 11 fit
+   ZCourtW5_1     Village     54 x   54: building_07  x0.33 (40 x 54, 60 tall, 28 parts); 3 fit
+   ZCourtW5_2     Village     54 x   54: building_01  x0.38 (54 x 54, 44 tall, 40 parts); 3 fit
+   ZCourtW5_3     Village     54 x   54: building_07  x0.33 (40 x 54, 60 tall, 28 parts); 3 fit
+   ZCourtW7_1     Village     54 x   54: building_01  x0.38 (54 x 54, 44 tall, 40 parts); 3 fit
+   ZCourtW7_2     Village     54 x   54: building_02  x0.39 (54 x 54, 31 tall, 11 parts); 3 fit
+   ZCourtW7_3     Village     54 x   54: building_07  x0.33 (40 x 54, 60 tall, 28 parts); 3 fit
+   ZCourtN4_2     Uptown      54 x   54: building_01  x0.38 (54 x 54, 44 tall, 40 parts); 3 fit
+   ZCourtN4_3     Uptown      54 x   54: building_02  x0.39 (54 x 54, 31 tall, 11 parts); 3 fit
+   ZCourtN7_1     Uptown      54 x   54: building_07  x0.33 (40 x 54, 60 tall, 28 parts); 3 fit
+   ZCourtN7_2     Uptown      54 x   54: building_01  x0.38 (54 x 54, 44 tall, 40 parts); 3 fit
+   ZCourtN7_3     Uptown      54 x   54: building_02  x0.39 (54 x 54, 31 tall, 11 parts); 3 fit
+   ZCourtS4_1     Village     54 x   54: building_07  x0.33 (40 x 54, 60 tall, 28 parts); 3 fit
+   ZCourtS4_2     Village     54 x   54: building_01  x0.38 (54 x 54, 44 tall, 40 parts); 3 fit
+   ZCourtS4_3     Village     54 x   54: building_02  x0.39 (54 x 54, 31 tall, 11 parts); 3 fit
+   ZCourtS7_1     Docks       54 x   54: building_07  x0.33 (40 x 54, 60 tall, 28 parts); 3 fit
+   ZCourtS7_2     Docks       54 x   54: building_01  x0.38 (54 x 54, 44 tall, 40 parts); 3 fit
+   ZCourtS7_3     Docks       54 x   54: building_02  x0.39 (54 x 54, 31 tall, 11 parts); 3 fit
+   ZCrescentNW_Apex Village     78 x   50: building_04  x0.37 (78 x 49, 50 tall, 35 parts); 7 fit
+   ZCrescentSW_Apex Village     78 x   50: building_04  x0.37 (78 x 49, 50 tall, 35 parts); 7 fit
+   NH_097Z1       Village     81 x   52: building_05  x0.38 (81 x 51, 110 tall, 35 parts); 11 fit
+   43 lots: the likeliest picks 1253 parts (0 lights, all taken out); at most 3330 parts (each lot's heaviest fitting building)
+H. plan picture: reports\Z1_plan.png (3904 x 1455)
+RESULT: 0 failed

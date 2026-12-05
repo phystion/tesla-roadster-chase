@@ -1,0 +1,2146 @@
+{
+ "summary": {
+  "studs": 156256,
+  "roads": 27,
+  "places": 65,
+  "deck_parts": 5229,
+  "stop_signs": 18,
+  "place_parts": 15434,
+  "trees": 1450,
+  "rocks": 360,
+  "boost_pads": 46,
+  "parts": 24281,
+  "lights": 55,
+  "densest_parts": 1793,
+  "densest_lights_any": 3,
+  "uncovered_before": 150390,
+  "uncovered_after": 17493,
+  "uncovered_before_pct": 40.11,
+  "uncovered_after_pct": 4.67
+ },
+ "before": {
+  "dry_points": 374919,
+  "dry_area_Mstuds2": 383.9,
+  "covered": 190682,
+  "covered_pct": 50.86,
+  "excused_ridge": 735,
+  "excused_beach": 27807,
+  "uncovered_in_old_map": 5305,
+  "uncovered_not_excused": 150390,
+  "uncovered_not_excused_pct": 40.11,
+  "farthest": 99999.0,
+  "per_region": {
+   "south": {
+    "dry": 44393,
+    "covered_pct": 59.08,
+    "bad": 13275,
+    "bad_pct": 29.9
+   },
+   "main": {
+    "dry": 205390,
+    "covered_pct": 51.92,
+    "bad": 82722,
+    "bad_pct": 40.28
+   },
+   "west": {
+    "dry": 64621,
+    "covered_pct": 43.59,
+    "bad": 30218,
+    "bad_pct": 46.76
+   },
+   "east": {
+    "dry": 60515,
+    "covered_pct": 49.0,
+    "bad": 24175,
+    "bad_pct": 39.95
+   }
+  }
+ },
+ "after": {
+  "dry_points": 374919,
+  "dry_area_Mstuds2": 383.9,
+  "covered": 341462,
+  "covered_pct": 91.08,
+  "excused_ridge": 281,
+  "excused_beach": 10892,
+  "uncovered_in_old_map": 4791,
+  "uncovered_not_excused": 17493,
+  "uncovered_not_excused_pct": 4.67,
+  "farthest": 99999.0,
+  "per_region": {
+   "south": {
+    "dry": 44393,
+    "covered_pct": 90.54,
+    "bad": 1791,
+    "bad_pct": 4.03
+   },
+   "main": {
+    "dry": 205390,
+    "covered_pct": 92.3,
+    "bad": 8592,
+    "bad_pct": 4.18
+   },
+   "west": {
+    "dry": 64621,
+    "covered_pct": 86.65,
+    "bad": 4694,
+    "bad_pct": 7.26
+   },
+   "east": {
+    "dry": 60515,
+    "covered_pct": 92.03,
+    "bad": 2416,
+    "bad_pct": 3.99
+   }
+  }
+ },
+ "densest": [
+  [
+   1793.0,
+   3.0,
+   4664.0,
+   -7300.0
+  ],
+  [
+   1338.0,
+   2.0,
+   6200.0,
+   1660.0
+  ],
+  [
+   1335.0,
+   3.0,
+   -4296.0,
+   1276.0
+  ],
+  [
+   1152.0,
+   2.0,
+   6072.0,
+   -1412.0
+  ],
+  [
+   1149.0,
+   2.0,
+   -16584.0,
+   -132.0
+  ],
+  [
+   1117.0,
+   2.0,
+   -6472.0,
+   -2820.0
+  ]
+ ],
+ "kinds": {
+  "farm": 11,
+  "hamlet": 16,
+  "lookout": 4,
+  "mast": 4,
+  "lighthouse": 4,
+  "watertower": 3,
+  "orchard": 4,
+  "quarry": 1,
+  "drivein": 2,
+  "harbour": 6,
+  "ranch": 2,
+  "scrapyard": 1,
+  "boatyard": 3,
+  "sawmill": 1,
+  "beachhuts": 2,
+  "lifeguard": 1
+ },
+ "problems": [],
+ "joins": {
+  "MoorRoad": {
+   "start": [
+    "MXWW_23",
+    [
+     "MXWW_23"
+    ],
+    "R",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "HeathRoad": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    "MXNS_31",
+    [
+     "MXNS_31"
+    ],
+    "L",
+    "slip"
+   ]
+  },
+  "MidRoad": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "tee"
+   ]
+  },
+  "QuarryLoop": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "tee"
+   ]
+  },
+  "SaltLoop": {
+   "start": [
+    "MXTW_m6200_400",
+    null,
+    null,
+    "dead"
+   ],
+   "end": [
+    "MXTW_m6200_1000",
+    null,
+    null,
+    "dead"
+   ]
+  },
+  "CoveDrive": {
+   "start": [
+    "MXTW_m7400_1000",
+    null,
+    null,
+    "dead"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "OrchardRoad": {
+   "start": [
+    "C2BS_63",
+    [
+     "C2BS_63"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "MillRoad": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    "C2BS_50",
+    [
+     "C2BS_50"
+    ],
+    "out",
+    "slip"
+   ]
+  },
+  "NorthCoastRoad": {
+   "start": [
+    "C2BN_34",
+    [
+     "C2BN_34"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "tee"
+   ]
+  },
+  "NorthPierLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "UplandRoad": {
+   "start": [
+    "C2BN_18",
+    [
+     "C2BN_18"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "CapeRoad": {
+   "start": [
+    "C2BN_66",
+    [
+     "C2BN_66"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "tee"
+   ]
+  },
+  "LighthouseRoad": {
+   "start": [
+    "C2BS_04",
+    [
+     "C2BS_04"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "BrookLoop": {
+   "start": [
+    "MXTE_7300_800",
+    null,
+    null,
+    "dead"
+   ],
+   "end": [
+    "MXTE_7300_1600",
+    null,
+    null,
+    "dead"
+   ]
+  },
+  "HarbourLoop": {
+   "start": [
+    "MXWR_11",
+    [
+     "MXWR_11"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    "MXWR_41",
+    [
+     "MXWR_41"
+    ],
+    "out",
+    "slip"
+   ]
+  },
+  "WestLink": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    "MXWR_59",
+    [
+     "MXWR_59"
+    ],
+    "out",
+    "slip"
+   ]
+  },
+  "NetLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "NorthCoveLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "WestCoveLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "SouthCoveLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "SaltPanLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  },
+  "PassRoad": {
+   "start": [
+    "MXER_19",
+    [
+     "MXER_19"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    "MXER_126",
+    [
+     "MXER_126"
+    ],
+    "out",
+    "slip"
+   ]
+  },
+  "EastLink": {
+   "start": [
+    "MXER_30",
+    [
+     "MXER_30"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "tee"
+   ]
+  },
+  "FirLane": {
+   "start": [
+    "MXER_34",
+    [
+     "MXER_34"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "tee"
+   ]
+  },
+  "PalmLoop": {
+   "start": [
+    "MXCR_60",
+    [
+     "MXCR_60"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    "MXCR_62",
+    [
+     "MXCR_62"
+    ],
+    "out",
+    "slip"
+   ]
+  },
+  "ReefLoop": {
+   "start": [
+    "MXCR_26",
+    [
+     "MXCR_26"
+    ],
+    "out",
+    "slip"
+   ],
+   "end": [
+    "MXCR_28",
+    [
+     "MXCR_28"
+    ],
+    "out",
+    "slip"
+   ]
+  },
+  "ReefPierLane": {
+   "start": [
+    null,
+    null,
+    null,
+    "tee"
+   ],
+   "end": [
+    null,
+    null,
+    null,
+    "end"
+   ]
+  }
+ },
+ "roads": {
+  "MoorRoad": {
+   "studs": 12840,
+   "nodes": 143,
+   "deck_parts": 391,
+   "cut": 3.0,
+   "fill": 2.6,
+   "region": "main",
+   "notes": []
+  },
+  "HeathRoad": {
+   "studs": 7835,
+   "nodes": 93,
+   "deck_parts": 251,
+   "cut": 2.8,
+   "fill": 2.0,
+   "region": "main",
+   "notes": []
+  },
+  "MidRoad": {
+   "studs": 6034,
+   "nodes": 71,
+   "deck_parts": 205,
+   "cut": 7.6,
+   "fill": 4.9,
+   "region": "main",
+   "notes": []
+  },
+  "QuarryLoop": {
+   "studs": 3623,
+   "nodes": 47,
+   "deck_parts": 145,
+   "cut": 8.9,
+   "fill": 6.0,
+   "region": "main",
+   "notes": []
+  },
+  "SaltLoop": {
+   "studs": 6761,
+   "nodes": 88,
+   "deck_parts": 285,
+   "cut": 9.5,
+   "fill": 4.0,
+   "region": "main",
+   "notes": []
+  },
+  "CoveDrive": {
+   "studs": 452,
+   "nodes": 10,
+   "deck_parts": 33,
+   "cut": 0.1,
+   "fill": 1.2,
+   "region": "main",
+   "notes": []
+  },
+  "OrchardRoad": {
+   "studs": 7881,
+   "nodes": 93,
+   "deck_parts": 269,
+   "cut": 5.4,
+   "fill": 2.7,
+   "region": "main",
+   "notes": [
+    "start C2BS_63: edge C2BS_63-C2BS_62 139 < 140",
+    "start C2BS_63: edge C2BS_63-C2BS_64 139 < 140"
+   ]
+  },
+  "MillRoad": {
+   "studs": 9391,
+   "nodes": 114,
+   "deck_parts": 350,
+   "cut": 7.8,
+   "fill": 7.1,
+   "region": "main",
+   "notes": [
+    "end C2BS_50: edge C2BS_50-C2BS_49 135 < 140",
+    "end C2BS_50: edge C2BS_50-C2BS_51 135 < 140"
+   ]
+  },
+  "NorthCoastRoad": {
+   "studs": 13005,
+   "nodes": 142,
+   "deck_parts": 372,
+   "cut": 4.3,
+   "fill": 3.7,
+   "region": "main",
+   "notes": [
+    "start C2BN_34: edge C2BN_34-C2BN_33 132 < 140",
+    "start C2BN_34: edge C2BN_34-C2BN_35 132 < 140",
+    "end T on UplandRoad slid 60 along it to a straight"
+   ]
+  },
+  "NorthPierLane": {
+   "studs": 350,
+   "nodes": 9,
+   "deck_parts": 29,
+   "cut": 3.1,
+   "fill": 3.3,
+   "region": "main",
+   "notes": []
+  },
+  "UplandRoad": {
+   "studs": 7559,
+   "nodes": 78,
+   "deck_parts": 191,
+   "cut": 4.7,
+   "fill": 4.1,
+   "region": "main",
+   "notes": [
+    "start C2BN_18: edge C2BN_18-C2BN_17 134 < 140",
+    "start C2BN_18: edge C2BN_18-C2BN_19 134 < 140"
+   ]
+  },
+  "CapeRoad": {
+   "studs": 5416,
+   "nodes": 69,
+   "deck_parts": 218,
+   "cut": 9.3,
+   "fill": 4.9,
+   "region": "main",
+   "notes": [
+    "start C2BN_66: edge C2BN_66-C2BN_65 116 < 140",
+    "start C2BN_66: edge C2BN_66-C2BN_67 116 < 140",
+    "end T on NorthCoastRoad slid 254 along it to a straight"
+   ]
+  },
+  "LighthouseRoad": {
+   "studs": 5006,
+   "nodes": 65,
+   "deck_parts": 205,
+   "cut": 4.5,
+   "fill": 2.9,
+   "region": "main",
+   "notes": [
+    "start C2BS_04: edge C2BS_04-C2BS_03 130 < 140",
+    "start C2BS_04: edge C2BS_04-C2BS_05 130 < 140"
+   ]
+  },
+  "BrookLoop": {
+   "studs": 4827,
+   "nodes": 74,
+   "deck_parts": 259,
+   "cut": 13.4,
+   "fill": 8.8,
+   "region": "main",
+   "notes": []
+  },
+  "HarbourLoop": {
+   "studs": 16409,
+   "nodes": 180,
+   "deck_parts": 440,
+   "cut": 1.7,
+   "fill": 3.5,
+   "region": "west",
+   "notes": []
+  },
+  "WestLink": {
+   "studs": 1564,
+   "nodes": 14,
+   "deck_parts": 25,
+   "cut": 4.5,
+   "fill": 3.6,
+   "region": "west",
+   "notes": []
+  },
+  "NetLane": {
+   "studs": 1441,
+   "nodes": 18,
+   "deck_parts": 53,
+   "cut": 2.3,
+   "fill": 1.2,
+   "region": "west",
+   "notes": []
+  },
+  "NorthCoveLane": {
+   "studs": 1325,
+   "nodes": 12,
+   "deck_parts": 23,
+   "cut": 1.8,
+   "fill": 1.4,
+   "region": "west",
+   "notes": []
+  },
+  "WestCoveLane": {
+   "studs": 921,
+   "nodes": 9,
+   "deck_parts": 20,
+   "cut": 0.3,
+   "fill": 2.7,
+   "region": "west",
+   "notes": []
+  },
+  "SouthCoveLane": {
+   "studs": 1265,
+   "nodes": 13,
+   "deck_parts": 30,
+   "cut": 1.3,
+   "fill": 0.8,
+   "region": "west",
+   "notes": []
+  },
+  "SaltPanLane": {
+   "studs": 2162,
+   "nodes": 27,
+   "deck_parts": 80,
+   "cut": 1.1,
+   "fill": 1.1,
+   "region": "west",
+   "notes": []
+  },
+  "PassRoad": {
+   "studs": 18821,
+   "nodes": 204,
+   "deck_parts": 527,
+   "cut": 2.8,
+   "fill": 2.3,
+   "region": "east",
+   "notes": []
+  },
+  "EastLink": {
+   "studs": 2717,
+   "nodes": 21,
+   "deck_parts": 38,
+   "cut": 1.3,
+   "fill": 1.4,
+   "region": "east",
+   "notes": []
+  },
+  "FirLane": {
+   "studs": 2832,
+   "nodes": 28,
+   "deck_parts": 72,
+   "cut": 2.3,
+   "fill": 1.9,
+   "region": "east",
+   "notes": []
+  },
+  "PalmLoop": {
+   "studs": 7720,
+   "nodes": 101,
+   "deck_parts": 337,
+   "cut": -0.0,
+   "fill": 1.2,
+   "region": "south",
+   "notes": []
+  },
+  "ReefLoop": {
+   "studs": 7810,
+   "nodes": 109,
+   "deck_parts": 357,
+   "cut": -0.0,
+   "fill": 1.2,
+   "region": "south",
+   "notes": []
+  },
+  "ReefPierLane": {
+   "studs": 291,
+   "nodes": 7,
+   "deck_parts": 24,
+   "cut": -0.0,
+   "fill": 0.0,
+   "region": "south",
+   "notes": []
+  }
+ },
+ "places": [
+  {
+   "id": "MoorFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "MoorRoad",
+   "centre": [
+    -6947,
+    -2130
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 372
+  },
+  {
+   "id": "WestmoorGreen",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "MoorRoad",
+   "centre": [
+    -6223,
+    -3778
+   ],
+   "w": 220,
+   "d": 190,
+   "parts": 665
+  },
+  {
+   "id": "CliffLookout",
+   "kind": "lookout",
+   "style": "grass",
+   "road": "MoorRoad",
+   "centre": [
+    -5211,
+    -4920
+   ],
+   "w": 70,
+   "d": 50,
+   "parts": 24
+  },
+  {
+   "id": "MoorMast",
+   "kind": "mast",
+   "style": "grass",
+   "road": "MoorRoad",
+   "centre": [
+    -3491,
+    -6517
+   ],
+   "w": 50,
+   "d": 50,
+   "parts": 33
+  },
+  {
+   "id": "CapeLight",
+   "kind": "lighthouse",
+   "style": "grass",
+   "road": "MoorRoad",
+   "centre": [
+    -573,
+    -9104
+   ],
+   "w": 60,
+   "d": 60,
+   "parts": 35
+  },
+  {
+   "id": "HeathFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "HeathRoad",
+   "centre": [
+    -5670,
+    -1470
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 372
+  },
+  {
+   "id": "HeathRow",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "HeathRoad",
+   "centre": [
+    -3795,
+    -2385
+   ],
+   "w": 300,
+   "d": 100,
+   "parts": 638
+  },
+  {
+   "id": "DunePump",
+   "kind": "watertower",
+   "style": "desert",
+   "road": "HeathRoad",
+   "centre": [
+    -2112,
+    -4194
+   ],
+   "w": 40,
+   "d": 40,
+   "parts": 14
+  },
+  {
+   "id": "MidOrchard",
+   "kind": "orchard",
+   "style": "grass",
+   "road": "MidRoad",
+   "centre": [
+    -4741,
+    -3078
+   ],
+   "w": 220,
+   "d": 200,
+   "parts": 162
+  },
+  {
+   "id": "MidHamlet",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "MidRoad",
+   "centre": [
+    -3275,
+    -5177
+   ],
+   "w": 240,
+   "d": 170,
+   "parts": 144
+  },
+  {
+   "id": "OldQuarry",
+   "kind": "quarry",
+   "style": "grass",
+   "road": "QuarryLoop",
+   "centre": [
+    -1619,
+    -3236
+   ],
+   "w": 260,
+   "d": 200,
+   "parts": 30
+  },
+  {
+   "id": "SaltFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "SaltLoop",
+   "centre": [
+    -5117,
+    686
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 372
+  },
+  {
+   "id": "SaltDriveIn",
+   "kind": "drivein",
+   "style": "grass",
+   "road": "SaltLoop",
+   "centre": [
+    -3775,
+    1076
+   ],
+   "w": 200,
+   "d": 210,
+   "parts": 53
+  },
+  {
+   "id": "SaltRow",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "SaltLoop",
+   "centre": [
+    -4510,
+    2034
+   ],
+   "w": 280,
+   "d": 100,
+   "parts": 638
+  },
+  {
+   "id": "CoveHarbour",
+   "kind": "harbour",
+   "style": "grass",
+   "road": "CoveDrive",
+   "centre": [
+    -7894,
+    1146
+   ],
+   "w": 110,
+   "d": 120,
+   "parts": 66
+  },
+  {
+   "id": "OrchardFarm",
+   "kind": "orchard",
+   "style": "grass",
+   "road": "OrchardRoad",
+   "centre": [
+    7066,
+    -3187
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 175
+  },
+  {
+   "id": "OrchardCross",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "OrchardRoad",
+   "centre": [
+    4969,
+    -4042
+   ],
+   "w": 240,
+   "d": 160,
+   "parts": 171
+  },
+  {
+   "id": "DustRanch",
+   "kind": "ranch",
+   "style": "desert",
+   "road": "OrchardRoad",
+   "centre": [
+    3347,
+    -4364
+   ],
+   "w": 200,
+   "d": 170,
+   "parts": 122
+  },
+  {
+   "id": "JunkYard",
+   "kind": "scrapyard",
+   "style": "grass",
+   "road": "OrchardRoad",
+   "centre": [
+    2365,
+    -2861
+   ],
+   "w": 150,
+   "d": 120,
+   "parts": 114
+  },
+  {
+   "id": "FieldFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "MillRoad",
+   "centre": [
+    9517,
+    -962
+   ],
+   "w": 230,
+   "d": 200,
+   "parts": 370
+  },
+  {
+   "id": "FieldTower",
+   "kind": "watertower",
+   "style": "grass",
+   "road": "MillRoad",
+   "centre": [
+    9351,
+    -1966
+   ],
+   "w": 40,
+   "d": 40,
+   "parts": 14
+  },
+  {
+   "id": "MillFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "MillRoad",
+   "centre": [
+    5260,
+    -2008
+   ],
+   "w": 230,
+   "d": 200,
+   "parts": 370
+  },
+  {
+   "id": "MillRow",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "MillRoad",
+   "centre": [
+    6546,
+    -751
+   ],
+   "w": 300,
+   "d": 100,
+   "parts": 665
+  },
+  {
+   "id": "MillDriveIn",
+   "kind": "drivein",
+   "style": "grass",
+   "road": "MillRoad",
+   "centre": [
+    7630,
+    -980
+   ],
+   "w": 200,
+   "d": 210,
+   "parts": 53
+  },
+  {
+   "id": "NorthPier",
+   "kind": "harbour",
+   "style": "grass",
+   "road": "NorthPierLane",
+   "centre": [
+    7729,
+    -8019
+   ],
+   "w": 110,
+   "d": 120,
+   "parts": 66
+  },
+  {
+   "id": "CoastGreen",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "NorthCoastRoad",
+   "centre": [
+    5630,
+    -7576
+   ],
+   "w": 220,
+   "d": 190,
+   "parts": 665
+  },
+  {
+   "id": "CapeLookout",
+   "kind": "lookout",
+   "style": "grass",
+   "road": "NorthCoastRoad",
+   "centre": [
+    1717,
+    -8570
+   ],
+   "w": 70,
+   "d": 50,
+   "parts": 24
+  },
+  {
+   "id": "NorthMast",
+   "kind": "mast",
+   "style": "grass",
+   "road": "NorthCoastRoad",
+   "centre": [
+    9970,
+    -7481
+   ],
+   "w": 50,
+   "d": 50,
+   "parts": 33
+  },
+  {
+   "id": "NorthFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "NorthCoastRoad",
+   "centre": [
+    3800,
+    -7750
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 372
+  },
+  {
+   "id": "UplandFarm",
+   "kind": "orchard",
+   "style": "grass",
+   "road": "UplandRoad",
+   "centre": [
+    7488,
+    -5948
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 175
+  },
+  {
+   "id": "UplandRow",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "UplandRoad",
+   "centre": [
+    4840,
+    -6323
+   ],
+   "w": 300,
+   "d": 100,
+   "parts": 638
+  },
+  {
+   "id": "WindRanch",
+   "kind": "ranch",
+   "style": "desert",
+   "road": "UplandRoad",
+   "centre": [
+    2092,
+    -6182
+   ],
+   "w": 200,
+   "d": 170,
+   "parts": 122
+  },
+  {
+   "id": "EastCapeLight",
+   "kind": "lighthouse",
+   "style": "grass",
+   "road": "CapeRoad",
+   "centre": [
+    14034,
+    -5600
+   ],
+   "w": 60,
+   "d": 60,
+   "parts": 35
+  },
+  {
+   "id": "CapeFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "CapeRoad",
+   "centre": [
+    12923,
+    -6700
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 372
+  },
+  {
+   "id": "BeaconLookout",
+   "kind": "lookout",
+   "style": "grass",
+   "road": "LighthouseRoad",
+   "centre": [
+    11844,
+    -251
+   ],
+   "w": 70,
+   "d": 50,
+   "parts": 24
+  },
+  {
+   "id": "LighthouseRow",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "LighthouseRoad",
+   "centre": [
+    12332,
+    -1975
+   ],
+   "w": 260,
+   "d": 100,
+   "parts": 611
+  },
+  {
+   "id": "BrookFarm",
+   "kind": "farm",
+   "style": "grass",
+   "road": "BrookLoop",
+   "centre": [
+    5838,
+    1189
+   ],
+   "w": 240,
+   "d": 200,
+   "parts": 372
+  },
+  {
+   "id": "BrookRow",
+   "kind": "hamlet",
+   "style": "grass",
+   "road": "BrookLoop",
+   "centre": [
+    6300,
+    2095
+   ],
+   "w": 260,
+   "d": 100,
+   "parts": 611
+  },
+  {
+   "id": "NetHarbour",
+   "kind": "harbour",
+   "style": "harbour",
+   "road": "NetLane",
+   "centre": [
+    -10768,
+    -4919
+   ],
+   "w": 110,
+   "d": 120,
+   "parts": 66
+  },
+  {
+   "id": "SaltPans",
+   "kind": "boatyard",
+   "style": "harbour",
+   "road": "SaltPanLane",
+   "centre": [
+    -10921,
+    1958
+   ],
+   "w": 140,
+   "d": 110,
+   "parts": 68
+  },
+  {
+   "id": "NorthNets",
+   "kind": "hamlet",
+   "style": "harbour",
+   "road": "HarbourLoop",
+   "centre": [
+    -13109,
+    -5087
+   ],
+   "w": 300,
+   "d": 100,
+   "parts": 638
+  },
+  {
+   "id": "NorthCove",
+   "kind": "harbour",
+   "style": "harbour",
+   "road": "NorthCoveLane",
+   "centre": [
+    -14377,
+    -6369
+   ],
+   "w": 110,
+   "d": 120,
+   "parts": 66
+  },
+  {
+   "id": "WestLight",
+   "kind": "lighthouse",
+   "style": "harbour",
+   "road": "WestCoveLane",
+   "centre": [
+    -17840,
+    -2060
+   ],
+   "w": 60,
+   "d": 60,
+   "parts": 35
+  },
+  {
+   "id": "WestBoatyard",
+   "kind": "boatyard",
+   "style": "harbour",
+   "road": "HarbourLoop",
+   "centre": [
+    -16893,
+    -3419
+   ],
+   "w": 150,
+   "d": 120,
+   "parts": 68
+  },
+  {
+   "id": "WestGreen",
+   "kind": "hamlet",
+   "style": "harbour",
+   "road": "HarbourLoop",
+   "centre": [
+    -16959,
+    -743
+   ],
+   "w": 220,
+   "d": 190,
+   "parts": 665
+  },
+  {
+   "id": "SouthWestFarm",
+   "kind": "farm",
+   "style": "harbour",
+   "road": "HarbourLoop",
+   "centre": [
+    -16698,
+    724
+   ],
+   "w": 220,
+   "d": 180,
+   "parts": 367
+  },
+  {
+   "id": "SouthPier",
+   "kind": "harbour",
+   "style": "harbour",
+   "road": "SouthCoveLane",
+   "centre": [
+    -14470,
+    2858
+   ],
+   "w": 110,
+   "d": 120,
+   "parts": 66
+  },
+  {
+   "id": "HarbourMast",
+   "kind": "mast",
+   "style": "harbour",
+   "road": "HarbourLoop",
+   "centre": [
+    -13660,
+    1455
+   ],
+   "w": 50,
+   "d": 50,
+   "parts": 33
+  },
+  {
+   "id": "PassCabins",
+   "kind": "hamlet",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    19683,
+    -2888
+   ],
+   "w": 260,
+   "d": 100,
+   "parts": 611
+  },
+  {
+   "id": "RidgeMast",
+   "kind": "mast",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    21115,
+    -2488
+   ],
+   "w": 50,
+   "d": 50,
+   "parts": 33
+  },
+  {
+   "id": "SnowFarm",
+   "kind": "farm",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    22360,
+    -1474
+   ],
+   "w": 220,
+   "d": 180,
+   "parts": 367
+  },
+  {
+   "id": "FirLodge",
+   "kind": "lookout",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    22480,
+    1442
+   ],
+   "w": 70,
+   "d": 50,
+   "parts": 24
+  },
+  {
+   "id": "SnowCross",
+   "kind": "hamlet",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    21267,
+    3192
+   ],
+   "w": 220,
+   "d": 190,
+   "parts": 638
+  },
+  {
+   "id": "Sawmill",
+   "kind": "sawmill",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    19967,
+    3665
+   ],
+   "w": 160,
+   "d": 120,
+   "parts": 69
+  },
+  {
+   "id": "PineCabins",
+   "kind": "hamlet",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    17836,
+    3779
+   ],
+   "w": 260,
+   "d": 100,
+   "parts": 611
+  },
+  {
+   "id": "SnowTower",
+   "kind": "watertower",
+   "style": "snow",
+   "road": "PassRoad",
+   "centre": [
+    16240,
+    3543
+   ],
+   "w": 40,
+   "d": 40,
+   "parts": 14
+  },
+  {
+   "id": "FirFarm",
+   "kind": "farm",
+   "style": "snow",
+   "road": "FirLane",
+   "centre": [
+    21054,
+    1183
+   ],
+   "w": 220,
+   "d": 180,
+   "parts": 367
+  },
+  {
+   "id": "PalmHuts",
+   "kind": "beachhuts",
+   "style": "beach",
+   "road": "PalmLoop",
+   "centre": [
+    2502,
+    6955
+   ],
+   "w": 240,
+   "d": 60,
+   "parts": 78
+  },
+  {
+   "id": "PalmLifeguard",
+   "kind": "lifeguard",
+   "style": "beach",
+   "road": "PalmLoop",
+   "centre": [
+    1735,
+    6400
+   ],
+   "w": 30,
+   "d": 30,
+   "parts": 14
+  },
+  {
+   "id": "PalmGrove",
+   "kind": "orchard",
+   "style": "beach",
+   "road": "PalmLoop",
+   "centre": [
+    3309,
+    6449
+   ],
+   "w": 220,
+   "d": 180,
+   "parts": 160
+  },
+  {
+   "id": "SurfShack",
+   "kind": "hamlet",
+   "style": "beach",
+   "road": "PalmLoop",
+   "centre": [
+    1393,
+    5599
+   ],
+   "w": 200,
+   "d": 100,
+   "parts": 337
+  },
+  {
+   "id": "ReefHuts",
+   "kind": "beachhuts",
+   "style": "beach",
+   "road": "ReefLoop",
+   "centre": [
+    12611,
+    4994
+   ],
+   "w": 240,
+   "d": 60,
+   "parts": 78
+  },
+  {
+   "id": "ReefLight",
+   "kind": "lighthouse",
+   "style": "beach",
+   "road": "ReefLoop",
+   "centre": [
+    13130,
+    5841
+   ],
+   "w": 60,
+   "d": 60,
+   "parts": 35
+  },
+  {
+   "id": "ReefPier",
+   "kind": "harbour",
+   "style": "beach",
+   "road": "ReefPierLane",
+   "centre": [
+    13055,
+    6691
+   ],
+   "w": 110,
+   "d": 120,
+   "parts": 66
+  },
+  {
+   "id": "ReefYard",
+   "kind": "boatyard",
+   "style": "beach",
+   "road": "ReefLoop",
+   "centre": [
+    11506,
+    7503
+   ],
+   "w": 150,
+   "d": 110,
+   "parts": 68
+  }
+ ],
+ "pads": [
+  {
+   "road": "MoorRoad",
+   "x": -5817.15,
+   "y": -0.02,
+   "z": -571.21,
+   "dx": -0.9101,
+   "dy": 0.0,
+   "dz": -0.41439,
+   "s": 575.1008426883595
+  },
+  {
+   "road": "MoorRoad",
+   "x": -6349.23,
+   "y": -0.02,
+   "z": -3372.06,
+   "dx": 0.53399,
+   "dy": 0.0,
+   "dz": -0.84549,
+   "s": 4295.400506457092
+  },
+  {
+   "road": "MoorRoad",
+   "x": -4659.44,
+   "y": -0.02,
+   "z": -5383.96,
+   "dx": 0.66896,
+   "dy": 0.0,
+   "dz": -0.74329,
+   "s": 6924.666919445638
+  },
+  {
+   "road": "MoorRoad",
+   "x": -828.43,
+   "y": 1.028,
+   "z": -8597.21,
+   "dx": 0.47408,
+   "dy": -0.0094,
+   "dz": -0.88043,
+   "s": 12332.485019592772
+  },
+  {
+   "road": "HeathRoad",
+   "x": -5519.39,
+   "y": 9.793,
+   "z": -1646.77,
+   "dx": 0.98597,
+   "dy": -0.02933,
+   "dz": -0.16433,
+   "s": 1299.4128798856177
+  },
+  {
+   "road": "HeathRoad",
+   "x": -2769.57,
+   "y": 3.281,
+   "z": -3635.4,
+   "dx": 0.73276,
+   "dy": 0.01024,
+   "dz": -0.68042,
+   "s": 4797.573347317677
+  },
+  {
+   "road": "HeathRoad",
+   "x": -1166.42,
+   "y": 2.394,
+   "z": -5431.98,
+   "dx": 0.56909,
+   "dy": -0.00465,
+   "dz": -0.82226,
+   "s": 7252.261304000567
+  },
+  {
+   "road": "MidRoad",
+   "x": -2857.58,
+   "y": 3.921,
+   "z": -6268.25,
+   "dx": -0.75357,
+   "dy": 0.01394,
+   "dz": -0.65722,
+   "s": 5548.926944081484
+  },
+  {
+   "road": "QuarryLoop",
+   "x": -2438.67,
+   "y": 0.139,
+   "z": -3042.4,
+   "dx": -0.96474,
+   "dy": -0.00203,
+   "dz": -0.26321,
+   "s": 2871.0535799240615
+  },
+  {
+   "road": "SaltLoop",
+   "x": -5012.47,
+   "y": 2.327,
+   "z": 560.16,
+   "dx": 0.96103,
+   "dy": -0.00956,
+   "dz": 0.27629,
+   "s": 1207.0485369987503
+  },
+  {
+   "road": "SaltLoop",
+   "x": -3808.35,
+   "y": 8.338,
+   "z": 1875.7,
+   "dx": -0.99536,
+   "dy": 0.04873,
+   "dz": 0.08295,
+   "s": 3946.7658188224596
+  },
+  {
+   "road": "OrchardRoad",
+   "x": 8361.3,
+   "y": 9.116,
+   "z": -3940.87,
+   "dx": -0.832,
+   "dy": 0.01065,
+   "dz": 0.55467,
+   "s": 677.281197253995
+  },
+  {
+   "road": "OrchardRoad",
+   "x": 4218.17,
+   "y": 0.681,
+   "z": -4175.62,
+   "dx": -0.99589,
+   "dy": 0.0009,
+   "dz": -0.09054,
+   "s": 5169.6600516982435
+  },
+  {
+   "road": "MillRoad",
+   "x": 4893.94,
+   "y": 10.883,
+   "z": -2661.91,
+   "dx": 0.30307,
+   "dy": -0.02968,
+   "dz": 0.95251,
+   "s": 1259.1454617844688
+  },
+  {
+   "road": "MillRoad",
+   "x": 9464.69,
+   "y": 1.602,
+   "z": -1824.19,
+   "dx": -0.25449,
+   "dy": -0.00565,
+   "dz": -0.96706,
+   "s": 7820.69813244364
+  },
+  {
+   "road": "NorthCoastRoad",
+   "x": 8900.0,
+   "y": -0.02,
+   "z": -7582.14,
+   "dx": -0.98443,
+   "dy": 0.0,
+   "dz": -0.17579,
+   "s": 2845.216395241141
+  },
+  {
+   "road": "NorthCoastRoad",
+   "x": 5063.82,
+   "y": -0.005,
+   "z": -7798.16,
+   "dx": -0.99123,
+   "dy": -0.00022,
+   "dz": -0.13216,
+   "s": 6692.606716957107
+  },
+  {
+   "road": "NorthCoastRoad",
+   "x": 2559.53,
+   "y": -0.02,
+   "z": -8000.14,
+   "dx": -0.95937,
+   "dy": 0.0,
+   "dz": -0.28217,
+   "s": 9217.110472749097
+  },
+  {
+   "road": "UplandRoad",
+   "x": 6370.39,
+   "y": -0.02,
+   "z": -6131.48,
+   "dx": -0.98837,
+   "dy": 0.0,
+   "dz": -0.15206,
+   "s": 3318.620942320392
+  },
+  {
+   "road": "UplandRoad",
+   "x": 3140.3,
+   "y": 2.642,
+   "z": -6341.47,
+   "dx": -0.98984,
+   "dy": 0.01486,
+   "dz": 0.14141,
+   "s": 6608.097924296144
+  },
+  {
+   "road": "CapeRoad",
+   "x": 13594.49,
+   "y": -0.02,
+   "z": -6411.01,
+   "dx": -0.44721,
+   "dy": 0.0,
+   "dz": -0.89443,
+   "s": 2426.6522911235293
+  },
+  {
+   "road": "LighthouseRoad",
+   "x": 13105.33,
+   "y": 0.267,
+   "z": -2957.69,
+   "dx": -0.86092,
+   "dy": 0.00276,
+   "dz": 0.50873,
+   "s": 1904.3752694618333
+  },
+  {
+   "road": "BrookLoop",
+   "x": 5958.17,
+   "y": 5.538,
+   "z": 1977.91,
+   "dx": 0.99874,
+   "dy": 0.0048,
+   "dz": 0.04994,
+   "s": 3383.4828604508575
+  },
+  {
+   "road": "HarbourLoop",
+   "x": -12059.71,
+   "y": -0.02,
+   "z": -4039.57,
+   "dx": 0.01067,
+   "dy": 0.0,
+   "dz": -0.99994,
+   "s": 439.58888358926595
+  },
+  {
+   "road": "HarbourLoop",
+   "x": -14536.12,
+   "y": 5.068,
+   "z": -4969.53,
+   "dx": -0.99955,
+   "dy": -0.00649,
+   "dz": 0.0294,
+   "s": 3666.711078304711
+  },
+  {
+   "road": "HarbourLoop",
+   "x": -16704.0,
+   "y": -0.02,
+   "z": -3779.99,
+   "dx": -0.19612,
+   "dy": 0.0,
+   "dz": 0.98058,
+   "s": 6370.347572501585
+  },
+  {
+   "road": "HarbourLoop",
+   "x": -16858.18,
+   "y": 1.207,
+   "z": -1294.61,
+   "dx": 0.02777,
+   "dy": 0.00192,
+   "dz": 0.99961,
+   "s": 8875.288568550428
+  },
+  {
+   "road": "HarbourLoop",
+   "x": -14034.69,
+   "y": 1.986,
+   "z": 1539.54,
+   "dx": 0.99945,
+   "dy": -0.01129,
+   "dz": 0.03123,
+   "s": 13650.054390891473
+  },
+  {
+   "road": "NetLane",
+   "x": -11711.53,
+   "y": -0.02,
+   "z": -4292.33,
+   "dx": 0.98329,
+   "dy": 0.0,
+   "dz": -0.18203,
+   "s": 349.6549033584479
+  },
+  {
+   "road": "NorthCoveLane",
+   "x": -14351.0,
+   "y": -0.02,
+   "z": -5999.5,
+   "dx": -0.06995,
+   "dy": 0.0,
+   "dz": -0.99755,
+   "s": 1024.3977391571716
+  },
+  {
+   "road": "WestCoveLane",
+   "x": -17297.32,
+   "y": 1.841,
+   "z": -2055.42,
+   "dx": -0.99974,
+   "dy": 0.00034,
+   "dz": -0.02258,
+   "s": 418.26757839317725
+  },
+  {
+   "road": "SouthCoveLane",
+   "x": -14517.14,
+   "y": 7.149,
+   "z": 2061.73,
+   "dx": -0.03236,
+   "dy": 0.01294,
+   "dz": 0.99939,
+   "s": 537.0024189145386
+  },
+  {
+   "road": "SaltPanLane",
+   "x": -12068.58,
+   "y": 8.76,
+   "z": 787.12,
+   "dx": 0.97208,
+   "dy": 0.01452,
+   "dz": 0.23419,
+   "s": 498.43746272002437
+  },
+  {
+   "road": "PassRoad",
+   "x": 18620.0,
+   "y": 0.04,
+   "z": -2008.5,
+   "dx": 0.0,
+   "dy": 0.0002,
+   "dz": -1.0,
+   "s": 308.5
+  },
+  {
+   "road": "PassRoad",
+   "x": 22344.74,
+   "y": 2.886,
+   "z": -59.58,
+   "dx": 0.08789,
+   "dy": 0.01017,
+   "dz": 0.99608,
+   "s": 6284.985662747681
+  },
+  {
+   "road": "PassRoad",
+   "x": 20137.25,
+   "y": -0.015,
+   "z": 3494.24,
+   "dx": -0.92647,
+   "dy": -8e-05,
+   "dz": 0.37638,
+   "s": 11015.831135477005
+  },
+  {
+   "road": "PassRoad",
+   "x": 16949.28,
+   "y": 0.031,
+   "z": 3561.75,
+   "dx": -0.99145,
+   "dy": -0.00077,
+   "dz": -0.13045,
+   "s": 14227.612496890131
+  },
+  {
+   "road": "PassRoad",
+   "x": 14598.33,
+   "y": 0.523,
+   "z": 1931.67,
+   "dx": -0.09053,
+   "dy": -0.00444,
+   "dz": -0.99588,
+   "s": 17349.793971623483
+  },
+  {
+   "road": "EastLink",
+   "x": 20104.44,
+   "y": 0.005,
+   "z": -327.6,
+   "dx": 1.0,
+   "dy": -0.00022,
+   "dz": -0.00269,
+   "s": 504.44568646847785
+  },
+  {
+   "road": "FirLane",
+   "x": 19926.11,
+   "y": 1.438,
+   "z": 755.45,
+   "dx": 0.96962,
+   "dy": 0.01364,
+   "dz": 0.24422,
+   "s": 329.1181362910179
+  },
+  {
+   "road": "PalmLoop",
+   "x": 4250.35,
+   "y": -0.02,
+   "z": 6291.78,
+   "dx": -0.99946,
+   "dy": 0.0,
+   "dz": 0.0328,
+   "s": 449.8011627116434
+  },
+  {
+   "road": "PalmLoop",
+   "x": 1650.26,
+   "y": -0.02,
+   "z": 6029.12,
+   "dx": -0.42289,
+   "dy": 0.0,
+   "dz": -0.90618,
+   "s": 3566.4194206188768
+  },
+  {
+   "road": "PalmLoop",
+   "x": 3592.85,
+   "y": -0.02,
+   "z": 5440.11,
+   "dx": 0.95578,
+   "dy": 0.0,
+   "dz": 0.29409,
+   "s": 6531.702887388608
+  },
+  {
+   "road": "ReefLoop",
+   "x": 10541.83,
+   "y": -0.02,
+   "z": 5817.33,
+   "dx": 1.0,
+   "dy": 0.0,
+   "dz": -0.00093,
+   "s": 341.8335680918037
+  },
+  {
+   "road": "ReefLoop",
+   "x": 12904.94,
+   "y": -0.02,
+   "z": 5434.26,
+   "dx": 0.47059,
+   "dy": 0.0,
+   "dz": 0.88235,
+   "s": 3195.239731219248
+  },
+  {
+   "road": "ReefLoop",
+   "x": 11019.35,
+   "y": -0.02,
+   "z": 7043.22,
+   "dx": -0.64018,
+   "dy": 0.0,
+   "dz": -0.76822,
+   "s": 6615.611429540769
+  }
+ ]
+}

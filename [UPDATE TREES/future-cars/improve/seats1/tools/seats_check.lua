@@ -1,0 +1,618 @@
+-- seats1 (SEATS 2026-11-24): the per-car seat code checked on fake inputs: the REAL code texts of the staged files (and of src, for
+-- "before"), in a sandbox, on fake cars and real R15 / R6 rigs. LOCAL COPY cars2 only (it makes and deletes ServerStorage._Seats1 and
+-- Workspace._Seats1Sandbox; nothing else is written; no undo waypoint is needed: both are deleted before it returns).
+--   A  BodyKits.seat: every row without `seat` gets exactly today's numbers (VehicleService's old SEATS, DriverPose's old constants);
+--      the rows themselves unchanged but the Cyclone's new entry
+--   B  DriverPose old (src) against new (staged), today's seats: measure, pose, fitScale, rootIn, accessoriesOutside equal, bit for bit
+--   C  VehicleService old addSeats against new addSeats + placeSeats, every body: seats, welds and attributes equal for every body
+--      without `seat`; Roadster -> Cyclone -> Roadster ends equal to old
+--   D  CharacterService old seat fit (the closures of src's :seat) against new fitSeat, today's seats: SeatWeld C0 / C1 and the
+--      avatar's scale equal for three bodies x two seats
+--   E  a body change with a driver and a passenger seated (placeSeats + CharacterService:refitCar, the real texts): the seats move,
+--      both bodies are refitted under the Cyclone's exact cap (head tops from the rig drawn by its joints in the seated pose), and back
+--      on the Roadster they are as a fresh sit there; the MaxHead scaling numbers of both seats
+-- Run: loadstring(HttpService:GetAsync(<this file>))() -> the text (also _G.SEATS1_CHECK).
+assert(game.PlaceId == 0 and game.Name == "cars2.rbxl", "cars2 only")
+assert(not game:GetService("RunService"):IsRunning(), "a play test is running: no writes")
+local HS = game:GetService("HttpService")
+local SS = game:GetService("ServerStorage")
+local Players = game:GetService("Players")
+local BASE = "http://127.0.0.1:58761/"
+local I = "%5BUPDATE%20TREES/future-cars/improve/"
+local function get(p)
+	return (HS:GetAsync(BASE .. p:gsub(" ", "%%20") .. "?t=" .. os.clock(), true):gsub("\r", ""))
+end
+local FILES = {
+	newBK = I .. "seats1/stage/src/Shared/BodyKits.lua",
+	newDP = I .. "seats1/stage/src/Shared/DriverPose.lua",
+	newVS = I .. "seats1/stage/src/Server/Services/VehicleService.lua",
+	newCS = I .. "seats1/stage/src/Server/Services/CharacterService.lua",
+	oldBK = I .. "cyclone1/stage/src/Shared/BodyKits.lua",
+	oldDP = "src/Shared/DriverPose.lua",
+	oldVS = "src/Server/Services/VehicleService.lua",
+	oldCS = "src/Server/Services/CharacterService.lua",
+}
+local T = {}
+for k, p in FILES do
+	T[k] = get(p)
+end
+
+local pass, fail, lines = 0, 0, {}
+local function check(ok, what)
+	if ok then
+		pass += 1
+	else
+		fail += 1
+		table.insert(lines, "FAIL " .. what)
+	end
+end
+local function note(s)
+	table.insert(lines, s)
+end
+local function f3(x)
+	return string.format("%.4f", x)
+end
+
+-- sandbox modules
+local box = SS:FindFirstChild("_Seats1")
+if box then
+	box:Destroy()
+end
+box = Instance.new("Folder")
+box.Name = "_Seats1"
+box.Parent = SS
+local wsBox = workspace:FindFirstChild("_Seats1Sandbox")
+if wsBox then
+	wsBox:Destroy()
+end
+wsBox = Instance.new("Folder")
+wsBox.Name = "_Seats1Sandbox"
+wsBox.Parent = workspace
+local function modules(name, bk, dp)
+	local f = Instance.new("Folder")
+	f.Name = name
+	f.Parent = box
+	local a = Instance.new("ModuleScript")
+	a.Name = "BodyKits"
+	a.Source = bk
+	a.Parent = f
+	local b = Instance.new("ModuleScript")
+	b.Name = "DriverPose"
+	b.Source = dp
+	b.Parent = f
+	return require(a), require(b)
+end
+
+local function cut(text, a, b, plainA, plainB)
+	local i = string.find(text, a, 1, true)
+	assert(i, "marker not found: " .. a)
+	local j = string.find(text, b, i + #a, true)
+	assert(j, "marker not found: " .. b)
+	return string.sub(text, i, j - 1)
+end
+local function chunk(src, env, name)
+	local fn, err = loadstring(src, name)
+	assert(fn, tostring(name) .. ": " .. tostring(err))
+	setfenv(fn, setmetatable(env, { __index = getfenv(1) }))
+	return fn()
+end
+
+local result = nil
+local ok, err = pcall(function()
+	local oBK, oDP = modules("Old", T.oldBK, T.oldDP)
+	local nBK, nDP = modules("New", T.newBK, T.newDP)
+
+	---------------------------------------------------------------- A
+	local EIGHT = { "Roadster", "V2", "Orbit", "Nightfall", "Solara", "Solo", "Devlo", "NeonRider" }
+	for _, id in EIGHT do
+		check(nBK.Rows[id] ~= nil and nBK.Rows[id].seat == nil, "A: " .. id .. " has no `seat`")
+	end
+	local ids = { "Nope" }
+	for id in nBK.Rows do
+		table.insert(ids, id)
+	end
+	local D, P = nBK.Seat.Driver, nBK.Seat.Passenger
+	check(D.at == Vector3.new(-1.3, -1.25, 0.6) and D.maxHead == 1.98 and D.recline == 18 and D.minButt == -1.02, "A: Seat.Driver = VehicleService's old DriverSeat spec")
+	check(P.at == Vector3.new(1.3, -1.25, 0.6) and P.maxHead == 1.98 and P.recline == 18 and P.minButt == -1.02, "A: Seat.Passenger = old PassengerSeat spec")
+	check(D.hip == oDP.HIP and D.cushion == oDP.CUSHION_Y and D.roof == oDP.ROOF_Y and D.recline == oDP.RECLINE, "A: Seat.Driver = DriverPose's old HIP / CUSHION_Y / ROOF_Y / RECLINE")
+	check(nDP.HIP == oDP.HIP and nDP.CUSHION_Y == oDP.CUSHION_Y and nDP.ROOF_Y == oDP.ROOF_Y and nDP.RECLINE == oDP.RECLINE, "A: new DriverPose constants = old")
+	for _, id in ids do
+		local row = nBK.get(id)
+		if row.seat == nil then
+			check(nBK.seat(id, false) == D and nBK.seat(id, true) == P and nBK.seat(id) == D, "A: seat(" .. id .. ") = the default tables")
+		end
+	end
+	check(nBK.seat(nil) == D, "A: seat(nil) = default")
+	-- rows equal old but the Cyclone's seat
+	local function same(a, b, path)
+		if type(a) ~= type(b) or typeof(a) ~= typeof(b) then
+			return false, path
+		end
+		if type(a) == "table" then
+			for k, v in a do
+				local okk, p = same(v, b[k], path .. "." .. tostring(k))
+				if not okk then
+					return false, p
+				end
+			end
+			for k in b do
+				if a[k] == nil then
+					return false, path .. "." .. tostring(k)
+				end
+			end
+			return true
+		end
+		return a == b, path
+	end
+	for id, row in oBK.Rows do
+		local nr = table.clone(nBK.Rows[id])
+		if id == "Cyclone" then
+			nr.seat = nil
+		end
+		local okk, where = same(row, nr, id)
+		check(okk, "A: row " .. id .. " unchanged (" .. tostring(where) .. ")")
+	end
+	for id in nBK.Rows do
+		check(oBK.Rows[id] ~= nil, "A: no new row " .. id)
+	end
+	local cyc, cycP = nBK.seat("Cyclone"), nBK.seat("Cyclone", true)
+	check(cyc.custom and cycP.custom and cyc.headTop == nBK.Rows.Cyclone.seat.headTop, "A: Cyclone custom")
+	check(cyc.at == D.at and cycP.at == P.at and cyc.hip == D.hip and cycP.hip == P.hip and cyc.cushion == D.cushion and cyc.minButt == D.minButt, "A: Cyclone keeps the Roadster's seat place")
+	check(math.abs(cyc.maxHead - (cyc.headTop - 1.85)) < 1e-9 and cyc.recline == 18, "A: Cyclone maxHead = headTop - 1.85")
+	check(nBK.seat("Cyclone") == cyc, "A: cached")
+	note(string.format("A: Cyclone seat: hip %s, headTop %.3f, HeadTop attribute (chassis) %.4f, recline %d", tostring(cyc.hip), cyc.headTop, cyc.maxHead, cyc.recline))
+
+	---------------------------------------------------------------- rigs
+	local function jointsOf(rig)
+		local list = {}
+		for _, d in rig:GetDescendants() do
+			if d:IsA("Motor6D") or (d:IsA("Weld") and d.Part0 and d.Part1) then
+				if d.Part0 and d.Part1 then
+					table.insert(list, { d.Part0, d.C0, d.Part1, d.C1, d.Name })
+				end
+			elseif d:IsA("AnimationConstraint") and d.Attachment0 and d.Attachment1 then
+				table.insert(list, { d.Attachment0.Parent, d.Attachment0.CFrame, d.Attachment1.Parent, d.Attachment1.CFrame, d.Name })
+			end
+		end
+		return list
+	end
+	-- every part placed by its joints from the root at rootCF, `pose` on the named joints (nil = upright); parts anchored
+	local function draw(rig, rootCF, pose)
+		local root = rig:FindFirstChild("HumanoidRootPart")
+		local at = { [root] = rootCF }
+		local js = jointsOf(rig)
+		local changed = true
+		while changed do
+			changed = false
+			for _, j in js do
+				if at[j[1]] and not at[j[3]] then
+					at[j[3]] = at[j[1]] * j[2] * (pose and pose[j[5]] or CFrame.identity) * j[4]:Inverse()
+					changed = true
+				end
+			end
+		end
+		for p, cf in at do
+			p.CFrame = cf
+		end
+		return at
+	end
+	local function boxTop(part, frame)
+		local h = part.Size / 2
+		local top = -math.huge
+		for _, sx in { -1, 1 } do
+			for _, sy in { -1, 1 } do
+				for _, sz in { -1, 1 } do
+					top = math.max(top, frame:PointToObjectSpace(part.CFrame:PointToWorldSpace(Vector3.new(sx * h.X, sy * h.Y, sz * h.Z))).Y)
+				end
+			end
+		end
+		return top
+	end
+	local function newRig(kind)
+		local desc = Instance.new("HumanoidDescription")
+		if kind == "tall" then
+			desc.HeightScale = 1.1
+			desc.HeadScale = 1.05
+		end
+		local rig = Players:CreateHumanoidModelFromDescription(desc, if kind == "r6" then Enum.HumanoidRigType.R6 else Enum.HumanoidRigType.R15)
+		rig.Name = "Rig_" .. kind
+		for _, d in rig:GetDescendants() do
+			if d:IsA("LuaSourceContainer") then
+				d:Destroy()
+			elseif d:IsA("BasePart") then
+				d.Anchored = true
+				d.CanCollide = false
+			end
+		end
+		rig.Parent = wsBox
+		-- as a simulated character stands: every part on its joints
+		draw(rig, CFrame.new(0, 1000, 0), nil)
+		if kind == "tall" then
+			rig:ScaleTo(1.15)
+		end
+		return rig
+	end
+	local function addHat(rig)
+		local head = rig:FindFirstChild("Head")
+		local acc = Instance.new("Accessory")
+		acc.Name = "TestHat"
+		local h = Instance.new("Part")
+		h.Name = "Handle"
+		h.Size = Vector3.new(1.4, 0.8, 1.4)
+		h.Anchored = true
+		h.CanCollide = false
+		h.Parent = acc
+		local w = Instance.new("Weld")
+		w.Name = "AccessoryWeld"
+		w.Part0 = head
+		w.Part1 = h
+		w.C0 = CFrame.new(0, head.Size.Y / 2 + 0.25, 0)
+		w.Parent = h
+		acc.Parent = rig
+		return h
+	end
+
+	---------------------------------------------------------------- B
+	local KINDS = { "r15", "tall", "r6" }
+	for _, kind in KINDS do
+		local rig = newRig(kind)
+		addHat(rig)
+		local mo, mn = oDP.measure(rig), nDP.measure(rig)
+		check(mo.headUp == mn.headUp and mo.hipDrop == mn.hipDrop and mo.thighHalf == mn.thighHalf and mo.r6 == mn.r6, "B " .. kind .. ": measure equal")
+		check(mn.headChain ~= nil, "B " .. kind .. ": the head followed through the joints")
+		for _, pas in { false, true } do
+			for _, R in { 18, 0, 32 } do
+				local po, pn = oDP.pose(mo.r6, R, pas), nDP.pose(mn.r6, R, pas)
+				local eq = true
+				for k, v in po do
+					if pn[k] ~= v then
+						eq = false
+					end
+				end
+				for k in pn do
+					if po[k] == nil then
+						eq = false
+					end
+				end
+				check(eq, "B " .. kind .. ": pose R" .. R .. (if pas then " passenger" else "") .. " equal")
+			end
+			local seat = nBK.seat("Roadster", pas)
+			local ko, kn, ks = oDP.fitScale(mo), nDP.fitScale(mn), nDP.fitScale(mn, seat)
+			check(ko == kn and kn == ks, "B " .. kind .. ": fitScale equal (" .. ko .. ")")
+			for _, k in { 1, ko, 0.8 } do
+				local a, b, c = oDP.rootIn(mo, k), nDP.rootIn(mn, k), nDP.rootIn(mn, k, seat)
+				check(a == b and b == c, "B " .. kind .. ": rootIn equal at x" .. f3(k))
+			end
+			-- accessories: the rig seated in a car frame (drawn by its joints in the pose), the hat checked old / new / new + seat
+			local carF = CFrame.new(40, 1000, 0) * CFrame.Angles(0, 0.4, 0)
+			for _, lift in { 0, 0.15, 0.3, 0.6 } do
+				local root = carF * oDP.rootIn(mo, ko) * CFrame.new(0, lift, 0)
+				if pas then
+					local r = oDP.rootIn(mo, ko)
+					root = carF * CFrame.new(-r.X, r.Y + lift, r.Z) * r.Rotation
+				end
+				draw(rig, root, oDP.pose(mo.r6, 18, pas))
+				local A, B, C = oDP.accessoriesOutside(rig, carF), nDP.accessoriesOutside(rig, carF), nDP.accessoriesOutside(rig, carF, seat)
+				local eq, n = true, 0
+				for h, v in A do
+					n += 1
+					if B[h] ~= v or C[h] ~= v then
+						eq = false
+					end
+				end
+				check(eq and n > 0, "B " .. kind .. ": accessoriesOutside equal (lift " .. lift .. ")")
+			end
+		end
+		rig:Destroy()
+	end
+	-- B2: the custom seat in DriverPose (menu chase, films): fitScale + rootIn put the head as drawn exactly on headTop
+	for _, kind in KINDS do
+		for _, pas in { false, true } do
+			local rig = newRig(kind)
+			local s = nBK.seat("Cyclone", pas)
+			local m = nDP.measure(rig)
+			local k = nDP.fitScale(m, s)
+			local own = rig:GetScale()
+			rig:ScaleTo(own * k)
+			local carF = CFrame.new(120, 1000, 0) * CFrame.Angles(0, -0.7, 0)
+			draw(rig, carF * nDP.rootIn(m, k, s), nDP.pose(m.r6, s.recline, pas))
+			local top = boxTop(rig:FindFirstChild("Head"), carF)
+			local floored = k <= s.minScale + 1e-6
+			check(math.abs(top - s.headTop) < 0.003 or (floored and top > s.headTop) or (k == 1 and top <= s.headTop),
+				string.format("B2 %s%s: fitScale x%.4f puts the drawn head at %.4f (headTop %.3f)", kind, if pas then " passenger" else "", k, top, s.headTop))
+			local hipW = carF:PointToObjectSpace(rig:FindFirstChild(if m.r6 then "Torso" else "LowerTorso").Position)
+			check(math.abs(hipW.X - s.hip.X) < 0.05, "B2 " .. kind .. ": on its own side (x " .. f3(hipW.X) .. ")")
+			note(string.format("B2 %s%s: DriverPose.fitScale on the Cyclone x%.4f (of x%.2f), head as drawn %.4f", kind, if pas then " passenger" else "", k, own, top))
+			rig:Destroy()
+		end
+	end
+
+	---------------------------------------------------------------- C
+	local function vsOf(text, env)
+		local src = cut(text, "local SEATS = {", "-- Chassis CFrame for a ground-level CFrame.")
+		return chunk(src .. "\nreturn { addSeats = addSeats, placeSeats = placeSeats }", env, "VS")
+	end
+	local oVS = vsOf(T.oldVS, { GROUP = "Default" })
+	local nVS = vsOf(T.newVS, { GROUP = "Default", BodyKits = nBK })
+	check(oVS.placeSeats == nil and nVS.placeSeats ~= nil, "C: texts cut")
+	local function car(id, at)
+		local m = Instance.new("Model")
+		m.Name = "Car_" .. tostring(id)
+		local ch = Instance.new("Part")
+		ch.Name = "Chassis"
+		ch.Anchored = true
+		ch.CanCollide = false
+		ch.Size = Vector3.new(6, 1, 14)
+		ch.CFrame = at
+		ch.Parent = m
+		m.PrimaryPart = ch
+		m.Parent = wsBox
+		return m, ch
+	end
+	-- the game's seats, then anchored: in edit mode a weld moves whichever of its parts is not anchored, and in game the seat is held by
+	-- the chassis (the assembly's root), never moved by its rider; anchored, it stays where VehicleService put it here too
+	local function seats(V, m)
+		V.addSeats(m, m.PrimaryPart)
+		for _, n in { "DriverSeat", "PassengerSeat" } do
+			m[n].Anchored = true
+		end
+	end
+	local function seatState(m)
+		local s = {}
+		for _, n in { "DriverSeat", "PassengerSeat" } do
+			local seat = m:FindFirstChild(n)
+			local w = seat and seat:FindFirstChild("SeatMount")
+			s[n] = { cf = m.PrimaryPart.CFrame:ToObjectSpace(seat.CFrame), c0 = w.C0, mh = seat:GetAttribute("MaxHead"), rc = seat:GetAttribute("Recline"),
+				mb = seat:GetAttribute("MinButt"), ht = seat:GetAttribute("HeadTop"), attrs = seat:GetAttributes() }
+		end
+		return s
+	end
+	local function sameSeats(a, b)
+		for n, x in a do
+			local y = b[n]
+			if not y or x.c0 ~= y.c0 or x.mh ~= y.mh or x.rc ~= y.rc or x.mb ~= y.mb or x.ht ~= y.ht then
+				return false
+			end
+			if (x.cf.Position - y.cf.Position).Magnitude > 1e-4 then
+				return false
+			end
+			for k in x.attrs do
+				if y.attrs[k] ~= x.attrs[k] then
+					return false
+				end
+			end
+			for k in y.attrs do
+				if x.attrs[k] == nil then
+					return false
+				end
+			end
+		end
+		return true
+	end
+	local at = CFrame.new(80, 1000, 0) * CFrame.Angles(0.05, 1.1, -0.03)
+	local allIds = table.clone(EIGHT)
+	table.insert(allIds, "Nope")
+	for _, id in allIds do
+		local mo = car(id, at)
+		seats(oVS, mo)
+		local mn = car(id, at)
+		seats(nVS, mn)
+		check(sameSeats(seatState(mo), seatState(mn)), "C " .. id .. ": addSeats = old")
+		mn:SetAttribute("Body", id)
+		local ch = nVS.placeSeats(mn)
+		check(#ch == 0 and sameSeats(seatState(mo), seatState(mn)), "C " .. id .. ": placeSeats changes nothing")
+		mo:Destroy()
+		mn:Destroy()
+	end
+	do
+		local mo = car("Roadster", at)
+		seats(oVS, mo)
+		local mn = car("Roadster", at)
+		seats(nVS, mn)
+		mn:SetAttribute("Body", "Cyclone")
+		local ch = nVS.placeSeats(mn)
+		local s = seatState(mn)
+		check(#ch == 2 and s.DriverSeat.ht == cyc.maxHead and s.PassengerSeat.ht == cycP.maxHead and s.DriverSeat.mh == cyc.maxHead, "C Roadster->Cyclone: both seats changed, HeadTop set")
+		check(s.DriverSeat.c0.Position == cyc.at and (s.DriverSeat.cf.Position - cyc.at).Magnitude < 1e-4, "C Cyclone: driver's seat at its place")
+		mn:SetAttribute("Body", "Roadster")
+		ch = nVS.placeSeats(mn)
+		check(#ch == 2 and sameSeats(seatState(mo), seatState(mn)), "C Cyclone->Roadster: equal to old again (HeadTop gone)")
+		check(#nVS.placeSeats(mn) == 0, "C: a second placeSeats writes nothing")
+		mo:Destroy()
+		mn:Destroy()
+	end
+
+	---------------------------------------------------------------- D
+	local measureSrc = cut(T.newCS, "\t-- how far the head reaches above the root", "\tlocal function sitDown()")
+	check(measureSrc == cut(T.oldCS, "\t-- how far the head reaches above the root", "\tlocal function sitDown()"), "D: :seat's measuring lines unchanged")
+	local measureCS = chunk("return function(char)\n" .. measureSrc .. "\nreturn headUp, hipDrop, thighHalf\nend", {}, "measure")
+	local oldFit = chunk("return function(char, s, sw, chassis, headUp, hipDrop, thighHalf)\n"
+		.. cut(T.oldCS, "\tlocal function fit(w: Weld, base: CFrame): number", "\tlocal sw = sitDown()")
+		.. cut(T.oldCS, "\tif chassis then\n\t\tlocal base = sw.C0", "\tsetRiding(char, true)") .. "\nend", {}, "oldFit")
+	local fitSeat = chunk(cut(T.newCS, "type Fit =", "function CharacterService:seat(") .. "\nreturn fitSeat",
+		{ DriverPose = nDP, SEAT_MIN_SCALE = nBK.Seat.MinScale }, "fitSeat")
+	check(string.find(T.newCS, "local SEAT_MIN_SCALE = require(Shared:WaitForChild(\"BodyKits\")).Seat.MinScale", 1, true) ~= nil, "D: CharacterService's floor is BodyKits.Seat.MinScale")
+	local rides = {}
+	local CSr = chunk("local CharacterService = {}\n" .. cut(T.newCS, "function CharacterService:refit(", "function CharacterService:unseat(") .. "\nreturn CharacterService",
+		{ rides = rides, fitSeat = fitSeat }, "refit")
+	local function sit(rig, seat)
+		local hum = rig:FindFirstChildOfClass("Humanoid")
+		rig:PivotTo(seat.CFrame * CFrame.new(0, 2.5, 0))
+		seat.Disabled = false
+		seat:Sit(hum)
+		local w = seat:FindFirstChild("SeatWeld")
+		return if w and w:IsA("Weld") then w else nil
+	end
+	local function fitOld(rig, m, seatName)
+		local seat = m:FindFirstChild(seatName)
+		local hu, hd, th = measureCS(rig)
+		local sw = sit(rig, seat)
+		oldFit(rig, seat, sw, m.PrimaryPart, hu, hd, th)
+		return sw
+	end
+	local function fitNew(rig, m, seatName)
+		local seat = m:FindFirstChild(seatName)
+		local hu, hd, th = measureCS(rig)
+		local sw = sit(rig, seat)
+		local ft = { base = sw.C0, c1 = sw.C1, headUp = hu, hipDrop = hd, thighHalf = th }
+		fitSeat(rig, seat, sw, m.PrimaryPart, ft, seatName == "PassengerSeat")
+		return sw, ft
+	end
+	-- the head as every client draws it: the rig placed by its joints in the seat's pose, from the root the weld holds; -> its box top, car frame
+	local function drawnTop(rig, m, seatName, sw)
+		local seat = m:FindFirstChild(seatName)
+		local rootCF = seat.CFrame * sw.C0 * sw.C1:Inverse()
+		draw(rig, rootCF, nDP.pose(rig:FindFirstChild("Torso") ~= nil, tonumber(seat:GetAttribute("Recline")) or 0, seatName == "PassengerSeat"))
+		local ground = m.PrimaryPart.CFrame * CFrame.new(0, -1.85, 0)
+		return boxTop(rig:FindFirstChild("Head"), ground)
+	end
+	local legacy = {}
+	for _, kind in { "r15", "tall", "r6", "huge" } do
+		for _, sn in { "DriverSeat", "PassengerSeat" } do
+			local ra, rb = newRig(if kind == "huge" then "tall" else kind), newRig(if kind == "huge" then "tall" else kind)
+			if kind == "huge" then
+				ra:ScaleTo(1.35)
+				rb:ScaleTo(1.35)
+				draw(ra, CFrame.new(0, 1000, 0), nil)
+				draw(rb, CFrame.new(0, 1000, 0), nil)
+			end
+			local ma = car("Roadster", at)
+			seats(oVS, ma)
+			local mb = car("Roadster", at)
+			seats(nVS, mb)
+			mb:SetAttribute("Body", "Roadster")
+			nVS.placeSeats(mb)
+			local wa = fitOld(ra, ma, sn)
+			local wb = fitNew(rb, mb, sn)
+			check(wa.C0 == wb.C0 and wa.C1 == wb.C1 and ra:GetScale() == rb:GetScale() and ra:GetAttribute("RE_SeatScale") == rb:GetAttribute("RE_SeatScale"),
+				string.format("D %s %s: weld and scale = old (scale %s / %s)", kind, sn, f3(ra:GetScale()), f3(rb:GetScale())))
+			local top = drawnTop(rb, mb, sn, wb)
+			legacy[kind .. sn] = { scale = rb:GetScale(), top = top }
+			note(string.format("D %s %s: today's fit: scale x%.4f of x%.4f, the head as drawn tops at %.3f (MaxHead 1.98 = 3.830 in the car frame)",
+				kind, sn, rb:GetScale(), (rb:GetAttribute("RE_SeatScale") or rb:GetScale()), top))
+			ra:Destroy()
+			rb:Destroy()
+			ma:Destroy()
+			mb:Destroy()
+		end
+	end
+
+	---------------------------------------------------------------- E
+	do
+		local m = car("Roadster", at)
+		seats(nVS, m)
+		m:SetAttribute("Body", "Roadster")
+		nVS.placeSeats(m)
+		local who = {}
+		for _, x in { { "DriverSeat", "r15" }, { "PassengerSeat", "tall" } } do
+			local rig = newRig(x[2])
+			local sw, ft = fitNew(rig, m, x[1])
+			local seat = m:FindFirstChild(x[1])
+			local p = { Character = rig, Name = x[1] }
+			rides[p] = { car = m, seat = seat, name = x[1], fit = ft }
+			who[x[1]] = { rig = rig, sw = sw, c0 = sw.C0, c1 = sw.C1, scale = rig:GetScale(), p = p }
+		end
+		m:SetAttribute("Body", "Cyclone")
+		local ch = nVS.placeSeats(m)
+		check(#ch == 2, "E: the body change moved / changed both seats")
+		CSr:refitCar(m)
+		for sn, w in who do
+			local seat = m:FindFirstChild(sn)
+			local s = nBK.seat("Cyclone", sn == "PassengerSeat")
+			local top = drawnTop(w.rig, m, sn, w.sw)
+			local atFloor = w.rig:GetScale() / (w.rig:GetAttribute("RE_SeatScale") or w.rig:GetScale()) <= nBK.Seat.MinScale + 1e-4
+			check(top <= s.headTop + 0.005 or atFloor, string.format("E Cyclone %s: the head as drawn %.4f <= headTop %.3f (or at the floor)", sn, top, s.headTop))
+			check(top >= s.headTop - 0.02 or w.rig:GetAttribute("RE_SeatScale") == nil, string.format("E Cyclone %s: scaled only as far as needed (%.4f)", sn, top))
+			check(seat:GetAttribute("HeadTop") == s.maxHead, "E Cyclone " .. sn .. ": HeadTop attribute")
+			note(string.format("E Cyclone %s (%s): scale x%.4f of x%.4f, the head as drawn tops at %.4f (cap %.3f)", sn, w.rig.Name,
+				w.rig:GetScale(), w.rig:GetAttribute("RE_SeatScale") or w.rig:GetScale(), top, s.headTop))
+		end
+		m:SetAttribute("Body", "Roadster")
+		ch = nVS.placeSeats(m)
+		CSr:refitCar(m)
+		for sn, w in who do
+			local dc0 = (w.sw.C0.Position - w.c0.Position).Magnitude + (w.sw.C0.LookVector - w.c0.LookVector).Magnitude
+			local dc1 = (w.sw.C1.Position - w.c1.Position).Magnitude
+			check(#ch == 2 and dc0 < 1e-4 and dc1 < 1e-4 and math.abs(w.rig:GetScale() - w.scale) < 1e-5,
+				string.format("E back to Roadster %s: as the first sit (C0 off %.2e, C1 off %.2e, scale %.5f / %.5f)", sn, dc0, dc1, w.rig:GetScale(), w.scale))
+		end
+		-- the refit of a seat whose rider was never scaled and is not now: nothing moves
+		CSr:refitCar(m)
+		for sn, w in who do
+			check(math.abs(w.rig:GetScale() - w.scale) < 1e-5, "E a second refit on the Roadster changes nothing (" .. sn .. ")")
+			w.rig:Destroy()
+		end
+		m:Destroy()
+		-- a fresh sit in the Cyclone = the refit's result
+		for _, x in { { "DriverSeat", "r15" }, { "PassengerSeat", "tall" }, { "DriverSeat", "r6" }, { "DriverSeat", "huge" } } do
+			local mc = car("Cyclone", at)
+			seats(nVS, mc)
+			mc:SetAttribute("Body", "Cyclone")
+			nVS.placeSeats(mc)
+			local rig = newRig(if x[2] == "huge" then "tall" else x[2])
+			if x[2] == "huge" then
+				rig:ScaleTo(1.35)
+				draw(rig, CFrame.new(0, 1000, 0), nil)
+			end
+			local sw = fitNew(rig, mc, x[1])
+			local s = nBK.seat("Cyclone", x[1] == "PassengerSeat")
+			local top = drawnTop(rig, mc, x[1], sw)
+			local floor = (rig:GetScale() / (rig:GetAttribute("RE_SeatScale") or rig:GetScale())) <= nBK.Seat.MinScale + 1e-4
+			check(top <= s.headTop + 0.005 or floor, string.format("E fresh Cyclone %s %s: head %.4f under %.3f", x[2], x[1], top, s.headTop))
+			note(string.format("E fresh Cyclone %s %s: scale x%.4f of x%.4f (%s), head as drawn %.4f", x[2], x[1], rig:GetScale(),
+				rig:GetAttribute("RE_SeatScale") or rig:GetScale(), if floor then "at the MinScale floor" else "fits", top))
+			rig:Destroy()
+			mc:Destroy()
+		end
+	end
+
+	---------------------------------------------------------------- F
+	-- the held-yoke arms: armRig without an elbow = old armRig (bit for bit), every row's seat elbow (only the Cyclone driver's),
+	-- chainTo / partAt against the parts drawn by their joints
+	check(cyc.elbow == nBK.Rows.Cyclone.seat.elbow and cycP.elbow == nil, "F: the Cyclone driver's seat holds the yoke, the passenger's not")
+	for id in nBK.Rows do
+		if id ~= "Cyclone" then
+			check(nBK.seat(id).elbow == nil and nBK.seat(id, true).elbow == nil, "F: " .. id .. ": no held arms")
+		end
+	end
+	for _, kind in KINDS do
+		local rig = newRig(kind)
+		local m = nDP.measure(rig)
+		local carF = CFrame.new(160, 1000, 0) * CFrame.Angles(0, 0.9, 0)
+		local rootCF = carF * nDP.rootIn(m, 1)
+		draw(rig, rootCF, nDP.pose(m.r6, 18))
+		local yf = CFrame.new(-1.3, 2.6, -0.36) * CFrame.Angles(math.rad(-20), 0, 0)
+		local a, b = oDP.armRig(rig, 18, carF, yf), nDP.armRig(rig, 18, carF, yf)
+		local eq = a ~= nil and b ~= nil
+		if eq then
+			for _, ang in { 0, 0.4, -0.9 } do
+				local pa, pb = oDP.armPose(a, ang), nDP.armPose(b, ang)
+				for k, v in pa do
+					if pb[k] ~= v then
+						eq = false
+					end
+				end
+			end
+		end
+		check(eq, "F " .. kind .. ": armRig / armPose without an elbow = old")
+		local torso = rig:FindFirstChild("UpperTorso") or rig:FindFirstChild("Torso")
+		local t = nDP.partAt(rig, torso, rootCF, nDP.pose(m.r6, 18))
+		check(t ~= nil and (t.Position - torso.Position).Magnitude < 1e-3, "F " .. kind .. ": partAt = the torso drawn by its joints")
+		local hb = nDP.headTopAt(m, rootCF, 18, false, 1)
+		check(hb ~= nil and math.abs(hb - boxTop(rig:FindFirstChild("Head"), CFrame.new())) < 1e-3, "F " .. kind .. ": headTopAt = the drawn head's box top")
+		rig:Destroy()
+	end
+end)
+if not ok then
+	fail += 1
+	table.insert(lines, "ERROR " .. tostring(err))
+end
+pcall(function()
+	box:Destroy()
+end)
+pcall(function()
+	wsBox:Destroy()
+end)
+result = string.format("seats_check: %d passed, %d failed\n%s", pass, fail, table.concat(lines, "\n"))
+_G.SEATS1_CHECK = result
+return result

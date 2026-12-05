@@ -1,0 +1,26 @@
+{
+ "front3q": {
+  "pixels": 921600,
+  "differ_over_8": 556,
+  "differ_over_24": 473,
+  "max": 67
+ },
+ "side": {
+  "pixels": 921600,
+  "differ_over_8": 517,
+  "differ_over_24": 454,
+  "max": 67
+ },
+ "rear3q": {
+  "pixels": 921600,
+  "differ_over_8": 25,
+  "differ_over_24": 12,
+  "max": 50
+ },
+ "top": {
+  "pixels": 921600,
+  "differ_over_8": 10,
+  "differ_over_24": 0,
+  "max": 10
+ }
+}

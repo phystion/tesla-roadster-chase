@@ -1,0 +1,41 @@
+A  THE LAYOUT (layouts/west_z1b.lua against layouts/west.lua as built, both loaded by Lune)
+   WAv2: cut at MXW_m14443_m2392 (4 of 12 nodes kept), its deck 18 past it
+   WAv3: cut at MXW_m13906_m1504 (7 of 12 nodes kept), its deck 18 past it
+   WAv4: cut at MXW_m13369_m1208 (9 of 12 nodes kept), its deck 18 past it
+   chains: 140 as built, 28 gone, 3 cut, 109 unchanged (point for point, every option), 0 changed; 45 new; 157 in all
+   slip rows unchanged (20); lit junctions 27 -> 23 (gone: MXW_m14443_m1800 MXW_m13906_m1208 MXW_m13906_m912 MXW_m13906_m616)
+   Z1 outside: 22 of its 24 chains unchanged (the V lane's two gone), the Harbor Line's profile, bents, slips and mouths, its 49 lots, 16 pavings, 5 landmarks: unchanged; its swap list ['NH_097'] -> {}
+B  THE NEW CHAINS
+   45 chains, 653 points, 15,775 studs; chords 3.3 .. 43.8 (the contract: 44 or less)
+   widths: 52 = ['Broadway']; 36 = 11 streets; 24 = ['Ash Lane', 'Net Lane', 'Rope Lane', 'Tar Lane']
+   every seam leg runs on its old street's line, square to the seam road: True
+   the long streets' sideways drift (bow) over their length: Linden Row 216, Mill Street 193, Cooper Street 234, Quay Street 135
+   Broadway: drift 147 over 1874
+   give-way starts: 38, each 0.05 lower and tucked 4.75 .. 31.00 under the road it meets (junction box -0.25 .. 28.50)
+   Broadway: 5 stretches WDiagT1 WDiagT2 WDiagT3 WDiagT4 WDiagT5, each with a box deck: the quest BROADWAY finds 5 + the park's 4 = 9 gates (least 8); the new five 340 .. 379 apart
+C  THE DECKS
+   the layout's own check (layouts/west_z1b.lua, end): no two decks overlap but round a node both chains use: it ran in the dump (an assert)
+   every new node at y 0 (decks 0.4 on top); a give-way start 0.05 lower under the road it meets: steps 0 .. 0.05
+D  THE FIXED THINGS
+   the bank neon (frame) at (-13866, -1608): the nearest new thing 66 away (it stands on a standing sidewalk; its road stands)
+   the store neon1 at (-13013, -2422): the nearest new thing 920 away (it stands on a standing sidewalk; its road stands)
+   the store neon2 at (-12801, -1128): the nearest new thing 48 away (it stands on a standing sidewalk; its road stands)
+   NIKO at (-11196, -1060): the nearest new thing 1653 away (it stands on a standing sidewalk; its road stands)
+   OPAL at (-13345, -1950): the nearest new thing 466 away (it stands on a standing sidewalk; its road stands)
+   the stunt piece longwall_1 (x -13568 .. -13059, z -133 .. 204): new things in its box: 0
+   the stunt piece wave_1 (x -13681 .. -13092, z -3844 .. -3427): new things in its box: 0
+   the ring road WRing (its nodes MXWR_11, 41, 59 where the rural roads join among them): unchanged True; its 20 links: True
+E  THE BUILDINGS, TREES
+   160 buildings: out of their lot 0, within 8 of a deck (a lane's sidewalk) 0 (the nearest 8.8), on a sidewalk 0, closer than 2.5 to another 0
+   142 trees: on (or within 5 of) a deck, on a sidewalk or within 6 of a building: 0
+   heights 24 .. 72 (corners up to 112; Neon Harbor's fill: 74 .. 290 tall): Bowline is the low quarter under the towers
+F  SIDEWALKS AND PAVINGS
+   534 sidewalk pieces, 175 paving triangles: on a deck (0.3 of play) 0, 0
+   blocks 29: 10 court, 7 carpark, 6 garden, 3 yard, 2 pocket, 1 square; every interior a paved court, a car park, a garden or a square (no bare ground)
+   neighbouring blocks of one shape (sizes within 8 and as many corners): 0
+G  PARTS AND LIGHTS WITHIN 1,024
+   what goes: 9115 parts and 108 lights of the place (the 20 streets, Broadway's 6 stretches, the cut avenues' ends, 129 fill buildings, the kerb palms, sidewalks, signal poles and signs inside)
+   what comes: decks 1718 parts, 64 lamps (256 parts, 64 lights), sidewalks 1559, pavings 350, 160 buildings 5086, 142 trees 426, signs ~104
+   at the place the build of Z1 measured the most (-14200, -2200: 10,405 parts, 167 lights): +1027 parts, -29 lights -> 11432 parts, 138 lights
+   the most anywhere (the bound: the place before Z1 - what Z1b takes + what it lays + Z1's additions near): 12408 parts at (-14208, -2220), 160 lights at (-14080, -2476)
+RESULT: 0 failed

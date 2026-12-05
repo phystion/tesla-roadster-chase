@@ -1,0 +1,163 @@
+diff --git a/pre/src/Shared/SkydiveConfig.lua b/src/Shared/SkydiveConfig.lua
+index 62cd65f..938355a 100644
+--- a/pre/src/Shared/SkydiveConfig.lua
++++ b/src/Shared/SkydiveConfig.lua
+@@ -20,2 +20,10 @@
+ -- The old SKYDIVE 2 / 3 comments below still describe what they say unless a SKYDIVE 4 line says otherwise.
++--
++-- V5 2026-11-28 (GLIDERS; design [update 2 tree/map-expansion/reports/V5_design.md, build contract contracts/V5b_gliders_build.md;
++-- report reports/V5_S.md). The parachute is now a GLIDER bought in the shop (Shared/Config Cosmetics.Glider: 8 styles + the
++-- event's ADMIN GLIDER); owning the old parachute = owning CLASSIC (SkydiveService's migration). No sale outside the shop
++-- (Shop.Convo gone; a launch or an accept without a glider = the notice "needGlider"). The glider opens and closes AT ANY
++-- HEIGHT (Canopy: OpenMaxY / CutMinY gone, Cooldown 0.35, AutoOpenH); LEAP OF FAITH needs 20 (Mission.Need); the films' cut
++-- lengths (Intro.Cuts full 20.2, event 25.8); a FREE DIVE anywhere (Free); THE BOUNCER kicks a car up (Bounce); the dive's and
++-- the films' sounds (Sfx, Rings.Kinds[k].sfx / .pitch). V5 lines say where they change what an older comment says.
+ -- Positions are world studs; "north" is -Z, "east" +X (Cloud Nine: centre (2000, 4700), streets at 420, the runway due SOUTH
+@@ -52,2 +60,6 @@ SkydiveConfig.World = {
+ -- parachute, the pad's card shows the price and one press buys it and launches. No Robux, no pass, not in crates.
++-- V5 2026-11-28 (design G2 / G5): NO SALE HERE ANY MORE. A glider is bought in the shop's GLIDER tab only (GarageService);
++-- Price is CLASSIC's price there (Config.Cosmetics.Glider.Classic.cost reads it) and the old parachute's; Convo / StartsQuest
++-- are gone (JETT offers LEAP OF FAITH as any giver does). OfferId is kept only to recognise an ACCEPT from a client still
++-- holding an old sale card (MissionService: "needGlider" when no glider is owned, else nothing).
+ SkydiveConfig.Shop = {
+@@ -56,6 +68,4 @@ SkydiveConfig.Shop = {
+ 	Npc = "jett",
+-	Title = "PARACHUTE", -- the card's title
+-	Icon = "m_cloudring", -- the card's icon (a MapIcons glyph)
+-	Convo = "jett_sell", -- his lines before the card (Missions.Config.Convos)
+-	StartsQuest = true, -- the purchase at JETT also starts LEAP OF FAITH when it can start (one conversation)
++	Title = "GLIDER", -- V5: (no card shows it any more)
++	Icon = "m_cloudring", -- the quest's map glyph
+ 	Lot = { x0 = 2046, x1 = 2106, z0 = 4660, z1 = 4720, ground = 419.8 },
+@@ -123,3 +133,5 @@ SkydiveConfig.Launch = {
+ SkydiveConfig.Intro = {
+-	Cuts = { full = 17.0, run = 9.0, bounce = 7.0, jets = 6.0, event = 19.2 }, -- RING RUN 2026-11-27: + event
++	-- V5 2026-11-28 (design F17): full 17.0 -> 20.2 (+ the shot G "GET IN" 3.2 s); event 19.2 -> 25.8 (E1 / E3 gone, E4 re-timed,
++	-- then the gear-on and GET IN: E2 3.2 + E4 2.4 + the full cut's 20.2). Shared/SkydiveIntro.sums() must equal these.
++	Cuts = { full = 20.2, run = 9.0, bounce = 7.0, jets = 6.0, event = 25.8 }, -- RING RUN 2026-11-27: + event
+ 	FilmFocus = V3(2000, 420, 4650), -- RING RUN 2026-11-27
+@@ -188,2 +200,6 @@ SkydiveConfig.Fall = { Down = 110, DiveMul = 1.6, FlareMul = 0.5, Track = 150, F
+ -- the server refuses an "open" from higher). It still opens by itself at AutoOpenY.
++-- V5 2026-11-28 (design D10): THE GLIDER OPENS AND CLOSES AT ANY HEIGHT, ANY TIME: OpenMaxY and CutMinY are GONE; Cooldown
++-- 1.5 -> 0.35 (only a debounce). THE AUTO-OPEN: at the dive's FLOOR (d.floor, set by the diver's client every frame from one
++-- ray down: a course dive max(AutoOpenY, the ground under the body + AutoOpenH), a free dive the ground + AutoOpenH; nil =
++-- AutoOpenY), unless the switch was touched by hand at or below that floor (d.noAuto: Skydive.markSwitch).
+ SkydiveConfig.Canopy = {
+@@ -193,5 +209,5 @@ SkydiveConfig.Canopy = {
+ 	AutoOpenY = 220, -- (world Y; the sea is at -3): from a 128 studs/s dive the canopy is flying by about y 130
+-	CutMinY = 400, -- no cut-away below this
+-	OpenMaxY = 1400, -- SKYDIVE 4: no opening above this (world Y)
+-	Cooldown = 1.5, -- s between two switches
++	AutoOpenH = 60, -- V5: studs over the ground under the body the glider opens by itself at (with AutoOpenY for a course dive)
++	Ray = 300, -- V5: the client's ray down for the floor (studs)
++	Cooldown = 0.35, -- s between two switches (V5: was 1.5)
+ 	Bank = 25, -- deg the body swings into a full-rate turn (looks only)
+@@ -217,13 +233,15 @@ SkydiveConfig.Rings = {
+ 	Boost = { FallSpeed = 45, FallTau = 1.2, FallLift = 45, LiftTau = 0.8, CanopySpeed = 60, CanopyTau = 1.5, Window = 3.5 },
++	-- V5 2026-11-28 (design D13): each kind's pass sound: `sfx` = a SkydiveConfig.Sfx row, `pitch` its pitch; the chain's rings
++	-- climb by `pitchStep` a ring down the column. While the row's id is 0 the ring's old boost sound plays (the client's rule).
+ 	Kinds = {
+-		big = { color = RGB(64, 200, 255), boost = 1, lift = 1, word = "WARM-UP" }, -- cyan
+-		slalom = { color = RGB(240, 70, 190), boost = 0.3, lift = 1, word = "SLALOM" }, -- magenta
+-		chain = { color = RGB(255, 240, 0), boost = 0, lift = -0.9, word = "CHAIN" }, -- yellow
+-		gap = { color = RGB(255, 132, 28), boost = 1, lift = 1, word = "THE GAP" }, -- orange
+-		gate = { color = RGB(150, 92, 255), boost = 1, lift = 1, word = "GATES" }, -- violet
+-		easy = { color = RGB(46, 214, 104), boost = 1, lift = 1, word = "EASY LINE" }, -- green
+-		hard = { color = RGB(232, 40, 46), boost = 0.3, lift = 1, word = "HARD LINE" }, -- red
+-		mover = { color = RGB(48, 104, 255), boost = 1, lift = 1, word = "MOVERS" }, -- blue
+-		breakout = { color = RGB(250, 250, 250), boost = 1, lift = 1, word = "BREAKOUT" }, -- white (over the sea)
+-		canopy = { color = RGB(240, 200, 80), boost = 1, lift = 1, word = "CANOPY" }, -- gold (SKYDIVE 3's)
++		big = { color = RGB(64, 200, 255), boost = 1, lift = 1, word = "WARM-UP", sfx = "ringSoft", pitch = 1.0 }, -- cyan
++		slalom = { color = RGB(240, 70, 190), boost = 0.3, lift = 1, word = "SLALOM", sfx = "ringSharp", pitch = 1.0 }, -- magenta
++		chain = { color = RGB(255, 240, 0), boost = 0, lift = -0.9, word = "CHAIN", sfx = "ringChain", pitch = 1.0, pitchStep = 0.06 }, -- yellow
++		gap = { color = RGB(255, 132, 28), boost = 1, lift = 1, word = "THE GAP", sfx = "ringSharp", pitch = 0.9 }, -- orange
++		gate = { color = RGB(150, 92, 255), boost = 1, lift = 1, word = "GATES", sfx = "ringSharp", pitch = 0.95 }, -- violet
++		easy = { color = RGB(46, 214, 104), boost = 1, lift = 1, word = "EASY LINE", sfx = "ringSoft", pitch = 1.05 }, -- green
++		hard = { color = RGB(232, 40, 46), boost = 0.3, lift = 1, word = "HARD LINE", sfx = "ringSharp", pitch = 1.1 }, -- red
++		mover = { color = RGB(48, 104, 255), boost = 1, lift = 1, word = "MOVERS", sfx = "ringSharp", pitch = 1.05 }, -- blue
++		breakout = { color = RGB(250, 250, 250), boost = 1, lift = 1, word = "BREAKOUT", sfx = "ringSoft", pitch = 0.95 }, -- white (over the sea)
++		canopy = { color = RGB(240, 200, 80), boost = 1, lift = 1, word = "CANOPY", sfx = "ringSoft", pitch = 0.9 }, -- gold (SKYDIVE 3's)
+ 	},
+@@ -443,6 +461,10 @@ end
+ -- 156 s, + a ring's lift 0.65 s each), then the canopy on the brake from 1,400 (1,400 / 7 = 200 s): about 390 s.
++-- V5 2026-11-28 (design D10): MaxTime 540 -> 1500. The glider opens at any height now: the slowest honest dive is the glider
++-- opened at the apex and braked all the way down: (10,003 - 25) / BrakeDown 7 + 25 / FlareDown 3 = 1,434 s (+ margin).
++-- OpenSlack is gone (no height test on "open"). SwitchSlack = s the server's debounce on "open" / "cut" may be early by (the
++-- client's 0.35 s Cooldown, measured on the server's clock: it must stay under the Cooldown).
+ SkydiveConfig.Judge = {
+-	Hz = 10, Grace = 1.2, Slack = 1.3, Extra = 25, Rise = 10, Window = 1.5, MinSink = 2, Strikes = 3, MaxTime = 540,
++	Hz = 10, Grace = 1.2, Slack = 1.3, Extra = 25, Rise = 10, Window = 1.5, MinSink = 2, Strikes = 3, MaxTime = 1500,
+ 	MaxGap = 1.0, -- s: a sample older than this starts a new path (no ring swept across a hitch)
+-	OpenSlack = 60, -- SKYDIVE 4: studs over Canopy.OpenMaxY an "open" may arrive from (the sample is a little behind the client)
++	SwitchSlack = 0.1, -- V5 (was a local 0.4 in SkydiveService)
+ }
+@@ -455,3 +477,68 @@ SkydiveConfig.Judge = {
+ -- fork's lines are in n, though a dive takes one: the most one dive can pass is n - 4.
+-SkydiveConfig.Mission = { Id = "leapoffaith", Need = math.floor(#SkydiveConfig.Rings.List / 2) + 1 }
++-- V5 2026-11-28 (design R7): Need = 20, a plain number (was floor(45 / 2) + 1 = 23); the same 20 is RING RUN's goal
++-- (AdminAbuse/SkyConfig.Goal). At most the course's 45.
++SkydiveConfig.Mission = { Id = "leapoffaith", Need = 20 }
++
++-- V5 2026-11-28 (design D14): THE FREE DIVE. A driver who owns a glider and presses EXIT with the car IN THE AIR (nothing
++-- solid within AirProbe studs under the chassis's centre; water counts as nothing) outside JumpZone, when nothing else refuses
++-- (Services/SkydiveService:canBail), dives from there: the body put at the chassis's frame x Out (over the roof) with the
++-- car's velocity + Up studs/s up; the car flies on as an empty car does. No rings, no quest, no event: the dive ends where it
++-- touches down (or where the judge stops it). The world's bounds are the Map's WorldMin / WorldMax (x, z; y only below).
++SkydiveConfig.Free = { AirProbe = 16, Out = V3(0, 4.7, -1), Up = 8 }
++
++-- V5 2026-11-28 (design B15): THE BOUNCER'S KICK. 81_skydive_launch.lua lays ONE RaceLaunch zone "BounceZone" (Map.MXLand.
++-- Skydive2.Bounce) at Centre, Size, its LookVector +Z (the way a car drives into the castle), with these as its attributes:
++-- LaunchV = V (back north along the zone's arrow), LaunchU = U (up), LaunchTime 0, MaxAngle, MinSpeed, Kick = true, KickGap,
++-- SoftLand, SoftAcc, Bounce = "castle". Controllers/RaceFeatureController (D) kicks the car at the plane and brakes its fall to
++-- SoftLand; Controllers/BouncerController (D) squashes the castle on every client that sees a car of workspace.Cars within
++-- SeeNear of the castle's front climb at SeeRise or more, once per castle per Again s. Numbers: tools/v5_data/v5_bounce_sim.py.
++SkydiveConfig.Bounce = {
++	Centre = V3(2000, 425.4, 5361.2), -- the zone's middle: the castle's front face (Intro.Bouncer's footprint's near edge)
++	Size = V3(30, 10, 6),
++	V = -30, U = 250, MinSpeed = 30, MaxAngle = 55, KickGap = 0.3, SoftLand = 18, SoftAcc = 1260,
++	SeeNear = 45, SeeRise = 150, Again = 1.5,
++}
++
++-- V5 2026-11-28 (design D13 / F18; the rows: reports/V5_sounds.md). THE SOUNDS of the dive, the bouncer and the films, by name:
++-- { id, volume, pitch, loop, start } (start = the s the sound is played from). EVERY ID IS 0 HERE: the coordinator finds,
++-- measures and fills them. A row with id 0 plays NOTHING and nothing breaks (Shared/SkySfx: no sound, no warning; the films
++-- fall back to today's CineSounds row while the id is 0: Shared/SkydiveIntro.SoundRows). Every volume / pitch is a guess to be
++-- set by ear.
++local function sfx(volume: number, loop: boolean): any
++	return { id = 0, volume = volume, pitch = 1, loop = loop, start = 0 }
++end
++SkydiveConfig.Sfx = {
++	-- the dive (the diver's own client)
++	windFall = sfx(0.6, true), -- free fall's roar; volume 0.25 + 0.75 x speed / 176
++	windCanopy = sfx(0.45, true), -- the softer wind under a glider
++	flutter = sfx(0.5, true), -- the canopy's fabric flutter
++	gliderOpen = sfx(0.9, false), -- the WHUMP of the glider catching air
++	gliderClose = sfx(0.7, false), -- the glider let go
++	ringSoft = sfx(0.7, false), -- big / easy / breakout / canopy rings
++	ringSharp = sfx(0.7, false), -- slalom / hard / gate / gap / mover rings
++	ringChain = sfx(0.6, false), -- the chain's blip
++	cloudBand = sfx(0.6, false), -- once per pass through the cloud deck's white-out
++	landSoft = sfx(0.8, false), -- a glider's touch-down
++	landThud = sfx(0.8, false), -- a free-fall touch-down
++	targetSting = sfx(0.8, false), -- LAND IN TARGET
++	-- the bouncer (every client that sees a bounce; the film's shot C too)
++	castleBoing = sfx(1.0, false),
++	castleAir = sfx(0.6, false),
++	whooshUp = sfx(0.9, false),
++	airBrake = sfx(0.7, false), -- the soft landing's brake starts (the driver's own client)
++	bounceLand = sfx(0.8, false), -- the bounce's touch-down (the driver's own client)
++	-- the films (CineAudio's rows, 2D)
++	vestRustle = sfx(0.8, false),
++	strapClick = sfx(1.0, false),
++	strapTug = sfx(0.8, false),
++	footstep = sfx(0.7, false),
++	doorOpen = sfx(0.9, false),
++	doorClose = sfx(1.0, false),
++	seatSettle = sfx(0.7, false),
++	engineStart = sfx(0.9, false),
++	revRun = sfx(1.0, false),
++	brakeStop = sfx(0.8, false),
++	windSky = sfx(0.5, true),
++	holdSting = sfx(0.7, false),
++}
+ 

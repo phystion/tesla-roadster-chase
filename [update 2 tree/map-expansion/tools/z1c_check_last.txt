@@ -1,0 +1,22 @@
+== 1. STREETS (the layout's chains as Lune loaded them)
+chains 43; the steepest: TL4 7.83 %, TC1e 7.74 %, TC2Na 7.66 %, TL6 7.33 %; the grade's change at a joint at most 2.80 % (TC1b1 at MXWT_VC1_07); junction plateaus not level: 0; seam legs not level: 0
+Broadway (WDiagT1..5): points and nodes as built: yes (its line and level: the gates of BROADWAY stand where they stand)
+THE CHANDLER BRIDGE: TC1e at 24.00 over WDiagT3 at 0.00: 22.00 clear under its deck (2 thick) over Broadway's deck, 21.60 over its walks
+== 2. THE GROUND
+columns inside the seams: 208532; both rules answer at 199643: 0 differ by more than 0.05 (the most 0.001 at (-14138, -998)); only the Lua answers 0, only the Python 1200 (the Lua's W.roadGap guard: a standing street's own deck there)
+voxel cells over a new deck's plan: 48757 judged, 0 at or within 0.3 of its top (the least gap 0.45); cells over a sidewalk's top: 0
+sidewalk pieces' shared corners: 1450; a step over 0.2 between two pieces: 0 (the most 0.18: where two streets' sidewalks meet at a corner, each at its own street's height); at the bridge's four corners Broadway's walk meets Chandler's 24 over it: 7 shared corners
+== 3. LOTS AGAINST THEIR STREETS
+lot edge samples 11228 (every 3 studs); off their street by more than 1 with nothing there: 0; with the wrong treatment: 0; studs by treatment: bank 5357, thick 3930, wall 5316
+== 4. WALLS
+wall pieces 182 (lot 48, street 121, terrace 13), 7705 studs, the tallest 28.2; a top not 0.5 over its higher side: 0; a foot not 0.5 under its lower side: 0; the bridge's abutments 2
+== 5. BUILDINGS, TREES, BENCHES
+buildings 77: outside their lot 0, on two terraces 0, on uneven ground (0.2+) 0 (an outline's edge 0.05 .. 0.2 under its base by a sidewalk's lot edge: 15), overlapping 0, under the scale rule 0; trees 77 and benches 16 off their ground: 0
+doors: 49 at their street's level (their lot within 1 of it); 28 on a terrace behind a wall or a bank, -8.8 .. 5.8 off their street (over it: 14, under it: 12)
+Pack 45 (15 optional): by design building_01 6, building_02 3, building_03 8, building_04 10, building_07 9, building_09 2, building_12 7; by scale x0.62 16, x0.66 15, x0.70 9, x0.75 1, x0.80 4; their parts 1383
+the kit's 32 (14 optional): by storeys 3 storeys 13, 4 storeys 10, 5 storeys 9; footprints (walls) 30x30, 30x37.5, 30x45, 30x52.5, 37.5x37.5, 37.5x52.5, 45x30, 45x37.5, 45x45, 45x52.5, 52.5x52.5, 60x52.5, 75x37.5, 75x45, 75x52.5; doors 7.5; their parts 2207 (at their seeds, cap 75)
+the flat Bowline's: 160 buildings (all the catalogue's), x0.30 .. 0.80, 129 under x0.62; 4766 parts
+by block kind: carpark 7 blocks / 13 buildings, court 10 blocks / 49 buildings, garden 6 blocks / 9 buildings, pocket 2 blocks / 0 buildings, square 1 blocks / 0 buildings, yard 3 blocks / 6 buildings
+== 6. THE BUDGET (tools/z1c_budget.py's model: the flat Bowline's parts against the revision's, within 1,024 of a 128 grid)
+parts: flat 9027, revised 8887 (the firm tier 7474); the most the revision adds in a circle: +535 (all), +0 (the firm tier); lamps (lights) 64 -> 64
+RESULT: 0 problems

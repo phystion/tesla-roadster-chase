@@ -1,0 +1,82 @@
+[
+ {
+  "path": "ReplicatedStorage/Shared/NetDefs",
+  "file": "src/Shared/NetDefs.lua",
+  "expect": "pre_main/Shared/NetDefs.lua"
+ },
+ {
+  "path": "ServerScriptService/Services/DataService",
+  "file": "src/Server/Services/DataService.lua",
+  "expect": "pre_main/Server/Services/DataService.lua"
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/UI/PanelHost",
+  "file": "src/Client/UI/PanelHost.lua",
+  "expect": "pre_main/Client/UI/PanelHost.lua"
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/UI/ShopIcons",
+  "file": "src/Client/UI/ShopIcons.lua",
+  "expect": "pre_main/Client/UI/ShopIcons.lua"
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/UI/SettingsPanel",
+  "file": "src/Client/UI/SettingsPanel.lua",
+  "expect": "pre_main/Client/UI/SettingsPanel.lua"
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/Controllers/CarVisualController",
+  "file": "src/Client/Controllers/CarVisualController.lua",
+  "expect": "pre_main/Client/Controllers/CarVisualController.lua"
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/UI/Hud",
+  "file": "src/Client/UI/Hud.lua",
+  "expect": "pre_main/Client/UI/Hud.lua"
+ },
+ {
+  "path": "ReplicatedStorage/Shared/CrewConfig",
+  "file": "src/Shared/CrewConfig.lua",
+  "expect": false
+ },
+ {
+  "path": "ReplicatedStorage/Shared/CodeConfig",
+  "file": "src/Shared/CodeConfig.lua",
+  "expect": false
+ },
+ {
+  "path": "ServerScriptService/Lib/CrewStore",
+  "file": "src/Server/Lib/CrewStore.lua",
+  "expect": false
+ },
+ {
+  "path": "ServerScriptService/Lib/RewardCodes",
+  "file": "src/Server/Lib/RewardCodes.lua",
+  "expect": false
+ },
+ {
+  "path": "ServerScriptService/Services/CrewService",
+  "file": "src/Server/Services/CrewService.lua",
+  "expect": false
+ },
+ {
+  "path": "ServerScriptService/Services/CodeService",
+  "file": "src/Server/Services/CodeService.lua",
+  "expect": false
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/UI/TextField",
+  "file": "src/Client/UI/TextField.lua",
+  "expect": false
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/UI/CrewPanel",
+  "file": "src/Client/UI/CrewPanel.lua",
+  "expect": false
+ },
+ {
+  "path": "StarterPlayer/StarterPlayerScripts/Controllers/CrewNametagController",
+  "file": "src/Client/Controllers/CrewNametagController.lua",
+  "expect": false
+ }
+]

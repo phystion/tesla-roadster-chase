@@ -1,0 +1,133 @@
+== dry (0.7 s)
+DRY RUN (Bowline revised, contract Z1c): nothing written
+the place: the flat Bowline STANDS, the revision not built
+to move: 45 of the flat's 45 road folders (45 instances), 4 folders (its buildings, its land, its stop signs), 1 lights in all
+unplanned things in the district's footprints: none
+to lay: 43 chains at their heights (Map.Roads.MXWest), 709 sidewalk pieces, 182 wall pieces, 2 abutments, 13 pavings, 501 bays, the market's ramp, 77 buildings (0 Pack missing: ; the kit found), 77 trees, 16 benches, the capstan
+THE BUDGET (forecast): the most within 1,024 after the revision 13711 parts at (-13316, -1368) (the cap 12500; apply keeps 60 of margin and drops what does not fit); its roads' lamps and lights as the flat's (no light added by apply); the most lights within 1,024 without the flat's lamps 0 at (-16004, -3416) (+ the new roads' 64 or so)
+chains of these names standing now: 42 of 43 (the flat Bowline's Broadway WDiagT1..5 share their names: "clear" takes them, "roads" lays them again, the same decks)
+== apply (0.1 s)
+not applied: the flat Bowline still stands (3 of its own road folders, its buildings true): run "clear" first
+== clear (0.1 s)
+moved to ServerStorage.MXRemoved.DistrictNHZ1c: 45 road folders of the flat Bowline, 4 folders (its buildings, land, stop signs): 49 in all; its lights counted: 1
+== dry (0.6 s)
+DRY RUN (Bowline revised, contract Z1c): nothing written
+the place: the flat Bowline not found, the revision not built
+to move: 0 of the flat's 45 road folders (0 instances), 0 folders (its buildings, its land, its stop signs), 0 lights in all
+unplanned things in the district's footprints: none
+to lay: 43 chains at their heights (Map.Roads.MXWest), 709 sidewalk pieces, 182 wall pieces, 2 abutments, 13 pavings, 501 bays, the market's ramp, 77 buildings (0 Pack missing: ; the kit found), 77 trees, 16 benches, the capstan
+THE BUDGET (forecast): the most within 1,024 after the revision 13711 parts at (-13316, -1368) (the cap 12500; apply keeps 60 of margin and drops what does not fit); its roads' lamps and lights as the flat's (no light added by apply); the most lights within 1,024 without the flat's lamps 0 at (-16004, -3416) (+ the new roads' 64 or so)
+chains of these names standing now: 0 of 43 (the flat Bowline's Broadway WDiagT1..5 share their names: "clear" takes them, "roads" lays them again, the same decks)
+== terrain (7.6 s)
+the ground before kept: MXRemoved.DistrictNHZ1c.Ground (x -14988 .. -12820, z -2400 .. -312, y -28 .. 40)
+ground written: 208532 columns in 67 tiles (inside the seams; outside them each tile's columns written back as they were), from -12.4 to 23.8
+   (terrain: 67 tiles written, 1 kept, 208532 columns held, 0 not full under their top)
+== apply (0.1 s)
+not applied: the new roads are not laid ("roads" first): WDiagT1 WDiagT2 WDiagT3 WDiagT4 WDiagT5 TL5 TL6 TL7 TL4 TL8 TL9 TL10 TC1a TC1b1 TC1b2 TC1c1 TC1c2 TC1d1 TC1d2 TC1e TC2Na TC2Nb1 TC2Nb2 TC2Nc1 TC2Nc2 TC2Sa TC2Sb1 TC2Sb2 TC2Sc1 TC2Sc2 TC4 TC0 TAsh TRopeA1 TRopeA2 TRopeB1 TRopeB2 TRopeC1 TRopeC2 TTar1 TTar2 TNet1 TNet2
+== roads (0.1 s)
+laid: 43 chains (40_roads.lua "apply" each, at their heights); failed: none
+   (roads: 43 chains laid, 733 deck parts, 35 lamps)
+== apply (28.3 s)
+Bowline revised: sidewalks 2143 parts (150 thickened, 2 on the bridge), the bridge's parapets 2 and abutments 2, retaining walls 46 runs (280 parts), pavings 390 parts, bays 0, the market's ramp 48 parts
+buildings 65 stood of 77 (41 lights taken out; the kit's 1557 parts), trees 71, benches 16, the capstan 7 parts
+THE BUDGET: after the drops the most within 1,024 is 20 under 12440 (60 of margin kept) at (-13316, -1368); drops: 48
+  DROP tree at (-13624, -1181) left out (yard B11; the circle at (-13316, -1368) 701 over)
+  DROP tree at (-13670, -414) left out (court B27; the circle at (-13316, -1368) 698 over)
+  DROP tree at (-13184, -1040) left out (court B23; the circle at (-13316, -1368) 695 over)
+  DROP tree at (-13223, -974) left out (court B23; the circle at (-13316, -1368) 692 over)
+  DROP tree at (-13126, -470) left out (court B19; the circle at (-13316, -1368) 689 over)
+  DROP tree at (-13011, -537) left out (court B19; the circle at (-13316, -1368) 686 over)
+  DROP Z1c_B05_02: the kit's part cap 62 (the circle at (-13316, -1368) 683 over)
+  DROP Z1c_B07_01: the kit's part cap 62 (the circle at (-13316, -1368) 665 over)
+  DROP Z1c_B07_02: the kit's part cap 62 (the circle at (-13316, -1368) 654 over)
+  DROP Z1c_B11_01: the kit's part cap 62 (the circle at (-13316, -1368) 654 over)
+  DROP Z1c_B11_02: the kit's part cap 62 (the circle at (-13316, -1368) 648 over)
+  DROP Z1c_B12_01: the kit's part cap 62 (the circle at (-13316, -1368) 644 over)
+  DROP Z1c_B19_01: the kit's part cap 62 (the circle at (-13316, -1368) 644 over)
+  DROP Z1c_B19_02: the kit's part cap 62 (the circle at (-13316, -1368) 635 over)
+  DROP Z1c_B19_04: the kit's part cap 62 (the circle at (-13316, -1368) 620 over)
+  DROP Z1c_B23_01: the kit's part cap 62 (the circle at (-13316, -1368) 614 over)
+  DROP Z1c_B23_03: the kit's part cap 62 (the circle at (-13316, -1368) 602 over)
+  DROP Z1c_B25_01: the kit's part cap 62 (the circle at (-13316, -1368) 601 over)
+  DROP Z1c_B27_01: the kit's part cap 62 (the circle at (-13316, -1368) 595 over)
+  DROP Z1c_B27_04: the kit's part cap 62 (the circle at (-13316, -1368) 581 over)
+  DROP Z1c_B27_05: the kit's part cap 62 (the circle at (-13316, -1368) 574 over)
+  DROP Z1c_B05_02: the kit's part cap 52 (the circle at (-13316, -1368) 563 over)
+  DROP Z1c_B07_01: the kit's part cap 52 (the circle at (-13316, -1368) 555 over)
+  DROP Z1c_B07_02: the kit's part cap 52 (the circle at (-13316, -1368) 555 over)
+  DROP Z1c_B11_01: the kit's part cap 52 (the circle at (-13316, -1368) 555 over)
+  DROP Z1c_B11_02: the kit's part cap 52 (the circle at (-13316, -1368) 541 over)
+  DROP Z1c_B12_01: the kit's part cap 52 (the circle at (-13316, -1368) 532 over)
+  DROP Z1c_B19_01: the kit's part cap 52 (the circle at (-13316, -1368) 532 over)
+  DROP Z1c_B19_02: the kit's part cap 52 (the circle at (-13316, -1368) 532 over)
+  DROP Z1c_B19_04: the kit's part cap 52 (the circle at (-13316, -1368) 532 over)
+  DROP Z1c_B23_01: the kit's part cap 52 (the circle at (-13316, -1368) 525 over)
+  DROP Z1c_B23_03: the kit's part cap 52 (the circle at (-13316, -1368) 525 over)
+  DROP Z1c_B25_01: the kit's part cap 52 (the circle at (-13316, -1368) 525 over)
+  DROP Z1c_B27_01: the kit's part cap 52 (the circle at (-13316, -1368) 515 over)
+  DROP Z1c_B27_04: the kit's part cap 52 (the circle at (-13316, -1368) 511 over)
+  DROP Z1c_B27_05: the kit's part cap 52 (the circle at (-13316, -1368) 511 over)
+  DROP Z1c_B07_01 left out (an optional building in the circle at (-13316, -1368), 511 over)
+  DROP Z1c_B23_03 left out (an optional building in the circle at (-13316, -1368), 447 over)
+  DROP Z1c_B11_02 left out (an optional building in the circle at (-13316, -1368), 382 over)
+  DROP Z1c_B12_01 left out (an optional building in the circle at (-13316, -1368), 330 over)
+  DROP Z1c_B19_04 left out (an optional building in the circle at (-13316, -1368), 330 over)
+  DROP Z1c_B27_05 left out (an optional building in the circle at (-13316, -1368), 279 over)
+  DROP Z1c_B19_01 left out (an optional building in the circle at (-13316, -1368), 217 over)
+  DROP Z1c_B19_06 left out (an optional building in the circle at (-13316, -1368), 155 over)
+  DROP Z1c_B23_06 left out (an optional building in the circle at (-13316, -1368), 133 over)
+  DROP Z1c_B19_03 left out (an optional building in the circle at (-13316, -1368), 98 over)
+  DROP Z1c_B23_05 left out (an optional building in the circle at (-13316, -1368), 65 over)
+  DROP Z1c_B25_01 left out (the smallest building in the circle at (-13316, -1368), 27 over)
+  NOT BUILT Z1c_B07_01 (left out: the budget)
+  NOT BUILT Z1c_B11_02 (left out: the budget)
+  NOT BUILT Z1c_B12_01 (left out: the budget)
+  NOT BUILT Z1c_B19_01 (left out: the budget)
+  NOT BUILT Z1c_B19_03 (left out: the budget)
+  NOT BUILT Z1c_B19_04 (left out: the budget)
+  NOT BUILT Z1c_B19_06 (left out: the budget)
+  NOT BUILT Z1c_B23_03 (left out: the budget)
+  NOT BUILT Z1c_B23_05 (left out: the budget)
+  NOT BUILT Z1c_B23_06 (left out: the budget)
+  NOT BUILT Z1c_B25_01 (left out: the budget)
+  NOT BUILT Z1c_B27_05 (left out: the budget)
+stop signs: stub: 45_signals (prefix MXWT_)
+BAYS NOT PAINTED: the rays did not see the pavings within 20 s: run "bays" as its own step
+next: 80_ridewalls.lua (its MORE list names { "MXBuildings", "DistrictNH" }: the buildings, the wall runs, the bridge), then build/map/breakables.lua (trees, benches)
+   (after apply: 5874 parts and 0 lights of this builder in the fake place; 776 triangles; the kit built 24 buildings, 1557 parts; 45_signals run 1)
+   (the dense block made the budget short: 48 drops listed)
+   parts by name: Abutment 2, Back 16, Bar 4, Barrel 1, Cap 1, CarPark 346, Core 24, Deck 733, Drum 1, Glow 35, Head 35, Legs 16, Market 22, Parapet 2, Pole 35, Quarterdeck 22, Ramp 16, RampWall 32, RetainingWall 280, Seat 16, Sidewalk 2143, WallPiece 1533
+== bays (0.1 s)
+bays painted: 501 of 501
+== bays (0.1 s)
+bays painted: 501 of 501
+   (bays: lines painted in all 1002 by the two runs; the fake paint makes no SurfaceGui, so the clearing is not tested here)
+== clear (0.2 s)
+not cleared: the revision stands already ("undo" first)
+== check (35.6 s)
+new chains laid: 43 of 43 (768 instances)
+pieces of this builder on a new deck: 0
+terrain over a new deck: 0 of 1387 samples (the ground nearest under a deck's top: 1.64)
+THE CHANDLER BRIDGE: 21.60 clear at the least over Broadway (18 at least); abutments 2 of 2 (0 not solid)
+retaining walls: 46 runs, 280 parts of 280 (0 not solid)
+props: 87 units, 0 not crashable
+on the ground: 87 props judged, 0 floating, 0 sunk; buildings 0 floating, 0 sunk
+buildings: Pack 41 (x0.62 and more), the kit's 24 (x1, doors 7.5), others 0; under the scale rule: 0
+BROADWAY's gate over WDiagT1: its longest box deck 39.3 long, 0.0 from the layout's place, nothing over it: true
+BROADWAY's gate over WDiagT2: its longest box deck 38.7 long, 77.4 from the layout's place, nothing over it: true
+LOOK: WDiagT2's longest box deck is not where the layout put its gate
+BROADWAY's gate over WDiagT3: its longest box deck 38.7 long, 262.0 from the layout's place, nothing over it: true
+LOOK: WDiagT3's longest box deck is not where the layout put its gate
+BROADWAY's gate over WDiagT4: its longest box deck 39.3 long, 0.0 from the layout's place, nothing over it: true
+BROADWAY's gate over WDiagT5: its longest box deck 39.3 long, 251.6 from the layout's place, nothing over it: true
+LOOK: WDiagT5's longest box deck is not where the layout put its gate
+lights of the district: 35 (the flat Bowline's: 1)
+LOOK: the revision holds 35 lights, the flat 1: more
+the most within 1,024: 12342 parts at (-13316, -1240), 30 lights at (-14084, -1112) (the budget: 12,500 and 165)
+RESULT: 4 things to look at
+== undo (0.1 s)
+undone: 2 folders of this builder gone, 43 road folders gone, 49 things of the flat Bowline put back where they stood, its ground pasted back: true
+next (reports/Z1c.md, Undo): pre/Z1c/layouts/west.lua back over layouts/west.lua; 60_world "net" for the west, then the rural's "net" again; the pole sync; 45_signals for the west; 75_map for the west, then the east's again; ride walls; breakables
+   (undo: every folder the clear took from back as it was: true; terrain pastes 1)
+parts laid by the fake library in all: 5315 (decks 733); lines painted: 1002; chains laid: 43; rays 129131
+RESULT: 0 modes failed

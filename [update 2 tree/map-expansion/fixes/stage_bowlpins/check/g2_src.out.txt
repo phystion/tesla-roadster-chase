@@ -1,0 +1,47 @@
+g2_check: 461 passed, 1 failed; 42 files compile; 0 warnings from the modules
+  LABS_MAGROLL   sprint   3 checkpoints  8.3 s at 60 studs/s  +$1330 (first clear included)
+  LABS_HOLO      sprint   4 checkpoints  24.1 s at 60 studs/s  +$1310 (first clear included)
+  TT_MUDLARK     circuit  4 checkpoints  20.5 s at 60 studs/s  +$1150 (first clear included)
+  TT_DOCKSIDE    circuit  4 checkpoints  19.7 s at 60 studs/s  +$1150 (first clear included)
+  TT_FROSTBITE   circuit  4 checkpoints  21.7 s at 60 studs/s  +$1150 (first clear included)
+  TT_SKYCLIMB    sprint   6 checkpoints  110.9 s at 60 studs/s  +$1310 (first clear included)
+  LABS_CANNON    darts  from 60: 100 points  +$1150
+  PAD_ROADJUMP   road   from 60: landed  +$1120
+  PAD_MESA       deck   from 60: landed  +$1120
+  PAD_FARMDARTS  darts  from 60: 100 points  +$1150
+  PAD_SEADARTS   sea    from 60: 100 points  +$1150
+  PAD_RINGTOSS   ring   from 60: landed  +$1120
+  PAD_SALTHOP    deck   from 60: landed  +$1120
+  PAD_FROSTDARTS darts  from 60: 100 points  +$1150
+  PAD_RIDGEHOP   deck   from 60: landed  +$1120
+  PAD_DUNEHOP    deck   from 60: landed  +$1120
+  PAD_LAGOON     sea    from 60: 100 points  +$1150
+  UP_DUSTDEVIL   rings 5/5 landed  +$1220
+  UP_WINDFALL    rings 5/5 landed  +$1220
+  UP_GULLLIFT    rings 5/5 landed  +$1220
+  UP_SNOWSPOUT   rings 5/5 landed  +$1220
+  UP_WATERSPOUT  rings 5/5 landed  +$1220
+  LABS_ZEROG     8 orbs in 17.2 s  +$1300
+  GOLF_UPLAND    3 strokes (par 8)  +$1600
+  golf ball: kicked by a car at 40 studs/s it leaves at 70 and rests 94 studs on after 3.1 s
+  BOWL_ICE       7 + 10 + 4 = 21 pins  +$1280
+  farming, one sprint over and over (MAG ROLL every 15 s): $6000 an hour (+ $1000 of first clears, once); NORMAL chase $21600 an hour: 28 %
+  farming, the four LABS machines in turn (one every 45 s): $6000 an hour (+ $4000 of first clears, once); NORMAL chase $21600 an hour: 28 %
+  farming, golf rounds back to back (one every 4 min): $5460 an hour (+ $1000 of first clears, once); NORMAL chase $21600 an hour: 25 %
+  farming, one jump pad over and over (every 12 s): $6000 an hour (+ $1000 of first clears, once); NORMAL chase $21600 an hour: 28 %
+  farming, every place in turn (one every 90 s: travel): $6000 an hour (+ $25000 of first clears, once); NORMAL chase $21600 an hour: 28 %
+  unarmed: 25 of 25 places driven through their gate / plate / fan / tee / line with nothing started, sent, set or told
+  updraft pay (a proposal): landed on the deck $220, the column flown but down elsewhere $50 (was by rings passed + landing, sixths of $220)
+  UP_DUSTDEVIL   AFTER  from a stop: the top ring after 1.28 s at 30 studs/s up, resting 108.0 up; glide rings at most 3.8 off their middle; down on the deck at 181 along / 45 down after 7.5 s; most change of speed in a frame 7.0
+  UP_DUSTDEVIL   BEFORE (today's module, the zones as built): the top ring after 4.00 s at 30 studs/s up
+  UP_WINDFALL    AFTER  from a stop: the top ring after 1.28 s at 30 studs/s up, resting 108.0 up; glide rings at most 4.4 off their middle; down on the deck at 181 along / 45 down after 7.5 s; most change of speed in a frame 7.0
+  UP_WINDFALL    BEFORE (today's module, the zones as built): the top ring after 4.00 s at 30 studs/s up
+  UP_GULLLIFT    AFTER  from a stop: the top ring after 1.18 s at 29 studs/s up, resting 98.0 up; glide rings at most 5.1 off their middle; down on the deck at 181 along / 45 down after 7.2 s; most change of speed in a frame 7.0
+  UP_GULLLIFT    BEFORE (today's module, the zones as built): the top ring after 3.67 s at 30 studs/s up
+  UP_SNOWSPOUT   AFTER  from a stop: the top ring after 1.28 s at 30 studs/s up, resting 108.0 up; glide rings at most 3.8 off their middle; down on the deck at 181 along / 45 down after 7.5 s; most change of speed in a frame 7.0
+  UP_SNOWSPOUT   BEFORE (today's module, the zones as built): the top ring after 4.00 s at 30 studs/s up
+  UP_WATERSPOUT  AFTER  from a stop: the top ring after 1.18 s at 29 studs/s up, resting 98.0 up; glide rings at most 4.5 off their middle; down on the deck at 181 along / 45 down after 7.2 s; most change of speed in a frame 7.0
+  UP_WATERSPOUT  BEFORE (today's module, the zones as built): the top ring after 3.67 s at 30 studs/s up
+  the same force, frame for frame: 6600 frames in 16 scenes (race FLOAT / hoop / pad zones at 60 and 20 fps, contract G2's launch, ZERO-G, cushion and holo zones as built) + the five updrafts as built
+  THE COLUMN, from a stop on the grille to the top ring, the real module's force: BEFORE 3.87 s, AFTER 1.24 s (the mean of 5 updrafts)
+FAIL pre = today's src: RaceFeatureController

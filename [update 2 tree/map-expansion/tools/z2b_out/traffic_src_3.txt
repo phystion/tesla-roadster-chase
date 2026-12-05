@@ -1,0 +1,11 @@
+src seed 21: 2485 cars, 79 tours (3 empty), 0 dropped, 0 forced, attempt 3, 72.6 s | JStrip 10.8, JSt0_0 1.2, JSt2_0 2.4
+src seed 22: 2497 cars, 82 tours (0 empty), 0 dropped, 0 forced, attempt 1, 25.6 s | JStrip 9.7, JSt0_0 1.0, JSt2_0 2.2
+src seed 23: 2512 cars, 85 tours (4 empty), 0 dropped, 0 forced, attempt 2, 46.8 s | JStrip 11.3, JSt0_0 1.3, JSt2_0 2.4
+src seed 24: 2499 cars, 84 tours (4 empty), 0 dropped, 0 forced, attempt 2, 51.6 s | JStrip 11.0, JSt0_0 1.2, JSt2_0 2.5
+src seed 25: 2523 cars, 84 tours (1 empty), 0 dropped, 0 forced, attempt 3, 70.8 s | JStrip 10.3, JSt0_0 1.1, JSt2_0 2.4
+src seed 26: 2510 cars, 83 tours (2 empty), 0 dropped, 0 forced, attempt 4, 89.6 s | JStrip 11.0, JSt0_0 1.3, JSt2_0 2.3
+src seed 27: 2504 cars, 86 tours (3 empty), 0 dropped, 0 forced, attempt 7, 165.6 s | JStrip 9.5, JSt0_0 0.9, JSt2_0 2.5
+src seed 28: 2498 cars, 82 tours (5 empty), 0 dropped, 0 forced, attempt 7, 140.4 s | JStrip 10.9, JSt0_0 1.2, JSt2_0 2.3
+src seed 29: 2504 cars, 82 tours (3 empty), 0 dropped, 0 forced, attempt 3, 49.6 s | JStrip 10.5, JSt0_0 1.1, JSt2_0 2.3
+src seed 30: 2495 cars, 84 tours (3 empty), 0 dropped, 0 forced, attempt 1, 16.4 s | JStrip 11.1, JSt0_0 1.2, JSt2_0 2.5
+SUMMARY src seeds 21 .. 30: every tour scheduled in 10 of 10, within 3 attempts in 7

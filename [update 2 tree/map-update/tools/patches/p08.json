@@ -1,0 +1,36 @@
+[
+  {
+    "file": "tools/push.lua",
+    "edits": [
+      {
+        "old": "--   push  an edited script must equal main's file or the copy's file before it is replaced (else it is left and\n--         reported: somebody changed it in Studio); a new script is made as a ModuleScript; every text is\n--         compile-checked first and read back after. One waypoint before, one after.",
+        "new": "--   push  an edited script must equal main's file, the copy's file, or what this tool pushed last (attribute MUPush =\n--         length:checksum of that text) before it is replaced (else it is left and reported: somebody changed it in\n--         Studio); a new script is made as a ModuleScript; every text is compile-checked first and read back after.\n--         One waypoint before, one after."
+      },
+      {
+        "old": "local function clean(s: string): string\n\treturn (string.gsub(s, \"\\r\", \"\"))\nend",
+        "new": "local function clean(s: string): string\n\treturn (string.gsub(s, \"\\r\", \"\"))\nend\nlocal function stamp(s: string): string\n\tlocal sum = 0\n\tfor i = 1, #s do\n\t\tsum = (sum * 31 + string.byte(s, i)) % 4294967296\n\tend\n\treturn string.format(\"%d:%d\", #s, sum)\nend"
+      },
+      {
+        "old": "\tlocal state = if studio == nil then \"missing\" elseif studio == mine then \"= copy's file\" elseif studio == mainText then \"= main's file\" else \"DIFFERENT from both\"",
+        "new": "\tlocal state = if studio == nil then \"missing\" elseif studio == mine then \"= copy's file\" elseif studio == mainText then \"= main's file\"\n\t\telseif inst and inst:GetAttribute(\"MUPush\") == stamp(studio) then \"= an earlier push\" else \"DIFFERENT from both\""
+      },
+      {
+        "old": "\t\t\tlocal back = clean(SES:GetEditorSource(s :: any))",
+        "new": "\t\t\ts:SetAttribute(\"MUPush\", stamp(mine))\n\t\t\tlocal back = clean(SES:GetEditorSource(s :: any))"
+      },
+      {
+        "old": "\t\t\tSES:UpdateSourceAsync(inst :: any, function()\n\t\t\t\treturn mainText\n\t\t\tend)",
+        "new": "\t\t\tSES:UpdateSourceAsync(inst :: any, function()\n\t\t\t\treturn mainText\n\t\t\tend)\n\t\t\tinst:SetAttribute(\"MUPush\", nil)"
+      }
+    ]
+  },
+  {
+    "file": "build/30_land.lua",
+    "edits": [
+      {
+        "old": "local KICK = { { -150, -2850, 90 }, { 2050, -3100, 90 }, { -2300, -3560, 45 }, { 3350, -2200, 0 } }",
+        "new": "local KICK = { { -150, -2700, 90 }, { 2050, -3100, 90 }, { -2300, -3560, 45 }, { 3350, -2600, 0 } }"
+      }
+    ]
+  }
+]

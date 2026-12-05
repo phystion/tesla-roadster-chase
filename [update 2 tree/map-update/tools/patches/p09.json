@@ -1,0 +1,26 @@
+[
+  {
+    "file": "src/parts/RoadNetwork.expansion.lua",
+    "edits": [
+      {
+        "old": "--   DivideTrail, WestTrail, EastTrail   dirt, 28 wide, no AI traffic",
+        "new": "--   DivideRoad, WestRoad, EastRoad   country roads across the open land, paved, 36 wide like the other new roads\n--                 (user, 2026-11-14: \"dont add those dirt roads make it just regular roads\": they were dirt trails)"
+      },
+      {
+        "old": "-- H. Dirt trails across the open country (28 wide, no AI traffic; police and GPS may use them)\n----------------------------------------------------------------------------------------\ndo\n\tlocal TR = { kind = \"dirt\", traffic = false, style = { trail = true } }\n\tlocal function bend(r: number): number\n\t\treturn math.clamp(r * 0.3, 20, 90) -- a dirt trail's bends are coarse (17 degrees a piece)\n\tend\n\t-- Divide Trail: North Road -> east along the Divide's south foot -> north through the gap between its 4th and 5th mountain -> Northgate's SE corner\n\tlocal p = filletPath({ { 360, -1480 }, { 1500, -1480, 220 }, { 1500, -2600, 200 }, { 1400, -2760, 150 }, { 1400, -2900 } })\n\txchain(\"DivideTrail\", lay(p, { prefix = \"DV\", first = \"NR_2\", last = \"NG_D1\", step = 170, arcStep = bend }), TR)\n\t-- West Trail: the loop's West Gap stretch -> north through the gap between the 1st and 2nd mountain -> Sports Road\n\tp = filletPath({ { -1950, -1180 }, { -1990, -1700, 300 }, { -1910, -2300, 300 }, { -1950, -2900 } })\n\txchain(\"WestTrail\", lay(p, { prefix = \"WT\", first = \"LP_WT\", last = \"SR_W\", step = 170, arcStep = bend }), TR)\n\t-- East Trail: Northgate's east side -> the loop's east side\n\tp = filletPath({ { 1400, -3300 }, { 2500, -3300, 300 }, { 3300, -3000, 300 }, { 4300, -3000 } })\n\txchain(\"EastTrail\", lay(p, { prefix = \"EA\", first = \"NG_D2\", last = \"LP_ET\", step = 170, arcStep = bend }), TR)\nend",
+        "new": "-- H. Country roads across the open land: paved, 36 wide, two lanes, the same deck and paint as the other new\n-- roads (they were planned as dirt trails; the user: \"dont add those dirt roads make it just regular roads\").\n----------------------------------------------------------------------------------------\ndo\n\tlocal CR = { kind = \"road\", speed = 60, style = { lamps = 80 } }\n\t-- Divide Road: North Road -> east along the Divide's south foot -> north through the gap between its 4th and 5th mountain -> Northgate's SE corner\n\tlocal p = filletPath({ { 360, -1480 }, { 1500, -1480, 220 }, { 1500, -2600, 200 }, { 1400, -2760, 150 }, { 1400, -2900 } })\n\txchain(\"DivideRoad\", lay(p, { prefix = \"DV\", first = \"NR_2\", last = \"NG_D1\", step = 170 }), CR)\n\t-- West Road: the loop's West Gap stretch -> north through the gap between the 1st and 2nd mountain -> Sports Road\n\tp = filletPath({ { -1950, -1180 }, { -1990, -1700, 300 }, { -1910, -2300, 300 }, { -1950, -2900 } })\n\txchain(\"WestRoad\", lay(p, { prefix = \"WT\", first = \"LP_WT\", last = \"SR_W\", step = 170 }), CR)\n\t-- East Road: Northgate's east side -> the loop's east side\n\tp = filletPath({ { 1400, -3300 }, { 2500, -3300, 300 }, { 3300, -3000, 300 }, { 4300, -3000 } })\n\txchain(\"EastRoad\", lay(p, { prefix = \"EA\", first = \"NG_D2\", last = \"LP_ET\", step = 170 }), CR)\nend"
+      }
+    ]
+  },
+  {
+    "file": "build/22_features.lua",
+    "edits": [
+      { "old": "{ P.dOf(\"LP_WT\"), \"WEST TRAIL\" }", "new": "{ P.dOf(\"LP_WT\"), \"WEST ROAD\" }" },
+      { "old": "{ P.dOf(\"LP_ET\"), \"EAST TRAIL\" }", "new": "{ P.dOf(\"LP_ET\"), \"EAST ROAD\" }" },
+      {
+        "old": "\t\t{ \"DivideTrail\", \"NR_2\", 1, 16, { { \"DIVIDE TRAIL\" } }, 60, Color3.fromRGB(104, 70, 44) },\n\t\t{ \"WestTrail\", \"LP_WT\", 1, 16, { { \"WEST TRAIL\" } }, 70, Color3.fromRGB(104, 70, 44) },\n\t\t{ \"EastTrail\", \"NG_D2\", 1, 16, { { \"EAST TRAIL\" } }, 60, Color3.fromRGB(104, 70, 44) },",
+        "new": "\t\t{ \"DivideRoad\", \"NR_2\", 1, 20, { { \"NORTHGATE\", 0 }, { \"DIVIDE ROAD\" } }, 70 },\n\t\t{ \"WestRoad\", \"LP_WT\", 1, 20, { { \"SPORTS PARK\", 0 }, { \"WEST ROAD\" } }, 80 },\n\t\t{ \"EastRoad\", \"NG_D2\", 1, 20, { { \"OUTER LOOP\", 0 }, { \"EAST ROAD\" } }, 70 },"
+      }
+    ]
+  }
+]

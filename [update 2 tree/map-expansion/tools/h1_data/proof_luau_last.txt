@@ -1,0 +1,46 @@
+templates prepared: 59 modules; notes: 0
+building               look    WxD           st plan     roof     style  plan#    est  built  door
+T1                     alpine    30x37.5    2 box      gable    D         64     64     64  7.50 
+T2                     harbor    45x60      5 setback  flat     A        140    140    140  7.50 
+T3                     casino    45x37.5    4 notch    flat     C         83     83     83  7.50 
+T4                     coast     45x45      2 L        terrace  A         70     70     70  7.50 
+T5                     town      15x22.5    1 box      gable    A         32     32     32  7.50 
+T6                     alpine    45x37.5    3 bay      gable    A         89     89     89  8.25 
+Sample_alpine_1        alpine    30x37.5    2 box      gable    B         60     60     60  7.50 
+Sample_alpine_2        alpine  37.5x45      3 box      gable    B         90     90     90  7.50 
+Sample_alpine_3        alpine  22.5x30      2 box      gable    A         52     52     52  7.50 
+Sample_alpine_4        alpine    45x45      3 L        gable    B         94     94     94  7.50 
+Sample_alpine_5        alpine    45x37.5    2 bay      gable    B         77     77     77  7.50 
+Sample_alpine_6        alpine    30x30      2 box      hip      B         61     61     61  7.50 
+Sample_highstep_1      alpine  22.5x37.5    2 box      gable    B         34     34     34  7.50 
+Sample_highstep_2      alpine  37.5x37.5    2 box      hip      B         39     39     39  6.75 
+Sample_highstep_3      alpine    75x37.5    2 box      gable    B         52     52     52  7.12 
+Sample_highstep_4      alpine    90x37.5    2 box      gable    A         50     50     50  7.50 
+Sample_highstep_5      alpine  112.5x30      2 box      gable    B         59     59     59  7.87 
+Sample_highstep_6      alpine  52.5x37.5    3 box      gable    B         52     52     52  7.50 
+Sample_casino_1        casino    30x30      2 box      flat     D         58     58     58  7.50 
+Sample_casino_2        casino    45x45      3 setback  flat     D         94     94     94  7.50 
+Sample_casino_3        casino    45x37.5    4 notch    flat     D         90     90     90  7.50 
+Sample_casino_4        casino  22.5x30      1 box      flat     A         41     41     41  7.50 
+Sample_casino_5        casino    45x52.5    2 L        flat     A         82     82     82  7.50 
+Sample_coast_1         coast     30x37.5    2 box      hip      A         63     63     63  7.50 
+Sample_coast_2         coast   37.5x37.5    3 setback  terrace  A         80     80     80  7.50 
+Sample_coast_3         coast   22.5x30      2 box      gable    A         54     54     54  7.50 
+Sample_coast_4         coast     45x45      2 L        terrace  A         70     70     70  7.50 
+Sample_coast_5         coast     45x37.5    3 bay      hip      A         83     83     83  7.50 
+Sample_harbor_1        harbor    30x45      4 box      flat     A         94     94     94  7.50 
+Sample_harbor_2        harbor  37.5x37.5    3 L        flat     A         82     82     82  7.50 
+Sample_harbor_3        harbor    45x60      5 setback  flat     A        150    150    150  7.50 
+Sample_harbor_4        harbor  22.5x37.5    3 box      flat     D         69     69     69  7.50 
+Sample_harbor_5        harbor  37.5x30      2 notch    flat     D         62     62     62  7.50 
+Sample_town_1          town      30x37.5    2 box      gable    B         63     63     63  7.50 
+Sample_town_2          town    37.5x30      1 box      hip      B         46     46     46  7.50 
+Sample_town_3          town    22.5x30      2 box      gable    B         56     56     56  7.50 
+Sample_town_4          town      45x37.5    2 L        gable    B         73     73     73  7.50 
+Sample_town_5          town      30x45      2 box      shed     A         68     68     68  7.50 
+Sample_sky_1           sky       30x30      3 box      terrace  C         68     68     68  7.50 
+Sample_sky_2           sky       45x45      4 setback  terrace  C        101    101    101  7.50 
+Sample_sky_3           sky     22.5x37.5    2 box      terrace  C         60     60     60  7.50 
+Sample_sky_4           sky       45x37.5    3 notch    terrace  C         89     89     89  7.50 
+42 buildings, 0 with a count mismatch or a part not anchored / touchable
+wrote tools/h1_data/proof_build.json

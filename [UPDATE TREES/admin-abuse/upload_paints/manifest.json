@@ -1,0 +1,58 @@
+[
+ {
+  "key": "shieldTile",
+  "file": "upload_paints/shieldTile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_AdminShield",
+  "description": "Tesla Roadster Chase: Admin Blue moving paint tile, shield badges"
+ },
+ {
+  "key": "shieldBucket",
+  "file": "upload_paints/shieldBucket.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_PaintBucket_GalaxyAdminShield",
+  "description": "Tesla Roadster Chase: paint bucket, Admin Blue paint layer, shield badges"
+ },
+ {
+  "key": "goldTile",
+  "file": "upload_paints/goldTile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_CareerGold",
+  "description": "Tesla Roadster Chase: Career Gold moving paint tile"
+ },
+ {
+  "key": "goldBucket",
+  "file": "upload_paints/goldBucket.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_PaintBucket_GalaxyCareerGold",
+  "description": "Tesla Roadster Chase: paint bucket, Career Gold paint layer"
+ },
+ {
+  "key": "goldFlakesTile",
+  "file": "upload_paints/goldFlakesTile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_CareerGold_B",
+  "description": "Tesla Roadster Chase: Career Gold moving paint tile, flakes"
+ },
+ {
+  "key": "hexTile",
+  "file": "upload_paints/hexTile.b64",
+  "w": 1024,
+  "h": 1024,
+  "name": "NC_TRL_Galaxy_AdminHex",
+  "description": "Tesla Roadster Chase: Admin Blue moving paint tile, hex energy field"
+ },
+ {
+  "key": "hexBucket",
+  "file": "upload_paints/hexBucket.b64",
+  "w": 512,
+  "h": 512,
+  "name": "NC_TRC_Icon_PaintBucket_GalaxyAdminHex",
+  "description": "Tesla Roadster Chase: paint bucket, Admin Blue paint layer, hex energy field"
+ }
+]

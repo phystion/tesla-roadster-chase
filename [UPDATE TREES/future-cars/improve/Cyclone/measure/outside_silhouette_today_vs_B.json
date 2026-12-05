@@ -1,0 +1,34 @@
+{
+ "front3q": {
+  "pixels": 921600,
+  "car_pixels_today": 267219,
+  "car_pixels_B": 267218,
+  "differ_over_8": 0,
+  "differ_over_64": 0,
+  "max": 4
+ },
+ "side": {
+  "pixels": 921600,
+  "car_pixels_today": 148589,
+  "car_pixels_B": 148589,
+  "differ_over_8": 0,
+  "differ_over_64": 0,
+  "max": 3
+ },
+ "rear3q": {
+  "pixels": 921600,
+  "car_pixels_today": 191439,
+  "car_pixels_B": 191439,
+  "differ_over_8": 0,
+  "differ_over_64": 0,
+  "max": 8
+ },
+ "top": {
+  "pixels": 921600,
+  "car_pixels_today": 187310,
+  "car_pixels_B": 187310,
+  "differ_over_8": 0,
+  "differ_over_64": 0,
+  "max": 3
+ }
+}
